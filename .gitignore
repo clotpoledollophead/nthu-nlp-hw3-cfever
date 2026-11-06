@@ -1,7 +1,7 @@
 # Course datasets and generated submissions
-# *.jsonl
-# *.csv
-# !sample_submission.csv
+*.jsonl
+*.csv
+!sample_submission.csv
 
 # Downloaded models, checkpoints, embeddings, and prediction caches
 # /bert-base-chinese/
