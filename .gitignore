@@ -1,0 +1,29 @@
+# Course datasets and generated submissions
+*.jsonl
+*.csv
+!sample_submission.csv
+
+# Downloaded models, checkpoints, embeddings, and prediction caches
+/bert-base-chinese/
+/bert_student_output/
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Local notebook snapshots and course handout
+/backup/
+/*_prev.ipynb
+*.pdf
+
+# Notebook/Python/editor state and credentials
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.vscode/
+.DS_Store

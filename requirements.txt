@@ -1,0 +1,7 @@
+# Versions from the current working environment; install a GPU-compatible PyTorch build.
+torch==2.11.0
+transformers==5.22.1
+numpy==2.4.6
+pandas==3.1.1
+sentencepiece==0.2.3
+jupyter
