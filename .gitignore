@@ -4,8 +4,8 @@
 !sample_submission.csv
 
 # Downloaded models, checkpoints, embeddings, and prediction caches
-/bert-base-chinese/
-/bert_student_output/
+# /bert-base-chinese/
+# /bert_student_output/
 *.pt
 *.pth
 *.bin
