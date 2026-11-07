@@ -73,3 +73,10 @@ Reproduce local statistics with `nlp-hw3/bin/python analysis/review_submissions.
 ## First diagnostic completed
 
 See [the 50-case evidence intervention](refutes_diagnostic/REPORT.md). Clean gold evidence still leaves 38/50 selected cases wrong; the next priority is auditing contradiction supervision and testing the influence of synthetic NEI examples.
+
+
+## Full-coverage analysis update
+
+The [complete claim analysis](all_claims_review/REPORT.md) covers all 3,000 dev predictions, all 6,000 test rows across six submissions, and all 24,012 training evidence annotations. The strongest newly isolated weakness is **multi-page evidence**: 137/244 correct (56.15%), versus 1390/1756 (79.16%) for claims with a one-page solution. Multi-sentence claims with a one-page solution score 407/483 (84.27%), so sentence count alone is not the main explanation. All three classifiers share the multi-page weakness.
+
+Broad claim-text slices do not support treating units or explicit negation as the dominant weakness, despite clear individual failures in the targeted manual review. Finish submission 7, then prioritize a controlled multi-page coverage/integration diagnostic.

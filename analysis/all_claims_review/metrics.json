@@ -1,0 +1,2965 @@
+{
+  "dev_n": 3000,
+  "test_n": 6000,
+  "dev_accuracy": 0.7766666666666666,
+  "dev_errors": 670,
+  "per_class_recall": {
+    "supports": 0.81,
+    "refutes": 0.717,
+    "NOT ENOUGH INFO": 0.803
+  },
+  "members": [
+    {
+      "model": "roberta",
+      "accuracy": 0.7633333333333333,
+      "recall": {
+        "supports": 0.806,
+        "refutes": 0.692,
+        "NOT ENOUGH INFO": 0.792
+      }
+    },
+    {
+      "model": "macbert",
+      "accuracy": 0.764,
+      "recall": {
+        "supports": 0.8,
+        "refutes": 0.71,
+        "NOT ENOUGH INFO": 0.782
+      }
+    },
+    {
+      "model": "erlangshen",
+      "accuracy": 0.776,
+      "recall": {
+        "supports": 0.804,
+        "refutes": 0.723,
+        "NOT ENOUGH INFO": 0.801
+      }
+    }
+  ],
+  "slices": [
+    {
+      "slice": "negation",
+      "kind": "claim_text_indicator",
+      "n": 111,
+      "correct": 93,
+      "errors": 18,
+      "accuracy": 0.8378378378378378,
+      "accuracy_wilson95": [
+        0.7581803433040711,
+        0.8948931074315508
+      ],
+      "expected_errors_from_class_mix": 26.829,
+      "excess_errors_vs_class_mix": -8.829,
+      "per_class": {
+        "supports": {
+          "n": 16,
+          "recall": 0.8125
+        },
+        "refutes": {
+          "n": 59,
+          "recall": 0.7966101694915254
+        },
+        "NOT ENOUGH INFO": {
+          "n": 36,
+          "recall": 0.9166666666666666
+        }
+      }
+    },
+    {
+      "slice": "exclusivity_or_universal",
+      "kind": "claim_text_indicator",
+      "n": 85,
+      "correct": 66,
+      "errors": 19,
+      "accuracy": 0.7764705882352941,
+      "accuracy_wilson95": [
+        0.6770628717994043,
+        0.8519685729291915
+      ],
+      "expected_errors_from_class_mix": 19.916999999999998,
+      "excess_errors_vs_class_mix": -0.916999999999998,
+      "per_class": {
+        "supports": {
+          "n": 26,
+          "recall": 0.8846153846153846
+        },
+        "refutes": {
+          "n": 39,
+          "recall": 0.717948717948718
+        },
+        "NOT ENOUGH INFO": {
+          "n": 20,
+          "recall": 0.75
+        }
+      }
+    },
+    {
+      "slice": "comparison_or_extreme",
+      "kind": "claim_text_indicator",
+      "n": 201,
+      "correct": 150,
+      "errors": 51,
+      "accuracy": 0.746268656716418,
+      "accuracy_wilson95": [
+        0.6818802913612808,
+        0.8014199757719579
+      ],
+      "expected_errors_from_class_mix": 45.55,
+      "excess_errors_vs_class_mix": 5.450000000000003,
+      "per_class": {
+        "supports": {
+          "n": 71,
+          "recall": 0.8169014084507042
+        },
+        "refutes": {
+          "n": 75,
+          "recall": 0.64
+        },
+        "NOT ENOUGH INFO": {
+          "n": 55,
+          "recall": 0.8
+        }
+      }
+    },
+    {
+      "slice": "explicit_time",
+      "kind": "claim_text_indicator",
+      "n": 838,
+      "correct": 665,
+      "errors": 173,
+      "accuracy": 0.7935560859188544,
+      "accuracy_wilson95": [
+        0.7648416679599056,
+        0.8195913180080009
+      ],
+      "expected_errors_from_class_mix": 185.16799999999998,
+      "excess_errors_vs_class_mix": -12.167999999999978,
+      "per_class": {
+        "supports": {
+          "n": 264,
+          "recall": 0.7992424242424242
+        },
+        "refutes": {
+          "n": 255,
+          "recall": 0.7137254901960784
+        },
+        "NOT ENOUGH INFO": {
+          "n": 319,
+          "recall": 0.8526645768025078
+        }
+      }
+    },
+    {
+      "slice": "arabic_digits",
+      "kind": "claim_text_indicator",
+      "n": 1012,
+      "correct": 807,
+      "errors": 205,
+      "accuracy": 0.7974308300395256,
+      "accuracy_wilson95": [
+        0.7715645671600971,
+        0.8210475093683695
+      ],
+      "expected_errors_from_class_mix": 222.90499999999997,
+      "excess_errors_vs_class_mix": -17.904999999999973,
+      "per_class": {
+        "supports": {
+          "n": 335,
+          "recall": 0.8
+        },
+        "refutes": {
+          "n": 301,
+          "recall": 0.7342192691029901
+        },
+        "NOT ENOUGH INFO": {
+          "n": 376,
+          "recall": 0.8457446808510638
+        }
+      }
+    },
+    {
+      "slice": "chinese_numerals",
+      "kind": "claim_text_indicator",
+      "n": 470,
+      "correct": 357,
+      "errors": 113,
+      "accuracy": 0.7595744680851064,
+      "accuracy_wilson95": [
+        0.7189342829989869,
+        0.796005730710236
+      ],
+      "expected_errors_from_class_mix": 104.98199999999997,
+      "excess_errors_vs_class_mix": 8.018000000000029,
+      "per_class": {
+        "supports": {
+          "n": 134,
+          "recall": 0.7388059701492538
+        },
+        "refutes": {
+          "n": 155,
+          "recall": 0.632258064516129
+        },
+        "NOT ENOUGH INFO": {
+          "n": 181,
+          "recall": 0.8839779005524862
+        }
+      }
+    },
+    {
+      "slice": "physical_units",
+      "kind": "claim_text_indicator",
+      "n": 144,
+      "correct": 125,
+      "errors": 19,
+      "accuracy": 0.8680555555555556,
+      "accuracy_wilson95": [
+        0.8031057748634367,
+        0.9138778075653249
+      ],
+      "expected_errors_from_class_mix": 31.880999999999993,
+      "excess_errors_vs_class_mix": -12.880999999999993,
+      "per_class": {
+        "supports": {
+          "n": 51,
+          "recall": 0.9215686274509803
+        },
+        "refutes": {
+          "n": 45,
+          "recall": 0.8666666666666667
+        },
+        "NOT ENOUGH INFO": {
+          "n": 48,
+          "recall": 0.8125
+        }
+      }
+    },
+    {
+      "slice": "family_relations",
+      "kind": "claim_text_indicator",
+      "n": 117,
+      "correct": 94,
+      "errors": 23,
+      "accuracy": 0.8034188034188035,
+      "accuracy_wilson95": [
+        0.7222613341736048,
+        0.8652846764717359
+      ],
+      "expected_errors_from_class_mix": 25.383999999999997,
+      "excess_errors_vs_class_mix": -2.383999999999997,
+      "per_class": {
+        "supports": {
+          "n": 35,
+          "recall": 0.8
+        },
+        "refutes": {
+          "n": 30,
+          "recall": 0.7666666666666667
+        },
+        "NOT ENOUGH INFO": {
+          "n": 52,
+          "recall": 0.8269230769230769
+        }
+      }
+    },
+    {
+      "slice": "organization_or_occupation",
+      "kind": "claim_text_indicator",
+      "n": 535,
+      "correct": 416,
+      "errors": 119,
+      "accuracy": 0.7775700934579439,
+      "accuracy_wilson95": [
+        0.7404205423492,
+        0.8107618459445026
+      ],
+      "expected_errors_from_class_mix": 119.93599999999998,
+      "excess_errors_vs_class_mix": -0.9359999999999786,
+      "per_class": {
+        "supports": {
+          "n": 171,
+          "recall": 0.8128654970760234
+        },
+        "refutes": {
+          "n": 183,
+          "recall": 0.6885245901639344
+        },
+        "NOT ENOUGH INFO": {
+          "n": 181,
+          "recall": 0.8342541436464088
+        }
+      }
+    },
+    {
+      "slice": "geographic_terms",
+      "kind": "claim_text_indicator",
+      "n": 647,
+      "correct": 519,
+      "errors": 128,
+      "accuracy": 0.8021638330757341,
+      "accuracy_wilson95": [
+        0.7697226506369548,
+        0.8310379645419153
+      ],
+      "expected_errors_from_class_mix": 143.19899999999998,
+      "excess_errors_vs_class_mix": -15.198999999999984,
+      "per_class": {
+        "supports": {
+          "n": 184,
+          "recall": 0.8478260869565217
+        },
+        "refutes": {
+          "n": 198,
+          "recall": 0.7272727272727273
+        },
+        "NOT ENOUGH INFO": {
+          "n": 265,
+          "recall": 0.8264150943396227
+        }
+      }
+    },
+    {
+      "slice": "publication_or_media",
+      "kind": "claim_text_indicator",
+      "n": 268,
+      "correct": 199,
+      "errors": 69,
+      "accuracy": 0.7425373134328358,
+      "accuracy_wilson95": [
+        0.6870195680666881,
+        0.7912001010347297
+      ],
+      "expected_errors_from_class_mix": 60.30999999999999,
+      "excess_errors_vs_class_mix": 8.690000000000012,
+      "per_class": {
+        "supports": {
+          "n": 106,
+          "recall": 0.8018867924528302
+        },
+        "refutes": {
+          "n": 96,
+          "recall": 0.7083333333333334
+        },
+        "NOT ENOUGH INFO": {
+          "n": 66,
+          "recall": 0.696969696969697
+        }
+      }
+    },
+    {
+      "slice": "causal_markers",
+      "kind": "claim_text_indicator",
+      "n": 205,
+      "correct": 149,
+      "errors": 56,
+      "accuracy": 0.7268292682926829,
+      "accuracy_wilson95": [
+        0.6620789896841022,
+        0.783234587687456
+      ],
+      "expected_errors_from_class_mix": 45.089999999999996,
+      "excess_errors_vs_class_mix": 10.910000000000004,
+      "per_class": {
+        "supports": {
+          "n": 65,
+          "recall": 0.7692307692307693
+        },
+        "refutes": {
+          "n": 60,
+          "recall": 0.6166666666666667
+        },
+        "NOT ENOUGH INFO": {
+          "n": 80,
+          "recall": 0.775
+        }
+      }
+    },
+    {
+      "slice": "multi_clause_punctuation",
+      "kind": "claim_text_indicator",
+      "n": 2130,
+      "correct": 1686,
+      "errors": 444,
+      "accuracy": 0.7915492957746478,
+      "accuracy_wilson95": [
+        0.7737812497759295,
+        0.8082675770910692
+      ],
+      "expected_errors_from_class_mix": 473.11299999999994,
+      "excess_errors_vs_class_mix": -29.112999999999943,
+      "per_class": {
+        "supports": {
+          "n": 711,
+          "recall": 0.8129395218002813
+        },
+        "refutes": {
+          "n": 680,
+          "recall": 0.736764705882353
+        },
+        "NOT ENOUGH INFO": {
+          "n": 739,
+          "recall": 0.8213802435723951
+        }
+      }
+    },
+    {
+      "slice": "length_80_plus",
+      "kind": "claim_text_indicator",
+      "n": 18,
+      "correct": 13,
+      "errors": 5,
+      "accuracy": 0.7222222222222222,
+      "accuracy_wilson95": [
+        0.49126922453805477,
+        0.8750043085364452
+      ],
+      "expected_errors_from_class_mix": 3.6899999999999995,
+      "excess_errors_vs_class_mix": 1.3100000000000005,
+      "per_class": {
+        "supports": {
+          "n": 4,
+          "recall": 0.75
+        },
+        "refutes": {
+          "n": 2,
+          "recall": 1.0
+        },
+        "NOT ENOUGH INFO": {
+          "n": 12,
+          "recall": 0.6666666666666666
+        }
+      }
+    },
+    {
+      "slice": "length_under_30",
+      "kind": "claim_text_indicator",
+      "n": 1253,
+      "correct": 961,
+      "errors": 292,
+      "accuracy": 0.7669592976855547,
+      "accuracy_wilson95": [
+        0.7427559019747004,
+        0.789530744170685
+      ],
+      "expected_errors_from_class_mix": 285.29299999999995,
+      "excess_errors_vs_class_mix": 6.7070000000000505,
+      "per_class": {
+        "supports": {
+          "n": 404,
+          "recall": 0.8242574257425742
+        },
+        "refutes": {
+          "n": 480,
+          "recall": 0.7333333333333333
+        },
+        "NOT ENOUGH INFO": {
+          "n": 369,
+          "recall": 0.7479674796747967
+        }
+      }
+    },
+    {
+      "slice": "世界地理",
+      "kind": "domain",
+      "n": 278,
+      "correct": 231,
+      "errors": 47,
+      "accuracy": 0.8309352517985612,
+      "accuracy_wilson95": [
+        0.782433988301091,
+        0.8704149878614059
+      ],
+      "expected_errors_from_class_mix": 62.52199999999999,
+      "excess_errors_vs_class_mix": -15.521999999999991,
+      "per_class": {
+        "supports": {
+          "n": 96,
+          "recall": 0.9479166666666666
+        },
+        "refutes": {
+          "n": 98,
+          "recall": 0.7755102040816326
+        },
+        "NOT ENOUGH INFO": {
+          "n": 84,
+          "recall": 0.7619047619047619
+        }
+      }
+    },
+    {
+      "slice": "人文與社會科學",
+      "kind": "domain",
+      "n": 418,
+      "correct": 330,
+      "errors": 88,
+      "accuracy": 0.7894736842105263,
+      "accuracy_wilson95": [
+        0.7478434956036193,
+        0.8258315520920085
+      ],
+      "expected_errors_from_class_mix": 95.01799999999999,
+      "excess_errors_vs_class_mix": -7.0179999999999865,
+      "per_class": {
+        "supports": {
+          "n": 180,
+          "recall": 0.8166666666666667
+        },
+        "refutes": {
+          "n": 162,
+          "recall": 0.7592592592592593
+        },
+        "NOT ENOUGH INFO": {
+          "n": 76,
+          "recall": 0.7894736842105263
+        }
+      }
+    },
+    {
+      "slice": "人物",
+      "kind": "domain",
+      "n": 821,
+      "correct": 647,
+      "errors": 174,
+      "accuracy": 0.7880633373934226,
+      "accuracy_wilson95": [
+        0.7587990896557023,
+        0.8146443448170498
+      ],
+      "expected_errors_from_class_mix": 182.82999999999998,
+      "excess_errors_vs_class_mix": -8.829999999999984,
+      "per_class": {
+        "supports": {
+          "n": 267,
+          "recall": 0.8426966292134831
+        },
+        "refutes": {
+          "n": 267,
+          "recall": 0.7228464419475655
+        },
+        "NOT ENOUGH INFO": {
+          "n": 287,
+          "recall": 0.7979094076655052
+        }
+      }
+    },
+    {
+      "slice": "其他",
+      "kind": "domain",
+      "n": 354,
+      "correct": 273,
+      "errors": 81,
+      "accuracy": 0.7711864406779662,
+      "accuracy_wilson95": [
+        0.724653622260336,
+        0.8118966279062182
+      ],
+      "expected_errors_from_class_mix": 76.58999999999999,
+      "excess_errors_vs_class_mix": 4.410000000000011,
+      "per_class": {
+        "supports": {
+          "n": 90,
+          "recall": 0.7333333333333333
+        },
+        "refutes": {
+          "n": 87,
+          "recall": 0.6551724137931034
+        },
+        "NOT ENOUGH INFO": {
+          "n": 177,
+          "recall": 0.847457627118644
+        }
+      }
+    },
+    {
+      "slice": "宗教",
+      "kind": "domain",
+      "n": 115,
+      "correct": 99,
+      "errors": 16,
+      "accuracy": 0.8608695652173913,
+      "accuracy_wilson95": [
+        0.7858972033092355,
+        0.9125114347434329
+      ],
+      "expected_errors_from_class_mix": 25.577999999999996,
+      "excess_errors_vs_class_mix": -9.577999999999996,
+      "per_class": {
+        "supports": {
+          "n": 37,
+          "recall": 0.9459459459459459
+        },
+        "refutes": {
+          "n": 37,
+          "recall": 0.7567567567567568
+        },
+        "NOT ENOUGH INFO": {
+          "n": 41,
+          "recall": 0.8780487804878049
+        }
+      }
+    },
+    {
+      "slice": "工程與科技",
+      "kind": "domain",
+      "n": 98,
+      "correct": 78,
+      "errors": 20,
+      "accuracy": 0.7959183673469388,
+      "accuracy_wilson95": [
+        0.7056878495916333,
+        0.8638240198212589
+      ],
+      "expected_errors_from_class_mix": 21.540999999999997,
+      "excess_errors_vs_class_mix": -1.5409999999999968,
+      "per_class": {
+        "supports": {
+          "n": 37,
+          "recall": 0.6756756756756757
+        },
+        "refutes": {
+          "n": 29,
+          "recall": 0.7931034482758621
+        },
+        "NOT ENOUGH INFO": {
+          "n": 32,
+          "recall": 0.9375
+        }
+      }
+    },
+    {
+      "slice": "影視",
+      "kind": "domain",
+      "n": 115,
+      "correct": 85,
+      "errors": 30,
+      "accuracy": 0.7391304347826086,
+      "accuracy_wilson95": [
+        0.6520743921782444,
+        0.8107265125554515
+      ],
+      "expected_errors_from_class_mix": 26.282,
+      "excess_errors_vs_class_mix": 3.718,
+      "per_class": {
+        "supports": {
+          "n": 47,
+          "recall": 0.8085106382978723
+        },
+        "refutes": {
+          "n": 46,
+          "recall": 0.6086956521739131
+        },
+        "NOT ENOUGH INFO": {
+          "n": 22,
+          "recall": 0.8636363636363636
+        }
+      }
+    },
+    {
+      "slice": "政治",
+      "kind": "domain",
+      "n": 61,
+      "correct": 46,
+      "errors": 15,
+      "accuracy": 0.7540983606557377,
+      "accuracy_wilson95": [
+        0.6331533709421812,
+        0.8449347700043716
+      ],
+      "expected_errors_from_class_mix": 13.868999999999998,
+      "excess_errors_vs_class_mix": 1.131000000000002,
+      "per_class": {
+        "supports": {
+          "n": 18,
+          "recall": 0.8333333333333334
+        },
+        "refutes": {
+          "n": 23,
+          "recall": 0.6086956521739131
+        },
+        "NOT ENOUGH INFO": {
+          "n": 20,
+          "recall": 0.85
+        }
+      }
+    },
+    {
+      "slice": "文化",
+      "kind": "domain",
+      "n": 93,
+      "correct": 79,
+      "errors": 14,
+      "accuracy": 0.8494623655913979,
+      "accuracy_wilson95": [
+        0.7630400864073414,
+        0.9081590676752016
+      ],
+      "expected_errors_from_class_mix": 21.458,
+      "excess_errors_vs_class_mix": -7.457999999999998,
+      "per_class": {
+        "supports": {
+          "n": 31,
+          "recall": 0.9032258064516129
+        },
+        "refutes": {
+          "n": 39,
+          "recall": 0.8717948717948718
+        },
+        "NOT ENOUGH INFO": {
+          "n": 23,
+          "recall": 0.7391304347826086
+        }
+      }
+    },
+    {
+      "slice": "生活",
+      "kind": "domain",
+      "n": 247,
+      "correct": 173,
+      "errors": 74,
+      "accuracy": 0.7004048582995951,
+      "accuracy_wilson95": [
+        0.6405637381810392,
+        0.7541076400911453
+      ],
+      "expected_errors_from_class_mix": 53.79899999999999,
+      "excess_errors_vs_class_mix": 20.201000000000008,
+      "per_class": {
+        "supports": {
+          "n": 52,
+          "recall": 0.5961538461538461
+        },
+        "refutes": {
+          "n": 64,
+          "recall": 0.578125
+        },
+        "NOT ENOUGH INFO": {
+          "n": 131,
+          "recall": 0.8015267175572519
+        }
+      }
+    },
+    {
+      "slice": "自然科學",
+      "kind": "domain",
+      "n": 334,
+      "correct": 236,
+      "errors": 98,
+      "accuracy": 0.7065868263473054,
+      "accuracy_wilson95": [
+        0.6556272601611225,
+        0.7528481910562529
+      ],
+      "expected_errors_from_class_mix": 75.98199999999999,
+      "excess_errors_vs_class_mix": 22.018000000000015,
+      "per_class": {
+        "supports": {
+          "n": 130,
+          "recall": 0.7538461538461538
+        },
+        "refutes": {
+          "n": 129,
+          "recall": 0.7209302325581395
+        },
+        "NOT ENOUGH INFO": {
+          "n": 75,
+          "recall": 0.6
+        }
+      }
+    },
+    {
+      "slice": "運動",
+      "kind": "domain",
+      "n": 66,
+      "correct": 53,
+      "errors": 13,
+      "accuracy": 0.803030303030303,
+      "accuracy_wilson95": [
+        0.6916098449524694,
+        0.8811147203495856
+      ],
+      "expected_errors_from_class_mix": 14.530999999999999,
+      "excess_errors_vs_class_mix": -1.5309999999999988,
+      "per_class": {
+        "supports": {
+          "n": 15,
+          "recall": 0.7333333333333333
+        },
+        "refutes": {
+          "n": 19,
+          "recall": 0.5789473684210527
+        },
+        "NOT ENOUGH INFO": {
+          "n": 32,
+          "recall": 0.96875
+        }
+      }
+    },
+    {
+      "slice": "single_sentence_gold",
+      "kind": "gold_evidence_structure",
+      "n": 1273,
+      "correct": 983,
+      "errors": 290,
+      "accuracy": 0.772191673212883,
+      "accuracy_wilson95": [
+        0.7483524944809854,
+        0.7943929799772402
+      ],
+      "expected_errors_from_class_mix": 322.966,
+      "excess_errors_vs_class_mix": -32.96600000000001,
+      "per_class": {
+        "supports": {
+          "n": 401,
+          "recall": 0.8379052369077307
+        },
+        "refutes": {
+          "n": 872,
+          "recall": 0.7419724770642202
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "multi_sentence_gold",
+      "kind": "gold_evidence_structure",
+      "n": 727,
+      "correct": 544,
+      "errors": 183,
+      "accuracy": 0.7482806052269602,
+      "accuracy_wilson95": [
+        0.7154829607377938,
+        0.7784681225065099
+      ],
+      "expected_errors_from_class_mix": 150.034,
+      "excess_errors_vs_class_mix": 32.96600000000001,
+      "per_class": {
+        "supports": {
+          "n": 599,
+          "recall": 0.7913188647746243
+        },
+        "refutes": {
+          "n": 128,
+          "recall": 0.546875
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "multi_page_gold",
+      "kind": "gold_evidence_structure",
+      "n": 244,
+      "correct": 137,
+      "errors": 107,
+      "accuracy": 0.5614754098360656,
+      "accuracy_wilson95": [
+        0.49873753865422626,
+        0.6223075159290237
+      ],
+      "expected_errors_from_class_mix": 54.63699999999999,
+      "excess_errors_vs_class_mix": 52.36300000000001,
+      "per_class": {
+        "supports": {
+          "n": 155,
+          "recall": 0.5806451612903226
+        },
+        "refutes": {
+          "n": 89,
+          "recall": 0.5280898876404494
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "single_page_gold",
+      "kind": "gold_evidence_structure",
+      "n": 1756,
+      "correct": 1390,
+      "errors": 366,
+      "accuracy": 0.7915717539863326,
+      "accuracy_wilson95": [
+        0.7719469426297705,
+        0.8099236075379266
+      ],
+      "expected_errors_from_class_mix": 418.363,
+      "excess_errors_vs_class_mix": -52.363,
+      "per_class": {
+        "supports": {
+          "n": 845,
+          "recall": 0.8520710059171598
+        },
+        "refutes": {
+          "n": 911,
+          "recall": 0.7354555433589463
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "multi_sentence_single_page_gold",
+      "kind": "gold_evidence_structure",
+      "n": 483,
+      "correct": 407,
+      "errors": 76,
+      "accuracy": 0.8426501035196687,
+      "accuracy_wilson95": [
+        0.8074875997886484,
+        0.8724049977215069
+      ],
+      "expected_errors_from_class_mix": 95.39699999999998,
+      "excess_errors_vs_class_mix": -19.396999999999977,
+      "per_class": {
+        "supports": {
+          "n": 444,
+          "recall": 0.8648648648648649
+        },
+        "refutes": {
+          "n": 39,
+          "recall": 0.5897435897435898
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "supports + negation",
+      "kind": "label_and_indicator",
+      "n": 16,
+      "correct": 13,
+      "errors": 3,
+      "accuracy": 0.8125,
+      "accuracy_wilson95": [
+        0.5699064013154177,
+        0.9340852122641324
+      ],
+      "expected_errors_from_class_mix": 3.039999999999999,
+      "excess_errors_vs_class_mix": -0.03999999999999915,
+      "per_class": {
+        "supports": {
+          "n": 16,
+          "recall": 0.8125
+        },
+        "refutes": {
+          "n": 0,
+          "recall": null
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "supports + comparison_or_extreme",
+      "kind": "label_and_indicator",
+      "n": 71,
+      "correct": 58,
+      "errors": 13,
+      "accuracy": 0.8169014084507042,
+      "accuracy_wilson95": [
+        0.7115161048643927,
+        0.889753777126372
+      ],
+      "expected_errors_from_class_mix": 13.489999999999997,
+      "excess_errors_vs_class_mix": -0.48999999999999666,
+      "per_class": {
+        "supports": {
+          "n": 71,
+          "recall": 0.8169014084507042
+        },
+        "refutes": {
+          "n": 0,
+          "recall": null
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "supports + physical_units",
+      "kind": "label_and_indicator",
+      "n": 51,
+      "correct": 47,
+      "errors": 4,
+      "accuracy": 0.9215686274509803,
+      "accuracy_wilson95": [
+        0.8149980177513917,
+        0.9690783038730685
+      ],
+      "expected_errors_from_class_mix": 9.689999999999998,
+      "excess_errors_vs_class_mix": -5.689999999999998,
+      "per_class": {
+        "supports": {
+          "n": 51,
+          "recall": 0.9215686274509803
+        },
+        "refutes": {
+          "n": 0,
+          "recall": null
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "supports + explicit_time",
+      "kind": "label_and_indicator",
+      "n": 264,
+      "correct": 211,
+      "errors": 53,
+      "accuracy": 0.7992424242424242,
+      "accuracy_wilson95": [
+        0.7467863415801747,
+        0.8431145550691882
+      ],
+      "expected_errors_from_class_mix": 50.15999999999998,
+      "excess_errors_vs_class_mix": 2.8400000000000176,
+      "per_class": {
+        "supports": {
+          "n": 264,
+          "recall": 0.7992424242424242
+        },
+        "refutes": {
+          "n": 0,
+          "recall": null
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "supports + multi_clause_punctuation",
+      "kind": "label_and_indicator",
+      "n": 711,
+      "correct": 578,
+      "errors": 133,
+      "accuracy": 0.8129395218002813,
+      "accuracy_wilson95": [
+        0.7826211624894208,
+        0.8398943710217794
+      ],
+      "expected_errors_from_class_mix": 135.08999999999997,
+      "excess_errors_vs_class_mix": -2.089999999999975,
+      "per_class": {
+        "supports": {
+          "n": 711,
+          "recall": 0.8129395218002813
+        },
+        "refutes": {
+          "n": 0,
+          "recall": null
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "supports + multi_sentence_gold",
+      "kind": "label_and_gold_structure",
+      "n": 599,
+      "correct": 474,
+      "errors": 125,
+      "accuracy": 0.7913188647746243,
+      "accuracy_wilson95": [
+        0.7569700374380656,
+        0.8219548410042979
+      ],
+      "expected_errors_from_class_mix": 113.80999999999997,
+      "excess_errors_vs_class_mix": 11.190000000000026,
+      "per_class": {
+        "supports": {
+          "n": 599,
+          "recall": 0.7913188647746243
+        },
+        "refutes": {
+          "n": 0,
+          "recall": null
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "supports + multi_page_gold",
+      "kind": "label_and_gold_structure",
+      "n": 155,
+      "correct": 90,
+      "errors": 65,
+      "accuracy": 0.5806451612903226,
+      "accuracy_wilson95": [
+        0.5019302536288884,
+        0.6554592463509658
+      ],
+      "expected_errors_from_class_mix": 29.449999999999992,
+      "excess_errors_vs_class_mix": 35.55000000000001,
+      "per_class": {
+        "supports": {
+          "n": 155,
+          "recall": 0.5806451612903226
+        },
+        "refutes": {
+          "n": 0,
+          "recall": null
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "refutes + negation",
+      "kind": "label_and_indicator",
+      "n": 59,
+      "correct": 47,
+      "errors": 12,
+      "accuracy": 0.7966101694915254,
+      "accuracy_wilson95": [
+        0.6773174503671768,
+        0.8796384514558193
+      ],
+      "expected_errors_from_class_mix": 16.697000000000003,
+      "excess_errors_vs_class_mix": -4.697000000000003,
+      "per_class": {
+        "supports": {
+          "n": 0,
+          "recall": null
+        },
+        "refutes": {
+          "n": 59,
+          "recall": 0.7966101694915254
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "refutes + comparison_or_extreme",
+      "kind": "label_and_indicator",
+      "n": 75,
+      "correct": 48,
+      "errors": 27,
+      "accuracy": 0.64,
+      "accuracy_wilson95": [
+        0.5270045111400723,
+        0.7393523360066117
+      ],
+      "expected_errors_from_class_mix": 21.225,
+      "excess_errors_vs_class_mix": 5.774999999999999,
+      "per_class": {
+        "supports": {
+          "n": 0,
+          "recall": null
+        },
+        "refutes": {
+          "n": 75,
+          "recall": 0.64
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "refutes + physical_units",
+      "kind": "label_and_indicator",
+      "n": 45,
+      "correct": 39,
+      "errors": 6,
+      "accuracy": 0.8666666666666667,
+      "accuracy_wilson95": [
+        0.738224177587027,
+        0.9374293636565033
+      ],
+      "expected_errors_from_class_mix": 12.735000000000001,
+      "excess_errors_vs_class_mix": -6.735000000000001,
+      "per_class": {
+        "supports": {
+          "n": 0,
+          "recall": null
+        },
+        "refutes": {
+          "n": 45,
+          "recall": 0.8666666666666667
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "refutes + explicit_time",
+      "kind": "label_and_indicator",
+      "n": 255,
+      "correct": 182,
+      "errors": 73,
+      "accuracy": 0.7137254901960784,
+      "accuracy_wilson95": [
+        0.6553946216165246,
+        0.7657123410973513
+      ],
+      "expected_errors_from_class_mix": 72.165,
+      "excess_errors_vs_class_mix": 0.8349999999999937,
+      "per_class": {
+        "supports": {
+          "n": 0,
+          "recall": null
+        },
+        "refutes": {
+          "n": 255,
+          "recall": 0.7137254901960784
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "refutes + multi_clause_punctuation",
+      "kind": "label_and_indicator",
+      "n": 680,
+      "correct": 501,
+      "errors": 179,
+      "accuracy": 0.736764705882353,
+      "accuracy_wilson95": [
+        0.7024001883693167,
+        0.7684690889604042
+      ],
+      "expected_errors_from_class_mix": 192.44000000000003,
+      "excess_errors_vs_class_mix": -13.440000000000026,
+      "per_class": {
+        "supports": {
+          "n": 0,
+          "recall": null
+        },
+        "refutes": {
+          "n": 680,
+          "recall": 0.736764705882353
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "refutes + multi_sentence_gold",
+      "kind": "label_and_gold_structure",
+      "n": 128,
+      "correct": 70,
+      "errors": 58,
+      "accuracy": 0.546875,
+      "accuracy_wilson95": [
+        0.46052480149159786,
+        0.6304935113929545
+      ],
+      "expected_errors_from_class_mix": 36.224000000000004,
+      "excess_errors_vs_class_mix": 21.775999999999996,
+      "per_class": {
+        "supports": {
+          "n": 0,
+          "recall": null
+        },
+        "refutes": {
+          "n": 128,
+          "recall": 0.546875
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "refutes + multi_page_gold",
+      "kind": "label_and_gold_structure",
+      "n": 89,
+      "correct": 47,
+      "errors": 42,
+      "accuracy": 0.5280898876404494,
+      "accuracy_wilson95": [
+        0.4253736442483641,
+        0.6284815241244343
+      ],
+      "expected_errors_from_class_mix": 25.187,
+      "excess_errors_vs_class_mix": 16.813,
+      "per_class": {
+        "supports": {
+          "n": 0,
+          "recall": null
+        },
+        "refutes": {
+          "n": 89,
+          "recall": 0.5280898876404494
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "NOT ENOUGH INFO + negation",
+      "kind": "label_and_indicator",
+      "n": 36,
+      "correct": 33,
+      "errors": 3,
+      "accuracy": 0.9166666666666666,
+      "accuracy_wilson95": [
+        0.7817298972308114,
+        0.9712519107287082
+      ],
+      "expected_errors_from_class_mix": 7.091999999999999,
+      "excess_errors_vs_class_mix": -4.091999999999999,
+      "per_class": {
+        "supports": {
+          "n": 0,
+          "recall": null
+        },
+        "refutes": {
+          "n": 0,
+          "recall": null
+        },
+        "NOT ENOUGH INFO": {
+          "n": 36,
+          "recall": 0.9166666666666666
+        }
+      }
+    },
+    {
+      "slice": "NOT ENOUGH INFO + comparison_or_extreme",
+      "kind": "label_and_indicator",
+      "n": 55,
+      "correct": 44,
+      "errors": 11,
+      "accuracy": 0.8,
+      "accuracy_wilson95": [
+        0.6763486849309407,
+        0.8844790287954026
+      ],
+      "expected_errors_from_class_mix": 10.834999999999997,
+      "excess_errors_vs_class_mix": 0.1650000000000027,
+      "per_class": {
+        "supports": {
+          "n": 0,
+          "recall": null
+        },
+        "refutes": {
+          "n": 0,
+          "recall": null
+        },
+        "NOT ENOUGH INFO": {
+          "n": 55,
+          "recall": 0.8
+        }
+      }
+    },
+    {
+      "slice": "NOT ENOUGH INFO + physical_units",
+      "kind": "label_and_indicator",
+      "n": 48,
+      "correct": 39,
+      "errors": 9,
+      "accuracy": 0.8125,
+      "accuracy_wilson95": [
+        0.6805986065115378,
+        0.8980872365179983
+      ],
+      "expected_errors_from_class_mix": 9.455999999999998,
+      "excess_errors_vs_class_mix": -0.45599999999999774,
+      "per_class": {
+        "supports": {
+          "n": 0,
+          "recall": null
+        },
+        "refutes": {
+          "n": 0,
+          "recall": null
+        },
+        "NOT ENOUGH INFO": {
+          "n": 48,
+          "recall": 0.8125
+        }
+      }
+    },
+    {
+      "slice": "NOT ENOUGH INFO + explicit_time",
+      "kind": "label_and_indicator",
+      "n": 319,
+      "correct": 272,
+      "errors": 47,
+      "accuracy": 0.8526645768025078,
+      "accuracy_wilson95": [
+        0.809577277883137,
+        0.8873589286032638
+      ],
+      "expected_errors_from_class_mix": 62.84299999999998,
+      "excess_errors_vs_class_mix": -15.842999999999982,
+      "per_class": {
+        "supports": {
+          "n": 0,
+          "recall": null
+        },
+        "refutes": {
+          "n": 0,
+          "recall": null
+        },
+        "NOT ENOUGH INFO": {
+          "n": 319,
+          "recall": 0.8526645768025078
+        }
+      }
+    },
+    {
+      "slice": "NOT ENOUGH INFO + multi_clause_punctuation",
+      "kind": "label_and_indicator",
+      "n": 739,
+      "correct": 607,
+      "errors": 132,
+      "accuracy": 0.8213802435723951,
+      "accuracy_wilson95": [
+        0.7921230016368115,
+        0.8473134542644198
+      ],
+      "expected_errors_from_class_mix": 145.58299999999997,
+      "excess_errors_vs_class_mix": -13.58299999999997,
+      "per_class": {
+        "supports": {
+          "n": 0,
+          "recall": null
+        },
+        "refutes": {
+          "n": 0,
+          "recall": null
+        },
+        "NOT ENOUGH INFO": {
+          "n": 739,
+          "recall": 0.8213802435723951
+        }
+      }
+    }
+  ],
+  "confidence_calibration": [
+    {
+      "confidence_range": [
+        0,
+        0.6
+      ],
+      "n": 335,
+      "accuracy": 0.44776119402985076,
+      "mean_confidence": 0.523766279220581,
+      "errors": 185
+    },
+    {
+      "confidence_range": [
+        0.6,
+        0.8
+      ],
+      "n": 481,
+      "accuracy": 0.6257796257796258,
+      "mean_confidence": 0.7005143165588379,
+      "errors": 180
+    },
+    {
+      "confidence_range": [
+        0.8,
+        0.9
+      ],
+      "n": 373,
+      "accuracy": 0.7292225201072386,
+      "mean_confidence": 0.8549197316169739,
+      "errors": 101
+    },
+    {
+      "confidence_range": [
+        0.9,
+        0.95
+      ],
+      "n": 332,
+      "accuracy": 0.7620481927710844,
+      "mean_confidence": 0.9277651906013489,
+      "errors": 79
+    },
+    {
+      "confidence_range": [
+        0.95,
+        0.99
+      ],
+      "n": 926,
+      "accuracy": 0.8930885529157667,
+      "mean_confidence": 0.976436972618103,
+      "errors": 99
+    },
+    {
+      "confidence_range": [
+        0.99,
+        1
+      ],
+      "n": 553,
+      "accuracy": 0.9529837251356239,
+      "mean_confidence": 0.9936085343360901,
+      "errors": 26
+    }
+  ],
+  "source_families_min_n10": [
+    {
+      "slice": "溫州大學",
+      "kind": "gold_source_family",
+      "n": 11,
+      "correct": 3,
+      "errors": 8,
+      "accuracy": 0.2727272727272727,
+      "accuracy_wilson95": [
+        0.09745880573921467,
+        0.5656502930102463
+      ],
+      "expected_errors_from_class_mix": 2.834,
+      "excess_errors_vs_class_mix": 5.166,
+      "per_class": {
+        "supports": {
+          "n": 3,
+          "recall": 0.6666666666666666
+        },
+        "refutes": {
+          "n": 8,
+          "recall": 0.125
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "Super_Junior",
+      "kind": "gold_source_family",
+      "n": 12,
+      "correct": 4,
+      "errors": 8,
+      "accuracy": 0.3333333333333333,
+      "accuracy_wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ],
+      "expected_errors_from_class_mix": 2.838,
+      "excess_errors_vs_class_mix": 5.162,
+      "per_class": {
+        "supports": {
+          "n": 6,
+          "recall": 0.5
+        },
+        "refutes": {
+          "n": 6,
+          "recall": 0.16666666666666666
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "爬行動物",
+      "kind": "gold_source_family",
+      "n": 24,
+      "correct": 10,
+      "errors": 14,
+      "accuracy": 0.4166666666666667,
+      "accuracy_wilson95": [
+        0.24467347246538232,
+        0.6116566235061137
+      ],
+      "expected_errors_from_class_mix": 5.769,
+      "excess_errors_vs_class_mix": 8.231,
+      "per_class": {
+        "supports": {
+          "n": 11,
+          "recall": 0.45454545454545453
+        },
+        "refutes": {
+          "n": 13,
+          "recall": 0.38461538461538464
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "陳韻文_(編劇家)",
+      "kind": "gold_source_family",
+      "n": 10,
+      "correct": 5,
+      "errors": 5,
+      "accuracy": 0.5,
+      "accuracy_wilson95": [
+        0.23658959361548731,
+        0.7634104063845126
+      ],
+      "expected_errors_from_class_mix": 2.3649999999999998,
+      "excess_errors_vs_class_mix": 2.6350000000000002,
+      "per_class": {
+        "supports": {
+          "n": 5,
+          "recall": 0.2
+        },
+        "refutes": {
+          "n": 5,
+          "recall": 0.8
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "陳其昌_(臺灣)",
+      "kind": "gold_source_family",
+      "n": 11,
+      "correct": 6,
+      "errors": 5,
+      "accuracy": 0.5454545454545454,
+      "accuracy_wilson95": [
+        0.28008775568998817,
+        0.7872904245601196
+      ],
+      "expected_errors_from_class_mix": 2.834,
+      "excess_errors_vs_class_mix": 2.166,
+      "per_class": {
+        "supports": {
+          "n": 3,
+          "recall": 0.6666666666666666
+        },
+        "refutes": {
+          "n": 8,
+          "recall": 0.5
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "俾斯麥級戰列艦",
+      "kind": "gold_source_family",
+      "n": 11,
+      "correct": 6,
+      "errors": 5,
+      "accuracy": 0.5454545454545454,
+      "accuracy_wilson95": [
+        0.28008775568998817,
+        0.7872904245601196
+      ],
+      "expected_errors_from_class_mix": 2.834,
+      "excess_errors_vs_class_mix": 2.166,
+      "per_class": {
+        "supports": {
+          "n": 3,
+          "recall": 0.6666666666666666
+        },
+        "refutes": {
+          "n": 8,
+          "recall": 0.5
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "趙青",
+      "kind": "gold_source_family",
+      "n": 16,
+      "correct": 9,
+      "errors": 7,
+      "accuracy": 0.5625,
+      "accuracy_wilson95": [
+        0.33178195606776517,
+        0.7690163666481448
+      ],
+      "expected_errors_from_class_mix": 3.784,
+      "excess_errors_vs_class_mix": 3.216,
+      "per_class": {
+        "supports": {
+          "n": 8,
+          "recall": 0.5
+        },
+        "refutes": {
+          "n": 8,
+          "recall": 0.625
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "張學良",
+      "kind": "gold_source_family",
+      "n": 15,
+      "correct": 9,
+      "errors": 6,
+      "accuracy": 0.6,
+      "accuracy_wilson95": [
+        0.357464427565077,
+        0.8017577191740534
+      ],
+      "expected_errors_from_class_mix": 3.594,
+      "excess_errors_vs_class_mix": 2.406,
+      "per_class": {
+        "supports": {
+          "n": 7,
+          "recall": 0.8571428571428571
+        },
+        "refutes": {
+          "n": 8,
+          "recall": 0.375
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "泰坦尼克號",
+      "kind": "gold_source_family",
+      "n": 10,
+      "correct": 6,
+      "errors": 4,
+      "accuracy": 0.6,
+      "accuracy_wilson95": [
+        0.3126695474501864,
+        0.8318224187964902
+      ],
+      "expected_errors_from_class_mix": 2.458,
+      "excess_errors_vs_class_mix": 1.5419999999999998,
+      "per_class": {
+        "supports": {
+          "n": 4,
+          "recall": 0.75
+        },
+        "refutes": {
+          "n": 6,
+          "recall": 0.5
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "鯡形目",
+      "kind": "gold_source_family",
+      "n": 13,
+      "correct": 8,
+      "errors": 5,
+      "accuracy": 0.6153846153846154,
+      "accuracy_wilson95": [
+        0.35522480972268555,
+        0.8229055341876319
+      ],
+      "expected_errors_from_class_mix": 3.0279999999999996,
+      "excess_errors_vs_class_mix": 1.9720000000000004,
+      "per_class": {
+        "supports": {
+          "n": 7,
+          "recall": 0.42857142857142855
+        },
+        "refutes": {
+          "n": 6,
+          "recall": 0.8333333333333334
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "西亞",
+      "kind": "gold_source_family",
+      "n": 13,
+      "correct": 8,
+      "errors": 5,
+      "accuracy": 0.6153846153846154,
+      "accuracy_wilson95": [
+        0.35522480972268555,
+        0.8229055341876319
+      ],
+      "expected_errors_from_class_mix": 3.121,
+      "excess_errors_vs_class_mix": 1.879,
+      "per_class": {
+        "supports": {
+          "n": 6,
+          "recall": 1.0
+        },
+        "refutes": {
+          "n": 7,
+          "recall": 0.2857142857142857
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "蔡元培",
+      "kind": "gold_source_family",
+      "n": 30,
+      "correct": 21,
+      "errors": 9,
+      "accuracy": 0.7,
+      "accuracy_wilson95": [
+        0.5212387898833981,
+        0.8333543735604105
+      ],
+      "expected_errors_from_class_mix": 6.908999999999999,
+      "excess_errors_vs_class_mix": 2.091000000000001,
+      "per_class": {
+        "supports": {
+          "n": 17,
+          "recall": 0.7647058823529411
+        },
+        "refutes": {
+          "n": 13,
+          "recall": 0.6153846153846154
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "彗星",
+      "kind": "gold_source_family",
+      "n": 18,
+      "correct": 13,
+      "errors": 5,
+      "accuracy": 0.7222222222222222,
+      "accuracy_wilson95": [
+        0.49126922453805477,
+        0.8750043085364452
+      ],
+      "expected_errors_from_class_mix": 4.443,
+      "excess_errors_vs_class_mix": 0.5570000000000004,
+      "per_class": {
+        "supports": {
+          "n": 7,
+          "recall": 0.7142857142857143
+        },
+        "refutes": {
+          "n": 11,
+          "recall": 0.7272727272727273
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "愛倫·坡",
+      "kind": "gold_source_family",
+      "n": 22,
+      "correct": 16,
+      "errors": 6,
+      "accuracy": 0.7272727272727273,
+      "accuracy_wilson95": [
+        0.5184787630099802,
+        0.8684941798418556
+      ],
+      "expected_errors_from_class_mix": 5.295999999999999,
+      "excess_errors_vs_class_mix": 0.7040000000000006,
+      "per_class": {
+        "supports": {
+          "n": 10,
+          "recall": 0.8
+        },
+        "refutes": {
+          "n": 12,
+          "recall": 0.6666666666666666
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "披頭四樂隊",
+      "kind": "gold_source_family",
+      "n": 15,
+      "correct": 11,
+      "errors": 4,
+      "accuracy": 0.7333333333333333,
+      "accuracy_wilson95": [
+        0.4804911034231324,
+        0.8910272389681718
+      ],
+      "expected_errors_from_class_mix": 3.687,
+      "excess_errors_vs_class_mix": 0.31300000000000017,
+      "per_class": {
+        "supports": {
+          "n": 6,
+          "recall": 0.6666666666666666
+        },
+        "refutes": {
+          "n": 9,
+          "recall": 0.7777777777777778
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "抄襲",
+      "kind": "gold_source_family",
+      "n": 16,
+      "correct": 12,
+      "errors": 4,
+      "accuracy": 0.75,
+      "accuracy_wilson95": [
+        0.5050123107060135,
+        0.8981809801576265
+      ],
+      "expected_errors_from_class_mix": 3.691,
+      "excess_errors_vs_class_mix": 0.30900000000000016,
+      "per_class": {
+        "supports": {
+          "n": 9,
+          "recall": 0.7777777777777778
+        },
+        "refutes": {
+          "n": 7,
+          "recall": 0.7142857142857143
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "蝗災",
+      "kind": "gold_source_family",
+      "n": 12,
+      "correct": 9,
+      "errors": 3,
+      "accuracy": 0.75,
+      "accuracy_wilson95": [
+        0.46768966087934005,
+        0.9110599603710386
+      ],
+      "expected_errors_from_class_mix": 2.7449999999999997,
+      "excess_errors_vs_class_mix": 0.25500000000000034,
+      "per_class": {
+        "supports": {
+          "n": 7,
+          "recall": 0.7142857142857143
+        },
+        "refutes": {
+          "n": 5,
+          "recall": 0.8
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "聖保羅書院",
+      "kind": "gold_source_family",
+      "n": 17,
+      "correct": 13,
+      "errors": 4,
+      "accuracy": 0.7647058823529411,
+      "accuracy_wilson95": [
+        0.5273775411082839,
+        0.9044511092832406
+      ],
+      "expected_errors_from_class_mix": 4.16,
+      "excess_errors_vs_class_mix": -0.16000000000000014,
+      "per_class": {
+        "supports": {
+          "n": 7,
+          "recall": 0.8571428571428571
+        },
+        "refutes": {
+          "n": 10,
+          "recall": 0.7
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "蔡卓妍",
+      "kind": "gold_source_family",
+      "n": 19,
+      "correct": 15,
+      "errors": 4,
+      "accuracy": 0.7894736842105263,
+      "accuracy_wilson95": [
+        0.5666528575973392,
+        0.9149246150840843
+      ],
+      "expected_errors_from_class_mix": 4.260999999999999,
+      "excess_errors_vs_class_mix": -0.26099999999999923,
+      "per_class": {
+        "supports": {
+          "n": 12,
+          "recall": 0.9166666666666666
+        },
+        "refutes": {
+          "n": 7,
+          "recall": 0.5714285714285714
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "弗朗西斯科·佛朗哥",
+      "kind": "gold_source_family",
+      "n": 20,
+      "correct": 16,
+      "errors": 4,
+      "accuracy": 0.8,
+      "accuracy_wilson95": [
+        0.5839782779742401,
+        0.9193436467288
+      ],
+      "expected_errors_from_class_mix": 5.009,
+      "excess_errors_vs_class_mix": -1.0090000000000003,
+      "per_class": {
+        "supports": {
+          "n": 7,
+          "recall": 0.8571428571428571
+        },
+        "refutes": {
+          "n": 13,
+          "recall": 0.7692307692307693
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "歐陸舞曲",
+      "kind": "gold_source_family",
+      "n": 10,
+      "correct": 8,
+      "errors": 2,
+      "accuracy": 0.8,
+      "accuracy_wilson95": [
+        0.49015684672072335,
+        0.9433190520193067
+      ],
+      "expected_errors_from_class_mix": 2.3649999999999998,
+      "excess_errors_vs_class_mix": -0.36499999999999977,
+      "per_class": {
+        "supports": {
+          "n": 5,
+          "recall": 0.8
+        },
+        "refutes": {
+          "n": 5,
+          "recall": 0.8
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "勇氣號火星探測器",
+      "kind": "gold_source_family",
+      "n": 10,
+      "correct": 8,
+      "errors": 2,
+      "accuracy": 0.8,
+      "accuracy_wilson95": [
+        0.49015684672072335,
+        0.9433190520193067
+      ],
+      "expected_errors_from_class_mix": 2.3649999999999998,
+      "excess_errors_vs_class_mix": -0.36499999999999977,
+      "per_class": {
+        "supports": {
+          "n": 5,
+          "recall": 0.8
+        },
+        "refutes": {
+          "n": 5,
+          "recall": 0.8
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "進擊的巨人",
+      "kind": "gold_source_family",
+      "n": 10,
+      "correct": 8,
+      "errors": 2,
+      "accuracy": 0.8,
+      "accuracy_wilson95": [
+        0.49015684672072335,
+        0.9433190520193067
+      ],
+      "expected_errors_from_class_mix": 2.3649999999999998,
+      "excess_errors_vs_class_mix": -0.36499999999999977,
+      "per_class": {
+        "supports": {
+          "n": 5,
+          "recall": 1.0
+        },
+        "refutes": {
+          "n": 5,
+          "recall": 0.6
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "希臘神話",
+      "kind": "gold_source_family",
+      "n": 11,
+      "correct": 9,
+      "errors": 2,
+      "accuracy": 0.8181818181818182,
+      "accuracy_wilson95": [
+        0.5230138624217553,
+        0.9486333993289995
+      ],
+      "expected_errors_from_class_mix": 2.4619999999999997,
+      "excess_errors_vs_class_mix": -0.46199999999999974,
+      "per_class": {
+        "supports": {
+          "n": 7,
+          "recall": 1.0
+        },
+        "refutes": {
+          "n": 4,
+          "recall": 0.5
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "表現主義",
+      "kind": "gold_source_family",
+      "n": 11,
+      "correct": 9,
+      "errors": 2,
+      "accuracy": 0.8181818181818182,
+      "accuracy_wilson95": [
+        0.5230138624217553,
+        0.9486333993289995
+      ],
+      "expected_errors_from_class_mix": 2.3689999999999998,
+      "excess_errors_vs_class_mix": -0.3689999999999998,
+      "per_class": {
+        "supports": {
+          "n": 8,
+          "recall": 0.75
+        },
+        "refutes": {
+          "n": 3,
+          "recall": 1.0
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "回族",
+      "kind": "gold_source_family",
+      "n": 11,
+      "correct": 9,
+      "errors": 2,
+      "accuracy": 0.8181818181818182,
+      "accuracy_wilson95": [
+        0.5230138624217553,
+        0.9486333993289995
+      ],
+      "expected_errors_from_class_mix": 2.4619999999999997,
+      "excess_errors_vs_class_mix": -0.46199999999999974,
+      "per_class": {
+        "supports": {
+          "n": 7,
+          "recall": 0.8571428571428571
+        },
+        "refutes": {
+          "n": 4,
+          "recall": 0.75
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "木衛三十九",
+      "kind": "gold_source_family",
+      "n": 12,
+      "correct": 10,
+      "errors": 2,
+      "accuracy": 0.8333333333333334,
+      "accuracy_wilson95": [
+        0.5519636426153274,
+        0.9530358523851776
+      ],
+      "expected_errors_from_class_mix": 2.838,
+      "excess_errors_vs_class_mix": -0.8380000000000001,
+      "per_class": {
+        "supports": {
+          "n": 6,
+          "recall": 0.6666666666666666
+        },
+        "refutes": {
+          "n": 6,
+          "recall": 1.0
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "撒丁島",
+      "kind": "gold_source_family",
+      "n": 12,
+      "correct": 10,
+      "errors": 2,
+      "accuracy": 0.8333333333333334,
+      "accuracy_wilson95": [
+        0.5519636426153274,
+        0.9530358523851776
+      ],
+      "expected_errors_from_class_mix": 2.838,
+      "excess_errors_vs_class_mix": -0.8380000000000001,
+      "per_class": {
+        "supports": {
+          "n": 6,
+          "recall": 0.8333333333333334
+        },
+        "refutes": {
+          "n": 6,
+          "recall": 0.8333333333333334
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "臺灣時報_(日治時期)",
+      "kind": "gold_source_family",
+      "n": 12,
+      "correct": 10,
+      "errors": 2,
+      "accuracy": 0.8333333333333334,
+      "accuracy_wilson95": [
+        0.5519636426153274,
+        0.9530358523851776
+      ],
+      "expected_errors_from_class_mix": 2.838,
+      "excess_errors_vs_class_mix": -0.8380000000000001,
+      "per_class": {
+        "supports": {
+          "n": 6,
+          "recall": 0.8333333333333334
+        },
+        "refutes": {
+          "n": 6,
+          "recall": 0.8333333333333334
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "芝加哥",
+      "kind": "gold_source_family",
+      "n": 25,
+      "correct": 21,
+      "errors": 4,
+      "accuracy": 0.84,
+      "accuracy_wilson95": [
+        0.6534598601976183,
+        0.9359665239142201
+      ],
+      "expected_errors_from_class_mix": 5.773,
+      "excess_errors_vs_class_mix": -1.7729999999999997,
+      "per_class": {
+        "supports": {
+          "n": 14,
+          "recall": 0.9285714285714286
+        },
+        "refutes": {
+          "n": 11,
+          "recall": 0.7272727272727273
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "波爾布特",
+      "kind": "gold_source_family",
+      "n": 19,
+      "correct": 16,
+      "errors": 3,
+      "accuracy": 0.8421052631578947,
+      "accuracy_wilson95": [
+        0.6243407235682331,
+        0.9447962896007217
+      ],
+      "expected_errors_from_class_mix": 4.353999999999999,
+      "excess_errors_vs_class_mix": -1.3539999999999992,
+      "per_class": {
+        "supports": {
+          "n": 11,
+          "recall": 0.7272727272727273
+        },
+        "refutes": {
+          "n": 8,
+          "recall": 1.0
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "羅納德·里根",
+      "kind": "gold_source_family",
+      "n": 21,
+      "correct": 18,
+      "errors": 3,
+      "accuracy": 0.8571428571428571,
+      "accuracy_wilson95": [
+        0.6536350585077049,
+        0.950190782017865
+      ],
+      "expected_errors_from_class_mix": 5.013,
+      "excess_errors_vs_class_mix": -2.013,
+      "per_class": {
+        "supports": {
+          "n": 10,
+          "recall": 1.0
+        },
+        "refutes": {
+          "n": 11,
+          "recall": 0.7272727272727273
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "普世聖公宗",
+      "kind": "gold_source_family",
+      "n": 19,
+      "correct": 17,
+      "errors": 2,
+      "accuracy": 0.8947368421052632,
+      "accuracy_wilson95": [
+        0.686054495051583,
+        0.9706420586049034
+      ],
+      "expected_errors_from_class_mix": 4.539999999999999,
+      "excess_errors_vs_class_mix": -2.539999999999999,
+      "per_class": {
+        "supports": {
+          "n": 9,
+          "recall": 1.0
+        },
+        "refutes": {
+          "n": 10,
+          "recall": 0.8
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "新華網",
+      "kind": "gold_source_family",
+      "n": 10,
+      "correct": 9,
+      "errors": 1,
+      "accuracy": 0.9,
+      "accuracy_wilson95": [
+        0.5958436145024278,
+        0.9821242504842788
+      ],
+      "expected_errors_from_class_mix": 2.3649999999999998,
+      "excess_errors_vs_class_mix": -1.3649999999999998,
+      "per_class": {
+        "supports": {
+          "n": 5,
+          "recall": 1.0
+        },
+        "refutes": {
+          "n": 5,
+          "recall": 0.8
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "柳志光",
+      "kind": "gold_source_family",
+      "n": 10,
+      "correct": 9,
+      "errors": 1,
+      "accuracy": 0.9,
+      "accuracy_wilson95": [
+        0.5958436145024278,
+        0.9821242504842788
+      ],
+      "expected_errors_from_class_mix": 2.272,
+      "excess_errors_vs_class_mix": -1.2719999999999998,
+      "per_class": {
+        "supports": {
+          "n": 6,
+          "recall": 1.0
+        },
+        "refutes": {
+          "n": 4,
+          "recall": 0.75
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "約翰·馮·諾伊曼",
+      "kind": "gold_source_family",
+      "n": 11,
+      "correct": 10,
+      "errors": 1,
+      "accuracy": 0.9090909090909091,
+      "accuracy_wilson95": [
+        0.6226353745137962,
+        0.9837682477371741
+      ],
+      "expected_errors_from_class_mix": 2.4619999999999997,
+      "excess_errors_vs_class_mix": -1.4619999999999997,
+      "per_class": {
+        "supports": {
+          "n": 7,
+          "recall": 0.8571428571428571
+        },
+        "refutes": {
+          "n": 4,
+          "recall": 1.0
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "吳汝俊",
+      "kind": "gold_source_family",
+      "n": 11,
+      "correct": 10,
+      "errors": 1,
+      "accuracy": 0.9090909090909091,
+      "accuracy_wilson95": [
+        0.6226353745137962,
+        0.9837682477371741
+      ],
+      "expected_errors_from_class_mix": 2.5549999999999997,
+      "excess_errors_vs_class_mix": -1.5549999999999997,
+      "per_class": {
+        "supports": {
+          "n": 6,
+          "recall": 1.0
+        },
+        "refutes": {
+          "n": 5,
+          "recall": 0.8
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "章潢",
+      "kind": "gold_source_family",
+      "n": 11,
+      "correct": 10,
+      "errors": 1,
+      "accuracy": 0.9090909090909091,
+      "accuracy_wilson95": [
+        0.6226353745137962,
+        0.9837682477371741
+      ],
+      "expected_errors_from_class_mix": 2.5549999999999997,
+      "excess_errors_vs_class_mix": -1.5549999999999997,
+      "per_class": {
+        "supports": {
+          "n": 6,
+          "recall": 1.0
+        },
+        "refutes": {
+          "n": 5,
+          "recall": 0.8
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "第五套橫式新臺幣",
+      "kind": "gold_source_family",
+      "n": 13,
+      "correct": 12,
+      "errors": 1,
+      "accuracy": 0.9230769230769231,
+      "accuracy_wilson95": [
+        0.6668546607175265,
+        0.9862899336203037
+      ],
+      "expected_errors_from_class_mix": 2.9349999999999996,
+      "excess_errors_vs_class_mix": -1.9349999999999996,
+      "per_class": {
+        "supports": {
+          "n": 8,
+          "recall": 1.0
+        },
+        "refutes": {
+          "n": 5,
+          "recall": 0.8
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "潮州市",
+      "kind": "gold_source_family",
+      "n": 27,
+      "correct": 26,
+      "errors": 1,
+      "accuracy": 0.9629629629629629,
+      "accuracy_wilson95": [
+        0.8171614606584348,
+        0.9934320234669025
+      ],
+      "expected_errors_from_class_mix": 6.5249999999999995,
+      "excess_errors_vs_class_mix": -5.5249999999999995,
+      "per_class": {
+        "supports": {
+          "n": 12,
+          "recall": 1.0
+        },
+        "refutes": {
+          "n": 15,
+          "recall": 0.9333333333333333
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "淄博市",
+      "kind": "gold_source_family",
+      "n": 15,
+      "correct": 15,
+      "errors": 0,
+      "accuracy": 1.0,
+      "accuracy_wilson95": [
+        0.7961107336956521,
+        1.0
+      ],
+      "expected_errors_from_class_mix": 3.4079999999999995,
+      "excess_errors_vs_class_mix": -3.4079999999999995,
+      "per_class": {
+        "supports": {
+          "n": 9,
+          "recall": 1.0
+        },
+        "refutes": {
+          "n": 6,
+          "recall": 1.0
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "一貫道",
+      "kind": "gold_source_family",
+      "n": 12,
+      "correct": 12,
+      "errors": 0,
+      "accuracy": 1.0,
+      "accuracy_wilson95": [
+        0.7574992425007574,
+        1.0
+      ],
+      "expected_errors_from_class_mix": 2.7449999999999997,
+      "excess_errors_vs_class_mix": -2.7449999999999997,
+      "per_class": {
+        "supports": {
+          "n": 7,
+          "recall": 1.0
+        },
+        "refutes": {
+          "n": 5,
+          "recall": 1.0
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "櫟迷孔菌",
+      "kind": "gold_source_family",
+      "n": 12,
+      "correct": 12,
+      "errors": 0,
+      "accuracy": 1.0,
+      "accuracy_wilson95": [
+        0.7574992425007574,
+        1.0
+      ],
+      "expected_errors_from_class_mix": 2.7449999999999997,
+      "excess_errors_vs_class_mix": -2.7449999999999997,
+      "per_class": {
+        "supports": {
+          "n": 7,
+          "recall": 1.0
+        },
+        "refutes": {
+          "n": 5,
+          "recall": 1.0
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "象山公園_(臺北市)",
+      "kind": "gold_source_family",
+      "n": 11,
+      "correct": 11,
+      "errors": 0,
+      "accuracy": 1.0,
+      "accuracy_wilson95": [
+        0.7411599827511859,
+        1.0
+      ],
+      "expected_errors_from_class_mix": 2.5549999999999997,
+      "excess_errors_vs_class_mix": -2.5549999999999997,
+      "per_class": {
+        "supports": {
+          "n": 6,
+          "recall": 1.0
+        },
+        "refutes": {
+          "n": 5,
+          "recall": 1.0
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "slice": "臺南市歷史",
+      "kind": "gold_source_family",
+      "n": 10,
+      "correct": 10,
+      "errors": 0,
+      "accuracy": 1.0,
+      "accuracy_wilson95": [
+        0.7224598312333834,
+        1.0
+      ],
+      "expected_errors_from_class_mix": 2.3649999999999998,
+      "excess_errors_vs_class_mix": -2.3649999999999998,
+      "per_class": {
+        "supports": {
+          "n": 5,
+          "recall": 1.0
+        },
+        "refutes": {
+          "n": 5,
+          "recall": 1.0
+        },
+        "NOT ENOUGH INFO": {
+          "n": 0,
+          "recall": null
+        }
+      }
+    }
+  ],
+  "test_any_disagreement": 1215,
+  "test_sub4_sub6_disagreement": 275,
+  "test_slices": [
+    {
+      "indicator": "negation",
+      "n": 138,
+      "any_submission_disagreement_rate": 0.2826086956521739,
+      "sub4_sub6_disagreement_rate": 0.08695652173913043,
+      "sub6_label_counts": {
+        "refutes": 69,
+        "NOT ENOUGH INFO": 31,
+        "supports": 38
+      }
+    },
+    {
+      "indicator": "exclusivity_or_universal",
+      "n": 148,
+      "any_submission_disagreement_rate": 0.2972972972972973,
+      "sub4_sub6_disagreement_rate": 0.06756756756756757,
+      "sub6_label_counts": {
+        "refutes": 65,
+        "supports": 50,
+        "NOT ENOUGH INFO": 33
+      }
+    },
+    {
+      "indicator": "comparison_or_extreme",
+      "n": 227,
+      "any_submission_disagreement_rate": 0.32158590308370044,
+      "sub4_sub6_disagreement_rate": 0.07048458149779736,
+      "sub6_label_counts": {
+        "NOT ENOUGH INFO": 48,
+        "refutes": 87,
+        "supports": 92
+      }
+    },
+    {
+      "indicator": "explicit_time",
+      "n": 2021,
+      "any_submission_disagreement_rate": 0.22711528946066303,
+      "sub4_sub6_disagreement_rate": 0.0351311232063335,
+      "sub6_label_counts": {
+        "supports": 466,
+        "NOT ENOUGH INFO": 319,
+        "refutes": 1236
+      }
+    },
+    {
+      "indicator": "arabic_digits",
+      "n": 2293,
+      "any_submission_disagreement_rate": 0.2250327082424771,
+      "sub4_sub6_disagreement_rate": 0.03881378107283035,
+      "sub6_label_counts": {
+        "refutes": 1289,
+        "supports": 663,
+        "NOT ENOUGH INFO": 341
+      }
+    },
+    {
+      "indicator": "chinese_numerals",
+      "n": 1267,
+      "any_submission_disagreement_rate": 0.16179952644041043,
+      "sub4_sub6_disagreement_rate": 0.03472770323599053,
+      "sub6_label_counts": {
+        "refutes": 465,
+        "supports": 609,
+        "NOT ENOUGH INFO": 193
+      }
+    },
+    {
+      "indicator": "physical_units",
+      "n": 420,
+      "any_submission_disagreement_rate": 0.23095238095238096,
+      "sub4_sub6_disagreement_rate": 0.04523809523809524,
+      "sub6_label_counts": {
+        "NOT ENOUGH INFO": 47,
+        "refutes": 120,
+        "supports": 253
+      }
+    },
+    {
+      "indicator": "family_relations",
+      "n": 99,
+      "any_submission_disagreement_rate": 0.26262626262626265,
+      "sub4_sub6_disagreement_rate": 0.0707070707070707,
+      "sub6_label_counts": {
+        "refutes": 25,
+        "NOT ENOUGH INFO": 47,
+        "supports": 27
+      }
+    },
+    {
+      "indicator": "organization_or_occupation",
+      "n": 880,
+      "any_submission_disagreement_rate": 0.2727272727272727,
+      "sub4_sub6_disagreement_rate": 0.05454545454545454,
+      "sub6_label_counts": {
+        "refutes": 343,
+        "NOT ENOUGH INFO": 293,
+        "supports": 244
+      }
+    },
+    {
+      "indicator": "geographic_terms",
+      "n": 1710,
+      "any_submission_disagreement_rate": 0.18830409356725147,
+      "sub4_sub6_disagreement_rate": 0.031578947368421054,
+      "sub6_label_counts": {
+        "supports": 678,
+        "refutes": 773,
+        "NOT ENOUGH INFO": 259
+      }
+    },
+    {
+      "indicator": "publication_or_media",
+      "n": 444,
+      "any_submission_disagreement_rate": 0.35135135135135137,
+      "sub4_sub6_disagreement_rate": 0.0990990990990991,
+      "sub6_label_counts": {
+        "NOT ENOUGH INFO": 163,
+        "refutes": 154,
+        "supports": 127
+      }
+    },
+    {
+      "indicator": "causal_markers",
+      "n": 179,
+      "any_submission_disagreement_rate": 0.21787709497206703,
+      "sub4_sub6_disagreement_rate": 0.1005586592178771,
+      "sub6_label_counts": {
+        "supports": 39,
+        "refutes": 38,
+        "NOT ENOUGH INFO": 102
+      }
+    },
+    {
+      "indicator": "multi_clause_punctuation",
+      "n": 3586,
+      "any_submission_disagreement_rate": 0.23703290574456218,
+      "sub4_sub6_disagreement_rate": 0.04935861684327942,
+      "sub6_label_counts": {
+        "refutes": 1521,
+        "NOT ENOUGH INFO": 799,
+        "supports": 1266
+      }
+    },
+    {
+      "indicator": "length_80_plus",
+      "n": 238,
+      "any_submission_disagreement_rate": 0.19747899159663865,
+      "sub4_sub6_disagreement_rate": 0.004201680672268907,
+      "sub6_label_counts": {
+        "supports": 124,
+        "refutes": 109,
+        "NOT ENOUGH INFO": 5
+      }
+    },
+    {
+      "indicator": "length_under_30",
+      "n": 2764,
+      "any_submission_disagreement_rate": 0.17510853835021709,
+      "sub4_sub6_disagreement_rate": 0.05390738060781476,
+      "sub6_label_counts": {
+        "refutes": 499,
+        "supports": 845,
+        "NOT ENOUGH INFO": 1420
+      }
+    }
+  ],
+  "test_duplicate_normalized_groups": 46,
+  "test_sub6_duplicate_inconsistency_groups": []
+}

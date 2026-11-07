@@ -6,7 +6,8 @@ Chinese fact verification with document retrieval, sentence evidence ranking, an
 
 | File | Status |
 |---|---|
-| `NLP_HW3_NTHU_115065538_submission7.ipynb` | **Current experiment.** Prepared, not yet run. Synthetic evidence-removal NEI loss weight 0.25. |
+| `NLP_HW3_NTHU_115065538_submission8.ipynb` | **Revised, not yet run.** Sub-4-style two-model ensemble, full synthetic NEI weight, and 2× original multi-page weight. |
+| `NLP_HW3_NTHU_115065538_submission7.ipynb` | Run. Public LB 0.87400. Synthetic evidence-removal NEI loss weight 0.25. |
 | `NLP_HW3_NTHU_115065538_submission6.ipynb` | Run. Public LB 0.88300. |
 | `NLP_HW3_NTHU_115065538_submission5.ipynb` | Run. Best dev result so far; its report cell describes this run. Public LB 0.88100. |
 | `NLP_HW3_NTHU_115065538_submission4.ipynb` | Earlier snapshot. Public LB 0.89000. |
@@ -86,6 +87,7 @@ classifiers where nothing changed. Datasets, weights, CSVs and caches are exclud
 | 4 | 0.7657 | 0.7317 | 0.8900 | 0.89000 |
 | 5 | **0.7777** | **0.7427** | 0.8860 | 0.88100 |
 | 6 | — | — | — | 0.88300 |
+| 7 | — | — | — | 0.87400 |
 
 The public leaderboard uses only about 17% of the test set (about 1,000 claims), so differences of
 about ±0.01 are within noise. Final submissions are chosen by dev score.
@@ -103,4 +105,17 @@ Open `NLP_HW3_NTHU_115065538_submission7.ipynb` with the **Python 3.11 (nlp-hw3)
 kernel and run from top to bottom. Only synthetic evidence-removal NEI examples
 have loss weight 0.25; all other examples retain weight 1.0. Classifiers retrain
 with separate fingerprints while retrieval checkpoints remain reusable. Output:
-`bert_student_output/submission-7.csv`. No submission-7 results are available yet.
+`bert_student_output/submission-7.csv`. Submission 7 public LB: **0.87400** (reported 2026-11-08); dev metrics have not yet been recorded.
+
+## Submission 8: revised from submission 4
+
+`NLP_HW3_NTHU_115065538_submission8.ipynb` restores the RoBERTa + MacBERT ensemble,
+no class offsets, and synthetic NEI weight 1.0. The proposed improvement is 2× loss
+weight for original multi-page examples. Corrected cache handling and all dev
+evidence-coverage/gold-assisted diagnostics remain in place. Training has not run.
+
+For a controlled comparison, run with `MULTIPAGE_ORIGINAL_WEIGHT = 1.0` first
+(`submission-8-control*` outputs), then 2.0 (`submission-8*`). Compare dev evidence
+fingerprints. Historical sub 4 scored 0.89000 but had stale classifier probabilities;
+this corrected pipeline does not recreate that mismatch or guarantee that score.
+The previous sub-7-based design is preserved under `backup/`.

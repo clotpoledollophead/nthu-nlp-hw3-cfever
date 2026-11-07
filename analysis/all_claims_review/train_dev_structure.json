@@ -1,0 +1,42 @@
+{
+  "train": {
+    "supports": {
+      "n": 11085,
+      "requires_multi_page": 1497,
+      "requires_multi_sentence": 6172,
+      "requires_over_5_sentences": 15
+    },
+    "refutes": {
+      "n": 7113,
+      "requires_multi_page": 533,
+      "requires_multi_sentence": 766,
+      "requires_over_5_sentences": 1
+    },
+    "NOT ENOUGH INFO": {
+      "n": 5814,
+      "requires_multi_page": 0,
+      "requires_multi_sentence": 0,
+      "requires_over_5_sentences": 0
+    }
+  },
+  "dev": {
+    "supports": {
+      "n": 1000,
+      "requires_multi_page": 155,
+      "requires_multi_sentence": 599,
+      "requires_over_5_sentences": 3
+    },
+    "refutes": {
+      "n": 1000,
+      "requires_multi_page": 89,
+      "requires_multi_sentence": 128,
+      "requires_over_5_sentences": 1
+    },
+    "NOT ENOUGH INFO": {
+      "n": 1000,
+      "requires_multi_page": 0,
+      "requires_multi_sentence": 0,
+      "requires_over_5_sentences": 0
+    }
+  }
+}

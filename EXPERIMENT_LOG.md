@@ -235,12 +235,58 @@ Dev, sub 4: single RoBERTa-L acc. 0.7633 / CFEVER 0.7323; MacBERT-L 0.7570 / 0.7
 - [Full diagnostic report](analysis/refutes_diagnostic/REPORT.md); [case outcomes](analysis/refutes_diagnostic/cases.csv).
 
 
-## Submission 7 (prepared, not yet run)
+## Submission 7 (public LB 0.87400)
 
 - **Notebook:** `NLP_HW3_NTHU_115065538_submission7.ipynb`.
+- **Public LB:** 0.87400 (reported by the user on 2026-11-08), −0.00900 vs sub 6 and −0.01600 vs sub 4.
+- **Interpretation:** the 0.25 synthetic-NEI weighting run did not improve the public score. Review dev per-class metrics and retrieval stability before assigning the cause or carrying this policy forward as an improvement.
 - **Single intended modeling change vs sub 6:** `SYNTHETIC_NEI_WEIGHT = 0.25`. Only synthetic NEI produced by evidence removal is downweighted; original examples, synthetic refutes, and fallback copies retain weight 1.0. Counts and sampling order are unchanged.
 - **Loss:** batch mean of per-example cross-entropy multiplied by example weight, not normalized by sum of weights. Reranker training retains its existing unweighted loss.
 - **Caches:** classifier training fingerprints include example weights and loss version, preventing reuse of sub-6 classifier models/probabilities. Retrieval settings and checkpoint fingerprints are unchanged.
 - **Output:** `bert_student_output/submission-7.csv`; old submission files are preserved.
-- **Validation:** notebook schema and code compilation; synthetic fixture confirms generated examples/labels match sub 6; gradient checks confirm only weighted examples receive 0.25 loss contribution. Full training has not been run.
-- **Evaluation:** compare refutes/NEI recall, accuracy, and strict CFEVER; check that any refutes gain does not simply trade away genuine NEI accuracy. No leaderboard score recorded.
+- **Validation:** notebook schema and code compilation; synthetic fixture confirms generated examples/labels match sub 6; gradient checks confirm only weighted examples receive 0.25 loss contribution. The run is now complete; dev results have not yet been recorded.
+- **Evaluation:** compare refutes/NEI recall, accuracy, and strict CFEVER; check that any refutes gain does not simply trade away genuine NEI accuracy. Public LB recorded above; dev metrics pending.
+
+
+## Manual reasoning review of archived test predictions (2026-11-07)
+
+- Compared all 6,000 test rows in submissions 1–6; 1,215 have any label disagreement and 275 differ between sub 4 and sub 6. Targeted source-text review recorded 61 reasoned cases, including 58 high-confidence likely label errors in at least one submission.
+- Sub 6 has 41 high-confidence flagged cases in this deliberately selected subset; these are inferred from the supplied wiki, not confirmed hidden-test errors or an unbiased accuracy estimate.
+- Shared mistakes occur even with unanimous predictions: ID 6921 (parrots: structural green versus green pigment) and ID 8668 (SMIC: enterprise versus product).
+- Additional patterns: true clauses mask altered details, units/calendar/ratio errors, failure to combine pages or read table fields, and supported paraphrases labeled NEI.
+- [Reasoned findings with source sentences](analysis/test_prediction_review/REPORT.md); [filterable case table](analysis/test_prediction_review/likely_errors.csv). No submission files or leaderboard scores were changed.
+
+
+## Full-coverage weakness audit (2026-11-07)
+
+- Analyzed all 3,000 dev predictions and all 6,000 test claims; inspected evidence-structure frequencies across all 24,012 training claims. Test disagreement is not test accuracy.
+- **Main finding:** multi-page dev label accuracy 0.5615 (137/244), versus 0.7916 (1390/1756) with a one-page solution. Multi-sentence but one-page claims score 0.8427 (407/483).
+- Multi-page supports recall 0.5806; multi-page refutes recall 0.5281. Of 107 multi-page classification errors, 68 are wrongly predicted NEI. All three classifiers share this weakness.
+- Lowest domain accuracies: 生活 0.7004 (247), 自然科學 0.7066 (334). 人物 has most errors in absolute terms because it is the largest domain, not because its accuracy is lowest.
+- Physical-unit and explicit-negation text indicators score above overall average; targeted manual examples should not be generalized to claim these are the broadest weaknesses.
+- **Next direction:** finish sub-7 ablation; then compare retrieved versus gold-assisted contexts on all 244 multi-page dev cases and isolate evidence coverage from integration.
+- [Complete report and row-level artifacts](analysis/all_claims_review/REPORT.md). No training or submission changes.
+
+
+## Submission 8 (designed, not yet run)
+
+- **Notebook:** `NLP_HW3_NTHU_115065538_submission8.ipynb`. Controlled baseline: submission 7.
+- **Hypothesis:** increasing original multi-page supervision improves the 56.15% dev multi-page slice without damaging one-page or genuine NEI performance.
+- **Only intended modeling change:** original supports/refutes examples receive loss weight 2.0 if every nonempty gold group requires more than one page. Any one-page solution excludes the claim. Original one-page examples, synthetic refutes, and fallback copies keep 1.0; synthetic evidence-removal NEI keeps sub-7 weight 0.25. Example data and order remain unchanged.
+- **Inference-only diagnostics:** every classifier and selected ensemble get full-dev/class/multi-page/single-page metrics, stage coverage, token-visible gold coverage, and a frozen-checkpoint multi-page retrieved-vs-gold-assisted comparison. Oracle contexts never affect test predictions. Unreadable/over-top5 oracle groups are counted as exclusions; gold-assisted truncation coverage is reported.
+- **Outputs:** `submission-8.csv`, `submission-8-dev-diagnostics.json`, `submission-8-dev-predictions.csv`, and `submission-8-gold-diagnostic.json` under `bert_student_output/`.
+- Classifier fingerprints include sample weights. Compare against sub 7, and confirm retrieval is stable before attributing changes to weighting. Sub 7 public LB is 0.87400; sub 8 has no recorded results. Its 0.25 synthetic-NEI setting remains a controlled baseline choice, not an established improvement.
+- **Validation:** notebook schema/code compilation; synthetic fixture verifies annotation-group definition, original-only weight changes, unchanged generated examples vs sub 7, exact 2× gradient scaling, and per-member placement of oracle inference. Full training not run.
+
+
+## Submission 8 design revision — submission-4-style baseline (2026-11-08)
+
+This supersedes the earlier sub-7-based submission-8 design above. User requested building from the best public-score submission 4.
+
+- Restored fixed RoBERTa-large + MacBERT-large averaging, no optional Erlangshen member and no class offsets.
+- Restored full synthetic evidence-removal NEI weight **1.0**, removing the sub-7 0.25 policy whose public score was 0.87400. This public result motivates the baseline choice but does not establish a causal effect by itself.
+- Proposed improvement: original multi-page supports/refutes weight **2.0**; all other examples weight **1.0**. Keep fingerprints, correct evidence/model correspondence, and the existing multi-page diagnostics.
+- Exact sub-4 replay is not claimed: its stale classifier-probability/evidence mismatch remains fixed, and saved retrieval checkpoints may differ.
+- Matched control: set original multi-page weight to **1.0**. Outputs automatically use `submission-8-control*`; the 2.0 experiment uses `submission-8*`. Confirm equal evidence fingerprints before attributing gains to weighting.
+- Previous notebook design preserved at `backup/NLP_HW3_NTHU_115065538_submission8_sub7_design.ipynb`.
+- Notebook compilation/schema, multi-page semantics, unchanged training examples, and gradient checks passed. No training or new leaderboard result yet.

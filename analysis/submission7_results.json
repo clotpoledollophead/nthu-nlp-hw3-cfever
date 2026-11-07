@@ -1,0 +1,52 @@
+{
+  "submission": 7,
+  "public_lb": 0.874,
+  "document_recall_at5": 0.9365,
+  "evidence_recall_at5": 0.887,
+  "accuracy": 0.775,
+  "strict_cfever": 0.743,
+  "confusion": [
+    [
+      813,
+      98,
+      89
+    ],
+    [
+      102,
+      729,
+      169
+    ],
+    [
+      71,
+      146,
+      783
+    ]
+  ],
+  "label_order": [
+    "supports",
+    "refutes",
+    "NOT ENOUGH INFO"
+  ],
+  "multi_page": {
+    "n": 244,
+    "accuracy": 0.5901639344262295
+  },
+  "per_class_recall": {
+    "supports": 0.813,
+    "refutes": 0.729,
+    "NOT ENOUGH INFO": 0.783
+  },
+  "test_label_counts": {
+    "supports": 1992,
+    "refutes": 1926,
+    "NOT ENOUGH INFO": 2082
+  },
+  "test_cache_mismatches": 0,
+  "probability_caches": [
+    "chinese-roberta-wwm-ext-large_f0ab0dbb6f66",
+    "chinese-macbert-large_ea047e7f28e6",
+    "Erlangshen-Roberta-330M-NLI_6f5374892c8e"
+  ],
+  "retrieval_checkpoint": "rerank_round1_chinese-roberta-wwm-ext-large_a9de9287eb17",
+  "limitations": "Retrieval changed from sub6 (reranker a57270abb0a7). Not a matched evidence-fixed weighting ablation."
+}
