@@ -1,0 +1,572 @@
+{
+  "labels": [
+    "supports",
+    "refutes",
+    "NOT ENOUGH INFO"
+  ],
+  "dev": {
+    "roberta": {
+      "accuracy": 0.7633333333333333,
+      "confusion": [
+        [
+          806,
+          92,
+          102
+        ],
+        [
+          106,
+          692,
+          202
+        ],
+        [
+          77,
+          131,
+          792
+        ]
+      ]
+    },
+    "macbert": {
+      "accuracy": 0.764,
+      "confusion": [
+        [
+          800,
+          93,
+          107
+        ],
+        [
+          100,
+          710,
+          190
+        ],
+        [
+          67,
+          151,
+          782
+        ]
+      ]
+    },
+    "erlangshen": {
+      "accuracy": 0.776,
+      "confusion": [
+        [
+          804,
+          81,
+          115
+        ],
+        [
+          78,
+          723,
+          199
+        ],
+        [
+          65,
+          134,
+          801
+        ]
+      ]
+    },
+    "two_model": {
+      "accuracy": 0.7756666666666666,
+      "confusion": [
+        [
+          818,
+          85,
+          97
+        ],
+        [
+          105,
+          706,
+          189
+        ],
+        [
+          69,
+          128,
+          803
+        ]
+      ]
+    },
+    "three_model": {
+      "accuracy": 0.7766666666666666,
+      "confusion": [
+        [
+          810,
+          87,
+          103
+        ],
+        [
+          93,
+          717,
+          190
+        ],
+        [
+          65,
+          132,
+          803
+        ]
+      ]
+    }
+  },
+  "slices": {
+    "domain:世界地理": {
+      "n": 278,
+      "accuracy": 0.8309352517985612,
+      "per_class_recall": {
+        "supports": 0.9479166666666666,
+        "refutes": 0.7755102040816326,
+        "NOT ENOUGH INFO": 0.7619047619047619
+      }
+    },
+    "domain:人文與社會科學": {
+      "n": 418,
+      "accuracy": 0.7894736842105263,
+      "per_class_recall": {
+        "supports": 0.8166666666666667,
+        "refutes": 0.7592592592592593,
+        "NOT ENOUGH INFO": 0.7894736842105263
+      }
+    },
+    "domain:人物": {
+      "n": 821,
+      "accuracy": 0.7880633373934226,
+      "per_class_recall": {
+        "supports": 0.8426966292134831,
+        "refutes": 0.7228464419475655,
+        "NOT ENOUGH INFO": 0.7979094076655052
+      }
+    },
+    "domain:其他": {
+      "n": 354,
+      "accuracy": 0.7711864406779662,
+      "per_class_recall": {
+        "supports": 0.7333333333333333,
+        "refutes": 0.6551724137931034,
+        "NOT ENOUGH INFO": 0.847457627118644
+      }
+    },
+    "domain:宗教": {
+      "n": 115,
+      "accuracy": 0.8608695652173913,
+      "per_class_recall": {
+        "supports": 0.9459459459459459,
+        "refutes": 0.7567567567567568,
+        "NOT ENOUGH INFO": 0.8780487804878049
+      }
+    },
+    "domain:工程與科技": {
+      "n": 98,
+      "accuracy": 0.7959183673469388,
+      "per_class_recall": {
+        "supports": 0.6756756756756757,
+        "refutes": 0.7931034482758621,
+        "NOT ENOUGH INFO": 0.9375
+      }
+    },
+    "domain:影視": {
+      "n": 115,
+      "accuracy": 0.7391304347826086,
+      "per_class_recall": {
+        "supports": 0.8085106382978723,
+        "refutes": 0.6086956521739131,
+        "NOT ENOUGH INFO": 0.8636363636363636
+      }
+    },
+    "domain:政治": {
+      "n": 61,
+      "accuracy": 0.7540983606557377,
+      "per_class_recall": {
+        "supports": 0.8333333333333334,
+        "refutes": 0.6086956521739131,
+        "NOT ENOUGH INFO": 0.85
+      }
+    },
+    "domain:文化": {
+      "n": 93,
+      "accuracy": 0.8494623655913979,
+      "per_class_recall": {
+        "supports": 0.9032258064516129,
+        "refutes": 0.8717948717948718,
+        "NOT ENOUGH INFO": 0.7391304347826086
+      }
+    },
+    "domain:生活": {
+      "n": 247,
+      "accuracy": 0.7004048582995951,
+      "per_class_recall": {
+        "supports": 0.5961538461538461,
+        "refutes": 0.578125,
+        "NOT ENOUGH INFO": 0.8015267175572519
+      }
+    },
+    "domain:自然科學": {
+      "n": 334,
+      "accuracy": 0.7065868263473054,
+      "per_class_recall": {
+        "supports": 0.7538461538461538,
+        "refutes": 0.7209302325581395,
+        "NOT ENOUGH INFO": 0.6
+      }
+    },
+    "domain:運動": {
+      "n": 66,
+      "accuracy": 0.803030303030303,
+      "per_class_recall": {
+        "supports": 0.7333333333333333,
+        "refutes": 0.5789473684210527,
+        "NOT ENOUGH INFO": 0.96875
+      }
+    },
+    "arabic_digits": {
+      "n": 1012,
+      "accuracy": 0.7974308300395256,
+      "per_class_recall": {
+        "supports": 0.8,
+        "refutes": 0.7342192691029901,
+        "NOT ENOUGH INFO": 0.8457446808510638
+      }
+    },
+    "no_arabic_digits": {
+      "n": 1988,
+      "accuracy": 0.7660965794768612,
+      "per_class_recall": {
+        "supports": 0.8150375939849624,
+        "refutes": 0.709585121602289,
+        "NOT ENOUGH INFO": 0.7772435897435898
+      }
+    },
+    "single_sentence_gold": {
+      "n": 1273,
+      "accuracy": 0.772191673212883,
+      "per_class_recall": {
+        "supports": 0.8379052369077307,
+        "refutes": 0.7419724770642202,
+        "NOT ENOUGH INFO": null
+      }
+    },
+    "multi_sentence_gold": {
+      "n": 727,
+      "accuracy": 0.7482806052269602,
+      "per_class_recall": {
+        "supports": 0.7913188647746243,
+        "refutes": 0.546875,
+        "NOT ENOUGH INFO": null
+      }
+    }
+  },
+  "ensemble_diagnostics": {
+    "erlangshen_fixes_two_model": 161,
+    "erlangshen_breaks_two_model": 160,
+    "any_member_correct": 0.8473333333333334,
+    "three_minus_erlangshen_accuracy_ci95": [
+      -0.008666666666666666,
+      0.01
+    ]
+  },
+  "crossfit_weights": {
+    "accuracy": 0.7773333333333333,
+    "weights_by_fold_roberta_macbert_erlangshen": [
+      [
+        0.25,
+        0.5,
+        0.25
+      ],
+      [
+        0.25,
+        0.25,
+        0.5
+      ],
+      [
+        0.25,
+        0.25,
+        0.5
+      ],
+      [
+        0.25,
+        0.25,
+        0.5
+      ],
+      [
+        0.0,
+        0.5,
+        0.5
+      ]
+    ],
+    "note": "Exploratory: dev has already been used for earlier model choices."
+  },
+  "submissions": {
+    "1": {
+      "n": 6000,
+      "ids_match_test_order": true,
+      "unique_ids": 6000,
+      "label_counts": {
+        "supports": 2166,
+        "refutes": 1761,
+        "NOT ENOUGH INFO": 2073
+      },
+      "evidence_lengths": {
+        "0": 2073,
+        "3": 1,
+        "4": 1,
+        "5": 3925
+      },
+      "verifiable_missing_evidence": 0
+    },
+    "2": {
+      "n": 6000,
+      "ids_match_test_order": true,
+      "unique_ids": 6000,
+      "label_counts": {
+        "supports": 1932,
+        "refutes": 1954,
+        "NOT ENOUGH INFO": 2114
+      },
+      "evidence_lengths": {
+        "0": 2114,
+        "5": 3886
+      },
+      "verifiable_missing_evidence": 0
+    },
+    "3": {
+      "n": 6000,
+      "ids_match_test_order": true,
+      "unique_ids": 6000,
+      "label_counts": {
+        "supports": 1908,
+        "refutes": 1974,
+        "NOT ENOUGH INFO": 2118
+      },
+      "evidence_lengths": {
+        "0": 2118,
+        "5": 3882
+      },
+      "verifiable_missing_evidence": 0
+    },
+    "4": {
+      "n": 6000,
+      "ids_match_test_order": true,
+      "unique_ids": 6000,
+      "label_counts": {
+        "supports": 1962,
+        "refutes": 1889,
+        "NOT ENOUGH INFO": 2149
+      },
+      "evidence_lengths": {
+        "0": 2149,
+        "5": 3851
+      },
+      "verifiable_missing_evidence": 0
+    },
+    "5": {
+      "n": 6000,
+      "ids_match_test_order": true,
+      "unique_ids": 6000,
+      "label_counts": {
+        "supports": 1966,
+        "refutes": 1883,
+        "NOT ENOUGH INFO": 2151
+      },
+      "evidence_lengths": {
+        "0": 2151,
+        "5": 3849
+      },
+      "verifiable_missing_evidence": 0
+    },
+    "6": {
+      "n": 6000,
+      "ids_match_test_order": true,
+      "unique_ids": 6000,
+      "label_counts": {
+        "supports": 1980,
+        "refutes": 1872,
+        "NOT ENOUGH INFO": 2148
+      },
+      "evidence_lengths": {
+        "0": 2148,
+        "5": 3852
+      },
+      "verifiable_missing_evidence": 0
+    }
+  },
+  "comparisons": {
+    "1_vs_2": {
+      "label_changes": 923,
+      "transitions": {
+        "supports -> refutes": 315,
+        "supports -> NOT ENOUGH INFO": 96,
+        "refutes -> supports": 81,
+        "refutes -> NOT ENOUGH INFO": 188,
+        "NOT ENOUGH INFO -> supports": 96,
+        "NOT ENOUGH INFO -> refutes": 147
+      },
+      "mean_shared_evidence_both_verifiable": 2.5459785890749385
+    },
+    "1_vs_3": {
+      "label_changes": 906,
+      "transitions": {
+        "supports -> refutes": 302,
+        "supports -> NOT ENOUGH INFO": 118,
+        "refutes -> supports": 73,
+        "refutes -> NOT ENOUGH INFO": 170,
+        "NOT ENOUGH INFO -> supports": 89,
+        "NOT ENOUGH INFO -> refutes": 154
+      },
+      "mean_shared_evidence_both_verifiable": 2.5682879912063754
+    },
+    "1_vs_4": {
+      "label_changes": 952,
+      "transitions": {
+        "supports -> refutes": 301,
+        "supports -> NOT ENOUGH INFO": 104,
+        "refutes -> supports": 101,
+        "refutes -> NOT ENOUGH INFO": 209,
+        "NOT ENOUGH INFO -> supports": 100,
+        "NOT ENOUGH INFO -> refutes": 137
+      },
+      "mean_shared_evidence_both_verifiable": 2.8990038738240176
+    },
+    "1_vs_5": {
+      "label_changes": 937,
+      "transitions": {
+        "supports -> refutes": 298,
+        "supports -> NOT ENOUGH INFO": 92,
+        "refutes -> supports": 93,
+        "refutes -> NOT ENOUGH INFO": 220,
+        "NOT ENOUGH INFO -> supports": 97,
+        "NOT ENOUGH INFO -> refutes": 137
+      },
+      "mean_shared_evidence_both_verifiable": 2.949377593360996
+    },
+    "1_vs_6": {
+      "label_changes": 928,
+      "transitions": {
+        "supports -> refutes": 300,
+        "supports -> NOT ENOUGH INFO": 88,
+        "refutes -> supports": 103,
+        "refutes -> NOT ENOUGH INFO": 212,
+        "NOT ENOUGH INFO -> supports": 99,
+        "NOT ENOUGH INFO -> refutes": 126
+      },
+      "mean_shared_evidence_both_verifiable": 2.962227736421285
+    },
+    "2_vs_3": {
+      "label_changes": 343,
+      "transitions": {
+        "supports -> refutes": 40,
+        "supports -> NOT ENOUGH INFO": 44,
+        "refutes -> supports": 33,
+        "refutes -> NOT ENOUGH INFO": 93,
+        "NOT ENOUGH INFO -> supports": 27,
+        "NOT ENOUGH INFO -> refutes": 106
+      },
+      "mean_shared_evidence_both_verifiable": 3.216057615364097
+    },
+    "2_vs_4": {
+      "label_changes": 123,
+      "transitions": {
+        "supports -> refutes": 6,
+        "supports -> NOT ENOUGH INFO": 9,
+        "refutes -> supports": 32,
+        "refutes -> NOT ENOUGH INFO": 51,
+        "NOT ENOUGH INFO -> supports": 13,
+        "NOT ENOUGH INFO -> refutes": 12
+      },
+      "mean_shared_evidence_both_verifiable": 3.3280188186095137
+    },
+    "2_vs_5": {
+      "label_changes": 299,
+      "transitions": {
+        "supports -> refutes": 31,
+        "supports -> NOT ENOUGH INFO": 32,
+        "refutes -> supports": 59,
+        "refutes -> NOT ENOUGH INFO": 91,
+        "NOT ENOUGH INFO -> supports": 38,
+        "NOT ENOUGH INFO -> refutes": 48
+      },
+      "mean_shared_evidence_both_verifiable": 3.1626361945256445
+    },
+    "2_vs_6": {
+      "label_changes": 288,
+      "transitions": {
+        "supports -> refutes": 24,
+        "supports -> NOT ENOUGH INFO": 24,
+        "refutes -> supports": 60,
+        "refutes -> NOT ENOUGH INFO": 95,
+        "NOT ENOUGH INFO -> supports": 36,
+        "NOT ENOUGH INFO -> refutes": 49
+      },
+      "mean_shared_evidence_both_verifiable": 3.166179984072206
+    },
+    "3_vs_4": {
+      "label_changes": 370,
+      "transitions": {
+        "supports -> refutes": 28,
+        "supports -> NOT ENOUGH INFO": 34,
+        "refutes -> supports": 59,
+        "refutes -> NOT ENOUGH INFO": 123,
+        "NOT ENOUGH INFO -> supports": 57,
+        "NOT ENOUGH INFO -> refutes": 69
+      },
+      "mean_shared_evidence_both_verifiable": 3.1723489932885904
+    },
+    "3_vs_5": {
+      "label_changes": 394,
+      "transitions": {
+        "supports -> refutes": 36,
+        "supports -> NOT ENOUGH INFO": 28,
+        "refutes -> supports": 65,
+        "refutes -> NOT ENOUGH INFO": 135,
+        "NOT ENOUGH INFO -> supports": 57,
+        "NOT ENOUGH INFO -> refutes": 73
+      },
+      "mean_shared_evidence_both_verifiable": 3.0774401720892715
+    },
+    "3_vs_6": {
+      "label_changes": 377,
+      "transitions": {
+        "supports -> refutes": 31,
+        "supports -> NOT ENOUGH INFO": 22,
+        "refutes -> supports": 66,
+        "refutes -> NOT ENOUGH INFO": 133,
+        "NOT ENOUGH INFO -> supports": 59,
+        "NOT ENOUGH INFO -> refutes": 66
+      },
+      "mean_shared_evidence_both_verifiable": 3.0584920847866917
+    },
+    "4_vs_5": {
+      "label_changes": 306,
+      "transitions": {
+        "supports -> refutes": 43,
+        "supports -> NOT ENOUGH INFO": 37,
+        "refutes -> supports": 41,
+        "refutes -> NOT ENOUGH INFO": 75,
+        "NOT ENOUGH INFO -> supports": 43,
+        "NOT ENOUGH INFO -> refutes": 67
+      },
+      "mean_shared_evidence_both_verifiable": 3.581438887403049
+    },
+    "4_vs_6": {
+      "label_changes": 275,
+      "transitions": {
+        "supports -> refutes": 32,
+        "supports -> NOT ENOUGH INFO": 34,
+        "refutes -> supports": 44,
+        "refutes -> NOT ENOUGH INFO": 65,
+        "NOT ENOUGH INFO -> supports": 40,
+        "NOT ENOUGH INFO -> refutes": 60
+      },
+      "mean_shared_evidence_both_verifiable": 3.566631130063966
+    },
+    "5_vs_6": {
+      "label_changes": 276,
+      "transitions": {
+        "supports -> refutes": 29,
+        "supports -> NOT ENOUGH INFO": 35,
+        "refutes -> supports": 42,
+        "refutes -> NOT ENOUGH INFO": 66,
+        "NOT ENOUGH INFO -> supports": 36,
+        "NOT ENOUGH INFO -> refutes": 68
+      },
+      "mean_shared_evidence_both_verifiable": 3.561099252934899
+    }
+  },
+  "sub6_cache_label_mismatches": 0
+}

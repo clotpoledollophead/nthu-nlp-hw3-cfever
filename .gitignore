@@ -32,3 +32,6 @@ venv/
 !.env.example
 .vscode/
 .DS_Store
+
+# Project-local Python environment
+/nlp-hw3/

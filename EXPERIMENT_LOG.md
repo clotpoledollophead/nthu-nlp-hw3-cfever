@@ -2,6 +2,8 @@
 
 What was run, what changed between runs, and which changes helped or hurt.
 
+**Review update (2026-11-07):** See [the diagnostic review](analysis/REVIEW.md) for measured submission-6 weaknesses and corrections to the causal and statistical interpretations below. Earlier explanations of leaderboard changes remain hypotheses.
+
 Sources: the saved notebook outputs in git history, `bert_student_output/past_submissions/record`,
 and the analysis in the notebook's report cells. "Dev CFEVER" is the notebook's strict score on
 `dev.jsonl`; "LB" is the Kaggle public leaderboard score.
@@ -36,6 +38,7 @@ and the analysis in the notebook's report cells. "Dev CFEVER" is the notebook's 
 | 3 | 0.87200 | 0.7690 | 0.7307 | 0.8800 (round 2) | RoBERTa-L + MacBERT-L + bge-m3, retrained | duplicate real examples only | (+0.7, +0.9) |
 | **4** | **0.89000** | 0.7657 | 0.7317 | 0.8900 (round 1) | RoBERTa-L + MacBERT-L (sub-2 cached probs) | synthetic augmentation | none |
 | 5 | 0.88100 | 0.7777 | 0.7427 | 0.8860 (round 1 + multi-hop) | RoBERTa-L + MacBERT-L, retrained | synthetic augmentation | none |
+| 6 | 0.88300 | 0.7767 | 0.7450 | 0.8850 (round 1, no multi-hop) | RoBERTa-L + MacBERT-L + Erlangshen-NLI | synthetic augmentation | none |
 
 \* Submission 1 is probably the "before improvements" baseline described in the sub-2 report
 (title matching only, `bert-base-chinese` re-ranker on 30 sentences, single base classifier, no
@@ -151,9 +154,13 @@ Dev, sub 4: single RoBERTa-L acc. 0.7633 / CFEVER 0.7323; MacBERT-L 0.7570 / 0.7
   nearly a duplicate of sub 4: its labels agree on 97.95% of test claims, because sub 4 reused
   sub 2's classifier probabilities. Selecting it adds almost nothing beyond sub 4.
 
-### Submission 6 (prepared, not yet run)
+### Submission 6 (public LB 0.88300)
 
-- **File:** `NLP_HW3_NTHU_115065538_submission6.ipynb` (outputs cleared).
+- **File:** `NLP_HW3_NTHU_115065538_submission6.ipynb`.
+- **Public LB:** 0.88300 (reported by the user on 2026-11-07), +0.00200 vs sub 5 and −0.00700 vs sub 4.
+- **Dev metrics (saved outputs, checked against current probability caches):** Document R@5 0.9395; Evidence R@5 0.8850; classification accuracy 0.7767; strict CFEVER 0.7450.
+- **Actual choices:** round 2 skipped; multi-hop rejected (0.8850 → 0.8840); Erlangshen adopted (two-model accuracy 0.7757 → three-model 0.7767). Erlangshen alone: accuracy 0.7760, strict CFEVER 0.7477.
+- **Review:** [Detailed submission review](analysis/REVIEW.md), including class errors, multi-sentence refutes, ensemble comparisons, and limitations of earlier causal/statistical interpretations.
 - **Changes vs sub 5:**
   1. Round-2 re-ranker skipped (`USE_RERANK_ROUND2 = False`); it was better in only 1 of 4 runs.
   2. Round-1 re-ranker weights saved to `bert_student_output/rerank_round1_<model>_<fingerprint>/`
@@ -216,3 +223,24 @@ Dev, sub 4: single RoBERTa-L acc. 0.7633 / CFEVER 0.7323; MacBERT-L 0.7570 / 0.7
    check it exists on Hugging Face first).
 4. Use retrieved-only contexts for part of the training data, to match test-time conditions.
 5. Feed the classifier the top 7–8 sentences while still submitting the top 5.
+
+
+## First targeted diagnostic: submission-6 refutes → NEI (2026-11-07)
+
+- Inference only on 50 ensemble errors: 41 multi-sentence and 9 single-sentence claims. Saved Erlangshen checkpoint, no training.
+- Correct refutes: retrieved 3/50; gold-assisted 14/50; gold-only 12/50. Gold-only evidence is fully visible for all 50, yet 38 still fail (37 predicted NEI).
+- Annotated evidence first lost at document retrieval in 15 cases, preselection in 1, and top-5 reranking in 18; 16 already have fully visible gold, of which 13 remain misclassified.
+- Reconstructed baseline labels match all 50 archived Erlangshen labels; probabilities differ, so exact context/numerical reproduction is not established. This targeted sample does not estimate overall dev accuracy.
+- Next: audit ambiguous clean-gold failures, then test lower synthetic evidence-removal NEI weight with other training and retrieval settings fixed.
+- [Full diagnostic report](analysis/refutes_diagnostic/REPORT.md); [case outcomes](analysis/refutes_diagnostic/cases.csv).
+
+
+## Submission 7 (prepared, not yet run)
+
+- **Notebook:** `NLP_HW3_NTHU_115065538_submission7.ipynb`.
+- **Single intended modeling change vs sub 6:** `SYNTHETIC_NEI_WEIGHT = 0.25`. Only synthetic NEI produced by evidence removal is downweighted; original examples, synthetic refutes, and fallback copies retain weight 1.0. Counts and sampling order are unchanged.
+- **Loss:** batch mean of per-example cross-entropy multiplied by example weight, not normalized by sum of weights. Reranker training retains its existing unweighted loss.
+- **Caches:** classifier training fingerprints include example weights and loss version, preventing reuse of sub-6 classifier models/probabilities. Retrieval settings and checkpoint fingerprints are unchanged.
+- **Output:** `bert_student_output/submission-7.csv`; old submission files are preserved.
+- **Validation:** notebook schema and code compilation; synthetic fixture confirms generated examples/labels match sub 6; gradient checks confirm only weighted examples receive 0.25 loss contribution. Full training has not been run.
+- **Evaluation:** compare refutes/NEI recall, accuracy, and strict CFEVER; check that any refutes gain does not simply trade away genuine NEI accuracy. No leaderboard score recorded.

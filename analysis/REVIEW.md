@@ -1,0 +1,75 @@
+# Submission review — 2026-11-07
+
+Based on all six archived CSVs, the saved outputs of submission 6, and its three current probability caches. No models were retrained or submissions changed. Test labels are unavailable, so CSV differences cannot identify which individual test predictions are wrong.
+
+## What is actually weak
+
+Submission 6 has dev accuracy **0.7767**, strict CFEVER **0.7450**, document R@5 **0.9395**, and evidence R@5 **0.8850**. Multi-hop fell to **0.8840** and was rejected; round 2 was skipped. Its public LB is **0.88300**.
+
+Gold rows, predicted columns:
+
+| Gold / predicted | supports | refutes | NEI | Recall |
+|---|---:|---:|---:|---:|
+| supports | 810 | 87 | 103 | 81.0% |
+| refutes | 93 | 717 | 190 | 71.7% |
+| NEI | 65 | 132 | 803 | 80.3% |
+
+- **Refutes ↔ NEI:** 322 of 670 classification errors (48.1%). This is the largest error pair, not a majority of all errors.
+- **Multi-sentence refutes:** 70/128 correct (54.7%), versus 647/872 (74.2%) for single-sentence refutes. This is an end-to-end classification slice: missing evidence and reasoning failures are not yet separated.
+- **Weak domains:** 生活 70.0% (247 examples), 自然科學 70.7% (334), versus overall 77.7%. Slice differences are descriptive; class mix and difficulty differ.
+- **Arabic-digit claims are not the main weakness:** 79.7% accuracy with digits, 76.6% without. This does not measure all numerical reasoning or prove numeric augmentation helps.
+- **Overconfident failures exist:** exported examples include wrong NEI predictions with >99% ensemble probability. Do not use raw confidence alone to decide which cases need another retrieval pass.
+
+There are 670 wrong labels and another 95 examples with a correct label but incomplete annotated evidence (2330 label-correct versus 2235 strict-correct). Holding labels fixed, perfect evidence would raise strict CFEVER only from 74.50% to 77.67%. This is a diagnostic upper bound, not proof retrieval is unimportant: improved evidence can also improve the labels.
+
+## Ensemble findings
+
+| Current classifier | Accuracy | Strict CFEVER (saved notebook) |
+|---|---:|---:|
+| RoBERTa | 76.33% | 73.07% |
+| MacBERT | 76.40% | 72.87% |
+| Erlangshen | 77.60% | 74.77% |
+| RoBERTa + MacBERT | 77.57% | not recomputed |
+| All three | 77.67% | 74.50% |
+
+Erlangshen is the strongest individual member. The code requires the two older members and only tests adding Erlangshen; it never asks whether the older members should be removed or downweighted. All three improve accuracy over Erlangshen alone by just **2/3000**, while Erlangshen alone has **8 more strict-correct examples**. A paired example bootstrap gives a three-model-minus-Erlangshen accuracy interval of roughly **−0.87 to +1.00 percentage points**. Claims sharing source material mean this interval may still be optimistic.
+
+A coarse five-fold cross-fit of ensemble weights reached only **77.73%**, versus 77.67% equal averaging: 2 examples. This is not persuasive improvement, and earlier model selection already used this dev set. At least one member is correct on 84.73% of examples, an oracle diagnostic rather than an achievable ensemble score.
+
+## What the submitted files establish
+
+All six contain 6000 unique IDs in test order, readable evidence JSON, and evidence for every predicted supports/refutes claim. Sub-6 labels exactly match the current three-model test caches.
+
+| Comparison | Changed test labels | Mean shared evidence sentences, both predictions verifiable |
+|---|---:|---:|
+| 2 → 4 | 123 / 6000 | 3.33 / 5 |
+| 4 → 5 | 306 / 6000 | 3.58 / 5 |
+| 4 → 6 | 275 / 6000 | 3.57 / 5 |
+| 5 → 6 | 276 / 6000 | 3.56 / 5 |
+
+Sub-6 predicted counts are supports 1980 / refutes 1872 / NEI 2148, nearly identical to sub-5 counts. The latest change rearranged individual decisions rather than materially fixing a class-count imbalance. Test truth is unknown, so forcing counts to 2000 each is unjustified.
+
+## Priority experiments
+
+1. **Diagnose 50–100 refutes/NEI errors before another full run.** Start with `submission6_dev_errors.csv`, especially multi-sentence refutes. Record whether gold evidence is in candidate pages, the preselected sentences, the top 5, and the actual tokenized input. Compare the same checkpoint on retrieved versus gold-assisted dev evidence as an explicitly labeled oracle diagnostic. This separates retrieval, truncation, and contradiction reasoning.
+2. **Improve evidence robustness with a controlled classifier experiment.** Freeze retriever, reranker, evidence lists, seed, and checkpoint selection. Current supports/refutes training always inserts gold evidence, unlike inference. Mix gold-assisted contexts with retrieved contexts where the original label remains justified. Do not blindly assign the original label to evidence-free contexts. Compare genuine complete NEI contexts with carefully checked evidence-dropout examples.
+3. **Audit augmentation labels.** Removing annotated evidence does not guarantee the remaining context is neutral; another sentence can still establish the fact. Numeric and antonym edits also do not guarantee contradiction, especially compound claims, bounds, and ambiguous substitutions. Audit a sample, then test a lower synthetic-example weight or a verified subset, changing only augmentation. Existing runs do not isolate augmentation from reranker and ensemble changes.
+4. **Test evidence coverage and input budgeting.** R@10 is 91.7% versus R@5 88.5%: 64 additional verifiable dev claims have a complete annotated group at 10. Compare classifier context from 5 versus 8/10 sentences using saved weights first; retain top-5 submission evidence unless the rules permit otherwise. Measure token truncation and preserve the claim plus a per-sentence budget. More sentences may add noise or push useful text beyond 512 tokens; it is a hypothesis, not a guaranteed gain. If classification improves on extra context, separately address top-5 evidence selection for the strict score.
+5. **Allow all ensemble members to compete.** Compare Erlangshen alone, pairs, and equal/limited weighted averages on a held-out or grouped validation scheme. Avoid large weight/offset searches. Current tiny gains do not justify a claim of improvement.
+6. **Improve checkpoint selection before adding another model.** Current training runs two epochs and returns the final checkpoint without intermediate dev evaluation. Compare checkpoints on a selection split and report on a separate, preferably source-grouped validation split. Retrain on train+dev only after choices are locked; preserve an honest evaluation set during experimentation.
+
+## Corrections needed in the experiment history
+
+- The notebook's final written report is stale: it describes submission 4, a two-model ensemble, and older metrics, despite current outputs showing three models and submission 6 results. Update the report before handing in the notebook.
+- A public-score change after multiple simultaneous changes cannot establish that offsets, augmentation, or a specific model caused it. Treat those explanations as hypotheses.
+- A marginal binomial standard error around 0.01 is not the uncertainty of a **paired difference on the same leaderboard examples**. Do not declare every small leaderboard gap noise from that number alone. Correct paired inference requires per-example outcomes, which are unavailable on test.
+- The dev/public score gap does not establish a metric mismatch. Dataset difficulty, annotation policy, or metric definition remain possible explanations. The local course PDF does not provide enough detail to settle it.
+- Low bigram overlap does not rule out all leakage, and per-class dev recall is not an upper bound on easier test data.
+- Existing dev results have been reused for many choices. A fresh split (grouping related claims by source when possible) is more valuable than another finely tuned threshold.
+
+Reproduce local statistics with `nlp-hw3/bin/python analysis/review_submissions.py`. Full numbers are in `submission_review.json`; classification errors are in `submission6_dev_errors.csv`. Retrieval attribution still requires per-example ranked evidence, which is not preserved in the probability caches.
+
+
+## First diagnostic completed
+
+See [the 50-case evidence intervention](refutes_diagnostic/REPORT.md). Clean gold evidence still leaves 38/50 selected cases wrong; the next priority is auditing contradiction supervision and testing the influence of synthetic NEI examples.

@@ -6,7 +6,8 @@ Chinese fact verification with document retrieval, sentence evidence ranking, an
 
 | File | Status |
 |---|---|
-| `NLP_HW3_NTHU_115065538_submission6.ipynb` | **Current version.** Not yet run. |
+| `NLP_HW3_NTHU_115065538_submission7.ipynb` | **Current experiment.** Prepared, not yet run. Synthetic evidence-removal NEI loss weight 0.25. |
+| `NLP_HW3_NTHU_115065538_submission6.ipynb` | Run. Public LB 0.88300. |
 | `NLP_HW3_NTHU_115065538_submission5.ipynb` | Run. Best dev result so far; its report cell describes this run. Public LB 0.88100. |
 | `NLP_HW3_NTHU_115065538_submission4.ipynb` | Earlier snapshot. Public LB 0.89000. |
 
@@ -42,6 +43,22 @@ python -m pip install -r requirements.txt ipykernel
 python -m jupyter notebook NLP_HW3_NTHU_115065538_submission6.ipynb
 ```
 
+### Local workspace environment
+
+The environment for this checkout is `nlp-hw3` (Python 3.11):
+
+```bash
+cd /workspace/S115065538/nthu-nlp-hw3-cfever
+source nlp-hw3/bin/activate
+python -m jupyter notebook NLP_HW3_NTHU_115065538_submission6.ipynb
+```
+
+In VS Code, choose **Python 3.11 (nlp-hw3)** as the notebook kernel, or select
+`nlp-hw3/bin/python` as the interpreter. This environment uses PyTorch 2.11.0
+with CUDA 13.0 for the local NVIDIA GPU.
+Hugging Face downloads use the writable cache
+`/workspace/S115065538/cache/huggingface`, configured at interpreter startup.
+
 Pick the PyTorch wheel that matches your CUDA driver. On the course machine, the environment is at
 `/dataspace/S115065538/envs/hw3` and is registered as the Jupyter kernel **Python 3.11 (hw3)**.
 The `jupyter` package in `requirements.txt` also installs `ipywidgets`. If you run the notebook in
@@ -68,6 +85,7 @@ classifiers where nothing changed. Datasets, weights, CSVs and caches are exclud
 |---|---:|---:|---:|---:|
 | 4 | 0.7657 | 0.7317 | 0.8900 | 0.89000 |
 | 5 | **0.7777** | **0.7427** | 0.8860 | 0.88100 |
+| 6 | — | — | — | 0.88300 |
 
 The public leaderboard uses only about 17% of the test set (about 1,000 claims), so differences of
 about ±0.01 are within noise. Final submissions are chosen by dev score.
@@ -78,3 +96,11 @@ Claude (Anthropic, via Claude Code) helped write and revise the pipeline code, a
 submissions, set up the environment, and write the reports and `EXPERIMENT_LOG.md`. Codex (OpenAI)
 helped review the code and prepare the submission 4 report. Code cells written or changed with AI
 help are marked at the top. See each notebook's Generative AI Usage Statement.
+
+## Submission 7 ablation
+
+Open `NLP_HW3_NTHU_115065538_submission7.ipynb` with the **Python 3.11 (nlp-hw3)**
+kernel and run from top to bottom. Only synthetic evidence-removal NEI examples
+have loss weight 0.25; all other examples retain weight 1.0. Classifiers retrain
+with separate fingerprints while retrieval checkpoints remain reusable. Output:
+`bert_student_output/submission-7.csv`. No submission-7 results are available yet.

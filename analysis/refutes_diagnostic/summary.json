@@ -1,0 +1,43 @@
+{
+  "n": 50,
+  "multi_sentence": 41,
+  "selection": "Seed 2026; sample archived three-model refutes→NEI errors, multi-sentence stratum first. Not representative of all dev claims.",
+  "correct_by_arm": {
+    "retrieved": 3,
+    "gold_assisted": 14,
+    "gold_only": 12
+  },
+  "prediction_counts": {
+    "retrieved": {
+      "NOT ENOUGH INFO": 47,
+      "refutes": 3
+    },
+    "gold_assisted": {
+      "refutes": 14,
+      "NOT ENOUGH INFO": 35,
+      "supports": 1
+    },
+    "gold_only": {
+      "NOT ENOUGH INFO": 37,
+      "refutes": 12,
+      "supports": 1
+    }
+  },
+  "earliest_failure_stage": {
+    "document_retrieval": 15,
+    "reranking": 18,
+    "gold_fully_visible": 16,
+    "preselection": 1
+  },
+  "gold_assisted_fixes_retrieved_wrong": 11,
+  "gold_only_fixes_retrieved_wrong": 11,
+  "retrieved_prediction_differs_from_archived_erlangshen": 0,
+  "max_abs_probability_difference_from_archive": 0.15036320686340332,
+  "retrieved_truncated": 2,
+  "gold_visible_by_arm": {
+    "retrieved": 16,
+    "gold_assisted": 49,
+    "gold_only": 50
+  },
+  "retrieved_wrong_despite_visible_gold": 13
+}
