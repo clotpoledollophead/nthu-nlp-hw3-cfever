@@ -1,5 +1,7 @@
 # Submission review — 2026-11-07
 
+**Status updated 2026-11-08:** Sub 7 is complete (dev accuracy **0.7750**, strict CFEVER **0.7430**, public LB **0.87400**). Its reranker changed, so weighting effects are confounded. Detailed submission-6 diagnostics below retain their original scope. Active sub 8 is unrun: sub-4-style two-model ensemble, synthetic NEI weight **1.0**, and original multi-page weight **2.0**, with a separate weight-1.0 control.
+
 Based on all six archived CSVs, the saved outputs of submission 6, and its three current probability caches. No models were retrained or submissions changed. Test labels are unavailable, so CSV differences cannot identify which individual test predictions are wrong.
 
 ## What is actually weak
@@ -79,4 +81,30 @@ See [the 50-case evidence intervention](refutes_diagnostic/REPORT.md). Clean gol
 
 The [complete claim analysis](all_claims_review/REPORT.md) covers all 3,000 dev predictions, all 6,000 test rows across six submissions, and all 24,012 training evidence annotations. The strongest newly isolated weakness is **multi-page evidence**: 137/244 correct (56.15%), versus 1390/1756 (79.16%) for claims with a one-page solution. Multi-sentence claims with a one-page solution score 407/483 (84.27%), so sentence count alone is not the main explanation. All three classifiers share the multi-page weakness.
 
-Broad claim-text slices do not support treating units or explicit negation as the dominant weakness, despite clear individual failures in the targeted manual review. Finish submission 7, then prioritize a controlled multi-page coverage/integration diagnostic.
+Broad claim-text slices do not support treating units or explicit negation as the dominant weakness, despite clear individual failures in the targeted manual review. Submission 7 is complete; prioritize the revised submission-8 control and multi-page coverage/integration diagnostic.
+
+
+## Latest status — 2026-11-08
+
+The full-coverage findings above describe **submission 6**, not the latest run. Submission 7 is now complete and verified against its archived CSV.
+
+| Metric | Sub 6 | Sub 7 | Change |
+|---|---:|---:|---:|
+| Document R@5 | 0.9395 | 0.9365 | −0.0030 |
+| Evidence R@5 | 0.8850 | 0.8870 | +0.0020 |
+| Label accuracy | 0.7767 | 0.7750 | −0.0017 |
+| Strict CFEVER | 0.7450 | 0.7430 | −0.0020 |
+| Supports recall | 0.8100 | 0.8130 | +0.0030 |
+| Refutes recall | 0.7170 | 0.7290 | +0.0120 |
+| NEI recall | 0.8030 | 0.7830 | −0.0200 |
+| Multi-page accuracy | 137/244 (0.5615) | 144/244 (0.5902) | +7 claims |
+| Public LB | 0.88300 | 0.87400 | −0.00900 |
+
+Sub 7 gained 12 correct refutes and 3 supports but lost 20 correct NEI: overall −5 dev labels. Its reranker changed from `a57270abb0a7` to `a9de9287eb17`; the comparison does not isolate NEI weighting. The reduced-NEI policy is not established as an improvement. Full per-class and cache details: [submission7_results.json](submission7_results.json).
+
+**Active next experiment:** revised `NLP_HW3_NTHU_115065538_submission8.ipynb`, not yet run. It uses sub-4-style RoBERTa + MacBERT, full synthetic NEI weight 1.0, and original multi-page weight 2.0. Use weight 1.0 as its corrected control (`submission-8-control*` outputs), then 2.0 (`submission-8*`). Keep corrected cache handling; the original sub-4 stale-probability mismatch is not reproduced. Compare evidence fingerprints before attributing changes to weighting. The earlier sub-7-based sub-8 design is superseded.
+
+
+## Submission 8 results supersede the pending status above
+
+Sub 8 is complete: accuracy **77.00%**, strict CFEVER **73.83%**, multi-page accuracy **60.25%**. Public LB is not supplied. No matched weight-1.0 control exists and the reranker changed, so weighting effects remain confounded. Top-5 evidence fully covers only **95/244** multi-page claims; gold-assisted inference improves frozen models to **70–72%**. The next priority is missing second-page retrieval and complementary evidence selection, rather than increasing weighting or max length. [Full diagnosis](submission8_review/REPORT.md).

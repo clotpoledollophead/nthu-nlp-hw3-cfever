@@ -1,0 +1,108 @@
+{
+  "submission": 8,
+  "overall": {
+    "document_recall_at5": 0.939,
+    "evidence_recall_at5": 0.8875,
+    "classification_accuracy": 0.77,
+    "cfever_score": 0.7383333333333333
+  },
+  "confusion": [
+    [
+      823,
+      89,
+      88
+    ],
+    [
+      99,
+      705,
+      196
+    ],
+    [
+      78,
+      140,
+      782
+    ]
+  ],
+  "labels": [
+    "supports",
+    "refutes",
+    "NOT ENOUGH INFO"
+  ],
+  "multi_page_label_correct": 147,
+  "multi_page_errors": 97,
+  "multi_page_error_transitions": {
+    "refutes -> supports": 13,
+    "refutes -> NOT ENOUGH INFO": 29,
+    "supports -> refutes": 22,
+    "supports -> NOT ENOUGH INFO": 33
+  },
+  "stage_counts": {
+    "preselection": 10,
+    "gold_in_top5": 95,
+    "reranking": 45,
+    "document_retrieval": 94
+  },
+  "stage_label_error_counts": {
+    "preselection": 3,
+    "gold_in_top5": 16,
+    "reranking": 25,
+    "document_retrieval": 53
+  },
+  "comparisons": {
+    "6": {
+      "label_changes": 272,
+      "fixed": 109,
+      "broken": 129,
+      "net_correct": -20,
+      "multi_page_fixed": 21,
+      "multi_page_broken": 11,
+      "other_net_correct": -30,
+      "paired_accuracy_delta_ci95": [
+        -0.016666666666666666,
+        0.0036666666666666666
+      ]
+    },
+    "7": {
+      "label_changes": 286,
+      "fixed": 117,
+      "broken": 132,
+      "net_correct": -15,
+      "multi_page_fixed": 14,
+      "multi_page_broken": 11,
+      "other_net_correct": -18,
+      "paired_accuracy_delta_ci95": [
+        -0.015,
+        0.005666666666666667
+      ]
+    }
+  },
+  "matched_control_exists": false,
+  "gold_diagnostic": {
+    "multi_page_n": 244,
+    "readable_gold_n": 241,
+    "excluded_unreadable_or_over_topk": 3,
+    "oracle_is_diagnostic_only": true,
+    "members": {
+      "hfl/chinese-roberta-wwm-ext-large": {
+        "retrieved_accuracy_same_subset": 0.5726141333580017,
+        "gold_assisted_accuracy": 0.7178423404693604,
+        "fixed": 37,
+        "broken": 2,
+        "gold_assisted_complete_group_visible": 234
+      },
+      "hfl/chinese-macbert-large": {
+        "retrieved_accuracy_same_subset": 0.5684647560119629,
+        "gold_assisted_accuracy": 0.7012448310852051,
+        "fixed": 35,
+        "broken": 3,
+        "gold_assisted_complete_group_visible": 234
+      }
+    }
+  },
+  "test_label_counts": {
+    "NOT ENOUGH INFO": 2123,
+    "supports": 1993,
+    "refutes": 1884
+  },
+  "artifact_checks": "Dev and test IDs align; saved probability caches reproduce all 3000 dev and 6000 test labels."
+}

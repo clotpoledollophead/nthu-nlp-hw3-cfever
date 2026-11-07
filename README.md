@@ -6,7 +6,7 @@ Chinese fact verification with document retrieval, sentence evidence ranking, an
 
 | File | Status |
 |---|---|
-| `NLP_HW3_NTHU_115065538_submission8.ipynb` | **Revised, not yet run.** Sub-4-style two-model ensemble, full synthetic NEI weight, and 2× original multi-page weight. |
+| `NLP_HW3_NTHU_115065538_submission8.ipynb` | Run. Dev accuracy 0.7700, strict CFEVER 0.7383; public LB pending. Multi-page weight 2×. |
 | `NLP_HW3_NTHU_115065538_submission7.ipynb` | Run. Public LB 0.87400. Synthetic evidence-removal NEI loss weight 0.25. |
 | `NLP_HW3_NTHU_115065538_submission6.ipynb` | Run. Public LB 0.88300. |
 | `NLP_HW3_NTHU_115065538_submission5.ipynb` | Run. Best dev result so far; its report cell describes this run. Public LB 0.88100. |
@@ -86,8 +86,9 @@ classifiers where nothing changed. Datasets, weights, CSVs and caches are exclud
 |---|---:|---:|---:|---:|
 | 4 | 0.7657 | 0.7317 | 0.8900 | 0.89000 |
 | 5 | **0.7777** | **0.7427** | 0.8860 | 0.88100 |
-| 6 | — | — | — | 0.88300 |
-| 7 | — | — | — | 0.87400 |
+| 6 | 0.7767 | 0.7450 | 0.8850 | 0.88300 |
+| 7 | 0.7750 | 0.7430 | 0.8870 | 0.87400 |
+| 8 | 0.7700 | 0.7383 | 0.8875 | pending |
 
 The public leaderboard uses only about 17% of the test set (about 1,000 claims), so differences of
 about ±0.01 are within noise. Final submissions are chosen by dev score.
@@ -105,17 +106,19 @@ Open `NLP_HW3_NTHU_115065538_submission7.ipynb` with the **Python 3.11 (nlp-hw3)
 kernel and run from top to bottom. Only synthetic evidence-removal NEI examples
 have loss weight 0.25; all other examples retain weight 1.0. Classifiers retrain
 with separate fingerprints while retrieval checkpoints remain reusable. Output:
-`bert_student_output/submission-7.csv`. Submission 7 public LB: **0.87400** (reported 2026-11-08); dev metrics have not yet been recorded.
+`bert_student_output/submission-7.csv`. Submission 7 public LB: **0.87400** (reported 2026-11-08); dev accuracy 0.7750, strict CFEVER 0.7430, evidence R@5 0.8870. Retrieval also changed, so this was not an isolated weighting comparison.
 
 ## Submission 8: revised from submission 4
 
 `NLP_HW3_NTHU_115065538_submission8.ipynb` restores the RoBERTa + MacBERT ensemble,
 no class offsets, and synthetic NEI weight 1.0. The proposed improvement is 2× loss
 weight for original multi-page examples. Corrected cache handling and all dev
-evidence-coverage/gold-assisted diagnostics remain in place. Training has not run.
+evidence-coverage/gold-assisted diagnostics remain in place. The 2× run is complete; the matched weight-1.0 control has not run.
 
 For a controlled comparison, run with `MULTIPAGE_ORIGINAL_WEIGHT = 1.0` first
 (`submission-8-control*` outputs), then 2.0 (`submission-8*`). Compare dev evidence
 fingerprints. Historical sub 4 scored 0.89000 but had stale classifier probabilities;
 this corrected pipeline does not recreate that mismatch or guarantee that score.
 The previous sub-7-based design is preserved under `backup/`.
+
+Submission 8 diagnostics: [measured findings and next experiments](analysis/submission8_review/REPORT.md).

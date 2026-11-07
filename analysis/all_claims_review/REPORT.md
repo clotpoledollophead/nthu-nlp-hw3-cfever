@@ -1,5 +1,7 @@
 # Full-coverage claim review — 2026-11-07
 
+**Status updated 2026-11-08:** Sub 7 is complete (dev accuracy **0.7750**, strict CFEVER **0.7430**, public LB **0.87400**). Its reranker changed, so weighting effects are confounded. Detailed submission-6 diagnostics below retain their original scope. Active sub 8 is unrun: sub-4-style two-model ensemble, synthetic NEI weight **1.0**, and original multi-page weight **2.0**, with a separate weight-1.0 control.
+
 ## Scope and what can be measured
 
 Analyzed every one of **3,000 dev claims** against its gold label using the current submission-6 three-model probability caches. Compared every one of **6,000 test claims** across all six archived submissions. Inspected evidence-structure frequencies for all **24,012 training claims**. This is full row-level statistical coverage, not a manual semantic judgment of every test claim. Test answers remain hidden; test disagreement is not error rate. No model was trained and no submission edited.
@@ -112,7 +114,7 @@ There are no conflicting sub-6 labels within repeated claims after conservative 
 
 ## Recommended direction
 
-1. **Finish the submission-7 synthetic-NEI-weight ablation first.** It is already prepared. Evaluate genuine NEI recall as well as refutes recall and overall accuracy; shifting the decision boundary toward refutes is not enough. Preserve a separate validation partition when selecting changes.
+1. **Use the revised submission-8 control.** Submission 7 is complete and did not improve overall dev accuracy or public LB. It also changed retrieval, so it does not isolate the synthetic-NEI weight. Revised sub 8 restores synthetic NEI weight 1.0 and the sub-4-style RoBERTa/MacBERT ensemble. Run original multi-page weight 1.0 as control, then 2.0; compare evidence fingerprints and preserve a separate validation partition.
 2. **Make the next major experiment about multi-page evidence integration.** Freeze retrieval outputs and use one classifier initialization. First compare retrieved versus gold-assisted contexts on ALL 244 multi-page dev cases, not only preselected errors. Also compare token-visible evidence coverage to distinguish missing a page from ignoring a page already present.
 3. **Then test one targeted training change.** A reasonable candidate is a weight of 2.0 for ORIGINAL multi-page training examples while keeping other settings fixed, including whichever synthetic-NEI policy is selected on held-out validation. Do not also change context format, ensemble membership, or retrieval simultaneously. Judge both multi-page gains and single-page/NEI regressions. This is a hypothesis, not a guaranteed improvement.
 4. **If evidence is present but ignored, test explicit page/sentence boundaries or page-pair contexts as a separate ablation.** Preserve the claim and token budget. If evidence is absent, test candidate coverage and top-5 set selection rather than restarting the previously unstable hard-negative round unchanged.
@@ -127,3 +129,24 @@ A practical milestone is improving multi-page accuracy by 5–10 percentage poin
 - `metrics.json`: full slice counts, per-class recall, confidence intervals, source-family diagnostics, and test comparisons.
 - `train_dev_structure.json`: complete original train/dev evidence-structure counts.
 - Reproduce prediction slicing: `nlp-hw3/bin/python analysis/analyze_all_claims.py`.
+
+
+## Latest status — 2026-11-08
+
+The full-coverage findings above describe **submission 6**, not the latest run. Submission 7 is now complete and verified against its archived CSV.
+
+| Metric | Sub 6 | Sub 7 | Change |
+|---|---:|---:|---:|
+| Document R@5 | 0.9395 | 0.9365 | −0.0030 |
+| Evidence R@5 | 0.8850 | 0.8870 | +0.0020 |
+| Label accuracy | 0.7767 | 0.7750 | −0.0017 |
+| Strict CFEVER | 0.7450 | 0.7430 | −0.0020 |
+| Supports recall | 0.8100 | 0.8130 | +0.0030 |
+| Refutes recall | 0.7170 | 0.7290 | +0.0120 |
+| NEI recall | 0.8030 | 0.7830 | −0.0200 |
+| Multi-page accuracy | 137/244 (0.5615) | 144/244 (0.5902) | +7 claims |
+| Public LB | 0.88300 | 0.87400 | −0.00900 |
+
+Sub 7 gained 12 correct refutes and 3 supports but lost 20 correct NEI: overall −5 dev labels. Its reranker changed from `a57270abb0a7` to `a9de9287eb17`; the comparison does not isolate NEI weighting. The reduced-NEI policy is not established as an improvement. Full per-class and cache details: [submission7_results.json](../submission7_results.json).
+
+**Active next experiment:** revised `NLP_HW3_NTHU_115065538_submission8.ipynb`, not yet run. It uses sub-4-style RoBERTa + MacBERT, full synthetic NEI weight 1.0, and original multi-page weight 2.0. Use weight 1.0 as its corrected control (`submission-8-control*` outputs), then 2.0 (`submission-8*`). Keep corrected cache handling; the original sub-4 stale-probability mismatch is not reproduced. Compare evidence fingerprints before attributing changes to weighting. The earlier sub-7-based sub-8 design is superseded.
