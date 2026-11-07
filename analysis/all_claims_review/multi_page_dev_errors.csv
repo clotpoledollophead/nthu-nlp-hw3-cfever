@@ -1,0 +1,108 @@
+id,domain,claim,gold_label,predicted_label,correct,confidence,minimum_gold_sentences,minimum_gold_pages,negation,exclusivity_or_universal,comparison_or_extreme,explicit_time,arabic_digits,chinese_numerals,physical_units,family_relations,organization_or_occupation,geographic_terms,publication_or_media,causal_markers,multi_clause_punctuation,length_80_plus,length_under_30
+835,世界地理,愛爾蘭的人口數量約爲七萬平方公里。,refutes,supports,False,0.5730387568473816,2,2,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True
+1354,政治,蔡元培被點翰林院庶吉士 ，於翰林院內擔任編修，後任中華民國首任教育總長。,refutes,NOT ENOUGH INFO,False,0.7796378135681152,2,2,False,False,False,True,False,False,False,False,False,False,False,False,True,False,False
+1356,政治,蔡元培被點翰林院庶吉士 ，於翰林院內學習，後任中華民國首任總統。,supports,NOT ENOUGH INFO,False,0.5176554918289185,2,2,False,False,False,True,False,False,False,False,True,False,False,False,True,False,False
+1410,人文與社會科學,liberalism是一種以自由作爲政治價值的思想流派，受到蔡元培的反對。,refutes,NOT ENOUGH INFO,False,0.8901627659797668,2,2,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False
+1411,人文與社會科學,liberalism，是一種以自由作爲政治價值的思想流派，中國近代由蔡元培提倡。,supports,NOT ENOUGH INFO,False,0.9422473907470703,2,2,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False
+1414,人文與社會科學,蔡元培提倡liberalism，這是一種以民族主義作爲政治價值的思想流派。,refutes,NOT ENOUGH INFO,False,0.9335357546806335,2,2,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False
+1706,世界地理,大部分錫克教徒定居於印度北方。,supports,NOT ENOUGH INFO,False,0.6977594494819641,2,2,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True
+1826,人物,波爾布特不是真名。,supports,refutes,False,0.6367422342300415,2,2,True,False,False,False,False,False,False,False,False,False,False,False,False,False,True
+2853,工程與科技,卡爾·央斯基是一位美利堅合衆國的無線電工程師，也是無線電天文學先驅。,supports,NOT ENOUGH INFO,False,0.5723728537559509,2,2,False,False,False,False,False,True,False,False,False,False,False,False,True,False,False
+2926,人文與社會科學,宋史是由元朝史官修撰，又稱宋書，共有496章，是中國二十四史最大的一部史書。,refutes,supports,False,0.641343891620636,2,2,False,False,True,False,True,False,False,False,False,False,False,False,True,False,False
+3448,人文與社會科學,文獻最早的時候文指典籍，獻指人才，現今多單指竹簡，而文獻具有存貯知識、傳遞和交流信息的功能。,refutes,NOT ENOUGH INFO,False,0.9551558494567871,4,3,False,False,True,False,False,False,False,False,False,False,False,False,True,False,False
+3480,工程與科技,相較於通用機槍輕型的機槍稱作輕機槍，屬於自動步槍的一種，一般會裝備到步兵分隊或步兵班，可以由一個士兵所操作使用。,supports,NOT ENOUGH INFO,False,0.5735296607017517,2,2,False,False,False,False,False,True,False,False,False,False,False,False,True,False,False
+3482,工程與科技,一般會裝備到步兵分隊或步兵班，可以由一個士兵所操作使用的輕機槍，和通用機槍相比較爲輕型，屬於自動步槍的一種。,supports,NOT ENOUGH INFO,False,0.6963691711425781,2,2,False,False,False,False,False,True,False,False,False,False,False,False,True,False,False
+3485,工程與科技,相較於通用機槍輕型的機槍稱作輕機槍，屬於自動步槍的一種，一般會用於軍隊，可以由一個士兵所操作使用。,supports,NOT ENOUGH INFO,False,0.6176894903182983,2,2,False,False,False,False,False,True,False,False,False,False,False,False,True,False,False
+3904,人物,西班牙第二共和國遭佛朗哥奪得政權後，進入了威權極端民族主義時代。,supports,NOT ENOUGH INFO,False,0.8287160992622375,4,3,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False
+3908,人物,佛朗哥於西班牙第三共和國期間贏得內戰後，以威權極端民族主義統治西班牙。,refutes,supports,False,0.5833585262298584,2,2,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False
+3973,人文與社會科學,在傳播史中屬於電子傳播的廣播，因爲廣播本身發送成本低 、 接收容易的特性，在二戰時聽衆大幅增加。,supports,NOT ENOUGH INFO,False,0.865257978439331,2,2,False,False,False,False,False,False,False,False,False,False,False,True,True,False,False
+3976,人文與社會科學,在傳播史中屬於電子傳播的廣播，因爲廣播本身發送成本低 、 接收容易的特性，在二戰電視事業中斷時聽衆大幅增加。,supports,NOT ENOUGH INFO,False,0.7061967849731445,2,2,False,False,False,False,False,False,False,False,False,False,False,True,True,False,False
+3978,人文與社會科學,在傳播史上廣播從未被世界廣泛利用。,refutes,NOT ENOUGH INFO,False,0.8166211247444153,2,2,True,False,False,False,False,False,False,False,False,False,False,False,False,False,True
+4323,自然科學,彗星的大小通常差異不大，慧尾可視，最多能延伸長達一天文單位。,refutes,NOT ENOUGH INFO,False,0.6689246296882629,2,2,False,False,True,False,False,False,False,False,False,False,False,False,True,False,False
+4370,人文與社會科學,鐵達尼號首航的目的地是美國。,supports,refutes,False,0.4050990641117096,2,2,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True
+4489,自然科學,爬行動物利用環境或多個器官來調節內部熱量。,supports,NOT ENOUGH INFO,False,0.5711805820465088,2,2,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True
+4542,政治,新黨在2022年底大選後剩下侯紹華在臺北市議會擔任清潔工。,refutes,NOT ENOUGH INFO,False,0.7241921424865723,2,2,False,False,False,True,True,False,False,False,False,False,False,False,False,False,True
+4544,政治,新黨在2022年底大選後剩下侯紹華在士林議會擔任議員。,refutes,NOT ENOUGH INFO,False,0.7042021751403809,3,2,False,False,False,True,True,False,False,False,False,False,False,False,False,False,True
+4939,人文與社會科學,馬關條約取代了先前兩國簽署之 《 中日修好條規 》，而同時大清帝國放棄了朝鮮的宗主權使得日本在此後基於 《 日韓合併條約 》 兼併了朝鮮。,supports,refutes,False,0.44802597165107727,3,2,False,False,False,False,False,False,False,False,False,False,True,True,True,False,False
+4944,人文與社會科學,大清帝國放棄了朝鮮的宗主權使得日本在此後基於 《 日韓合併條約 》 兼併了朝鮮，並簽署了馬關條約取代先前兩國簽署之 《 中日修好條規 》。,supports,refutes,False,0.5373616218566895,3,2,False,False,False,False,False,False,False,False,False,False,True,True,True,False,False
+5004,人文與社會科學,2013年6月前Mac OS以真核生物來命名版本名。,supports,refutes,False,0.5444816946983337,2,2,False,False,False,True,True,False,False,False,False,False,False,False,False,False,True
+5585,影視,威尼斯雙年展國際電影藝術展又稱威尼斯電影節，在威尼斯影展頒發給最佳影片的首獎從1949年開始稱作金獅獎，是電影界最高榮譽之一。,supports,NOT ENOUGH INFO,False,0.5182979702949524,3,3,False,False,True,True,True,False,False,False,False,False,True,False,True,False,False
+5587,影視,世界三大影展之一的意大利威尼斯影展頒發給最佳影片的首獎從1949年開始稱作金獅獎，是電影界最高榮譽之一。,supports,NOT ENOUGH INFO,False,0.9441166520118713,3,3,False,False,True,True,True,False,False,False,False,False,True,False,True,False,False
+6123,世界地理,由於中東這一動詞有歐洲看世界的感覺，國際組織偏好使用西亞稱呼。,refutes,supports,False,0.5812053084373474,2,2,False,False,False,False,False,False,False,False,False,True,False,True,True,False,False
+7068,自然科學,在克列特發現的小行星9027並不在銀河系。,refutes,NOT ENOUGH INFO,False,0.7453251481056213,3,3,False,False,False,False,True,False,False,False,False,False,False,False,False,False,True
+7561,宗教,飄然臺內有金身白玉黃初平立體藝術品。,supports,NOT ENOUGH INFO,False,0.9664025902748108,3,3,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True
+7652,自然科學,穀神星有著與彗星一樣的典型特徵。,supports,refutes,False,0.9592956900596619,3,2,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True
+7657,自然科學,冥王星有著與彗星一樣的典型特徵。,refutes,NOT ENOUGH INFO,False,0.7699227333068848,3,2,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True
+8324,自然科學,苯乙烯是乙烯上的苯被氫取代的具鏈狀芳香烴。,refutes,supports,False,0.44464340806007385,2,2,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True
+8874,人物,陳其昌依資匪罪名被當時政府永久剝奪自由。,supports,refutes,False,0.5893284678459167,2,2,False,False,False,True,False,False,False,False,True,False,False,False,False,False,True
+10183,人物,蔡元培是中國近代人類學相關研究的先驅，致力革除「讀書爲官」之舊俗。,supports,refutes,False,0.7538881301879883,3,2,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False
+11814,其他,車站編號爲「E10」的佐古木站是捷運車站。,refutes,NOT ENOUGH INFO,False,0.5381839275360107,2,2,False,False,False,False,True,False,False,False,False,False,False,False,False,False,True
+12493,自然科學,使用望遠鏡所發現的天衛十七環繞天王星運行，英文名來自戲劇《暴風雨》中角色的天衛十七可能是被天王星捕獲的太陽系小天體。,supports,refutes,False,0.5799806118011475,4,2,False,False,False,False,False,False,False,False,False,False,True,False,True,False,False
+12498,自然科學,使用望遠鏡所發現的天衛十七環繞天王星運行，英文名來自戲劇《暴風雨》中一位母親名字的天衛十七可能是被天王星捕獲的太陽系小天體。,supports,refutes,False,0.48492494225502014,4,2,False,False,False,False,False,True,False,True,False,False,True,False,True,False,False
+12499,自然科學,使用望遠鏡所發現的天衛十七環繞星星運行，英文名來自戲劇《暴風雨》中角色的天衛十七可能是被海王星捕獲的太陽系小天體。,supports,refutes,False,0.5754794478416443,4,2,False,False,False,False,False,False,False,False,False,False,True,False,True,False,False
+12734,影視,臺灣偶像劇包括在2007年播出的終極一家，前作是終極三國。,refutes,NOT ENOUGH INFO,False,0.7289096713066101,3,2,False,False,False,True,True,False,False,False,False,False,True,False,True,False,True
+12735,影視,臺灣的電視連續劇包括在2007年播出的終極一家，前作是終極一班。,supports,NOT ENOUGH INFO,False,0.945866584777832,5,2,False,False,False,True,True,False,False,False,False,False,True,False,True,False,False
+12736,影視,臺灣偶像劇包括在2007年8月播出的終極一家，前作是終極一班。,supports,NOT ENOUGH INFO,False,0.7475296854972839,4,2,False,False,False,True,True,False,False,False,False,False,True,False,True,False,False
+13355,生活,種植業包含園林、花卉、水果等，其中園林也稱庭園。,supports,NOT ENOUGH INFO,False,0.9871003031730652,2,2,False,False,False,False,False,False,False,False,False,False,False,False,True,False,True
+13357,生活,種植業包含園林、花卉、供應人類生食用途的果實等，其中園林也稱庭園。,supports,NOT ENOUGH INFO,False,0.987866222858429,3,3,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False
+13360,生活,園林也稱庭園，是種植業的一部分。,supports,NOT ENOUGH INFO,False,0.9160625338554382,2,2,False,False,False,False,False,False,False,False,False,False,False,False,True,False,True
+13361,生活,園林、花卉、水果等都包含在種植業中，其中園林也稱庭園。,supports,NOT ENOUGH INFO,False,0.8601077198982239,2,2,False,False,False,False,False,False,False,False,False,False,False,False,True,False,True
+13379,生活,萬華國中鄰近龍山寺，而龍山寺被列爲國定古蹟。,supports,NOT ENOUGH INFO,False,0.4943186938762665,2,2,False,False,False,False,False,False,False,False,False,False,False,False,True,False,True
+13381,生活,萬華國中鄰近被列爲軍事重地的龍山寺。,refutes,NOT ENOUGH INFO,False,0.926638662815094,2,2,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True
+13415,人文與社會科學,中國蘇北的徐州戰鬥是一場國民政府的北伐戰爭，結束於8月6日。,supports,refutes,False,0.49066266417503357,3,2,False,False,False,False,True,False,False,False,True,False,False,False,True,False,False
+13417,人文與社會科學,徐州戰鬥是一場蔣介石國民政府的北伐戰爭，此戰爭地點位於中國蘇北，結束於8月6日。,supports,NOT ENOUGH INFO,False,0.9787745475769043,3,3,False,False,False,False,True,False,False,False,True,True,False,False,True,False,False
+13540,人文與社會科學,中華民國憲法截至2020年五月已增修七次，其中總統任期由六年制改爲四年制。,supports,NOT ENOUGH INFO,False,0.9304853081703186,4,3,False,False,False,True,True,True,False,False,True,False,False,False,True,False,False
+13542,人文與社會科學,截至2020年中華民國憲法已增修七次，其中六年制總統任期減少爲四年制。,supports,NOT ENOUGH INFO,False,0.7593297362327576,4,3,False,False,False,True,True,True,False,False,True,False,False,False,True,False,False
+13600,人物,溫州大學現任校長是趙敏，與小說 《 倚天屠龍記 》 中的女主角同名。,supports,NOT ENOUGH INFO,False,0.8944239616394043,2,2,False,False,False,True,False,False,False,False,True,False,True,False,True,False,False
+13601,人文與社會科學,溫州大學現任家長會長是趙敏，與戲劇 《 家和萬事興 》 中的女主角同名。,refutes,NOT ENOUGH INFO,False,0.9951683878898621,2,2,False,False,False,True,False,False,False,False,True,False,True,False,True,False,False
+13852,其他,於第二次世界大戰爆發前夕由納粹德國海軍建造的俾斯麥級戰列艦，是德國海軍建成的最大型軍艦，僅參加過出擊至北大西洋的「萊茵演習行動」。,refutes,supports,False,0.9003388285636902,2,2,False,False,True,False,False,True,False,False,False,False,False,False,True,False,False
+13858,人文與社會科學,德國海軍建成的最大型軍艦是在第二次世界大戰爆發前夕製出的俾斯麥級戰列艦，僅參加過出擊至北大西洋的「萊茵演習行動」。,refutes,supports,False,0.9005427360534668,2,2,False,False,True,False,False,True,False,False,False,False,False,False,True,False,False
+14384,人物,唐朝將領王果是王雄誕的兒子，曾討伐並平定了叛唐的獠人。,supports,NOT ENOUGH INFO,False,0.5407919883728027,3,2,False,False,False,False,False,False,False,True,True,False,False,False,True,False,True
+14385,人物,唐朝將領王果是王雄誕的兒子，卻因爲身逢太平盛世曾未率兵打過仗。,refutes,NOT ENOUGH INFO,False,0.9947535991668701,2,2,False,False,False,False,False,False,False,True,True,False,False,True,True,False,False
+14386,人物,唐朝將領王果是王雄誕的兒子，垂拱元年時曾討伐並平定了叛唐的獠人。,supports,NOT ENOUGH INFO,False,0.5988558530807495,3,2,False,False,False,False,False,False,False,True,True,False,False,False,True,False,False
+14390,人物,元朝將領王果是王雄誕的兒子，曾討伐並平定了叛唐的獠人。,refutes,NOT ENOUGH INFO,False,0.7357967495918274,2,2,False,False,False,False,False,False,False,True,True,False,False,False,True,False,True
+14907,人文與社會科學,臺東大學是位於臺東縣臺東市的公立國小，也是臺東縣的百年老校之一。,refutes,supports,False,0.8044727444648743,2,2,False,False,False,False,False,True,False,False,True,True,False,False,True,False,False
+16624,世界地理,位於俄羅斯的雅羅斯拉夫爾建市已有百年之久。,refutes,supports,False,0.40796640515327454,2,2,False,False,False,False,False,True,False,False,False,True,False,False,False,False,True
+16902,運動,2019年歐洲運動會是在白俄羅斯明斯克舉辦的歐洲運動會，第一次的舉辦國爲一個歐洲西北部的低地國家，因爲成本考慮及缺乏支持而放棄主辦。,supports,NOT ENOUGH INFO,False,0.954657256603241,3,2,False,False,False,True,True,True,False,False,False,True,False,True,True,False,False
+16957,人物,生於中國的張樹人，移民於澳洲，現爲澳洲公民。,supports,NOT ENOUGH INFO,False,0.515437662601471,2,2,False,False,False,False,False,False,False,False,False,True,False,False,True,False,True
+17074,其他,1915年馬克斯·沃夫在德國發掘的小行星800是一顆繞著太陽公轉的小行星。,supports,refutes,False,0.5604240894317627,3,2,False,False,False,True,True,False,False,False,False,False,False,False,False,False,False
+20095,人文與社會科學,百福道爲中國的一條行車街道，此道方便山上的豪宅居民出入。,supports,refutes,False,0.6242989897727966,3,2,False,False,False,False,False,True,False,False,False,False,False,False,True,False,True
+21228,自然科學,爬行動物爲唯一會在胚胎和幼體發育過程中形成胎膜的四足脊椎動物。,refutes,NOT ENOUGH INFO,False,0.9859196543693542,3,2,False,True,False,False,False,False,False,False,False,False,False,False,False,False,False
+21230,自然科學,爬行動物爲除了鳥類與哺乳類以外，會在胚胎和幼體發育過程中形成胎膜的三足脊椎動物。,refutes,NOT ENOUGH INFO,False,0.8616436123847961,2,2,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False
+21231,自然科學,爬行動物爲除了鳥類與哺乳類以外，會在胚胎和幼體發育過程中形成荷爾蒙的四足脊椎動物。,refutes,NOT ENOUGH INFO,False,0.9902961850166321,3,2,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False
+21232,自然科學,爬行動物爲除了鳥類與人類以外，會在胚胎和幼體發育過程中形成胎膜的四足脊椎動物。,refutes,NOT ENOUGH INFO,False,0.9585307240486145,3,2,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False
+21233,自然科學,除了鳥類和哺乳類以外，在胚胎和幼體發育過程中有胎膜形成的四足脊索動物爲爬行動物。,supports,NOT ENOUGH INFO,False,0.8921715617179871,3,2,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False
+21518,自然科學,小行星366是以義大利的學者文森佐·切魯利命名，其在10秒差距時呈現出的視星等大於8。,supports,NOT ENOUGH INFO,False,0.9823622703552246,3,2,False,False,True,False,True,False,False,False,False,False,False,False,True,False,False
+22436,世界地理,芝加哥在1871年發生大地震，造成近三百人死亡，卻也促使芝加哥成爲美國經濟上重要城市。,refutes,NOT ENOUGH INFO,False,0.9126174449920654,3,2,False,False,False,True,True,True,False,False,False,False,False,True,True,False,False
+22437,世界地理,芝加哥在1871年發生森林大火，造成近三百人死亡，卻也促使芝加哥成爲美國經濟上重要城市。,supports,NOT ENOUGH INFO,False,0.9025378823280334,3,2,False,False,False,True,True,True,False,False,False,False,False,True,True,False,False
+23319,運動,1990–91年歐洲足協盃是歐足總組織的歐洲足球俱樂部之間的賽事，當屆冠軍爲東歐國家的足球超級聯賽球隊。,refutes,NOT ENOUGH INFO,False,0.971784770488739,3,3,False,False,False,False,True,False,False,False,False,True,False,False,True,False,False
+23970,人物,非洲數學家古超豪是溫州大學的名譽校長。,refutes,NOT ENOUGH INFO,False,0.9353518486022949,2,2,False,False,False,False,False,False,False,False,True,True,False,False,False,False,True
+24912,人物,愛倫·坡曾在美國的一所公立研究型大學短暫就讀。,supports,NOT ENOUGH INFO,False,0.7970020174980164,2,2,False,False,False,False,False,False,False,False,True,False,False,False,False,False,True
+24916,人物,愛倫·坡曾在美國紐約的一所公立研究型大學短暫就讀。,refutes,NOT ENOUGH INFO,False,0.9424334168434143,2,2,False,False,False,False,False,False,False,False,True,False,False,False,False,False,True
+24918,人物,愛倫·坡曾在美洲的一所公立研究型大學短暫就讀。,supports,NOT ENOUGH INFO,False,0.9807960987091064,2,2,False,False,False,False,False,False,False,False,True,True,False,False,False,False,True
+25038,人物,巴門尼德是未受蘇格拉底影響的哲學家。,supports,refutes,False,0.8513121604919434,2,2,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True
+25039,人物,巴門尼德是深受蘇格拉底影響的哲學家。,refutes,NOT ENOUGH INFO,False,0.9150599837303162,2,2,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True
+25041,人物,巴門尼德是未受蘇格拉底影響的學者。,supports,refutes,False,0.8698660731315613,2,2,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True
+25042,人物,巴門尼德是未受蘇格拉底照顧的哲學家。,supports,refutes,False,0.59284907579422,2,2,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True
+25390,影視,中國大陸的一個付費電視頻道將《躲貓貓！》中的角色烏糖翻譯爲叮噹。,supports,NOT ENOUGH INFO,False,0.7991707921028137,4,2,False,False,False,False,False,True,False,False,False,False,True,False,False,False,False
+25546,人物,田能村竹田是一位士人畫畫家，曾經通過書信得到谷文晁的指導。,refutes,supports,False,0.8661513328552246,2,2,False,False,False,False,False,True,False,False,False,False,False,False,True,False,True
+26911,自然科學,鱈形目中的奧氏虹銀漢魚，是一種生活習性尚未被確認的熱帶魚。,refutes,supports,False,0.5154094696044922,3,3,False,False,False,False,False,False,False,False,False,False,False,False,True,False,True
+27016,世界地理,芝加哥四大公園之一的格蘭特公園，座落於密西根大街與密西根湖之間。,refutes,supports,False,0.9840988516807556,2,2,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False
+27093,自然科學,可能是土衛九在巨大撞擊中產生的碎片的土衛二十七在2000年被發現，以逆行方向繞著土星公轉。,supports,refutes,False,0.8644644618034363,4,2,False,False,False,True,True,False,False,False,False,False,False,False,True,False,False
+27098,自然科學,可能是在巨大撞擊中產生的碎片的土衛二十七在2000年被發現，以逆行方向繞著太陽系八大行星之一公轉。,supports,NOT ENOUGH INFO,False,0.9859454035758972,5,2,False,False,False,True,True,True,False,False,False,False,False,False,True,False,False
+27434,其他,位於臺南市中西區的臺南市立建興國民中學在日治時期就已經創辦。,refutes,NOT ENOUGH INFO,False,0.9372885227203369,2,2,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+27646,人物,波爾布特在留滯法國期間開始認同共享經濟結合集體主義的政治思想 ，在1963年成爲柬埔寨共產黨總書記。,supports,refutes,False,0.4655589163303375,3,2,False,False,False,True,True,False,False,False,False,False,False,False,True,False,False
+28028,生活,九龍巴士289R線是個有行經新界的路線，不在平日提供服務。,supports,NOT ENOUGH INFO,False,0.8446988463401794,2,2,False,False,False,False,True,False,False,False,False,False,False,False,True,False,True
+28304,人物,文熙俊在2017年與女演員結婚，並在同一年有小孩。,refutes,supports,False,0.604564368724823,2,2,False,False,False,True,True,True,False,False,True,False,False,False,True,False,True
+28448,其他,位於臺灣基隆市仁愛區的獅球嶺砲臺建造時正逢永樂年間。,refutes,NOT ENOUGH INFO,False,0.9034711718559265,2,2,False,False,False,False,False,False,False,False,False,True,False,False,False,False,True
+28450,其他,位於臺灣東北角的獅球嶺砲臺建於臺灣清領時期，已被指定爲市定古蹟。,refutes,supports,False,0.7007272839546204,2,2,False,False,False,False,False,False,False,False,False,True,False,False,True,False,False
+28453,其他,建校於1949年的西安理工大學有金花校區、曲江校區、蓮湖校區，是一所位於中國陝西省的公立科研型理工大學。,supports,NOT ENOUGH INFO,False,0.9564948678016663,3,2,False,False,False,True,True,False,False,False,True,True,False,False,True,False,False
+28663,其他,分佈於西大西洋的索光魚屬於條鰭魚綱，它會進行垂直性洄游。,supports,refutes,False,0.9623637795448303,3,2,False,False,False,False,False,False,False,False,False,False,False,False,True,False,True
+28666,其他,分佈於海洋的索光魚屬於條鰭魚綱，它會進行垂直性洄游。,supports,refutes,False,0.9647221565246582,3,2,False,False,False,False,False,False,False,False,False,False,False,False,True,False,True
+28669,其他,分佈於西大西洋加勒比海海域的索光魚屬於條鰭魚綱，它會進行垂直性洄游。,supports,refutes,False,0.9639676213264465,3,2,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False
+28683,其他,2017年創校百年的臺南市私立南英高級商工職業學校位於臺灣南部。,supports,refutes,False,0.9380965232849121,3,2,False,False,False,True,True,True,False,False,True,True,False,False,False,False,False
+29029,文化,伊斯蘭文化以描述史上信仰伊斯蘭教民族的共同文化習俗，早期主要是沙烏地阿拉伯人文化。,refutes,NOT ENOUGH INFO,False,0.4810548722743988,4,4,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False
+29209,自然科學,生活習性不明的德比氏真甲鯰棲息在底層水域，是分佈於南美洲的淡水魚，在分類上屬於條鰭魚綱。,supports,refutes,False,0.9660660624504089,2,2,False,False,False,False,False,False,False,False,False,True,False,False,True,False,False
+29212,自然科學,生活習性不明的德比氏真甲鯰棲息在底層水域，是分佈於南美洲的淡水魚，在分類上屬於條鰭魚綱鯰形目甲鯰科。,supports,refutes,False,0.9581978917121887,2,2,False,False,False,False,False,False,False,False,False,True,False,False,True,False,False
+30183,自然科學,由於春分點有地軸進動，因此太陽日與地球自轉週期有差異。,supports,NOT ENOUGH INFO,False,0.5065451264381409,2,2,False,False,False,False,False,False,False,False,False,False,False,True,True,False,True
+30184,自然科學,由於黃道與赤道焦點有地軸進動，因此恆星日與地球自轉週期有差異。,supports,NOT ENOUGH INFO,False,0.9626168608665466,4,3,False,False,False,False,False,False,False,False,False,False,False,True,True,False,False

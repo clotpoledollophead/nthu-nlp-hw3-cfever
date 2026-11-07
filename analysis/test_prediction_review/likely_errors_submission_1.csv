@@ -1,0 +1,33 @@
+id,claim,predicted_label,reasoned_label,confidence,reasoning
+29427,於1939年6月設立的臺中州立林業試驗場在臺中州能高郡設有埔里分場。,refutes,supports,high,The forestry station was established in June 1939 and had a Puli branch; Puli Street belonged to Nenggao District. The district is inferred by joining two source sentences.
+3386,無產階級文化大革命在1966年時發生，秦腔因此式微。,refutes,supports,high,The source explicitly says the 1966 Cultural Revolution severely damaged Qinqiang; 式微 is a reasonable paraphrase of this decline.
+3382,由於1966年的無產階級文化大革命，使得秦腔式微。,refutes,supports,high,The source directly links the 1966 Cultural Revolution to severe harm and decline of Qinqiang.
+17330,二二八事件中，有許多未參與的臺灣菁英，在同一時段遭到迫害。,NOT ENOUGH INFO,supports,high,"The source explicitly includes elites unconnected to the protests among those arrested, executed, or disappeared."
+10279,使用穀物來製作的加拿大威士忌，其產地遍及全球。,supports,refutes,high,"The source says manufactured only in Canada. Made from grain is correct, but worldwide production directly conflicts with only-in-Canada."
+31052,一千多年前加拿大杳無人煙。,NOT ENOUGH INFO,refutes,high,"The supplied corpus describes Indigenous inhabitants 1400 years ago and settlement much earlier, contradicting the claim of no inhabitants over a thousand years ago."
+8655,位於臺北市中正區的臺北市客家文化主題公園隔壁正是於2008年開館的臺北市兒童交通博物館。,NOT ENOUGH INFO,refutes,high,The museum closed in 2008 and its former site became the park; the claim instead says a museum opened in 2008 next door.
+20400,位於臺北市信義區的永春高級中學學生人數超過千人。,NOT ENOUGH INFO,supports,high,The school is in Xinyi District and has about 1650 students; 1650 is greater than 1000.
+20401,位於臺北市信義區松山路的永春高級中學學生人數約1650人。,NOT ENOUGH INFO,supports,high,"The address is Songshan Road in Xinyi District and the student count is approximately 1650, exactly matching the claim."
+10053,世界狂犬病日定於狂犬病疫苗發明者過世的日子。,refutes,supports,high,The source expressly links September 28 to the death date of the first rabies-vaccine inventor.
+9403,蝶戀花的名字來自梁武帝蕭衍長子所創作的詩句。,supports,refutes,high,"The poet is Xiao Gang, explicitly the third son of Emperor Wu, whereas the claim calls him the eldest son."
+9305,聯合國祕書處的長官是聯合國祕書長，一般尊稱閣下。,refutes,supports,high,The Secretary-General heads the Secretariat; the style field explicitly supplies 閣下.
+28433,位於南投縣水里鄉的南投縣私立三育高級中學是屬於基督復臨安息日會的學校，於2001年創辦且學校學生人數有160人。,NOT ENOUGH INFO,refutes,high,"The school is in Yuchi Township, not Shuili Township. This explicit mismatch refutes the claim regardless of its founding-date clause."
+5068,懂得冰島語的人不代表能看懂冰島的古代文學作品 。,supports,refutes,high,The source explicitly says Icelandic speakers can readily read and understand the old literature; the claim denies that implication.
+27828,梁詠琪在民國93年推出華語音樂專輯《歸屬感》。,refutes,supports,high,"ROC year 93 is 2004 (93 + 1911); the source dates this Mandarin-language album to April 23, 2004."
+10541,因山形酷似大象而得名的象山位於臺北市信義區。,NOT ENOUGH INFO,supports,high,One sentence explicitly supplies both Xinyi District and naming after the elephant-like mountain shape.
+22981,駐瑞士臺北文化經濟代表團負責推動雙邊關係與提供臺胞急難救助服務。,refutes,supports,high,The source expressly lists promoting bilateral relations and emergency assistance for nationals abroad.
+30073,西班牙河流胡卡爾河所在地是伊比利半島，每秒有49.22平方公尺水量流過。,NOT ENOUGH INFO,refutes,high,The source gives 49.22 cubic metres per second. The claim changes the unit to square metres; area and volume are not interchangeable.
+30074,西班牙河流胡卡爾河所在地是伊比利半島，每秒有近50平方公尺水量流過。,NOT ENOUGH INFO,refutes,high,Rounding 49.22 to nearly 50 does not fix the wrong square-metre unit; the source uses cubic metres per second.
+30078,西班牙河流胡卡爾河所在地是伊比利半島西側，每秒有49.22平方公尺水量流過。,NOT ENOUGH INFO,refutes,high,"Regardless of the extra west-side detail, square metres per second does not match the supplied volumetric discharge in cubic metres per second."
+30077,胡卡爾河所在地是伊比利半島，爲西班牙的河流，每秒有492200平方公分水量流過。,NOT ENOUGH INFO,refutes,high,492200 square centimetres is not a unit conversion of 49.22 cubic metres: it changes dimensionality.
+16790,上呼吸道感染病徵跟治療方法都和流行性感冒近似。,supports,refutes,high,The source says symptoms are similar BUT treatments differ. The claim incorrectly makes both similar.
+3463,在河北輕工業管理學校獨立出燕山大學後，2014年工信部、教育部和河北省共建燕山大學。,supports,refutes,high,"The management school merged INTO Yanshan University in 2000, not split out of it. The 2014 joint-development clause is supported but does not fix that reversal."
+9069,中國古代以爲犀渠爲喫人怪物，後來以犀牛皮做成的名牌也叫做犀渠。,supports,refutes,high,"The later object is a rhinoceros-hide shield (盾牌), not a nameplate (名牌)."
+27074,法西斯主義的創始人是貝尼託·墨索里尼，被維多·伊曼紐三世解職後一生都被軟禁在一間別墅裏。,NOT ENOUGH INFO,refutes,high,The source says he was rescued from confinement and subsequently headed another government; this contradicts confinement in one villa for the rest of his life.
+23179,中華人民共和國政治運動的受難者張志新被監禁六年後被執行死刑。,refutes,supports,high,"The supplied source explicitly states six years of imprisonment, 1969–1975, ending in execution."
+8824,1965年的方言電影《地獄新娘》導演是辛奇。,NOT ENOUGH INFO,supports,high,The source explicitly identifies the 1965 Taiwanese-language film and director Xin Qi. Taiwanese-language film reasonably satisfies the broader dialect-film description.
+19457,科林斯位在美國喬治亞州沃克縣， 它的面積和人口皆未知。,refutes,supports,high,"The FULL correct Walker County article supplies both location and unknown area/population. Other Collins pages are distractors, not necessary evidence."
+19461,科林斯位在美國喬治亞州沃克縣， 它的面積和人口皆未知。,refutes,supports,high,Same claim as ID 19457; the correct article itself explicitly states area and population are unknown.
+6921,冠蕉鵑和鸚鵡是唯一含有大量綠色色素的鳥類。,supports,refutes,high,"The source explicitly says parrots are green due to structural coloration, NOT green pigment. The claim incorrectly groups parrots with the pigment-bearing bird. All six submissions agree on the wrong supports label."
+8668,總部位於中國上海的中芯國際是集成電路晶圓代工企業之一，也是中國規模最大的集成電路芯片製造產品 。,supports,refutes,high,"The supplied text identifies SMIC as a manufacturing enterprise, while the claim calls that same entity a manufactured product. All six label supports despite the enterprise/product substitution."
+3527,溶液爲一種純物質分佈在另一純物質，形成均勻單相化合物。,supports,refutes,high,"The source calls a solution a homogeneous mixture, not a compound. Dissolved pure substances do not make the resulting mixture a chemical compound."

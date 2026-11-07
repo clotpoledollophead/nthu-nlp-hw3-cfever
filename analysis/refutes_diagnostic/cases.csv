@@ -1,0 +1,51 @@
+id,claim,domain,minimum_gold_sentences,earliest_failure_stage,gold_group_in_documents,gold_group_in_candidates,gold_group_in_top5,gold_group_fully_visible,historical_erlangshen_prediction,retrieved_prediction,gold_assisted_prediction,gold_only_prediction
+21231,爬行動物爲除了鳥類與哺乳類以外，會在胚胎和幼體發育過程中形成荷爾蒙的四足脊椎動物。,自然科學,3,document_retrieval,False,False,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,refutes,NOT ENOUGH INFO
+21228,爬行動物爲唯一會在胚胎和幼體發育過程中形成胎膜的四足脊椎動物。,自然科學,3,document_retrieval,False,False,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+31464,華燈初上爲單元劇，命案的背景、兇手的犯案動機爲主軸以外的插曲。,影視,2,reranking,True,True,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,refutes,refutes
+21230,爬行動物爲除了鳥類與哺乳類以外，會在胚胎和幼體發育過程中形成胎膜的三足脊椎動物。,自然科學,2,document_retrieval,False,False,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,refutes,refutes
+27434,位於臺南市中西區的臺南市立建興國民中學在日治時期就已經創辦。,其他,2,document_retrieval,False,False,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+8157,BI是協助企業制訂出最佳的策略主題與策略目標的一種決策支援的玩具。,工程與科技,2,document_retrieval,False,False,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,refutes,refutes
+3978,在傳播史上廣播從未被世界廣泛利用。,人文與社會科學,2,reranking,True,True,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+24190,張學良是遼寧省人，爲中國運動健將。,人物,2,gold_fully_visible,True,True,True,True,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+4323,彗星的大小通常差異不大，慧尾可視，最多能延伸長達一天文單位。,自然科學,2,preselection,True,False,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+1410,liberalism是一種以自由作爲政治價值的思想流派，受到蔡元培的反對。,人文與社會科學,2,gold_fully_visible,True,True,True,True,NOT ENOUGH INFO,NOT ENOUGH INFO,refutes,NOT ENOUGH INFO
+29029,伊斯蘭文化以描述史上信仰伊斯蘭教民族的共同文化習俗，早期主要是沙烏地阿拉伯人文化。,文化,4,document_retrieval,False,False,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+13381,萬華國中鄰近被列爲軍事重地的龍山寺。,生活,2,reranking,True,True,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+19859,臺灣外省人是一個連鎖商家，並非所有部分都是直營店，也有其他少數民族如回族。,人文與社會科學,2,gold_fully_visible,True,True,True,True,refutes,refutes,refutes,NOT ENOUGH INFO
+23174,俾斯麥級戰艦爲納粹德國海軍在1936年完工的兩艘戰艦，分別爲俾斯麥號與鐵必制號。,其他,2,reranking,True,True,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+13601,溫州大學現任家長會長是趙敏，與戲劇 《 家和萬事興 》 中的女主角同名。,人文與社會科學,2,gold_fully_visible,True,True,True,True,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+12734,臺灣偶像劇包括在2007年播出的終極一家，前作是終極三國。,影視,3,gold_fully_visible,True,True,True,True,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,refutes
+7657,冥王星有著與彗星一樣的典型特徵。,自然科學,3,document_retrieval,False,False,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+4902,朱棣文曾在泰國大學當老師。,人物,2,gold_fully_visible,True,True,True,True,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,refutes
+8115,桃園機場是臺灣目前唯一擁有兩條以上跑道的軍航機場。,生活,2,reranking,True,True,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+25039,巴門尼德是深受蘇格拉底影響的哲學家。,人物,2,document_retrieval,False,False,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+7068,在克列特發現的小行星9027並不在銀河系。,自然科學,3,reranking,True,True,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+23970,非洲數學家古超豪是溫州大學的名譽校長。,人物,2,reranking,True,True,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,refutes
+16378,由中國開發的衝鋒槍，是由希特勒以鼓舞士氣爲目的命名。,工程與科技,2,reranking,True,True,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,refutes
+23317,1990–91年歐洲足協盃是歐足總組織的歐洲足球俱樂部之間的賽事，當屆冠軍爲烏克蘭頓內次克礦工足球俱樂部。,運動,2,gold_fully_visible,True,True,True,True,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,refutes
+24916,愛倫·坡曾在美國紐約的一所公立研究型大學短暫就讀。,人物,2,document_retrieval,False,False,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+21250,民間傳說宋孝武帝與母親路太后有霍亂。,人物,2,gold_fully_visible,True,True,True,True,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+6495,西亞是中東的別稱，兩者的差異僅是以不同視角來決定區域名稱。,世界地理,2,gold_fully_visible,True,True,True,True,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+3448,文獻最早的時候文指典籍，獻指人才，現今多單指竹簡，而文獻具有存貯知識、傳遞和交流信息的功能。,人文與社會科學,4,document_retrieval,False,False,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+1414,蔡元培提倡liberalism，這是一種以民族主義作爲政治價值的思想流派。,人文與社會科學,2,reranking,True,True,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,refutes,refutes
+14385,唐朝將領王果是王雄誕的兒子，卻因爲身逢太平盛世曾未率兵打過仗。,人物,2,reranking,True,True,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+1354,蔡元培被點翰林院庶吉士 ，於翰林院內擔任編修，後任中華民國首任教育總長。,政治,2,gold_fully_visible,True,True,True,True,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+11814,車站編號爲「E10」的佐古木站是捷運車站。,其他,2,document_retrieval,False,False,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,refutes,NOT ENOUGH INFO
+22436,芝加哥在1871年發生大地震，造成近三百人死亡，卻也促使芝加哥成爲美國經濟上重要城市。,世界地理,3,reranking,True,True,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,refutes,refutes
+23318,1990–91年歐洲足協盃是歐足總組織的歐洲足球俱樂部之間的賽事，當屆冠軍爲烏超。,運動,2,gold_fully_visible,True,True,True,True,NOT ENOUGH INFO,NOT ENOUGH INFO,refutes,refutes
+21232,爬行動物爲除了鳥類與人類以外，會在胚胎和幼體發育過程中形成胎膜的四足脊椎動物。,自然科學,3,document_retrieval,False,False,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+10024,職棒對於打擊者三冠王的定義不明。,運動,2,reranking,True,True,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+4542,新黨在2022年底大選後剩下侯紹華在臺北市議會擔任清潔工。,政治,2,document_retrieval,False,False,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+28448,位於臺灣基隆市仁愛區的獅球嶺砲臺建造時正逢永樂年間。,其他,2,reranking,True,True,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+23319,1990–91年歐洲足協盃是歐足總組織的歐洲足球俱樂部之間的賽事，當屆冠軍爲東歐國家的足球超級聯賽球隊。,運動,3,document_retrieval,False,False,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+14390,元朝將領王果是王雄誕的兒子，曾討伐並平定了叛唐的獠人。,人物,2,reranking,True,True,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,refutes,NOT ENOUGH INFO
+4544,新黨在2022年底大選後剩下侯紹華在士林議會擔任議員。,政治,3,document_retrieval,False,False,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,supports,NOT ENOUGH INFO
+21215,中國青年黨籍的連戰從政之前爲國際政治專長的學者出身，出生於1936年。,人物,1,gold_fully_visible,True,True,True,True,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+18431,北方氈狀地衣生長在陡坡的樹冠及樹枝上，最早由法羅於1902年發現。,自然科學,1,gold_fully_visible,True,True,True,True,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+5578,被軟禁的張學良跟隨著國民政府遷臺，並直到蔣經國逝世後才由李登輝釋放，後來留學至美國。,人物,1,gold_fully_visible,True,True,True,True,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+8326,苯乙烯是乙烯上的氫被苯取代的具左旋芳香烴。,自然科學,1,reranking,True,True,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+3148,2006年出現了不只1次水星凌日。,自然科學,1,reranking,True,True,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,supports
+4508,新聞網站新華網 ，是新華社的合作網站，而新華社是中國國務院正部級直屬事業單位。,人文與社會科學,1,gold_fully_visible,True,True,True,True,refutes,refutes,refutes,NOT ENOUGH INFO
+2170,抄襲爭議嚴不嚴重只需要看抄襲內容在社會上的曝光程度。,生活,1,reranking,True,True,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,refutes,NOT ENOUGH INFO
+25394,北廣傳媒優優寶貝電視頻道將《遊戲捉迷藏》中的腳色烏糖翻譯爲叮噹。,影視,1,reranking,True,True,False,False,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO,NOT ENOUGH INFO
+31557,愛情漫畫名偵探柯南是作者青山剛昌職業生涯的巔峯之作。,其他,1,gold_fully_visible,True,True,True,True,refutes,refutes,refutes,refutes

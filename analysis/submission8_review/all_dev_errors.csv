@@ -1,0 +1,691 @@
+id,claim,domain,gold_label,predicted_label,requires_multiple_pages
+464,美國有一個都市叫芝加哥,世界地理,supports,NOT ENOUGH INFO,False
+829,愛爾蘭的面積約爲七萬平方公里。,世界地理,NOT ENOUGH INFO,supports,False
+831,愛爾蘭的體積約爲七萬平方公里。,世界地理,refutes,NOT ENOUGH INFO,False
+833,愛爾蘭的領土面積約爲七萬平方公里。,世界地理,NOT ENOUGH INFO,supports,False
+835,愛爾蘭的人口數量約爲七萬平方公里。,世界地理,refutes,supports,True
+893,爬行動物依賴環境吸收或散發內部血液量。,自然科學,refutes,supports,False
+898,爬行動物依賴環境吸收或散發外部熱量。,自然科學,NOT ENOUGH INFO,refutes,False
+936,威廉·薩默塞特·毛姆的第一部小說的成功使他放棄家庭。,人物,NOT ENOUGH INFO,supports,False
+979,磁暴產生時，較低的音階也會出現極光。,自然科學,NOT ENOUGH INFO,refutes,False
+981,磁暴產生時，較低的經度也會出現極光。,自然科學,NOT ENOUGH INFO,supports,False
+1036,希臘神話是歐洲文明的最終型態,文化,NOT ENOUGH INFO,refutes,False
+1038,古希臘神話是中華文化的搖籃,文化,NOT ENOUGH INFO,refutes,False
+1118,根據2018年的數據，糖尿病指引MacOS使用份額位居第二。,工程與科技,NOT ENOUGH INFO,refutes,False
+1121,根據2022年的數據，桌面操作系統MacOS使用份額位居第二。,工程與科技,NOT ENOUGH INFO,supports,False
+1354,蔡元培被點翰林院庶吉士 ，於翰林院內擔任編修，後任中華民國首任教育總長。,政治,refutes,NOT ENOUGH INFO,True
+1355,蔡元培被點翰林院庶吉士 ，於翰林院內學習，後於Google擔任工程師。,政治,refutes,NOT ENOUGH INFO,False
+1356,蔡元培被點翰林院庶吉士 ，於翰林院內學習，後任中華民國首任總統。,政治,supports,refutes,True
+1358,蔡元培未被點翰林院點中。,政治,supports,refutes,False
+1389,製作導彈可以簡單地分爲戰略和戰術。,其他,supports,NOT ENOUGH INFO,False
+1392,導彈的作用可以簡單地分爲戰鬥和戰技。,其他,refutes,supports,False
+1407,貝尼託·胡亞雷斯擔任總統達五個任期，被稱爲當代的林肯。,人物,NOT ENOUGH INFO,refutes,False
+1410,liberalism是一種以自由作爲政治價值的思想流派，受到蔡元培的反對。,人文與社會科學,refutes,NOT ENOUGH INFO,True
+1411,liberalism，是一種以自由作爲政治價值的思想流派，中國近代由蔡元培提倡。,人文與社會科學,supports,NOT ENOUGH INFO,True
+1522,德斯汀·荷夫曼創作大量經典的料理，令全球影迷難忘。,人物,NOT ENOUGH INFO,refutes,False
+1704,65 %的錫克教徒定居於旁遮普邦。,世界地理,NOT ENOUGH INFO,supports,False
+1705,大部分錫克教徒定居於聖母山。,世界地理,refutes,NOT ENOUGH INFO,False
+1755,近年，共和黨在社會議題以及經濟政策上偏無爲而治。,政治,NOT ENOUGH INFO,refutes,False
+1826,波爾布特不是真名。,人物,supports,refutes,True
+2005,太平島位於南海，由中華民國政府實際控制，而菲律賓、越南與中共皆主張擁有該島主權。,世界地理,supports,refutes,False
+2006,中華民國政府實際控制太平島，而菲律賓、越南與中共皆聲稱擁有太平島的主權。,世界地理,supports,refutes,False
+2013,土庫曼是蘇合的加盟共和國之一。,政治,refutes,supports,False
+2147,貓_(音樂劇)是由作曲家韋伯依據艾略特獨自創作的，它是歷史上最成功的樂劇之一。,影視,refutes,supports,False
+2148,貓_(音樂劇)是由作曲家艾略特依據的韋伯詩集及其他詩歌所編寫的一部音樂劇，它是歷史上最成功的樂劇之一。,影視,refutes,supports,False
+2166,抄襲亦稱作偷渡，抄襲的認定也因權利主體的複雜程度影響抄襲爭議的嚴重程度。,生活,refutes,NOT ENOUGH INFO,False
+2167,抄襲亦稱作剽竊，抄襲的認定也因公共使用的資源的複雜程度影響抄襲爭議的嚴重程度。,生活,NOT ENOUGH INFO,supports,False
+2168,抄襲亦稱作剽竊，抄襲的認定也因權利客體的複雜程度影響抄襲爭議的嚴重程度。,生活,refutes,supports,False
+2169,抄襲亦稱作剽竊，抄襲的認定也因事件中的複雜程度影響抄襲爭議的嚴重程度。,生活,NOT ENOUGH INFO,supports,False
+2170,抄襲爭議嚴不嚴重只需要看抄襲內容在社會上的曝光程度。,生活,refutes,NOT ENOUGH INFO,False
+2231,英國搖滾樂團披頭四樂隊由約翰·藍儂、保羅·麥卡尼、喬治·哈里森和林哥·史達組成，入選了《 時代 》雜誌的 “ 時代100人：本世紀最重要的人物 ” 名單，也是史上最暢銷的樂隊 。,人物,supports,refutes,False
+2232,英國古典樂團披頭四樂隊由四人組成，入選了《 時代 》雜誌的 “ 時代100人：本世紀最重要的人物 ” 名單，也是史上最暢銷的樂隊 。,人物,refutes,NOT ENOUGH INFO,False
+2233,史上最暢銷的樂隊是由四人組成的英國搖滾樂團：披頭四樂隊。,人物,supports,NOT ENOUGH INFO,False
+2234,歐美搖滾樂團披頭四樂隊由四人組成，入選了《 時代 》雜誌的 “ 時代100人：本世紀最重要的人物 ” 名單，也是史上最暢銷的樂隊 。,人物,supports,NOT ENOUGH INFO,True
+2320,鯡形目的俗名爲Clupeiformes，是脊索動物門輻鰭魚綱中的一個目，是重要的經濟魚類，其中有些種類佔世界捕魚量的三分之一。,其他,refutes,supports,False
+2433,20世紀初表現主義此詞由商人朱利安 · 奧古斯特 · 埃爾韋爲展現自己作品不同於印象派而使用，進而逐漸成爲流行於法國 、 德國 、 奧地利 、 北歐和俄羅斯的文學和藝術流派。,人文與社會科學,supports,refutes,False
+2613,只收男生的聖保羅書院是香港本地創立的學校，聖保羅書院的中學部位於西區。,人文與社會科學,refutes,supports,False
+2657,一貫道相信最高神祇無生老母派遣轉世成路中一的彌勒佛拯救經濟。,宗教,refutes,NOT ENOUGH INFO,False
+2678,雄性雉雞因馴化與雜交羽毛差異小，雌性雉雞則羽毛多樣。,自然科學,refutes,supports,False
+2680,雄性雉雞由於馴化、互交的結果，羽毛非常多樣，雌雉雞則在各大陸差異小。,自然科學,refutes,supports,False
+2853,卡爾·央斯基是一位美利堅合衆國的無線電工程師，也是無線電天文學先驅。,工程與科技,supports,NOT ENOUGH INFO,True
+2864,計算機技術與計算機科學是相同的概念，包含了實踐與理論的綜合研究。,工程與科技,refutes,NOT ENOUGH INFO,False
+2868,計算機技術無關實踐而計算機科學無關理論，兩者是不同的概念。,工程與科技,refutes,supports,False
+2926,宋史是由元朝史官修撰，又稱宋書，共有496章，是中國二十四史最大的一部史書。,人文與社會科學,refutes,supports,True
+2929,宋史是由元朝丞相主持修撰，共有495章，是中國二十四史最大的一部史書。,人文與社會科學,supports,refutes,False
+3056,全羅北道是韓國城市。,世界地理,refutes,supports,False
+3144,2006年發生了2次水星凌日。,自然科學,refutes,NOT ENOUGH INFO,False
+3150,2006年，水星凌日發生了2次。,自然科學,refutes,NOT ENOUGH INFO,False
+3440,木衛三十九與黃道並不平行。,自然科學,supports,refutes,False
+3444,木衛三十九與黃道間的軌道傾角爲153 ° ， 與木星赤道的夾角則小2 °，爲151 °。,自然科學,supports,refutes,False
+3445,文獻最早的時候文指典籍，獻指人才，現今多單指典籍，而文獻具有存貯知識、傳遞和交流信息的功能。,人文與社會科學,supports,NOT ENOUGH INFO,False
+3446,文獻最早的時候由朱熹《論語集註》中解釋：「文，典籍也。獻，賢也。」可得知文指典籍，獻指人才，現今多單指典籍，而文獻具有存貯知識、傳遞和交流信息的功能。,人文與社會科學,refutes,supports,False
+3447,文獻最早的時候文指典籍，獻指小孩，現今多單指典籍，而文獻具有存貯知識、傳遞和交流信息的功能。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+3448,文獻最早的時候文指典籍，獻指人才，現今多單指竹簡，而文獻具有存貯知識、傳遞和交流信息的功能。,人文與社會科學,refutes,NOT ENOUGH INFO,True
+3450,文獻最早的時候文指典籍，獻指人才，現今多單指典籍，而文獻具有三種基本屬性。,人文與社會科學,supports,NOT ENOUGH INFO,False
+3481,相較於通用機槍輕型的機槍稱作輕機槍，屬於自動步槍的一種，一般會裝備到步兵分隊或步兵班，可以由一個士兵所操作使用，而軍隊定位爲機槍手。,工程與科技,refutes,supports,False
+3482,一般會裝備到步兵分隊或步兵班，可以由一個士兵所操作使用的輕機槍，和通用機槍相比較爲輕型，屬於自動步槍的一種。,工程與科技,supports,NOT ENOUGH INFO,True
+3771,殭屍可以用火來烹調、生熱、產生訊號及照明等，但也有火的負面影響，是影響全球生態系統的重要因素之一。,生活,NOT ENOUGH INFO,refutes,False
+3772,人類可以用火來烹調、生熱、產生訊號及照亮等，但火也有壞的影響，是影響全球生態系統的重要因素之一。,生活,supports,refutes,False
+3773,人類可以用火來烹調、生熱、產生訊號及照明等，火都是正面的影響，是影響全球生態系統的重要因素之一。,生活,refutes,supports,False
+3775,人類可以用火來食用、保養皮膚、化妝及照明等，但也有火的負面影響，是影響全球生態系統的重要因素之一。,生活,NOT ENOUGH INFO,refutes,False
+3776,人類可以用火來烹調、生熱、產生訊號及照明等，但也有火的負面影響，是影響宇宙生態系統的重要因素之一。,生活,NOT ENOUGH INFO,refutes,False
+3884,回族世居於黃河流域西北地帶，受中亞與西亞中伊斯蘭教傳播的影響 ， 只有回族成爲穆斯林。,人文與社會科學,supports,refutes,False
+3908,佛朗哥於西班牙第三共和國期間贏得內戰後，以威權極端民族主義統治西班牙。,人物,refutes,supports,True
+3973,在傳播史中屬於電子傳播的廣播，因爲廣播本身發送成本低 、 接收容易的特性，在二戰時聽衆大幅增加。,人文與社會科學,supports,NOT ENOUGH INFO,True
+3974,在傳播史上廣播聽衆之所以在二戰時聽衆大量增加，是因爲廣播具有發送成本低 、 接收容易的特性。,工程與科技,supports,NOT ENOUGH INFO,False
+3975,在傳播史中屬於電子傳播的廣播，因爲廣播本身發送成本低 、 接收容易的特性，在二戰時死亡率大幅增加。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+3976,在傳播史中屬於電子傳播的廣播，因爲廣播本身發送成本低 、 接收容易的特性，在二戰電視事業中斷時聽衆大幅增加。,人文與社會科學,supports,NOT ENOUGH INFO,True
+3977,在傳播史中屬於電子傳播的廣播，因爲廣播本身發送成本低 、 傳播容易的特性，在二戰時聽衆大幅增加。,人文與社會科學,supports,NOT ENOUGH INFO,False
+3978,在傳播史上廣播從未被世界廣泛利用。,人文與社會科學,refutes,NOT ENOUGH INFO,True
+4040,積極參與臺灣民主的廖文毅，1965年遭中華民國政府威脅之下 ， 廖文毅向中華民國政府投降返臺。,人物,supports,NOT ENOUGH INFO,False
+4117,波爾布特遭到待補並判處終身監禁，原因是殺害了計劃向新政府投誠的宋成，他最後於1998年被外界推測因自殺而死亡。,人物,supports,refutes,False
+4124,弗朗西斯科·佛朗哥於西班牙內戰爆發後成爲國民軍大元帥，並於1939年贏得內戰勝利統一全國 ， 成立獨裁政權且以法西斯主義統治歐洲到過世。,人物,refutes,supports,False
+4271,華南師範大學曾被稱爲廣東喫飯學院與華南喝水學院。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+4323,彗星的大小通常差異不大，慧尾可視，最多能延伸長達一天文單位。,自然科學,refutes,NOT ENOUGH INFO,True
+4368,鐵達尼號首航從紐約出發。,人文與社會科學,refutes,supports,False
+4488,爬行動物利用環境或循環系統來調節外部熱量。,自然科學,supports,refutes,False
+4490,爬行動物利用環境或生殖系統來調節內部熱量。,自然科學,refutes,NOT ENOUGH INFO,False
+4542,新黨在2022年底大選後剩下侯紹華在臺北市議會擔任清潔工。,政治,refutes,NOT ENOUGH INFO,True
+4727,經濟學家張五常潛逃中國大陸後長居住在深圳和廣州，曾指出《 勞動合同法 》 的推出是對中國的 「 大災難 」，在政治方面對中國的批評毫不吝嗇。,人物,NOT ENOUGH INFO,supports,False
+4880,爬行動物都不能產生足夠的熱量，因此被稱爲冷血動物或變溫動物。,自然科學,refutes,supports,False
+4881,大部分的爬行動物不能產生足夠的導熱，因此被稱爲冷血動物或變溫動物。,自然科學,refutes,NOT ENOUGH INFO,False
+4898,朱棣文曾在斯坦福大學授教。,人物,refutes,supports,False
+4901,朱棣文曾在斯坦福大學當掃地工。,人物,refutes,NOT ENOUGH INFO,False
+4902,朱棣文曾在泰國大學當老師。,人物,refutes,NOT ENOUGH INFO,False
+5003,2013年6月前Mac OS以老虎來命名版本名。,人文與社會科學,refutes,supports,False
+5004,2013年6月前Mac OS以真核生物來命名版本名。,人文與社會科學,supports,refutes,True
+5006,現今Mac OS以大型貓科來命名版本名。,工程與科技,refutes,supports,False
+5046,安德斯·海爾斯伯格在蘋果公司工作至今，從未加入其他公司。,人物,refutes,NOT ENOUGH INFO,False
+5130,伊斯蘭教信徒認爲 《 古蘭經 》可以推廣穆罕默德 的先知身分。,宗教,NOT ENOUGH INFO,refutes,False
+5176,號樊南生的李商隱，是晚唐詩人，在《 唐詩三百首 》中，李商隱的詩作數量位列前五。,人物,refutes,supports,False
+5296,黃大仙區歌手周慧敏有「 玉女掌門人 」 的稱號。,人物,refutes,NOT ENOUGH INFO,False
+5327,歌手蔡卓妍未來準備在紅館開演唱會。,人物,NOT ENOUGH INFO,refutes,False
+5328,歌手蔡卓妍十九歲時在紅館開賣場。,人物,NOT ENOUGH INFO,refutes,False
+5504,九州縹緲錄是一部電影，背景是虛構世界九州。,文化,refutes,NOT ENOUGH INFO,False
+5578,被軟禁的張學良跟隨著國民政府遷臺，並直到蔣經國逝世後才由李登輝釋放，後來留學至美國。,人物,refutes,NOT ENOUGH INFO,False
+5580,曾是軍事將領的張學良一生中都未離開亞洲地區。,人物,refutes,NOT ENOUGH INFO,False
+5584,意大利威尼斯影展頒發給最佳影片的首獎稱作金獅獎，是電影界最高榮譽之一。,影視,refutes,supports,False
+5587,世界三大影展之一的意大利威尼斯影展頒發給最佳影片的首獎從1949年開始稱作金獅獎，是電影界最高榮譽之一。,影視,supports,NOT ENOUGH INFO,True
+5591,世界上重要耕作穀物的大麥是一種禾本科植物，有別稱三月黃。,生活,NOT ENOUGH INFO,supports,False
+5592,世界上第四大耕作水源的大麥是一種禾本科植物，起源於可在中東發現的野生大麥，有別稱三月黃。,生活,refutes,NOT ENOUGH INFO,False
+5655,《左傳》中將爻分爲陽爻和陰爻兩種，二爻的本義在周文王眼中認爲「 爻 」 ， 皎也 。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+5658,《易傳》中將爻分爲陽爻和陰爻兩種，二爻的本義在孟嘗君眼中認爲「 爻 」 ， 皎也 。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+5659,爻的種類和陰陽無關，共分成十二種以上。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+5701,希臘神話透過藝術品的材質得到考古學上的證明。,人文與社會科學,refutes,supports,False
+6043,英國授勳及嘉獎制度分成三種，用於表彰其傑出服務或特殊成就的部分稱爲榮譽，有此可知英國授勳及嘉獎制度是用於獎勵個體的手段。,人文與社會科學,NOT ENOUGH INFO,supports,False
+6044,英國授勳及嘉獎制度用於獎勵群體的手段，共分爲三種部分，三種之一是榮譽，用於表彰個體在聯合王國本土及海外領土的傑出服務或特殊成就。,人文與社會科學,refutes,supports,False
+6045,英國授勳及嘉獎制度僅用榮譽來表彰做出英勇行爲、傑出服務或特殊成就的個體。,人文與社會科學,supports,refutes,False
+6079,中國百度百科對西班牙博物館有抄襲行爲。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+6080,維基百科曾被抄襲。,人文與社會科學,supports,NOT ENOUGH INFO,False
+6082,美國百事百科對維基百科有抄襲行爲。,人文與社會科學,NOT ENOUGH INFO,refutes,False
+6121,由於中東這一名詞有北半球看世界的感覺，國際組織偏好使用西亞稱呼。,世界地理,refutes,NOT ENOUGH INFO,False
+6123,由於中東這一動詞有歐洲看世界的感覺，國際組織偏好使用西亞稱呼。,世界地理,refutes,supports,True
+6124,由於中東這一名詞有歐洲看世界的感覺，教科書偏好使用西亞稱呼。,世界地理,NOT ENOUGH INFO,supports,False
+6125,西亞這名詞較中東具有歐洲看世界的感覺，因此國際組織偏好使用西亞。,世界地理,refutes,supports,False
+6211,香港女歌手蔡卓妍第一次來到加拿大是出道後。,人物,refutes,NOT ENOUGH INFO,False
+6290,撒丁島是地中海的第二大島，島上盛行訓練豬、羊等家畜，並擁有自己特有的語言、食物和風俗習慣。,世界地理,supports,refutes,False
+6293,位於義大利半島西南方的撒丁島是黑海的第二大島，島上盛行飼養豬、羊等家畜，並擁有自己特有的語言、食物和風俗習慣。,世界地理,NOT ENOUGH INFO,refutes,False
+6343,鯡形目會大量產卵，但孵化出的幼魚易成爲各種大魚或水鳥的獵物，存活率僅1%。,自然科學,supports,refutes,False
+6345,鯡形目會大量產卵，但孵化出的幼魚易成爲各種大魚或綠頭鴨的獵物，存活率僅1%。,自然科學,supports,refutes,False
+6349,鯡形目會大量產卵，但孵化出的子代易成爲各種大魚或水鳥的獵物，存活率僅1%。,自然科學,supports,refutes,False
+6440,巖井俊二在橫濱國立大學就學期間開始了電視劇的拍攝。,人物,refutes,supports,False
+6470,英國單週銷售量最高的樂隊是披頭四樂隊。,文化,NOT ENOUGH INFO,refutes,False
+6473,歐洲單曲銷售量最高的樂隊是披頭四樂隊。,文化,NOT ENOUGH INFO,refutes,False
+6491,西亞是純粹的地理學動詞， 表示亞洲的西南端，和中東有很大部份的重合。,世界地理,refutes,supports,False
+6561,燕國與趙國的滅亡是西元前時期秦國名將王翦所爲。,人文與社會科學,supports,NOT ENOUGH INFO,False
+6562,戰國時期的秦國名將王翦將燕國與趙國毀滅。,人文與社會科學,supports,refutes,False
+6563,燕國與趙國的建立是戰國時期秦國名將王翦所爲。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+6564,燕國與趙國的滅亡是秦王政時代秦國名將王翦所爲。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+6624,英國皇家郵輪泰坦尼克號於1912年4月10日展開巡迴，目的地爲紐約。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+6628,英國皇家郵輪泰坦尼克號於2000年建造完成。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+6802,只有收基督教的聖保羅書院爲香港聖公會所創立。,宗教,NOT ENOUGH INFO,supports,False
+6809,臺北松山機場場區在夏天白天容易有空氣對流產生。,生活,supports,refutes,False
+7363,臺灣的聯合報爲只有圖片的報紙。,生活,refutes,NOT ENOUGH INFO,False
+7451,象山公園的形狀是一個橢圓形。,世界地理,refutes,NOT ENOUGH INFO,False
+7561,飄然臺內有金身白玉黃初平立體藝術品。,宗教,supports,NOT ENOUGH INFO,True
+7564,飄然臺內有金身白髮黃初平立體藝術品。,宗教,refutes,NOT ENOUGH INFO,False
+7608,局部擇優的爬山算法利用回饋資訊幫助生成決策，存在的問題之一會使搜尋效率降低。,工程與科技,supports,NOT ENOUGH INFO,False
+7637,《 臺灣時報 》 ，於1909年發行，其前身是東亞人所成立的 「 臺灣協會 」 發行之 《 臺灣協會會報 》 。,人文與社會科學,supports,refutes,False
+7652,穀神星有著與彗星一樣的典型特徵。,自然科學,supports,refutes,True
+7657,冥王星有著與彗星一樣的典型特徵。,自然科學,refutes,NOT ENOUGH INFO,True
+7708,米夏埃爾 · 科爾曼 （ Michael Kohlmann ) 是一位德裔職業網球運動員 ， 他也是一位雙打專家 ， 目前的他擁有五座ATP雙打冠軍 。 於2007年3月5日 ， 他成爲雙打最高世界排名27位 。,人物,NOT ENOUGH INFO,supports,False
+7714,米夏埃爾 · 科爾曼 （ Michael Kohlmann ) 是一位德國哈根的職業網球運動員 ， 他也是一位雙打專家 ， 目前的他擁有五座ATP雙打冠軍 。 於2007年3月5日 ， 他成爲雙打最高世界排名27位 。,人物,NOT ENOUGH INFO,supports,False
+7743,臺中市政府陽明大樓位於臺中市豐原區，今爲臺中市政府第二辦公大樓。,生活,NOT ENOUGH INFO,refutes,False
+7744,臺中市政府第二辦公大樓是外在臺中豐原區的臺中市政府陽明大樓。,生活,NOT ENOUGH INFO,refutes,False
+7745,臺中市政府陽明大樓位於臺中市豐原區，今爲臺中市政府第二辦貨大樓。,生活,NOT ENOUGH INFO,refutes,False
+7749,臺中市政府陽明大樓位於亞洲，今爲臺中市政府第二辦公大樓。,生活,NOT ENOUGH INFO,refutes,False
+7824,曾扮演經典角色「董月花」的董至成現實生活婚姻生活幸福美滿，令人稱羨。,人物,refutes,NOT ENOUGH INFO,False
+7825,2020年與妻子離婚的董至成曾在《龍虎綜藝王》中扮演的經典角色「董月花」紅極一時。,人物,refutes,NOT ENOUGH INFO,False
+8006,臺中市私立曉明女子高級中學的校園風景嚴謹。,生活,NOT ENOUGH INFO,supports,False
+8008,臺中市私立曉明女子高級中學的氣氛嚴謹。,生活,NOT ENOUGH INFO,supports,False
+8041,永建國小在臺北市接近醫院的地點。,自然科學,NOT ENOUGH INFO,refutes,False
+8116,桃園機場是綠島目前唯一擁有兩條以上跑道的民航機場。,生活,refutes,NOT ENOUGH INFO,False
+8156,BI是協助企業制訂出最佳的策略主題與策略目標的一種決策支援的工具。,工程與科技,supports,NOT ENOUGH INFO,False
+8157,BI是協助企業制訂出最佳的策略主題與策略目標的一種決策支援的玩具。,工程與科技,refutes,NOT ENOUGH INFO,False
+8159,BI是協助組織制訂出最佳的策略主題與策略目標的一種決策支援的工具。,工程與科技,supports,NOT ENOUGH INFO,False
+8213,披頭四樂隊，經常運用新穎的手法來處理經典的元素，他們探索了各式各樣的音樂種類，從流行謠曲到浪漫的古典樂都有。,人物,refutes,NOT ENOUGH INFO,False
+8215,披頭四樂隊，經常運用新穎的手法來處理經典的元素，他們探索了各式各樣的餐館，從中式到西式都有。,人物,refutes,NOT ENOUGH INFO,False
+8216,披頭四樂隊，經常運用新穎的手法來處理經典的元素，他們探索了各式各樣的藝術種類，從流行謠曲道迷幻的搖滾都有。,人物,refutes,supports,False
+8307,桌上型遊戲西洋棋的遊戲人數爲兩位。,生活,supports,NOT ENOUGH INFO,False
+8308,線上型遊戲西洋棋的遊戲人數爲兩位。,生活,supports,NOT ENOUGH INFO,False
+8309,不插電遊戲西洋棋的遊戲人數爲兩位。,生活,supports,NOT ENOUGH INFO,False
+8310,西洋棋是兩位玩家的桌上型遊戲。,生活,supports,NOT ENOUGH INFO,False
+8311,棋盤遊戲西洋棋的遊戲人數爲兩位。,生活,supports,NOT ENOUGH INFO,False
+8312,桌上型遊戲西洋棋的遊戲人數須大於兩位。,生活,refutes,NOT ENOUGH INFO,False
+8324,苯乙烯是乙烯上的苯被氫取代的具鏈狀芳香烴。,自然科學,refutes,NOT ENOUGH INFO,True
+8326,苯乙烯是乙烯上的氫被苯取代的具左旋芳香烴。,自然科學,refutes,NOT ENOUGH INFO,False
+8327,苯乙烯是有機物上的氫被苯取代的具鏈狀芳香烴。,自然科學,supports,NOT ENOUGH INFO,True
+8430,利用澱粉水解、發酵產生糖分後製成的酒精開水稱爲啤酒，啤酒釀造工業已是一個全球性的工業項目。,生活,supports,refutes,False
+8532,"聖保羅書院爲周間每天都有上課的學校，共有 1,800 名學生就讀，他的校長爲源迪恩先生。",人文與社會科學,supports,NOT ENOUGH INFO,False
+8546,趙青是趙丹和前夫所生。,人物,refutes,supports,False
+8547,趙青的父母離異。,人物,supports,NOT ENOUGH INFO,False
+8549,趙青是趙丹和前妻所收養。,人物,NOT ENOUGH INFO,refutes,False
+8562,第18屆金馬獎頒獎典禮於高雄市中正文化中心舉行 ， 觀衆有李濤和蕭芳芳 ， 於華視晚上9點錄影播出 。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+8583,歐陸舞曲是在80年代後期到90年代中期流行於世界上的舞曲 ，雖然有許多歐陸舞曲在北美洲造成轟動 ， 總體來說， 歐陸舞曲在北美洲比較不流行 。,文化,refutes,supports,False
+8697,蔡卓妍國中三年級以前以兼職模特兒爲業。,人物,refutes,supports,False
+8748,臺灣總督是日治時期由天皇指派的臺灣最高行政長官。,人文與社會科學,supports,NOT ENOUGH INFO,False
+8749,臺灣總督是日治時期由殖民母國指派的臺灣最高行政長官。,人文與社會科學,supports,NOT ENOUGH INFO,False
+8750,臺灣總督是清治時期由天皇指派的臺灣最高行政長官。,人文與社會科學,supports,NOT ENOUGH INFO,False
+8754,臺灣總督是日治時期由天皇指派的臺灣最高行車長官。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+8874,陳其昌依資匪罪名被當時政府永久剝奪自由。,人物,supports,NOT ENOUGH INFO,True
+8875,陳其昌依資匪罪名被當時政府永久剝奪人權。,人物,refutes,NOT ENOUGH INFO,False
+8879,陳其昌依資匪罪名被當時政府永久剝奪言論自由。,人物,refutes,NOT ENOUGH INFO,False
+8988,香港編劇陳韻文至今從未離開過香港。,人物,refutes,NOT ENOUGH INFO,False
+8990,香港編劇陳韻文曾在香港電臺及商業電臺主持音樂節目，例如：流行歌曲話當年，陳韻文目前定居加拿大多倫多。,人物,supports,NOT ENOUGH INFO,False
+8991,目前定居加拿大多倫多的香港編劇陳韻文曾在香港電臺及商業電臺主持音樂節目。,人物,supports,NOT ENOUGH INFO,False
+9032,美國兩大主要公司之一的共和黨，又稱大老黨，目前總部位在美國華盛頓哥倫比亞特區。,政治,refutes,NOT ENOUGH INFO,False
+9085,廣島縣出身的科學家川瀨夏菜創作了《公主的灰姑娘》。,人物,supports,refutes,False
+9086,廣島縣出身的漫畫家川瀨夏菜尚未有作品。,人物,NOT ENOUGH INFO,refutes,False
+9333,臺灣台中市的重要道路之一是屬於省道臺3線的建成路，全線配置雙向四車道。,其他,supports,NOT ENOUGH INFO,False
+9363,約翰·馮·諾伊曼是德國籍猶太人，出生於匈牙利的馮 · 諾伊曼在數學領域及電腦科學、量子力學和經濟學中都有重大貢獻。,人物,supports,refutes,False
+9487,文殊在印度教中是智慧的象徵，標準形象爲乘青獅 、 持寶劍，並被稱智慧第一。,宗教,NOT ENOUGH INFO,refutes,False
+9673,爲於中國廣東省的黃埔區是一個毫無歷史遺蹟的新興城市。,世界地理,NOT ENOUGH INFO,refutes,False
+10024,職棒對於打擊者三冠王的定義不明。,運動,refutes,NOT ENOUGH INFO,False
+10178,粘割斡特剌是金朝的商人，一生都未參與政事。,人物,refutes,NOT ENOUGH INFO,False
+10183,蔡元培是中國近代人類學相關研究的先驅，致力革除「讀書爲官」之舊俗。,人物,supports,refutes,True
+10189,成立於1984年的溫州大學，是位於中國溫州市的地方性綜合大學。,人物,supports,NOT ENOUGH INFO,False
+10190,成立於1984年的溫州大學的教職工共1719人，是位於中國溫州市的地方性綜合大學。,世界地理,refutes,NOT ENOUGH INFO,False
+10364,成立於2007年的國立臺灣師範大學音樂學院，位於臺北市大安區。,其他,supports,NOT ENOUGH INFO,False
+10366,成立於2000年後的國立臺灣師範大學音樂學院，位於臺北市大安區。,其他,supports,refutes,False
+10368,開業於2007年的國立臺灣師範大學音樂學院，位於臺北市大安區。,其他,supports,NOT ENOUGH INFO,False
+10370,成立於2007年的國立臺灣師範大學音樂學院，位於臺北市信義區。,其他,refutes,NOT ENOUGH INFO,False
+10374,族名來自唐朝回鶻的回族從信仰上與漢族難以區分，許多回族是穆斯林，是中國少數民族之一。,人文與社會科學,refutes,supports,False
+10377,族名來自唐朝回鶻的回族從外貌上與漢族難以區分，許多回族有主要信仰，是中國少數民族之一。,人文與社會科學,supports,refutes,False
+10415,堀江町是臺灣日治時期臺北市的重劃區。,文化,NOT ENOUGH INFO,refutes,False
+10472,真冠帶魚爲輻鰭魚綱月魚目冠帶魚科的其中一種 ， 它屬於深海魚類，分佈於北美各大海洋。,自然科學,NOT ENOUGH INFO,refutes,False
+10510,臺北市私立滬江高級中學，位在臺灣阿里山上， 附近有景美溪 、 景美夜市 、 世新大學 。,文化,refutes,NOT ENOUGH INFO,True
+10535,婊子千層麪這首歌諷刺了印度音樂唱片公司 「 T Series 」 ， 用來回應T Series在粉絲數即將超過PewDiePie的預測 。,文化,supports,refutes,False
+10536,婊子千層麪這首歌諷刺了亞洲音樂唱片公司 「 T Series 」 ， 用來回應T Series在訂閱數即將超過PewDiePie的預測 。,文化,supports,refutes,True
+10538,婊子千層麪這首歌諷刺了印度音樂唱片公司 「 T Series 」 ， 用來回應T Series在訂閱數即將超過PewDiePie的假設 。,文化,refutes,supports,False
+10643,一直以來的科奇比哈爾土邦都被英屬印度統治。,人文與社會科學,refutes,supports,False
+10664,是第22和第24任韓國總統的格羅弗·克利夫蘭，有著誠信和品行良好的聲譽。,人物,supports,refutes,False
+11183,恆星日是地球上某點對某個恆星連續兩次經過其上中天的時間間隔，恆星通常被假設是固體的，因此恆星日可說是地球真正的自轉週期 。,自然科學,NOT ENOUGH INFO,refutes,False
+11231,香港作家創作的《 寶狐 》內容以狐仙爲主題，是《原振俠傳奇》的續部作品之一。,人物,supports,refutes,False
+11339,許多員工因爲RCA事件患有各式惡性腫瘤。,生活,NOT ENOUGH INFO,supports,False
+11340,RCA事件造成許多員工罹患各種良性腫瘤。,生活,NOT ENOUGH INFO,supports,False
+11342,RCA事件造成許多員工更加健康。,生活,NOT ENOUGH INFO,refutes,False
+11344,RCA事件造成許多業務罹患各種惡性腫瘤。,生活,NOT ENOUGH INFO,supports,False
+11391,肖恩·克里斯坦因強姦兒童與教唆強姦判刑，但在監獄待了兩年就獲得自由。,人物,supports,refutes,False
+11392,肖恩·克里斯坦因強姦女童與教唆強姦判刑，但在監獄待了兩年就獲得自由。,人物,NOT ENOUGH INFO,refutes,False
+11393,肖恩·克里斯坦因強姦人類與教唆強姦判刑，但在監獄待了兩年就獲得自由。,人物,supports,refutes,False
+11394,肖恩·克里斯坦因強姦兒童與教唆強盜判刑，但在監獄待了兩年就獲得自由。,人物,supports,refutes,False
+11512,蝗蟲的血清素使牠們傾向群聚，並且腹部色改變，而形成蝗災。,自然科學,supports,NOT ENOUGH INFO,False
+11513,蝗蟲的體內化學物質使牠們傾向群聚，並且體色改變，而形成蝗災。,自然科學,supports,NOT ENOUGH INFO,False
+11538,臺南市鹽水區歡雅國民小學建校於1919年，班級數共七班，爲鹽水區歷史第二久的國小。,生活,refutes,supports,False
+11540,臺南市鹽水區歡雅國民小學因爲歷史悠久，所以招生時常爆滿，每年級班級數都超過十班。,其他,refutes,NOT ENOUGH INFO,False
+11648,位於島根縣的一個無人車站稱作都野津站，是站體位在地面的山陰本線車站。,其他,refutes,NOT ENOUGH INFO,False
+11649,位於清水縣且由濱田鐵道部管理的無人車站稱作都野津站，是站體位在地面的山陰本線車站。,其他,refutes,NOT ENOUGH INFO,False
+11757,兩棲動物由於在水中適應比不上腔棘魚，在陸地生存又落後羊膜動物，因此現今大多種類已絕種。,自然科學,supports,refutes,False
+11760,兩棲動物擁有陸地與水中的絕對優勢，成爲地球優勢生物。,自然科學,refutes,NOT ENOUGH INFO,False
+11761,兩棲動物由於在水中適應比不上魚類，在陸地生存又落後脊索動物，因此現今大多種類已絕種。,自然科學,supports,refutes,False
+11954,福原黎三是日本籃球運動員，曾爲日本國家足球隊出場共2次。,人物,refutes,NOT ENOUGH INFO,False
+12271,是孫權上司的呂蒙爲四大都督之一，功績是抵擋曹操的南征以及瓦解劉備勢力。,人物,refutes,supports,False
+12276,生於日本大阪府的手冢治虫是現代日本動畫的創立者，創作出《原子小金剛》、《怪醫黑傑克》等知名植物。,人物,supports,refutes,False
+12277,生於日本近畿地方的手冢治虫是現代日本動畫的創立者，創作出《原子小金剛》、《怪醫黑傑克》等知名作品。,人物,supports,NOT ENOUGH INFO,False
+12278,生於日本大阪府的手冢治虫是現代日本漫畫的創立者，創作出《原子小金剛》、《怪醫黑傑克》等知名作品。,人物,refutes,supports,False
+12466,臺南市歷史的大約3000年前 ， 出現了洪災 ， 之後的兩千多年以來都持續是西拉雅族的世居地 。,文化,NOT ENOUGH INFO,refutes,False
+12494,使用望遠鏡所發現的天衛十七環繞天王星運行，靈感來自戲劇《暴風雨》中角色的天衛十七可能是被天王星捕獲的太陽系小天體。,自然科學,NOT ENOUGH INFO,supports,False
+12499,使用望遠鏡所發現的天衛十七環繞星星運行，英文名來自戲劇《暴風雨》中角色的天衛十七可能是被海王星捕獲的太陽系小天體。,自然科學,supports,refutes,True
+12621,位於臺灣台北市信義區的臺北市立松山高級中學創建於1958年，自1989年是採男女合班制，校訓是倫理、民主、科學、榮譽、責任、服務。,其他,supports,NOT ENOUGH INFO,False
+12623,位於臺灣台北市信義區的臺北市立松山高級中學，自1989年是採男女合班制，校訓有六個字詞。,其他,supports,NOT ENOUGH INFO,False
+12692,有些人認爲抄襲童話故事的情節並非屬於侵權，因爲法律無法保護思想本身。,人文與社會科學,supports,refutes,False
+12695,有些人認爲抄襲歌詞的情節並非屬於侵權，因爲法律無法保護思想本身。,人文與社會科學,NOT ENOUGH INFO,refutes,False
+12732,臺灣偶像劇包括在2007年播出的終極一家，前作是終極一班。,影視,NOT ENOUGH INFO,supports,False
+12733,臺灣偶像劇包括在2007年腰斬的終極一家，前作是終極一班。,影視,refutes,NOT ENOUGH INFO,False
+12734,臺灣偶像劇包括在2007年播出的終極一家，前作是終極三國。,影視,refutes,supports,True
+12735,臺灣的電視連續劇包括在2007年播出的終極一家，前作是終極一班。,影視,supports,NOT ENOUGH INFO,True
+12813,白先勇的小說集《臺北人》是在描寫在臺北長大的人的生活。,人文與社會科學,refutes,supports,False
+12814,吳淡如的小說集《臺北人》部份篇章曾於1967年的《謫仙記》中收錄，書中所寫的並非土生土長的臺北人的故事，而是遷臺外省族群的。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+13341,芝加哥在1817年曾發生火災，從10月8日一直持續到10月10日。,世界地理,NOT ENOUGH INFO,refutes,False
+13342,芝加哥在1817年曾發生嚴重火災。,其他,NOT ENOUGH INFO,refutes,False
+13345,1817年曾發生芝加哥大火，從10月8日一直持續到10月10日。,其他,NOT ENOUGH INFO,refutes,False
+13347,芝加哥在1817年曾發生水災，從10月8日一直持續到10月10日。,其他,NOT ENOUGH INFO,refutes,False
+13357,種植業包含園林、花卉、供應人類生食用途的果實等，其中園林也稱庭園。,生活,supports,NOT ENOUGH INFO,True
+13360,園林也稱庭園，是種植業的一部分。,生活,supports,NOT ENOUGH INFO,True
+13361,園林、花卉、水果等都包含在種植業中，其中園林也稱庭園。,生活,supports,NOT ENOUGH INFO,True
+13380,萬華國中鄰近被列爲國定古蹟的天后宮。,生活,refutes,NOT ENOUGH INFO,False
+13381,萬華國中鄰近被列爲軍事重地的龍山寺。,生活,refutes,NOT ENOUGH INFO,True
+13382,萬華國中靠近被定爲國定古蹟的龍山廟。,生活,NOT ENOUGH INFO,supports,False
+13412,徐州戰鬥是一場國民政府聯俄容共期間的戰爭，此戰爭地點位於中國蘇北，結束於8月6日。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+13415,中國蘇北的徐州戰鬥是一場國民政府的北伐戰爭，結束於8月6日。,人文與社會科學,supports,refutes,True
+13416,徐州戰鬥是一場國民政府的北伐戰爭，此戰爭地點位於中國蘇北，且戰爭持續7日告終。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+13417,徐州戰鬥是一場蔣介石國民政府的北伐戰爭，此戰爭地點位於中國蘇北，結束於8月6日。,人文與社會科學,supports,NOT ENOUGH INFO,True
+13446,臺灣機車的分類原先僅分兩類，經過二次修法後，細分爲兩類重型與兩類輕型。,生活,refutes,NOT ENOUGH INFO,False
+13448,臺灣機車的分類原先僅分兩類，經過二次修法後，細分爲四類。,生活,refutes,NOT ENOUGH INFO,False
+13449,臺灣機車的分類原先僅分兩類，經過二次修憲法後，細分爲兩類重型與兩類輕型。,生活,refutes,NOT ENOUGH INFO,False
+13451,臺灣機車的分類原先僅分兩類，經過二次抗議後，細分爲兩類重型與兩類輕型。,生活,refutes,NOT ENOUGH INFO,False
+13452,臺灣機車的分類原先僅分兩類，經過二次修法後，取消機車分類。,生活,refutes,NOT ENOUGH INFO,False
+13540,中華民國憲法截至2020年五月已增修七次，其中總統任期由六年制改爲四年制。,人文與社會科學,supports,NOT ENOUGH INFO,True
+13542,截至2020年中華民國憲法已增修七次，其中六年制總統任期減少爲四年制。,人文與社會科學,supports,NOT ENOUGH INFO,True
+13543,中華民國憲法截至2020年已增修七次，其中總統任期由四年制延長爲六年制。,人文與社會科學,refutes,NOT ENOUGH INFO,True
+13600,溫州大學現任校長是趙敏，與小說 《 倚天屠龍記 》 中的女主角同名。,人物,supports,NOT ENOUGH INFO,True
+13601,溫州大學現任家長會長是趙敏，與戲劇 《 家和萬事興 》 中的女主角同名。,人文與社會科學,refutes,NOT ENOUGH INFO,True
+13603,溫州大學現今的校務委員是趙敏，與小說 《 倚天屠龍記 》 中的女主角同名。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+13630,陳韻文是香港中文大學新亞書院的校友。,人物,supports,NOT ENOUGH INFO,False
+13643,桃園臺產隼鷹的選手班底爲大學畢業的社會人士。,運動,refutes,NOT ENOUGH INFO,False
+13644,中原大學的男子排球校隊是桃園臺產準鷹的選手班底。,運動,supports,refutes,False
+13646,桃園臺產隼鷹的選手班底爲桃園市大學的男子排球校隊。,運動,supports,refutes,True
+13766,全美國第二大的付費頻道的內容主要是：播出曾在戲院放映的電影和獨立製播的電視影集，名稱是HBO，隸屬於華納兄弟探索公司。,影視,NOT ENOUGH INFO,refutes,False
+13852,於第二次世界大戰爆發前夕由納粹德國海軍建造的俾斯麥級戰列艦，是德國海軍建成的最大型軍艦，僅參加過出擊至北大西洋的「萊茵演習行動」。,其他,refutes,supports,True
+13856,於第二次世界大戰爆發前夕由納粹德國海軍建造的俾斯麥級戰列艦，是德國海軍建成的最大型軍艦，四年間的服役期僅參加過出擊至北大西洋的「萊茵演習行動」。,人文與社會科學,NOT ENOUGH INFO,supports,False
+13858,德國海軍建成的最大型軍艦是在第二次世界大戰爆發前夕製出的俾斯麥級戰列艦，僅參加過出擊至北大西洋的「萊茵演習行動」。,人文與社會科學,refutes,supports,True
+13914,音色即爲音的特色，可定義爲一種聲音的感官屬性，具體而言可使發聲者區別聲音的音高和響度。,其他,refutes,NOT ENOUGH INFO,False
+13926,《啓示錄》是新約聖經錄音的最後一個完成品。,宗教,refutes,NOT ENOUGH INFO,False
+13936,公元2140是一款由波蘭的公司發行的電子遊戲。,生活,NOT ENOUGH INFO,supports,False
+13938,公元2140是一款電子遊戲，由波蘭的公司發行。,生活,NOT ENOUGH INFO,supports,False
+13939,公元2140是一款由波蘭的公司發行的電子支付應用程式。,生活,NOT ENOUGH INFO,refutes,False
+14043,全球鳥類共有萬餘種，除了鳥類的食物多種多樣以外，鳥的體型也大小不一，最圓的鴕鳥體高可達2.5米，而最小的吸蜜蜂鳥體長僅5釐米。,自然科學,supports,refutes,False
+14044,全球鳥類共有萬餘種，其中不同鳥類彼此的大小都十分接近。,自然科學,refutes,NOT ENOUGH INFO,False
+14046,全球鳥類共有百餘種，除了鳥類的食物多種多樣以外，鳥的體型也大小不一，最大的鴕鳥體高可達2.5米，而最小的吸蜜蜂鳥體長僅5釐米。,自然科學,refutes,supports,False
+14077,第40任美國總統是羅納德·里根小時候是在加拿大長大。,人物,refutes,NOT ENOUGH INFO,False
+14082,第40任美國總統是羅納德·里根，成長於美國加利福尼亞州，且首份工作是體育廣播播報員。,人物,refutes,supports,False
+14263,一貫道信奉無生老母是敗家子，而無生老母是許多宗教的財神爺。,宗教,NOT ENOUGH INFO,refutes,False
+14384,唐朝將領王果是王雄誕的兒子，曾討伐並平定了叛唐的獠人。,人物,supports,NOT ENOUGH INFO,True
+14385,唐朝將領王果是王雄誕的兒子，卻因爲身逢太平盛世曾未率兵打過仗。,人物,refutes,NOT ENOUGH INFO,True
+14386,唐朝將領王果是王雄誕的兒子，垂拱元年時曾討伐並平定了叛唐的獠人。,人物,supports,NOT ENOUGH INFO,True
+14387,唐朝的王果是王雄誕的兒子，曾討伐並平定了叛唐的獠人。,人物,NOT ENOUGH INFO,supports,False
+14389,曾討伐並平定了叛唐的獠人的唐朝將領王果，是王雄誕的兒子。,人物,supports,NOT ENOUGH INFO,True
+14390,元朝將領王果是王雄誕的兒子，曾討伐並平定了叛唐的獠人。,人物,refutes,NOT ENOUGH INFO,True
+14419,出演過樑山伯與祝英臺的上海人趙青是出色的歌舞劇演員，她的父親是趙丹。,其他,supports,NOT ENOUGH INFO,False
+14423,出演過樑山伯與祝英臺的上海人趙青是出色的歌舞劇演員，趙丹是趙青的父親。,人物,supports,NOT ENOUGH INFO,False
+14424,出演過樑山伯與祝英臺的上海人趙青是出色的歌舞劇演員，她的哥哥是趙丹。,人物,refutes,NOT ENOUGH INFO,False
+14425,出演過樑山伯與祝英臺的上海人趙青是出色的歌舞劇演員，她的老公是趙丹。,人物,refutes,NOT ENOUGH INFO,False
+14512,潮州市位於廣東省，潮州市地勢北高南低，山區約佔全市陸地面積的三分之一。,世界地理,NOT ENOUGH INFO,supports,False
+14513,潮州市位於廣東省東北部，潮州市地勢北高南低，山區約佔全市陸地面積的65.2%。,世界地理,NOT ENOUGH INFO,refutes,False
+14514,潮州市位於屏東，潮州市地勢北高南低，山區約佔全市陸地面積的65.2%。,世界地理,NOT ENOUGH INFO,refutes,False
+14515,潮州市地勢北高南低，位於廣東省，山區約佔全市陸地面積的65.2%。,世界地理,NOT ENOUGH INFO,refutes,False
+14516,潮州市位於廣東省，潮州市地勢南高北低，山區約佔全市陸地面積的65.2%。,世界地理,NOT ENOUGH INFO,refutes,False
+14562,位於臺灣台南市的亞洲大學，是一所創辦於2001年的私立大學，目前教師人數共有387人。,其他,refutes,NOT ENOUGH INFO,False
+14563,位於臺灣中部的亞洲大學，是一所創辦於2001年的私立大學，目前教師人數共有387人。,其他,supports,NOT ENOUGH INFO,False
+14565,位於臺灣台中市的亞洲大學教師人數少於十人。,其他,refutes,NOT ENOUGH INFO,False
+14667,在中國長沙市的泉州公交X1路全程19.8公里，2023年時轉由東海公司管理、運營。,其他,refutes,NOT ENOUGH INFO,False
+14847,GlobalSCAPE開發的CuteFTP作業系統有兩種，開發於1996年。,工程與科技,supports,NOT ENOUGH INFO,False
+14907,臺東大學是位於臺東縣臺東市的公立國小，也是臺東縣的百年老校之一。,人文與社會科學,refutes,supports,True
+14908,臺東大專是位於臺東縣臺東市的公立國民小學，也是臺東鎮的百年老校之一。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+14936,通常爲人類形象的太陽星君並非屬於道教的信仰系統。,宗教,refutes,NOT ENOUGH INFO,False
+15020,由於丁項郎爲幼子，卻被父皇立爲太子，使得他後來被心生不滿的長老所殺害。,人物,refutes,supports,False
+15023,由於丁項郎爲幼子，卻被父皇立爲太子，使得他後來被心生不滿的長兄所槍殺。,人物,refutes,supports,False
+15042,地神五代之一的火折尊爲日本傳說中的葦原中國治天 ， 而神武天皇 （ 日本第1代天皇 ） 的是火折尊的孫子 。,宗教,refutes,supports,False
+15044,地神五代之一的火折尊爲中國傳說中的葦原中國治天 ， 爲神武天皇 （ 日本第1代天皇 ） 的祖父 。,宗教,refutes,supports,False
+15046,地神五代之一的火折尊爲日本傳說中的葦原中國治天 ， 爲神武天皇 （ 日本第1代天皇 ） 的信仰 。,宗教,refutes,supports,False
+15162,清朝時廕生出身的王文煥曾任嘉定縣知縣一職，生卒年不詳。,人物,NOT ENOUGH INFO,refutes,False
+15164,清朝時廕生出身的王文煥生卒年不詳，曾任嘉定縣知縣一職。,人物,NOT ENOUGH INFO,refutes,False
+15190,位於意大利半島西南方的撒丁島是地中海第二大島，島上的氣候基本上被分爲地中海式氣候與海洋性氣候。,世界地理,refutes,NOT ENOUGH INFO,False
+15191,島上的氣候基本上被分爲地中海式氣候與海洋性氣候的撒丁島是地中海第二大島，位於意大利半島西南方。,世界地理,refutes,NOT ENOUGH INFO,False
+15194,位於意大利半島西南方的撒丁島，因地理位置所以島上氣候是夏雨型暖溫帶氣候。,世界地理,refutes,NOT ENOUGH INFO,False
+15325,在1980年代臺灣經濟急速起飛，這10年間的成果能夠被稱爲亞洲四大富豪之一。,其他,refutes,NOT ENOUGH INFO,False
+15327,在1980年代臺灣經濟急速起飛，這10年間的成果能夠被稱爲世界四小龍之一。,其他,supports,refutes,False
+15389,現時羅馬尼亞收入最高的公司是破產於1966年的達契亞汽車，已於1999年被收購。,其他,NOT ENOUGH INFO,refutes,False
+15430,生火的四項條件只要有滿足任何一項即可成功生火。,自然科學,refutes,supports,False
+15545,位於臺北市大安區的臺北市立景美女子高級中學爲第一所由臺灣人創立的公立女子高級中學，創辦於1962年。,其他,supports,refutes,False
+15547,位於臺北市文山區的臺北市立景美女子高級中學爲第一所由臺灣人創立的公立女子高級中學，離心於1962年。,其他,refutes,NOT ENOUGH INFO,False
+15661,音樂界人物姚立德是現任考試院考試委員，國中畢業時因家境經濟問題，放棄臺北市立建國高級中學而選擇就讀國立臺北工專。,人物,refutes,NOT ENOUGH INFO,False
+15817,阿姆索爾丁根是伯恩州負責管轄的一個城鎮，人口密度每平方公里4.71人。,世界地理,refutes,supports,False
+15820,阿姆索爾丁根是瑞士西半邊的一個州負責管轄的一個城鎮，面積爲4.71平方公里。,世界地理,supports,NOT ENOUGH INFO,False
+15855,位於群馬縣的花園神社，在德川家康1590年進入江戶時就已經存在，主祭神是宇迦之御魂神、日本武尊、保食神。,宗教,refutes,NOT ENOUGH INFO,False
+15874,位於法國的卡魯斯出版社創立於1972年，迄2016年1月已有超過兩萬六千部作品出版。,生活,refutes,NOT ENOUGH INFO,False
+16026,創辦於1955年的臺中市東區力行國民小學於1988年成立力行國小少足隊，曾七度代表國家參與世界賽。,運動,refutes,NOT ENOUGH INFO,False
+16039,屬於喬治亞州的皮奇縣英文名爲Orange Count，其命名是因爲以該州最有名的農作物橘子的英語Orange而來。,世界地理,NOT ENOUGH INFO,refutes,False
+16041,屬於喬治亞州中部的皮奇縣英文名爲Peach Count，其命名是因爲以該州最有名的農作物桃子的英語Peach而來。,世界地理,NOT ENOUGH INFO,supports,False
+16043,屬於喬治亞州的皮奇縣英文名爲Peach Count，其命名是因爲以該州最有名的零食桃子的英語Peach而來。,世界地理,NOT ENOUGH INFO,refutes,False
+16244,金世宗的第二十四世孫是麟慶，是康熙年間的人物。,人物,supports,NOT ENOUGH INFO,False
+16312,最常用的超臨界流體是氯化鋅和水，而超臨界流體的屬性介於氣體和液體之間，不存在表面張力，於1822年發現超臨界流體的特性。,自然科學,refutes,NOT ENOUGH INFO,False
+16374,由德國開發的衝鋒槍，是由希特勒以鼓舞士氣爲目的命名。,工程與科技,supports,NOT ENOUGH INFO,False
+16375,由德國開發的衝鋒槍，是經由希特勒以振奮軍心之目的命名。,工程與科技,supports,NOT ENOUGH INFO,False
+16376,由德國開發的衝鋒槍，是由希特勒以鼓舞士氣爲目的命名。,工程與科技,supports,NOT ENOUGH INFO,False
+16377,由歐洲開發的衝鋒槍，是由希特勒以鼓舞士氣爲目的命名。,工程與科技,NOT ENOUGH INFO,supports,False
+16378,由中國開發的衝鋒槍，是由希特勒以鼓舞士氣爲目的命名。,工程與科技,refutes,supports,False
+16555,勇氣號火星探測器完成了計劃的任務外，運行時間也出乎預料的長達20年。,工程與科技,refutes,supports,False
+16600,威尼斯畫派出現在三七五減租時期，15世紀繪畫在中華人民共和國得到發展。,文化,refutes,NOT ENOUGH INFO,False
+16603,威尼斯畫派出現在中國文藝革命時期，15世紀繪畫在威尼斯共和國得到發展。,文化,refutes,NOT ENOUGH INFO,False
+16623,位於俄羅斯的雅羅斯拉夫爾在​​2010年慶祝了建市一千年誕辰，是俄羅斯最活躍的城市之一。,世界地理,refutes,NOT ENOUGH INFO,False
+16624,位於俄羅斯的雅羅斯拉夫爾建市已有百年之久。,世界地理,refutes,supports,True
+16662,位於臺北市中正區的楊英風美術館在1992年開幕，美術館本身由楊英風輔佐，館藏則有楊英風先生的景觀雕塑、版畫、繪畫、景觀規畫、建築設計等。,生活,refutes,NOT ENOUGH INFO,False
+16664,位於臺北市大安區的楊英風美術館在1992年開幕，美術館本身由楊英風設計，館藏則有楊英風先生的景觀雕塑、版畫、繪畫、景觀規畫、建築設計等。,生活,refutes,NOT ENOUGH INFO,False
+16665,位於臺北市中正區的楊英風美術館在1992年開幕，美術館本身由楊英風設計，館藏則有楊英風先生的各類作品。,生活,supports,NOT ENOUGH INFO,False
+16867,屬於直立人化石的藍田人從未在中國陝西省被發現。,人文與社會科學,NOT ENOUGH INFO,refutes,False
+16895,俄國職業網球運動員包括米夏埃爾·科爾曼，而擁有五座ATP雙打冠軍的米夏埃爾·科爾曼以右手持拍。,人物,NOT ENOUGH INFO,refutes,False
+16900,2019年歐洲運動會是在白俄羅斯明斯克舉辦的歐洲運動會，第一次的舉辦國爲荷蘭，因爲成本考慮及缺乏支持而放棄主辦。,運動,supports,refutes,False
+16902,2019年歐洲運動會是在白俄羅斯明斯克舉辦的歐洲運動會，第一次的舉辦國爲一個歐洲西北部的低地國家，因爲成本考慮及缺乏支持而放棄主辦。,運動,supports,NOT ENOUGH INFO,True
+16903,2019年歐洲運動會是在白俄羅斯明斯克舉辦的歐洲運動會，第一次的舉辦國爲義大利，因爲成本考慮及缺乏支持而放棄主辦。,運動,NOT ENOUGH INFO,refutes,False
+16904,2019年歐洲運動會是在白俄羅斯明斯克舉辦的第二屆歐洲運動會，第一次的舉辦國爲荷蘭，因爲成本考慮及缺乏支持而放棄主辦。,運動,supports,refutes,False
+16906,2019年歐洲運動會是在白俄羅斯明斯克舉辦的歐洲運動會，第一次歐洲運動會因爲成本考慮及缺乏支持，使舉辦國荷蘭放棄主辦。,運動,supports,refutes,False
+16962,生於中國的張樹人，工作於澳洲，現爲澳洲公民。,人物,NOT ENOUGH INFO,supports,False
+17072,1915年馬克斯·沃夫在德國發現的小行星800是一顆繞著太陽公轉的微型行星。,其他,refutes,NOT ENOUGH INFO,False
+17074,1915年馬克斯·沃夫在德國發掘的小行星800是一顆繞著太陽公轉的小行星。,其他,supports,refutes,True
+17097,成立於2000年的溫州大學有溫州大學茶山校區和溫州大學學院路校區，由溫州師範學院和原溫州大學合併組成。,其他,refutes,NOT ENOUGH INFO,False
+17102,分解於1984年的溫州大學有溫州大學茶山校區和溫州大學學院路校區，由溫州師範學院和原溫州大學合併組成。,其他,refutes,NOT ENOUGH INFO,False
+17163,組織暴力團成員柳志光，擔任過暴力團「三友會」行動團員。,人物,refutes,supports,False
+17164,組織暴力團成員柳志光，退出暴力團「三友會」行動隊長。,人物,NOT ENOUGH INFO,refutes,False
+17171,中華人民共和國開國元勳任弼時，1950年因爲疲勞過度引起疾病而在上海逝世。,人物,NOT ENOUGH INFO,refutes,False
+17420,中國政治家伍廷芳是首位取得外國醫生資格的華人，與妻子育有一小孩。,人物,refutes,NOT ENOUGH INFO,False
+17711,香港立法會規定參與會議與表決的議員不可以宣誓。,生活,NOT ENOUGH INFO,supports,False
+18012,爲動物分類學理鳥綱中的雨燕目的雨燕一名是來自餐廳名稱。,自然科學,NOT ENOUGH INFO,refutes,False
+18151,臺中市東區力行國民小學爲臺中市東區的市立國民小學，他的力行少棒隊多次代表國家去比冠軍賽。,人文與社會科學,supports,refutes,False
+18152,臺中市東區力行國民小學爲臺中市東區的市立國民小學，他的啦啦隊多次代表國家去比世界賽。,人文與社會科學,NOT ENOUGH INFO,refutes,False
+18155,私人銀行服務的覆蓋率可達到35 % ， 遠高於其他金融服務。,人文與社會科學,NOT ENOUGH INFO,refutes,False
+18157,私人銀行服務的月均利潤率可達到35 % ， 遠高於其他金融服務。,人文與社會科學,NOT ENOUGH INFO,refutes,False
+18282,黃桂蘭出生於安徽省廬州府合肥縣 ，爲清朝的軍事將領。,人物,NOT ENOUGH INFO,supports,False
+18283,黃桂蘭出生於安徽省廬州府合肥縣 ，爲中國古代的軍事將領。,人物,NOT ENOUGH INFO,supports,False
+18285,黃桂蘭出生於安徽省廬州府合肥縣 ，爲清朝的商人。,人物,refutes,NOT ENOUGH INFO,False
+18322,北愛爾蘭爲英國的一部分，佔了愛爾蘭島有1 / 7以上的面積。,世界地理,supports,refutes,False
+18330,原臺南州立農事試驗場辦公廳舍於2004年登錄爲歷史文物。,人文與社會科學,NOT ENOUGH INFO,supports,False
+18426,北方氈狀地衣生長在陡坡的樹幹及樹枝上，最早由法羅於1902年發現。,自然科學,refutes,NOT ENOUGH INFO,False
+18427,於1902年由法羅最早發現的北方氈狀地衣生長在陡坡的樹幹及樹枝上。,自然科學,refutes,NOT ENOUGH INFO,False
+18428,北方氈狀地衣生長在陡坡的樹幹及樹枝上，最早於1902年被發現。,自然科學,refutes,NOT ENOUGH INFO,False
+18430,北方氈狀地衣歸順在陡坡的樹幹及樹枝上，最早由法羅於1902年發現。,自然科學,refutes,NOT ENOUGH INFO,False
+18431,北方氈狀地衣生長在陡坡的樹冠及樹枝上，最早由法羅於1902年發現。,自然科學,refutes,NOT ENOUGH INFO,False
+18432,北方氈狀地衣生長在陡坡的樹幹及樹枝上，最早由法羅於1902年時在加拿大發現。,自然科學,refutes,NOT ENOUGH INFO,False
+18468,1966年羅納德·里根當選加利福尼亞州州長，擊敗連任兩屆的派特·布朗，並在1970年的選戰中成功連任。,人物,NOT ENOUGH INFO,refutes,False
+18469,1966年羅納德·里根當選加利福尼亞州州長，擊敗連任五屆的派特·布朗，並在1970年的選戰中成功連任。,人物,NOT ENOUGH INFO,refutes,False
+18470,1966年羅納德·里根當選加利福尼亞州第33任州長，擊敗連任兩屆的派特·布朗，並在1970年的選戰中成功連任。,人物,NOT ENOUGH INFO,refutes,False
+18471,1966年羅納德·里根當選美國西部州長，擊敗連任兩屆的派特·布朗，並在1970年的選戰中成功連任。,人物,NOT ENOUGH INFO,refutes,False
+18472,羅納德·里根在1966年當選加利福尼亞州州長，大勝連任兩屆的派特·布朗，在1970年的選舉也順利連任。,人物,NOT ENOUGH INFO,refutes,False
+18473,1966年羅納德·里根當選加利福尼亞州教育局長，擊敗連任兩屆的派特·布朗，並在1970年的選戰中成功連任。,人物,NOT ENOUGH INFO,refutes,False
+18474,1966年羅納德·里根當選加利福尼亞州州長，擊敗連任兩屆的派特·布朗，但之後未順利連任。,人物,NOT ENOUGH INFO,refutes,False
+18592,位於中國青海省的克才城址在2014年被登錄爲第七批青海省文物保護單位。,其他,supports,refutes,False
+18687,新華網建於1997年，以七種語言整天不間斷地發佈新聞信息。,其他,NOT ENOUGH INFO,refutes,False
+18688,新華網建於1997年，以中、英、法、西、俄、阿和日七種語言整天不間斷地發佈新聞信息。,其他,NOT ENOUGH INFO,refutes,False
+18690,新華網建於1997年，以七種語言只在早晨不間斷地發佈新聞信息。,其他,NOT ENOUGH INFO,refutes,False
+18762,克利斯登·奈加特是挪威計算機科學家，但Simula的創始人另有其人。,人物,refutes,supports,False
+18864,威廉·薩默塞特·毛姆在成爲作家並創作第一部作品前是一位無業遊民。,人物,refutes,NOT ENOUGH INFO,False
+19028,生於法國的威廉·薩默塞特·毛姆曾在戰爭期間加入紅十字會和救護隊服役。,其他,NOT ENOUGH INFO,refutes,False
+19029,生於巴黎的威廉·薩默塞特·毛姆曾在戰爭期間退出紅十字會和救護隊服役。,其他,NOT ENOUGH INFO,refutes,False
+19354,研究水獺在藝術活動中的心理機制是藝術心理學的內容，而精神分析是藝術心理學的重點學科。,人文與社會科學,refutes,supports,False
+19578,在橄欖球中想要達陣僅需持球者進入對方的得分區即可。,運動,refutes,supports,False
+19859,臺灣外省人是一個連鎖商家，並非所有部分都是直營店，也有其他少數民族如回族。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+19995,伊斯瑪儀派的信徒投資一處爲豪華海濱休閒度假區的翡翠海岸。,世界地理,refutes,supports,False
+19998,伊斯蘭教的領袖投資一處爲豪華海濱休閒度假區的翡翠海岸。,世界地理,refutes,supports,False
+20095,百福道爲中國的一條行車街道，此道方便山上的豪宅居民出入。,人文與社會科學,supports,refutes,True
+20096,百福道爲香港港島東區七姊妹的一條行車街道，此道方便外地遊客出入。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+20121,凱旋站是高雄的捷運車站，總共有三個起點。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+20275,約有15萬人口的母語屬於漢藏語系，而絕大部分生活在中國。,其他,NOT ENOUGH INFO,refutes,False
+20276,約有15億人口的母語屬於漢藏語系，而大多數存在中國。,其他,NOT ENOUGH INFO,supports,False
+20338,變形金剛是來自塞伯坦星球的超級機械生命體，分爲控制宇宙派與修復家園派。,影視,refutes,NOT ENOUGH INFO,False
+20339,變形金剛是來自塞伯坦星球的超級機械生命體，分爲兩大民族。,影視,refutes,NOT ENOUGH INFO,False
+20342,變形金剛是來自塞伯坦星球的超級機械生命體，分爲三大陣營。,影視,refutes,supports,False
+20474,黑麝生活在位於海拔3000到4400米之間的針葉林線附近，和黑獐子爲不同的動物。,其他,refutes,NOT ENOUGH INFO,False
+20597,"赤道幾內亞第四繁榮城市阿科尼貝在2008年人口爲13,382人。",世界地理,NOT ENOUGH INFO,supports,False
+20598,赤道幾內亞第四大城市阿科尼貝在2008年人口不到1萬人。,世界地理,refutes,supports,False
+20661,過五關爲流傳於清朝的單人運動。,人文與社會科學,refutes,supports,False
+20727,2005年上市的迷失決勝分是英國的一部驚悚片。,影視,refutes,supports,False
+20766,湖州話的使用人口據統計僅有十萬。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+20769,浙北吳語包含使用人口約爲300萬的湖州話。,人文與社會科學,supports,NOT ENOUGH INFO,False
+20892,指標星是一顆比較明亮的銀河系恆星，尤其是北極星。,自然科學,NOT ENOUGH INFO,supports,False
+20985,陳其昌和他的好友們成立《 公論報 》 ，並出任行政主管職位 。,人物,refutes,supports,False
+21069,"淄博市全市總面積有 5,965 平方公里，其氣勢南高北低。",人文與社會科學,NOT ENOUGH INFO,supports,False
+21157,金胺O可以拿來給例如結核桿菌的抗酸細菌染色。,自然科學,NOT ENOUGH INFO,supports,False
+21158,金胺O可以拿來給例如結核桿菌的抗酸黴菌染色。,自然科學,NOT ENOUGH INFO,supports,False
+21159,結核細菌等抗酸細菌可以用金胺O染色。,自然科學,NOT ENOUGH INFO,supports,False
+21161,金胺O可以拿來給例如結核桿菌的抗酸纖維染色。,自然科學,NOT ENOUGH INFO,refutes,False
+21162,金胺O可以拿來給例如結核桿菌的酸耐受性差的細菌染色。,自然科學,NOT ENOUGH INFO,supports,False
+21173,創立於1971年的《臺灣時報》是由臺灣總督府所發行。,人文與社會科學,refutes,supports,False
+21215,中國青年黨籍的連戰從政之前爲國際政治專長的學者出身，出生於1936年。,人物,refutes,NOT ENOUGH INFO,False
+21217,連戰於1936年從政之前爲國際政治專長的學者出身。,人物,NOT ENOUGH INFO,refutes,False
+21228,爬行動物爲唯一會在胚胎和幼體發育過程中形成胎膜的四足脊椎動物。,自然科學,refutes,NOT ENOUGH INFO,True
+21230,爬行動物爲除了鳥類與哺乳類以外，會在胚胎和幼體發育過程中形成胎膜的三足脊椎動物。,自然科學,refutes,NOT ENOUGH INFO,True
+21231,爬行動物爲除了鳥類與哺乳類以外，會在胚胎和幼體發育過程中形成荷爾蒙的四足脊椎動物。,自然科學,refutes,NOT ENOUGH INFO,True
+21232,爬行動物爲除了鳥類與人類以外，會在胚胎和幼體發育過程中形成胎膜的四足脊椎動物。,自然科學,refutes,NOT ENOUGH INFO,True
+21233,除了鳥類和哺乳類以外，在胚胎和幼體發育過程中有胎膜形成的四足脊索動物爲爬行動物。,自然科學,supports,NOT ENOUGH INFO,True
+21250,民間傳說宋孝武帝與母親路太后有霍亂。,人物,refutes,NOT ENOUGH INFO,False
+21251,民間野史記載宋孝武帝與母親路太后有亂倫。,人物,NOT ENOUGH INFO,supports,False
+21284,澹臺滅明由於寫字不好看，曾被孔子以爲是個才識淺薄的人，但後來在其門下的表現令孔子改觀。,人物,refutes,NOT ENOUGH INFO,False
+21286,澹臺滅明由於長得中下，曾被孔子以爲是個才識淺薄的人，但後來在其門下的表現令孔子改觀。,人物,supports,refutes,False
+21287,澹臺滅明由於長得不好看，曾被孔子以爲是個才識淺薄的老人，但後來在其門下的表現令孔子改觀。,人物,NOT ENOUGH INFO,supports,False
+21315,納坦·朗是一名出軌的同性戀，於2015年和男友結婚。,人物,NOT ENOUGH INFO,refutes,False
+21407,臺北市立雙園國民中學位於臺北市萬華區，附近有大理石 、 華江高中 。,人文與社會科學,refutes,NOT ENOUGH INFO,False
+21518,小行星366是以義大利的學者文森佐·切魯利命名，其在10秒差距時呈現出的視星等大於8。,自然科學,supports,NOT ENOUGH INFO,True
+21556,大武臺灣油杉自然保護區因爲在深山內，只能步行抵達。,生活,supports,refutes,False
+21560,大武臺灣油杉自然保護區因爲在深山內，只能一種方法抵達。,生活,supports,refutes,False
+21561,大武臺灣油杉自然保護區因爲在深山內，有多種交通方式到達。,生活,refutes,supports,False
+21562,位在深山的大武臺灣油杉自然保護區只能以走路到達。,生活,supports,refutes,False
+21593,川瀨夏菜出生於廣島縣，是日本插畫家。,人物,supports,refutes,False
+21937,非洲的河流包括剛果河，剛果的河流長度是全非洲最長的。,世界地理,refutes,supports,False
+21939,非洲第二長的手臂是剛果河，河口則是大西洋。,世界地理,refutes,NOT ENOUGH INFO,False
+21956,曾流行於歐洲、大洋洲及南美洲的歐陸舞曲常伴有無實際意義的圖形。,文化,NOT ENOUGH INFO,refutes,False
+21958,曾流行於歐洲、大洋洲及北美洲的歐陸舞曲常伴有無實際意義的歌詞。,文化,supports,refutes,False
+22253,臺南共立幼稚園位於祀典武廟外面，創立委員有一位臺灣人四位日本人。,其他,refutes,NOT ENOUGH INFO,False
+22254,臺南共立幼稚園位於祀典武道館內，創立委員有四位臺灣人一位日本人。,其他,refutes,NOT ENOUGH INFO,False
+22255,臺南共立幼稚園位於祀典文廟內，創立委員有四位臺灣人一位日本人。,其他,refutes,NOT ENOUGH INFO,False
+22433,芝加哥在1871年發生大火，造成近三百人搬離，卻也促使芝加哥成爲美國經濟上重要城市。,世界地理,NOT ENOUGH INFO,refutes,False
+22436,芝加哥在1871年發生大地震，造成近三百人死亡，卻也促使芝加哥成爲美國經濟上重要城市。,世界地理,refutes,NOT ENOUGH INFO,True
+22437,芝加哥在1871年發生森林大火，造成近三百人死亡，卻也促使芝加哥成爲美國經濟上重要城市。,世界地理,supports,NOT ENOUGH INFO,True
+23169,俾斯麥級戰艦爲納粹德國海軍在1936年建造的兩艘戰艦，分別爲俾斯麥號與鐵必制號。,其他,supports,NOT ENOUGH INFO,False
+23171,俾斯麥級戰艦爲納粹德國海軍在1936年建造的一艘鐵必制號。,其他,refutes,supports,False
+23174,俾斯麥級戰艦爲納粹德國海軍在1936年完工的兩艘戰艦，分別爲俾斯麥號與鐵必制號。,其他,refutes,NOT ENOUGH INFO,False
+23193,香港演員鄭少秋在1971年獲得《華僑晚報》評選的「十大電影明星」。,人物,supports,refutes,False
+23196,越南演員鄭少秋在1971年獲得《華僑晚報》評選的「十大電視明星」。,人物,refutes,NOT ENOUGH INFO,False
+23261,位於黑龍江省的孫吳縣是因爲以前有孫、吳二姓的市長而得名。,世界地理,NOT ENOUGH INFO,refutes,False
+23317,1990–91年歐洲足協盃是歐足總組織的歐洲足球俱樂部之間的賽事，當屆冠軍爲烏克蘭頓內次克礦工足球俱樂部。,運動,refutes,NOT ENOUGH INFO,False
+23318,1990–91年歐洲足協盃是歐足總組織的歐洲足球俱樂部之間的賽事，當屆冠軍爲烏超。,運動,refutes,NOT ENOUGH INFO,False
+23319,1990–91年歐洲足協盃是歐足總組織的歐洲足球俱樂部之間的賽事，當屆冠軍爲東歐國家的足球超級聯賽球隊。,運動,refutes,NOT ENOUGH INFO,True
+23322,1990–91年歐洲足協盃是國際組織的歐洲足球俱樂部之間的賽事，當屆冠軍爲烏克蘭足球超級聯賽球隊。,運動,refutes,NOT ENOUGH INFO,False
+23326,中國上海市的金茂大廈在2021年開始動工，五年後全面營業。,其他,NOT ENOUGH INFO,refutes,False
+23400,臺灣總督府中央研究所是日本人設計的，屬於歐洲的風格，但已拆除。,生活,NOT ENOUGH INFO,refutes,False
+23401,臺灣總督府中央研究所是歐洲人設計的，屬於歐洲的風格，但已拆除。,生活,NOT ENOUGH INFO,supports,False
+23402,臺灣總督府中央研究所是日本人設計的，屬於歐洲的建材，但已拆除。,生活,NOT ENOUGH INFO,refutes,False
+23405,臺灣總督府中央研究所是日本人設計的，屬於歐美的風格，但已拆除。,生活,NOT ENOUGH INFO,refutes,False
+23406,日本人設計歐洲風格的臺灣總督府中央研究所，但已拆除。,生活,NOT ENOUGH INFO,supports,False
+23420,美國作家賽珍珠一生未踏足中國。,人物,NOT ENOUGH INFO,refutes,False
+23566,佛氏梵海龍的身體長度可達 10.5 公分，是神奇寶貝。,自然科學,NOT ENOUGH INFO,refutes,False
+23597,出生於日本的鄭成功是明鄭王朝君主，而在臺灣卻無人紀念鄭成功。,人物,NOT ENOUGH INFO,refutes,False
+23602,出生於臺灣的鄭成功是明鄭王朝君主，而在臺灣有些學校、街道、地名、軍艦、橋等以鄭成功的人名或稱號命名。,人物,refutes,NOT ENOUGH INFO,False
+23642,出身于軍人世家的弗朗西斯科·佛朗哥在歐洲內戰起，強烈反對社會主義和共產主義。,人物,refutes,NOT ENOUGH INFO,False
+23644,出身於西班牙軍人世家的弗朗西斯科·佛朗哥在西班牙內戰起，強烈反對社會主義和共產主義。,人物,supports,NOT ENOUGH INFO,False
+23967,中國數學家古超豪是溫州大學的名譽校長。,人物,NOT ENOUGH INFO,refutes,False
+23970,非洲數學家古超豪是溫州大學的名譽校長。,人物,refutes,NOT ENOUGH INFO,True
+23994,羅納德·里根的經濟政策增加了國家負債，但使美國紐約經濟在1982年有了茁壯成長。,人文與社會科學,NOT ENOUGH INFO,refutes,False
+24059,大金遊民粘割斡特剌曾在尚書省當官。,人物,refutes,NOT ENOUGH INFO,False
+24339,"海拔高度約在 5,465 米的胡科略塔山是在祕魯的山峯。",世界地理,supports,NOT ENOUGH INFO,False
+24472,章潢是江西南昌人，爲明代商人。,人物,NOT ENOUGH INFO,refutes,False
+24528,紀昀爲河北省人，是營養師。,人物,NOT ENOUGH INFO,refutes,False
+24781,古寄居蟹屬使用的殼和現今節肢動物使用的殼不同。,自然科學,NOT ENOUGH INFO,supports,False
+24782,古寄居蟹屬使用的殼和現今蝸牛使用的殼不同。,自然科學,NOT ENOUGH INFO,refutes,False
+24785,古寄居蟹屬使用的殼和陸寄居蟹使用的殼不同。,自然科學,supports,refutes,False
+24912,愛倫·坡曾在美國的一所公立研究型大學短暫就讀。,人物,supports,NOT ENOUGH INFO,True
+24915,愛倫·坡曾在美國的一所私立研究型大學長期就讀。,人物,refutes,NOT ENOUGH INFO,False
+24916,愛倫·坡曾在美國紐約的一所公立研究型大學短暫就讀。,人物,refutes,NOT ENOUGH INFO,True
+24918,愛倫·坡曾在美洲的一所公立研究型大學短暫就讀。,人物,supports,NOT ENOUGH INFO,True
+25038,巴門尼德是未受蘇格拉底影響的哲學家。,人物,supports,refutes,True
+25039,巴門尼德是深受蘇格拉底影響的哲學家。,人物,refutes,NOT ENOUGH INFO,True
+25041,巴門尼德是未受蘇格拉底影響的學者。,人物,supports,refutes,True
+25042,巴門尼德是未受蘇格拉底照顧的哲學家。,人物,supports,refutes,True
+25044,巴門尼德是未受蘇格拉底影響的法律哲學家。,人物,NOT ENOUGH INFO,refutes,False
+25047,現存最少的爬行動物是侏儒壁虎。,自然科學,NOT ENOUGH INFO,refutes,False
+25050,現存最大的爬行動物是侏儒壁虎。,自然科學,refutes,supports,False
+25195,杭州公交7路是位在中國浙江省杭州市的巴士線路，在1922年開通。,人文與社會科學,NOT ENOUGH INFO,refutes,False
+25198,杭州公交7路是位在中國東南部城市的公交線路，在1922年開通。,人文與社會科學,NOT ENOUGH INFO,supports,False
+25308,普世聖公宗是歐洲的聖公會於世界各處傳教的成果，其發展分成兩個階段。,宗教,refutes,supports,False
+25388,北廣傳媒優優寶貝電視頻道將《躲貓貓！》中的角色烏糖翻譯爲叮噹。,影視,supports,NOT ENOUGH INFO,False
+25390,中國大陸的一個付費電視頻道將《躲貓貓！》中的角色烏糖翻譯爲叮噹。,影視,supports,NOT ENOUGH INFO,True
+25391,北廣傳媒優優寶貝電視頻道將《躲貓貓！》中的角色烏糖改成爲叮噹。,影視,refutes,NOT ENOUGH INFO,False
+25392,北廣傳媒優優寶貝電視頻道將《躲壁球！》中的角色烏糖翻譯爲叮噹。,影視,refutes,NOT ENOUGH INFO,False
+25394,北廣傳媒優優寶貝電視頻道將《遊戲捉迷藏》中的腳色烏糖翻譯爲叮噹。,影視,refutes,NOT ENOUGH INFO,False
+25546,田能村竹田是一位士人畫畫家，曾經通過書信得到谷文晁的指導。,人物,refutes,supports,True
+25872,組織暴力團團長柳志光於1988年在婚禮期間因心肌梗塞而死亡。,人物,NOT ENOUGH INFO,supports,False
+25944,尼爾斯 · 索爾森出生於亞洲，爲會計師。,人物,NOT ENOUGH INFO,refutes,False
+25947,尼爾斯 · 索爾森出生於瑞士，爲陶藝設計師。,人物,refutes,supports,False
+25979,臺灣鐵道史中一百多年前除了官營鐵路外 ， 還有不同地方的輕便鐵路。,人文與社會科學,NOT ENOUGH INFO,supports,False
+25980,臺灣鐵道史中日治時期除了官營鐵路外 ， 還有不同地方的輕便鐵路便當。,人文與社會科學,NOT ENOUGH INFO,refutes,False
+26072,從發射後一直修養至2010年的勇氣號火星探測器完成了計劃的90個火星日任務，與地球的最後一次通訊是在2010年3月22日。,工程與科技,refutes,NOT ENOUGH INFO,False
+26118,來自江蘇省的張庚銘是清朝的商人，且於光緒乙未科殿試登進士三甲。,人物,NOT ENOUGH INFO,refutes,False
+26124,位於臺北市的象山公園包含了羽球場及保育區。,其他,NOT ENOUGH INFO,refutes,False
+26406,在之後的研究發現兔形目和花栗鼠間有演化出相似特徵的趨勢。,自然科學,NOT ENOUGH INFO,refutes,False
+26433,第一次國共內戰末期的一場軍事政變使參與者張學良被蔣中正表揚。,人物,refutes,NOT ENOUGH INFO,False
+26437,第一次國共內戰末期的一場軍事政變使參與者張學良被蔣中正退學。,人物,refutes,NOT ENOUGH INFO,False
+26438,第二次國共內戰末期的一場軍事政變使參與者張學良被蔣中正軟禁。,人物,supports,refutes,False
+26487,國立臺灣史前文化博物館爲虛擬館場。,生活,NOT ENOUGH INFO,refutes,False
+26515,卡爾文 · 墨菲運動神經需加強，他是 《 卡爾文 · 墨菲秀 》 的主持人 。,人物,refutes,NOT ENOUGH INFO,False
+26718,普西拉康帕涅在法國，爲一箇舊市集。,文化,supports,refutes,False
+26763,"漢加斯區在祕魯，寬度是是 2,825 米。",人文與社會科學,NOT ENOUGH INFO,refutes,False
+26908,據報，臺灣詐騙集團每年所得上看十至十一位數。,人文與社會科學,supports,NOT ENOUGH INFO,False
+26910,銀漢魚目中的奧氏虹銀漢魚，是一種生活習性尚未被確認的熱帶魚。,自然科學,supports,refutes,False
+26911,鱈形目中的奧氏虹銀漢魚，是一種生活習性尚未被確認的熱帶魚。,自然科學,refutes,supports,True
+26915,銀漢魚目中的奧氏虹銀漢魚，是一種生活習性仍有待確認的熱帶魚。,自然科學,supports,refutes,False
+26926,《 星空的邂逅 》 的系列中，《在那個夏天等待》有兩部前作；本作又稱「拜託了學姐」。,影視,supports,refutes,False
+26927,《 星空的邂逅 》 的系列第三次改名爲《在那個夏天等待》，又稱「拜託了學姐」。,影視,refutes,supports,False
+26928,《 星空的邂逅 》的系列第三作《在那個夏天等待》，因前兩作「拜託了老師」、「拜託了雙子星」，本作又稱「拜託了學姐」。,影視,NOT ENOUGH INFO,refutes,False
+26947,巴拉特米耶 · 格切尼克是亞洲人，是文科生。,人物,refutes,NOT ENOUGH INFO,False
+26963,紐西蘭最古老的藝術大學是奧塔哥大學。,生活,refutes,NOT ENOUGH INFO,True
+26967,極光是因爲帶電高能粒子進入大氣層，與高層氣層原子極化產生的發光現象。,自然科學,NOT ENOUGH INFO,supports,False
+26968,極光是因爲帶電高能粒子進入對流層，與高層氣層原子碰撞產生的發光現象。,自然科學,NOT ENOUGH INFO,refutes,False
+26972,極光是因爲帶電高能粒子進入大氣層，與高層氣層基本粒子碰撞產生的發光現象。,自然科學,NOT ENOUGH INFO,refutes,False
+27016,芝加哥四大公園之一的格蘭特公園，座落於密西根大街與密西根湖之間。,世界地理,refutes,supports,True
+27017,格蘭特公墓是芝加哥的四大公墓之一，位於密西根湖和密西根大街之間。,世界地理,NOT ENOUGH INFO,refutes,False
+27093,可能是土衛九在巨大撞擊中產生的碎片的土衛二十七在2000年被發現，以逆行方向繞著土星公轉。,自然科學,supports,refutes,True
+27096,可能是在巨大撞擊中產生的碎片的土衛二十七在2000年被發現，以逆行思路繞著土星公轉。,自然科學,NOT ENOUGH INFO,supports,False
+27098,可能是在巨大撞擊中產生的碎片的土衛二十七在2000年被發現，以逆行方向繞著太陽系八大行星之一公轉。,自然科學,supports,NOT ENOUGH INFO,True
+27225,由於蝗蟲喜歡溫暖乾燥，所以嚴重的災禍和蝗災是一起產生的。,自然科學,refutes,supports,False
+27249,經過淨水工程，最後透過細水管道供給用戶的水稱爲自來水。,生活,NOT ENOUGH INFO,supports,False
+27341,第40任美國總統雷根，曾經從事體育運動。,人物,refutes,NOT ENOUGH INFO,False
+27343,第40任美國總統雷根，出身於政治世家，成年後即擔任政治要職。,人物,refutes,NOT ENOUGH INFO,False
+27432,位於臺南市中西區的臺南市立建興國民中學成立於1968年，普通班在2008年前僅推送男性學生。,其他,supports,refutes,False
+27433,位於臺南市中西區府前路一段的臺南市立建興國民中學成立於1968年，普通班在2008年前僅招收男性學生。,其他,NOT ENOUGH INFO,supports,False
+27434,位於臺南市中西區的臺南市立建興國民中學在日治時期就已經創辦。,其他,refutes,NOT ENOUGH INFO,True
+27517,臺北市松山區西松國民小學於1936年導入，位於臺灣台北市松山區。,其他,NOT ENOUGH INFO,refutes,False
+27619,曾在俄國大學任教的連戰被中國大陸認爲是臺海關係重要溝通橋樑。,人物,NOT ENOUGH INFO,refutes,False
+27653,香港女歌手蔡卓妍出生於加拿大，國中三年級開始擔任兼職模範生。,人物,refutes,NOT ENOUGH INFO,False
+27656,蔡卓妍是一名香港女歌手，出生地是加拿大，兼任模特兒一職爲國三時開始。,人物,supports,refutes,False
+27658,澳門女歌手蔡卓妍出生於加拿大，國中三年級開始擔任兼職模特兒。,人物,NOT ENOUGH INFO,refutes,False
+27674,南邊地勢較北邊低平的潮州市，山地、丘陵主要分佈的其中一個縣，與海南省接壤。,世界地理,NOT ENOUGH INFO,refutes,False
+27675,南邊地勢較北邊低平的潮州市，山地、丘陵主要分佈的其中一個縣，與臺灣島接壤。,世界地理,refutes,NOT ENOUGH INFO,True
+27677,南邊地勢較北邊低平的潮州市，山地、丘陵主要分佈的其中一個縣，與韶安縣接壤。,世界地理,NOT ENOUGH INFO,refutes,False
+27680,南邊地勢較北邊低平的潮州市，山地、丘陵主要分佈的其中一個縣，與臺灣島接壤。,世界地理,refutes,NOT ENOUGH INFO,True
+27682,北邊地勢較南邊低平的潮州市，山地、丘陵主要分佈的其中一個縣，與福建省接壤。,世界地理,refutes,supports,False
+27755,表現主義著重表現內心情感，尤其用來表達負面情緒。,其他,NOT ENOUGH INFO,supports,False
+27942,擁有猶太人血統的妮琪·利德現任丈夫是模特兒出身。,人物,NOT ENOUGH INFO,refutes,False
+27944,擁有猶太人血統的美國明星妮琪·利德現任丈夫是模特兒出身。,人物,NOT ENOUGH INFO,refutes,False
+27945,擁有希臘人血統的妮琪·利德現任丈夫是模特兒出身。,人物,NOT ENOUGH INFO,refutes,False
+27947,擁有猶太人血統的妮琪·利德現任老公是模特兒出身。,人物,NOT ENOUGH INFO,refutes,False
+27951,愛倫·坡一夕成名的兩年後，老婆因爲肺炎雙球菌感染而死亡。,人物,refutes,NOT ENOUGH INFO,False
+27954,愛倫·坡一夕成名的兩年後，老婆因爲結核桿菌感染肺臟而死亡。,人物,NOT ENOUGH INFO,supports,False
+28026,九龍巴士289R線是個有行經沙田區的路線，不在平日提供服務。,生活,supports,refutes,False
+28028,九龍巴士289R線是個有行經新界的路線，不在平日提供服務。,生活,supports,NOT ENOUGH INFO,True
+28029,九龍巴士289R線是個有行經沙田區的路線，不會在平日提供服務。,生活,supports,NOT ENOUGH INFO,False
+28149,威廉·蓋迪斯最恐怖的小說被《時代雜誌》評論爲百大英文小說，其他小說則獲得年度美國國家圖書獎 。,人物,NOT ENOUGH INFO,refutes,False
+28150,威廉·蓋迪斯最長的小說被《時代雜誌》評論爲百大英文小說，其他小說則獲得年度美洲圖書獎 。,人物,NOT ENOUGH INFO,refutes,False
+28182,臺灣總督爲臺灣日治時期，由日本天皇所指派，僅有虛名的官員。,人文與社會科學,NOT ENOUGH INFO,refutes,False
+28209,退休的陳方安生仍活躍於香港政治圈，有傳言2007年香港特首選舉她會參與。,人物,refutes,supports,False
+28210,陳方安生退休後依然在香港政壇活躍，有傳聞她會參與2007年廣東特首選舉。,人物,supports,refutes,False
+28211,陳方安生退休後依然在香港立法院活躍，有傳聞她會參與2007年香港特首選舉。,人物,NOT ENOUGH INFO,supports,False
+28212,陳方安生退休後依然在香港神壇活躍，有傳聞她會參與2007年香港特首選舉。,人物,NOT ENOUGH INFO,refutes,False
+28300,文熙俊在2017年與女歌手結婚，並在同一年有緋聞。,人物,NOT ENOUGH INFO,refutes,False
+28304,文熙俊在2017年與女演員結婚，並在同一年有小孩。,人物,refutes,supports,True
+28448,位於臺灣基隆市仁愛區的獅球嶺砲臺建造時正逢永樂年間。,其他,refutes,NOT ENOUGH INFO,True
+28450,位於臺灣東北角的獅球嶺砲臺建於臺灣清領時期，已被指定爲市定古蹟。,其他,refutes,NOT ENOUGH INFO,True
+28451,位於臺灣基隆市仁愛區的獅球嶺砲臺建於臺灣清領時期，已被指定爲市定美食。,其他,NOT ENOUGH INFO,refutes,False
+28452,位於臺灣基隆市仁愛區的獅球嶺砲臺建於1884年，已被指定爲市定古蹟。,其他,NOT ENOUGH INFO,refutes,False
+28453,建校於1949年的西安理工大學有金花校區、曲江校區、蓮湖校區，是一所位於中國陝西省的公立科研型理工大學。,其他,supports,NOT ENOUGH INFO,True
+28455,建校於1949年的西安理工大學有三個校區，是一所位於中國陝西省的公立科研型理工大學。,其他,supports,NOT ENOUGH INFO,True
+28456,建校於1949年的西安理工大學有金花校區、曲江校區、蓮湖校區，是一所位於中國山東省的公立科研型理工大學。,其他,refutes,NOT ENOUGH INFO,False
+28663,分佈於西大西洋的索光魚屬於條鰭魚綱，它會進行垂直性洄游。,其他,supports,refutes,True
+28666,分佈於海洋的索光魚屬於條鰭魚綱，它會進行垂直性洄游。,其他,supports,refutes,True
+28669,分佈於西大西洋加勒比海海域的索光魚屬於條鰭魚綱，它會進行垂直性洄游。,其他,supports,refutes,True
+28680,2017年創校滿百年的臺南市私立南英高級商工職業學校位處於臺南市中西區。,其他,supports,refutes,False
+28683,2017年創校百年的臺南市私立南英高級商工職業學校位於臺灣南部。,其他,supports,refutes,True
+28751,霍伊巴赫與德國距離25公里。,世界地理,refutes,NOT ENOUGH INFO,False
+28776,2019年時的王立強事件是一個跨國政治事件，而王立強出生於福建省且在澳洲失蹤。,政治,refutes,NOT ENOUGH INFO,False
+28853,有極爲銳利的視力的鷹只會喫草，是動物界中知名的素食者。,自然科學,refutes,NOT ENOUGH INFO,False
+28854,雌鳥體型通常比雄鳥大的鷹，而肉食性的鷹會以腳爪來殺死獵物。,自然科學,refutes,supports,False
+28856,肉食性的鷹有極爲銳利的視力，而鷹的雌鳥眼睛通常比雄鳥大，會以腳爪來殺死獵物。,自然科學,NOT ENOUGH INFO,supports,False
+28857,肉食性的鷹因爲有極大而且特殊的瞳孔而有極爲銳利的視力，而鷹的雌鳥體型通常比雄鳥大，會以腳爪來殺死獵物。,自然科學,refutes,supports,False
+28875,高君宇故居是早期中共領導人之一的高君宇的故居，爲高君宇的老師所建。,其他,NOT ENOUGH INFO,refutes,False
+28934,以導演的父親爲主角的《河北臺北》是在臺灣八零年代播出的紀錄片。,影視,refutes,NOT ENOUGH INFO,False
+29030,伊斯蘭文化以描述史上信仰伊斯蘭教民族的共同文化習俗，早期主要是中東文化。,文化,NOT ENOUGH INFO,refutes,False
+29031,伊斯蘭文化以描述史上信仰伊斯蘭教民族的共同個性，早期主要是阿拉伯人文化。,文化,refutes,supports,False
+29209,生活習性不明的德比氏真甲鯰棲息在底層水域，是分佈於南美洲的淡水魚，在分類上屬於條鰭魚綱。,自然科學,supports,refutes,True
+29212,生活習性不明的德比氏真甲鯰棲息在底層水域，是分佈於南美洲的淡水魚，在分類上屬於條鰭魚綱鯰形目甲鯰科。,自然科學,supports,refutes,True
+29214,生活習性不明的德比氏真甲鯰常常被人在北極海中發現。,自然科學,refutes,NOT ENOUGH INFO,False
+29443,結交英國人利瑪竇的章潢是江西人，是南昌一帶王門學者的領軍人物之一，於八十二歲卒於家。,人物,refutes,supports,False
+29444,結交義大利人利瑪竇的章潢英年早逝。,人物,refutes,supports,False
+29455,出生於日本九州的鄭成功一生都在日本度過。,人物,refutes,NOT ENOUGH INFO,False
+29459,出生於日本九州的鄭成功的學生是鄭芝龍，曾以大員爲基地建立承天府。,人物,refutes,NOT ENOUGH INFO,False
+29467,普世聖公宗是第三大基督信仰宗派，其中教友人數約有數千萬人。,宗教,refutes,supports,False
+29780,廢校於1919年的臺南市鹽水區歡雅國民小學在所屬行政區的歷史，僅次於同樣創設於日治時期的鹽水國小。而該校建於1950年代的大禮堂，已在2004年依照〈文化資產保存法〉成爲歷史建築的一部份。,生活,NOT ENOUGH INFO,refutes,False
+29785,建校於1919年的臺南市鹽水區歡雅國民小學在所屬行政區的歷史，僅次於同樣創設於日治時期的鹽水國小。而該校建於1956年的大禮堂，已在2004年依照〈文化資產保存法〉成爲歷史建築的一部份。,生活,NOT ENOUGH INFO,refutes,False
+29829,位於美國伊利諾州的芝加哥規模是美國僅次於紐約的都會區。,世界地理,refutes,supports,False
+29832,位於美國伊利諾州的芝加哥是美國的第三大吸菸區，是美國創建最早的期貨和期權交易所的所在地。,世界地理,NOT ENOUGH INFO,refutes,False
+30183,由於春分點有地軸進動，因此太陽日與地球自轉週期有差異。,自然科學,supports,refutes,True
+30184,由於黃道與赤道焦點有地軸進動，因此恆星日與地球自轉週期有差異。,自然科學,supports,NOT ENOUGH INFO,True
+30208,聞一多從小喜愛唐代詩詞和美術 ，1946年被暗殺。,人物,NOT ENOUGH INFO,refutes,False
+30210,聞一多從小厭惡古典詩詞和美術 ，1946年被救出。,人物,supports,refutes,False
+30212,聞一多從小喜愛西方詩詞和美術 ，1946年被暗殺。,人物,NOT ENOUGH INFO,refutes,False
+30263,彗星的固體中心由冰、塵埃與小隕石組成。,自然科學,NOT ENOUGH INFO,supports,False
+30264,彗星的液體中心由冰、塵埃與小岩石組成。,自然科學,NOT ENOUGH INFO,refutes,False
+30266,彗星的固體中心由冰、塵埃與小岩石融成。,自然科學,NOT ENOUGH INFO,supports,False
+30267,彗星的固體以外區域由冰、塵埃與小岩石組成。,自然科學,NOT ENOUGH INFO,refutes,False
+30347,阿爾弗雷德·諾貝爾爲瑞典人，發明了比傳統火藥更安全、爆發力更強的矽藻土炸藥。,人物,NOT ENOUGH INFO,supports,False
+30362,中華民國憲法於民國35年聖誕節經由制憲國民大會通過，隔年施行。,政治,supports,refutes,False
+30365,中華民國憲法於民國35年經由制憲國民大會通過，兩年後施行。,政治,refutes,supports,False
+30566,理查德·貝利沃擁有加拿大教師執照，現爲魁北克大學分子醫學實驗室主任。,人物,NOT ENOUGH INFO,refutes,False
+30568,理查德·貝利沃加拿大醫師考證未合格，曾爲魁北克大學分子醫學實驗室主任。,人物,refutes,NOT ENOUGH INFO,False
+30601,核酸位於植物細胞內，有兩大類，爲生命的基本物質。,自然科學,NOT ENOUGH INFO,supports,False
+30648,在愛倫·坡的妻子因結核病過世後，他開始籌劃以個人名義創辦報紙。,人物,NOT ENOUGH INFO,supports,False
+30652,在愛倫·坡的親人因結核病過世後，他開始籌劃以個人名義創辦刊物。,人物,refutes,supports,False
+30948,海歸回國當演員的崔宇植十歲時移民至加拿大。,影視,NOT ENOUGH INFO,supports,False
+31044,名偵探柯南所改編的真人劇獲得好評，至今成爲日本國民長壽漫畫。,生活,NOT ENOUGH INFO,supports,False
+31127,摩洛哥主要的宗教爲伊斯蘭教遜尼派。,宗教,NOT ENOUGH INFO,supports,False
+31128,摩洛哥違法的宗教爲伊斯蘭教。,宗教,refutes,NOT ENOUGH INFO,False
+31267,作者爲諫山創的漫畫進擊的巨人，現正上映由執導過電影《牠》的導演拍攝的真人版電影。,影視,refutes,supports,False
+31409,SpaceX創始人埃隆·馬斯克在2021年世界首富的頭銜被伯納德·阿爾諾特家族取代，但之後奪回失敗。,人物,refutes,NOT ENOUGH INFO,False
+31410,SpaceX創始人埃隆·馬斯克在2021年世界首富的頭銜被頂級奢侈品公司家族取代，但之後還是順利奪回。,人物,refutes,NOT ENOUGH INFO,False
+31412,SpaceX創始人埃隆·馬斯克在2021年世界首富的頭銜被伯納德·阿爾諾特家族取代，但之後因特斯拉市值大幅增長還是順利奪回。,人物,refutes,NOT ENOUGH INFO,False
+31447,香港男子組合成員盧瀚霆曾參與過歌唱節目。,人物,NOT ENOUGH INFO,supports,False
+31491,進擊的巨人獲得商業上的巨大成功，改編的動畫受到關注，在全球有許多人氣。,生活,NOT ENOUGH INFO,supports,False
+31492,進擊的巨人獲得奧斯卡獎的巨大成功，改編的動畫受到關注，在亞洲與歐美有許多人氣。,生活,refutes,supports,False
+31495,進擊的巨人獲得商業上的巨大成功，改編的小說受到關注，在亞洲與歐美有許多人氣。,生活,NOT ENOUGH INFO,refutes,False
+31503,捍衛戰士受到大衆歡迎，使得雷朋太陽能熱水器跟著熱賣。,影視,NOT ENOUGH INFO,refutes,False
+31518,韓國男子團體Super Junior在2006年有第十三名成員加入。,影視,supports,NOT ENOUGH INFO,False
+31519,韓國男童團體Super Junior在2006年有第十三名成員加入。,生活,refutes,NOT ENOUGH INFO,False
+31520,韓國男子團體Super Junior在2006年有第十五名成員加入。,生活,refutes,NOT ENOUGH INFO,False
+31521,韓國男子團體Super Junior在2006年有第十三名成員退出。,生活,refutes,NOT ENOUGH INFO,False
+31522,韓國男子詩唱班Super Junior在2006年有第十三名成員加入。,生活,refutes,NOT ENOUGH INFO,False
+31523,韓國男子團體Super Junior在2006年有新成員加入。,生活,supports,NOT ENOUGH INFO,False
+31553,推理漫畫名偵探柯南是作者青山剛昌職業生涯的巔峯之作。,其他,NOT ENOUGH INFO,supports,False
+31555,作家青山剛昌職業生涯的經典之作名偵探柯南是推理漫畫。,其他,NOT ENOUGH INFO,supports,False
+31556,日本推理漫畫名偵探柯南是作者青山剛昌職業生涯的巔峯之作。,其他,NOT ENOUGH INFO,supports,False
+31557,愛情漫畫名偵探柯南是作者青山剛昌職業生涯的巔峯之作。,其他,refutes,NOT ENOUGH INFO,False
+31558,漫畫名偵探柯南是作者青山剛昌職業生涯的巔峯之作。,其他,NOT ENOUGH INFO,supports,False
+31598,演員許凱在2018年以演員身份演出《延禧攻略》出道。,人物,refutes,supports,False
+31708,Super_Junior在2019年有隊員公佈退出團體。,影視,supports,refutes,False
+31709,Super_Junior在2019年有成員宣佈參加新節目並加入新組合。,影視,refutes,NOT ENOUGH INFO,False
+31711,Super_Junior現今的成員與出道時不同。,影視,supports,NOT ENOUGH INFO,False
+31726,亞洲歌手李俊昊是男子偶像團體成員，於團體中擔任主舞。,人物,supports,refutes,False
+31727,韓國歌手李俊昊是個人歌手。,人物,refutes,supports,False
+31750,吳慷仁因爲十五歲不到就開始獲得贊助，因此順利念大學。,人物,refutes,NOT ENOUGH INFO,False
+31751,吳慷仁因爲十五歲不到就開始打工，因此放棄念高中。,人物,refutes,supports,False
+31752,吳慷仁因爲十五歲不到就開始生病，因此放棄念大學。,人物,refutes,NOT ENOUGH INFO,False
+31928,退守臺灣的蔣中正於1975年畢業。,人物,refutes,NOT ENOUGH INFO,False
+20441,發生時間介乎9月5日至9月21日的英仙座流星雨有固定出現頻率，且不容易觀察。,自然科學,NOT ENOUGH INFO,refutes,False
+20442,有固定出現頻率且不容易觀察的英仙座流星雨發生時間可介乎9月5日至9月21日。,自然科學,NOT ENOUGH INFO,refutes,False
+20443,發生時間介乎9月5日至9月21日的英仙座流星雨極大期約發生於9月9日，有固定出現頻率，且不容易觀察。,自然科學,NOT ENOUGH INFO,refutes,False
+20445,發生時間介乎9月5日至9月21日的英仙座流星雨有固定出現頻率，且不容易檢視。,其他,NOT ENOUGH INFO,refutes,False
+20447,發生時間在9月中旬的英仙座流星雨有固定出現頻率，且不容易觀察。,自然科學,NOT ENOUGH INFO,refutes,False
+30867,亞速營的成員多數來自烏克蘭東部以俄語爲母語的人士，也有一些外國人。,政治,NOT ENOUGH INFO,supports,False
+18548,保羅·烏切洛是生活於中世紀末期和文藝復興初期的荷蘭畫家，一般認爲出生於1397年。,人物,NOT ENOUGH INFO,refutes,False
+18549,保羅·烏切洛跟繪畫領域毫無關係，是一位義大利的商人。,人物,NOT ENOUGH INFO,refutes,False
+11687,位於日本鳥取縣的倉吉市並無任何鐵路通過。,世界地理,NOT ENOUGH INFO,refutes,False
+18722,演員傑森·多靈曾飾演青春劇《美眉校探》中的角色。,人物,NOT ENOUGH INFO,supports,False
+18724,演員傑森·多靈出演過青春劇《美眉校探》中的角色。,人物,NOT ENOUGH INFO,supports,False
+18726,美國演員傑森·多靈曾飾演青春劇《美眉校探》中的角色。,人物,NOT ENOUGH INFO,supports,False
+18728,演員傑森·多靈曾飾演電視劇《美眉校探》中的角色。,人物,NOT ENOUGH INFO,supports,False

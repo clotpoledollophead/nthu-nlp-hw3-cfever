@@ -1,6 +1,6 @@
 # Course datasets and generated submissions
 *.jsonl
-*.csv
+# *.csv
 !sample_submission.csv
 
 # Downloaded models, checkpoints, embeddings, and prediction caches

@@ -1,0 +1,27 @@
+id,claim,predicted_label,reasoned_label,confidence,reasoning
+29427,於1939年6月設立的臺中州立林業試驗場在臺中州能高郡設有埔里分場。,NOT ENOUGH INFO,supports,high,The forestry station was established in June 1939 and had a Puli branch; Puli Street belonged to Nenggao District. The district is inferred by joining two source sentences.
+3386,無產階級文化大革命在1966年時發生，秦腔因此式微。,refutes,supports,high,The source explicitly says the 1966 Cultural Revolution severely damaged Qinqiang; 式微 is a reasonable paraphrase of this decline.
+3382,由於1966年的無產階級文化大革命，使得秦腔式微。,refutes,supports,high,The source directly links the 1966 Cultural Revolution to severe harm and decline of Qinqiang.
+17330,二二八事件中，有許多未參與的臺灣菁英，在同一時段遭到迫害。,refutes,supports,high,"The source explicitly includes elites unconnected to the protests among those arrested, executed, or disappeared."
+6753,伊阿珀託斯有4個兒子，其中一位爲普羅米修斯。,NOT ENOUGH INFO,supports,high,The source lists four children including Prometheus and separately identifies the family relationship. This is not an unknown relation.
+7728,釣魚臺列嶼位於東海南部，總陸地面積 6.1636 － 7平方公里，其各島泥土很厚 、 風浪比較小 ， 只有釣魚臺上有淡水溪流。,supports,refutes,high,The claim says thick soil and small waves; the source explicitly says soil is not thick and waves are large.
+10279,使用穀物來製作的加拿大威士忌，其產地遍及全球。,NOT ENOUGH INFO,refutes,high,"The source says manufactured only in Canada. Made from grain is correct, but worldwide production directly conflicts with only-in-Canada."
+31052,一千多年前加拿大杳無人煙。,NOT ENOUGH INFO,refutes,high,"The supplied corpus describes Indigenous inhabitants 1400 years ago and settlement much earlier, contradicting the claim of no inhabitants over a thousand years ago."
+27286,有機化合物四碘化二磷在有機化學中會氧化。,NOT ENOUGH INFO,refutes,high,The claim calls P2I4 an organic compound; the source explicitly calls it inorganic. This is sufficient to refute the compound claim without judging the oxidation clause.
+21732,創立於2010年且運營國內和去其他中東地區國家和歐洲的國際航班的ATA航空是伊朗航空公司。,NOT ENOUGH INFO,supports,high,"The local source supplies the 2010 founding date, Iranian identity, and domestic/Middle-East/European services."
+10053,世界狂犬病日定於狂犬病疫苗發明者過世的日子。,refutes,supports,high,The source expressly links September 28 to the death date of the first rabies-vaccine inventor.
+9305,聯合國祕書處的長官是聯合國祕書長，一般尊稱閣下。,refutes,supports,high,The Secretary-General heads the Secretariat; the style field explicitly supplies 閣下.
+27828,梁詠琪在民國93年推出華語音樂專輯《歸屬感》。,refutes,supports,high,"ROC year 93 is 2004 (93 + 1911); the source dates this Mandarin-language album to April 23, 2004."
+11738,普羅米修斯的父親伊阿珀託斯可以視爲人類後代。,supports,refutes,high,"The source describes Iapetus as a human ancestor, not a descendant."
+10541,因山形酷似大象而得名的象山位於臺北市信義區。,NOT ENOUGH INFO,supports,high,One sentence explicitly supplies both Xinyi District and naming after the elephant-like mountain shape.
+30073,西班牙河流胡卡爾河所在地是伊比利半島，每秒有49.22平方公尺水量流過。,supports,refutes,high,The source gives 49.22 cubic metres per second. The claim changes the unit to square metres; area and volume are not interchangeable.
+30074,西班牙河流胡卡爾河所在地是伊比利半島，每秒有近50平方公尺水量流過。,supports,refutes,high,Rounding 49.22 to nearly 50 does not fix the wrong square-metre unit; the source uses cubic metres per second.
+29103,阿登施泰特的性別比約爲98.43，女性人數較多。,refutes,supports,high,"Male/female × 100 = 501/509 × 100 = 98.4283, approximately 98.43; 509 women exceed 501 men."
+8824,1965年的方言電影《地獄新娘》導演是辛奇。,NOT ENOUGH INFO,supports,high,The source explicitly identifies the 1965 Taiwanese-language film and director Xin Qi. Taiwanese-language film reasonably satisfies the broader dialect-film description.
+6921,冠蕉鵑和鸚鵡是唯一含有大量綠色色素的鳥類。,supports,refutes,high,"The source explicitly says parrots are green due to structural coloration, NOT green pigment. The claim incorrectly groups parrots with the pigment-bearing bird. All six submissions agree on the wrong supports label."
+8668,總部位於中國上海的中芯國際是集成電路晶圓代工企業之一，也是中國規模最大的集成電路芯片製造產品 。,supports,refutes,high,"The supplied text identifies SMIC as a manufacturing enterprise, while the claim calls that same entity a manufactured product. All six label supports despite the enterprise/product substitution."
+25655,臺南市政府引領的臺南市市民卡在2015年被髮行，目前已有健康資料管理功能。,supports,refutes,high,The source says health-information management is planned for the future. The claim incorrectly says it is already available.
+21260,屬於高句麗式的石砌陵墓建築的檀君陵位於大韓民國的領土。,supports,refutes,high,"The supplied article places the tomb in the DPRK, not the Republic of Korea."
+28154,連橫由於書寫《臺灣阿片特許問題》受讚揚而前往中國，而連橫的外孫女則認爲該著作是連橫的頂尖之作。,NOT ENOUGH INFO,refutes,high,"The source says ostracism rather than praise, and the granddaughter alleges an imposture rather than calling it a masterpiece."
+3527,溶液爲一種純物質分佈在另一純物質，形成均勻單相化合物。,supports,refutes,high,"The source calls a solution a homogeneous mixture, not a compound. Dissolved pure substances do not make the resulting mixture a chemical compound."
+20335,燕山大學知名校友李書福是物理學碩士畢業，於1996年創辦吉利汽車。,refutes,NOT ENOUGH INFO,medium,"The source gives a Master of Science, not specifically a physics master’s degree. Science does not entail physics; no explicit conflicting field is supplied."

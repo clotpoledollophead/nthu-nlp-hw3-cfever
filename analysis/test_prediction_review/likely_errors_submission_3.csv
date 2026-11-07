@@ -1,0 +1,30 @@
+id,claim,predicted_label,reasoned_label,confidence,reasoning
+9660,中國皇帝的稱號是由三皇之一的神農創立的。,NOT ENOUGH INFO,refutes,high,"The title 皇帝 is explicitly credited to Qin Shi Huang in 221 BCE, not Shennong."
+7874,屬於上海鐵路局的新槐站尚未興建完成，其鐵路車站等級爲四等站。,NOT ENOUGH INFO,refutes,high,The station was built in 1960 and subsequently abandoned. Matching the railway bureau and class does not support the added claim that construction is unfinished.
+29427,於1939年6月設立的臺中州立林業試驗場在臺中州能高郡設有埔里分場。,refutes,supports,high,The forestry station was established in June 1939 and had a Puli branch; Puli Street belonged to Nenggao District. The district is inferred by joining two source sentences.
+3386,無產階級文化大革命在1966年時發生，秦腔因此式微。,refutes,supports,high,The source explicitly says the 1966 Cultural Revolution severely damaged Qinqiang; 式微 is a reasonable paraphrase of this decline.
+3382,由於1966年的無產階級文化大革命，使得秦腔式微。,refutes,supports,high,The source directly links the 1966 Cultural Revolution to severe harm and decline of Qinqiang.
+17330,二二八事件中，有許多未參與的臺灣菁英，在同一時段遭到迫害。,refutes,supports,high,"The source explicitly includes elites unconnected to the protests among those arrested, executed, or disappeared."
+21732,創立於2010年且運營國內和去其他中東地區國家和歐洲的國際航班的ATA航空是伊朗航空公司。,NOT ENOUGH INFO,supports,high,"The local source supplies the 2010 founding date, Iranian identity, and domestic/Middle-East/European services."
+9403,蝶戀花的名字來自梁武帝蕭衍長子所創作的詩句。,NOT ENOUGH INFO,refutes,high,"The poet is Xiao Gang, explicitly the third son of Emperor Wu, whereas the claim calls him the eldest son."
+9305,聯合國祕書處的長官是聯合國祕書長，一般尊稱閣下。,refutes,supports,high,The Secretary-General heads the Secretariat; the style field explicitly supplies 閣下.
+27828,梁詠琪在民國93年推出華語音樂專輯《歸屬感》。,NOT ENOUGH INFO,supports,high,"ROC year 93 is 2004 (93 + 1911); the source dates this Mandarin-language album to April 23, 2004."
+11738,普羅米修斯的父親伊阿珀託斯可以視爲人類後代。,supports,refutes,high,"The source describes Iapetus as a human ancestor, not a descendant."
+10541,因山形酷似大象而得名的象山位於臺北市信義區。,NOT ENOUGH INFO,supports,high,One sentence explicitly supplies both Xinyi District and naming after the elephant-like mountain shape.
+30073,西班牙河流胡卡爾河所在地是伊比利半島，每秒有49.22平方公尺水量流過。,NOT ENOUGH INFO,refutes,high,The source gives 49.22 cubic metres per second. The claim changes the unit to square metres; area and volume are not interchangeable.
+30074,西班牙河流胡卡爾河所在地是伊比利半島，每秒有近50平方公尺水量流過。,NOT ENOUGH INFO,refutes,high,Rounding 49.22 to nearly 50 does not fix the wrong square-metre unit; the source uses cubic metres per second.
+30078,西班牙河流胡卡爾河所在地是伊比利半島西側，每秒有49.22平方公尺水量流過。,NOT ENOUGH INFO,refutes,high,"Regardless of the extra west-side detail, square metres per second does not match the supplied volumetric discharge in cubic metres per second."
+30077,胡卡爾河所在地是伊比利半島，爲西班牙的河流，每秒有492200平方公分水量流過。,NOT ENOUGH INFO,refutes,high,492200 square centimetres is not a unit conversion of 49.22 cubic metres: it changes dimensionality.
+16790,上呼吸道感染病徵跟治療方法都和流行性感冒近似。,supports,refutes,high,The source says symptoms are similar BUT treatments differ. The claim incorrectly makes both similar.
+27074,法西斯主義的創始人是貝尼託·墨索里尼，被維多·伊曼紐三世解職後一生都被軟禁在一間別墅裏。,NOT ENOUGH INFO,refutes,high,The source says he was rescued from confinement and subsequently headed another government; this contradicts confinement in one villa for the rest of his life.
+24665,臺北鐵路地下化專案所有的工程覈定經費是一千七百四十一億新臺幣。,NOT ENOUGH INFO,supports,medium,"The amount 一千七百四十一億 matches 1,741 億. The source says total project expenditure; the extra 核定 wording is not separately established here."
+24625,獨家保鑣的演員是謝佳見，是由金牌風華影像製作公司製作。,NOT ENOUGH INFO,supports,high,Both the production company and Xie Jia-jian’s starring role are explicitly supplied.
+4676,于化虎這名歷史人物曾未被引用到任何影視作品中。,NOT ENOUGH INFO,refutes,high,"The film protagonist is explicitly based on Yu Huahu, refuting the claim that no screen work ever used him."
+23179,中華人民共和國政治運動的受難者張志新被監禁六年後被執行死刑。,NOT ENOUGH INFO,supports,high,"The supplied source explicitly states six years of imprisonment, 1969–1975, ending in execution."
+29103,阿登施泰特的性別比約爲98.43，女性人數較多。,NOT ENOUGH INFO,supports,high,"Male/female × 100 = 501/509 × 100 = 98.4283, approximately 98.43; 509 women exceed 501 men."
+7357,至今恐龍總目中屬名最短的是敏迷龍屬。,NOT ENOUGH INFO,refutes,high,The source says Minmi formerly held the shortest-name record and lists shorter later names; the claim incorrectly says it still holds it.
+8824,1965年的方言電影《地獄新娘》導演是辛奇。,NOT ENOUGH INFO,supports,high,The source explicitly identifies the 1965 Taiwanese-language film and director Xin Qi. Taiwanese-language film reasonably satisfies the broader dialect-film description.
+6921,冠蕉鵑和鸚鵡是唯一含有大量綠色色素的鳥類。,supports,refutes,high,"The source explicitly says parrots are green due to structural coloration, NOT green pigment. The claim incorrectly groups parrots with the pigment-bearing bird. All six submissions agree on the wrong supports label."
+8668,總部位於中國上海的中芯國際是集成電路晶圓代工企業之一，也是中國規模最大的集成電路芯片製造產品 。,supports,refutes,high,"The supplied text identifies SMIC as a manufacturing enterprise, while the claim calls that same entity a manufactured product. All six label supports despite the enterprise/product substitution."
+3527,溶液爲一種純物質分佈在另一純物質，形成均勻單相化合物。,supports,refutes,high,"The source calls a solution a homogeneous mixture, not a compound. Dissolved pure substances do not make the resulting mixture a chemical compound."
+20335,燕山大學知名校友李書福是物理學碩士畢業，於1996年創辦吉利汽車。,refutes,NOT ENOUGH INFO,medium,"The source gives a Master of Science, not specifically a physics master’s degree. Science does not entail physics; no explicit conflicting field is supplied."
