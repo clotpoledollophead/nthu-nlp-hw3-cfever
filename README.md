@@ -2,37 +2,79 @@
 
 Chinese fact verification with document retrieval, sentence evidence ranking, and claim classification.
 
-The implementation is in `NLP_HW3_NTHU_115065538.ipynb`.
+## Notebooks
+
+| File | Status |
+|---|---|
+| `NLP_HW3_NTHU_115065538_submission6.ipynb` | **Current version.** Not yet run. |
+| `NLP_HW3_NTHU_115065538_submission5.ipynb` | Run. Best dev result so far; its report cell describes this run. Public LB 0.88100. |
+| `NLP_HW3_NTHU_115065538_submission4.ipynb` | Earlier snapshot. Public LB 0.89000. |
+
+`EXPERIMENT_LOG.md` records what changed in each submission, the scores, and which changes helped.
+Public leaderboard scores are also listed in `bert_student_output/past_submissions/record`.
 
 ## Pipeline
 
-1. Match Wikipedia titles and retrieve pages with a fine-tuned BGE-M3 dense retriever.
-2. Preselect sentences with character bigrams, then rank evidence with a fine-tuned Chinese RoBERTa cross-encoder and hard-negative mining.
-3. Classify claims using Chinese RoBERTa, MacBERT, and BGE-M3, with ensemble probabilities and development-set class offsets.
+1. **Document retrieval:** match Wikipedia titles in the claim, and retrieve pages with a fine-tuned
+   `BAAI/bge-m3` dense retriever. Merge both lists, then re-rank pages by their best sentence score.
+2. **Evidence retrieval:** preselect 100 sentences with character bigrams, then rank them with a
+   fine-tuned `hfl/chinese-roberta-wwm-ext-large` cross-encoder. Multi-hop query expansion is used
+   only if it raises dev Evidence Recall@5 by at least 0.005.
+3. **Classification:** average the probabilities of fine-tuned `hfl/chinese-roberta-wwm-ext-large`
+   and `hfl/chinese-macbert-large`, trained on class-balanced data with synthetic NEI/refutes
+   examples. No class offsets.
 
-The latest change replaces synthetic NEI/refutes augmentation with deterministic resampling of genuine labeled examples. The classifier probability cache is disabled for retraining, and the new cache filenames preserve earlier predictions.
+Submission 6 changes, relative to submission 5:
+
+- The round-2 (hard-negative) re-ranker is skipped.
+- Re-ranker weights are saved and reused.
+- Multi-hop needs a 0.005 margin on dev.
+- `IDEA-CCNL/Erlangshen-Roberta-330M-NLI` is tried as an optional third classifier. It is kept only
+  if it raises dev ensemble accuracy.
 
 ## Run
 
-Use Python 3.11 and a CUDA GPU; the original environment used an RTX 3090 with 24 GB VRAM.
+Use Python 3.11 and a CUDA GPU; the runs so far used an RTX 3090 with 24 GB VRAM.
 
 ```bash
-python -m pip install -r requirements.txt
-python -m jupyter notebook NLP_HW3_NTHU_115065538.ipynb
+python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu130
+python -m pip install -r requirements.txt ipykernel
+python -m jupyter notebook NLP_HW3_NTHU_115065538_submission6.ipynb
 ```
 
-Install a PyTorch build compatible with your CUDA environment if the default package does not fit your machine. The pinned libraries record the existing environment; a fresh installation has not been tested.
+Pick the PyTorch wheel that matches your CUDA driver. On the course machine, the environment is at
+`/dataspace/S115065538/envs/hw3` and is registered as the Jupyter kernel **Python 3.11 (hw3)**.
+The `jupyter` package in `requirements.txt` also installs `ipywidgets`. If you run the notebook in
+VS Code and progress bars show "Error rendering output item using 'jupyter-ipywidget-renderer'",
+run `python -m pip uninstall ipywidgets` and restart the kernel.
 
-Place the course-provided `train.jsonl`, `dev.jsonl`, `test.jsonl`, and `wiki_pages.jsonl` beside the notebook, then run its cells from top to bottom with this directory as the working directory. On Kaggle, the notebook searches `/kaggle/input` and writes to `/kaggle/working`.
+Put the course-provided `train.jsonl`, `dev.jsonl`, `test.jsonl` and `wiki_pages.jsonl` next to the
+notebook, then run the cells from top to bottom with this directory as the working directory. On
+Kaggle, the notebook searches `/kaggle/input` and writes to `/kaggle/working`.
 
-The notebook downloads pretrained models from Hugging Face on first use. Local outputs are written to `bert_student_output/`, including `submission.csv`. Datasets, model weights, generated outputs, and notebook backups are excluded from Git.
+Pretrained models are downloaded from Hugging Face on first use. Outputs go to `bert_student_output/`:
 
-## Evaluation status
+- `submission.csv`
+- page embeddings and the fine-tuned dense retriever
+- re-ranker and classifier weights, plus classifier prediction caches
 
-Before the resampling change, the notebook recorded development accuracy **0.7700** and strict CFEVER score **0.7370**. The local submission history records a public leaderboard score of **0.88100** for submission 2.
+Caches are named by a fingerprint of their inputs and settings, so a changed run never reuses stale
+results. A first full run takes several hours; later runs reuse the saved retriever, re-ranker and
+classifiers where nothing changed. Datasets, weights, CSVs and caches are excluded from Git.
 
-These are historical results. The resampling change has passed syntax and data-balancing checks but has **not** been trained or evaluated. Update the notebook report after rerunning; no score improvement is claimed.
+## Results
+
+| Submission | Dev accuracy | Dev strict CFEVER | Evidence R@5 | Public LB |
+|---|---:|---:|---:|---:|
+| 4 | 0.7657 | 0.7317 | 0.8900 | 0.89000 |
+| 5 | **0.7777** | **0.7427** | 0.8860 | 0.88100 |
+
+The public leaderboard uses only about 17% of the test set (about 1,000 claims), so differences of
+about ±0.01 are within noise. Final submissions are chosen by dev score.
 
 ## AI assistance
 
-The notebook records earlier assistance from Claude (Anthropic). Codex (OpenAI) assisted with review, the genuine-example resampling change, cache separation, and repository preparation. Review the notebook's usage statement when preparing the final course submission.
+Claude (Anthropic, via Claude Code) helped write and revise the pipeline code, analyse the
+submissions, set up the environment, and write the reports and `EXPERIMENT_LOG.md`. Codex (OpenAI)
+helped review the code and prepare the submission 4 report. Code cells written or changed with AI
+help are marked at the top. See each notebook's Generative AI Usage Statement.
