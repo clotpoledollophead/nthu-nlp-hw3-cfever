@@ -10,6 +10,22 @@ and the analysis in the notebook's report cells. "Dev CFEVER" is the notebook's 
 > accuracy (~0.77), while LB is above it. Either the Kaggle metric differs from
 > `dev_cfever_score` or the test set is easier. Check the Kaggle metric before tuning anything on dev
 > CFEVER. Settings tuned on dev CFEVER (class offsets) have hurt LB twice.
+>
+> **Public LB is noisy.** The course handout (slide 13) says the public LB uses about 17% of the
+> test set (about 1,000 claims); the private LB (final grade) uses the other 83%. One claim is
+> worth about 0.001, so sub 3 → sub 4 (+0.018) is about 18 claims and sub 2 → sub 4 (+0.009) is
+> about 9. At a score around 0.88, one standard error on 1,000 claims is about ±0.01. Most gaps
+> between submissions are therefore within noise. Dev (3,000 claims) is the larger sample, so
+> pick final submissions by dev, not by public LB.
+>
+> **Why LB (~0.89) is above dev accuracy (~0.78) is still unexplained.** Checked 2026-11-07:
+> test claims are not near-copies of train claims (median best bigram Jaccard 0.10, the same as
+> dev; none ≥ 0.5), so leakage is ruled out. A class-imbalanced public subset can't explain it on
+> its own either: the best per-class dev recall is ~0.83 (supports), so even an all-supports
+> public set would score below 0.89 under the notebook's strict metric. The most likely remaining
+> explanation is that the Kaggle metric is more lenient than `dev_cfever_score`. If the public
+> subset is deliberately imbalanced, public scores reward whatever class mix it has and say little
+> about the private 83%. Don't tune class offsets toward public LB.
 
 ## Submission summary
 
@@ -19,7 +35,7 @@ and the analysis in the notebook's report cells. "Dev CFEVER" is the notebook's 
 | 2 | 0.88100 | 0.7700 | 0.7370 | 0.8855 (round 2) | RoBERTa-L + MacBERT-L + bge-m3 | synthetic augmentation | (+0.4, +0.2) |
 | 3 | 0.87200 | 0.7690 | 0.7307 | 0.8800 (round 2) | RoBERTa-L + MacBERT-L + bge-m3, retrained | duplicate real examples only | (+0.7, +0.9) |
 | **4** | **0.89000** | 0.7657 | 0.7317 | 0.8900 (round 1) | RoBERTa-L + MacBERT-L (sub-2 cached probs) | synthetic augmentation | none |
-| 5 (next) | — | — | — | — | RoBERTa-L + MacBERT-L, retrained | synthetic augmentation | none |
+| 5 | 0.88100 | 0.7777 | 0.7427 | 0.8860 (round 1 + multi-hop) | RoBERTa-L + MacBERT-L, retrained | synthetic augmentation | none |
 
 \* Submission 1 is probably the "before improvements" baseline described in the sub-2 report
 (title matching only, `bert-base-chinese` re-ranker on 30 sentences, single base classifier, no
@@ -73,7 +89,23 @@ Changed at the same time, so their separate effects are unknown:
 Dev, sub 4: single RoBERTa-L acc. 0.7633 / CFEVER 0.7323; MacBERT-L 0.7570 / 0.7240; average
 0.7657 / 0.7317. Biggest confusion: refutes ↔ NEI (195 + 143 = 338 of 3,000).
 
-### Submission 5 (prepared, not yet run)
+### Diagnostic: sub-4 labels + sub-2 evidence (built, not yet submitted)
+
+- **Purpose:** find out which part of sub 4's +0.009 over sub 2 came from labels and which from
+  evidence.
+- **How the CSVs differ:** sub 2 and sub 4 labels differ on only 123 / 6,000 claims (51 of them
+  refutes → NEI). Evidence differs on ~90% of supports/refutes claims: on average 3.3 of 5
+  sentences are shared and the top-1 sentence matches 92% of the time.
+- **File:** `bert_student_output/hybrid_sub4labels_sub2evidence.csv`. It has sub 4's labels and
+  sub 2's evidence, except for 25 claims where sub 2 predicted NEI and so has no evidence; those
+  keep sub 4's evidence.
+- **How to read the score:**
+  - ≈ 0.890 → the label changes (no offsets, no bge-m3) caused the gain.
+  - ≈ 0.881 → the round-1 evidence caused it.
+  - In between → both contributed.
+- **Result:** _fill in._
+
+### Submission 4 → 5 (LB 0.890 → 0.881) — better on dev; LB difference within noise
 
 - **Changed:** classifier caches are now named by a fingerprint of the training data, dev/test
   contexts and hyperparameters, so stale probabilities can't be loaded. Classifier weights are
@@ -82,9 +114,75 @@ Dev, sub 4: single RoBERTa-L acc. 0.7633 / CFEVER 0.7323; MacBERT-L 0.7570 / 0.7
 - **Effect:** the next full run retrains both classifiers on the evidence that is actually submitted.
 - **Environment:** the old `hw3` conda env was gone; a new one was created at
   `/dataspace/S115065538/envs/hw3` (Jupyter kernel "Python 3.11 (hw3)").
-- **Blocked on:** `train.jsonl`, `dev.jsonl`, `test.jsonl` and `wiki_pages.jsonl` are not on this
-  machine. Neither are the page-embedding caches or the dense retriever weights.
-- **Result:** _fill in after running (dev acc., dev CFEVER, Evidence R@5, LB)._
+- **Ran:** full pipeline from scratch on 2026-11-06/07 (dense retriever re-fine-tuned, re-ranker
+  retrained, both classifiers retrained). Output: `bert_student_output/submission-5.csv`.
+- **Re-ranker:** round 1 = 0.8855, round 2 = 0.8740 → round 1 kept (third run in a row where
+  round 2 was worse). Multi-hop was adopted this time, but only on 0.8855 → 0.8860, i.e. one more
+  dev claim out of 2,000. That is noise, not a real improvement.
+
+| Dev metric | Sub 4 | Sub 5 | Change |
+|---|---:|---:|---:|
+| Document R@5 | 0.9410 | 0.9400 | −0.0010 |
+| Evidence R@5 | 0.8900 | 0.8860 | −0.0040 |
+| RoBERTa-L accuracy | 0.7633 | 0.7687 | +0.0054 |
+| MacBERT-L accuracy | 0.7570 | 0.7690 | +0.0120 |
+| **Ensemble accuracy** | 0.7657 | **0.7777** | **+0.0120** |
+| **Strict CFEVER** | 0.7317 | **0.7427** | **+0.0110** |
+
+- **Verdict on dev: good.** Both classifiers improved once trained on the same evidence they
+  predict on, and the ensemble now clearly beats each single model. In sub 4 its strict CFEVER
+  was slightly below RoBERTa alone.
+- **Evidence was slightly worse** (−0.004 R@5), most likely because re-ranker training varies
+  from run to run.
+- **Dev confusion (gold rows / predicted columns, S / R / NEI):** S 829 / 85 / 86;
+  R 95 / 718 / 187; NEI 64 / 150 / 786. Gains came from supports (810 → 829), refutes
+  (708 → 718) and NEI (779 → 786). Refutes ↔ NEI is still the largest confusion (337 vs 338).
+- **Test predictions vs sub 4:** labels differ on 306 / 6,000 (5.1%); label distribution almost
+  unchanged (S 1966 / R 1883 / NEI 2149→2151); evidence shares 3.58 of 5 sentences on average.
+- **Offsets:** the search found (0.0, +0.2) on dev; not applied.
+- **LB: 0.88100**, i.e. −0.009 vs sub 4 (about 9 public claims) despite +0.011 strict / +0.012
+  accuracy on dev (about 33–36 dev claims). Sub 4 and sub 5 differ on 306 test labels, about 51 of
+  which fall in the public subset, so a 9-claim swing is within noise. This is the second time
+  dev and public LB disagree in direction (sub 2 → 3 was the first).
+- **Notebook:** renamed to `NLP_HW3_NTHU_115065538_submission5.ipynb`; its report cell now
+  describes submission 5 (all numbers from the saved outputs). Score added to
+  `past_submissions/record`.
+- **Final-selection pick:** keep sub 5 as a final-score candidate alongside sub 4. Sub 2 is
+  nearly a duplicate of sub 4: its labels agree on 97.95% of test claims, because sub 4 reused
+  sub 2's classifier probabilities. Selecting it adds almost nothing beyond sub 4.
+
+### Submission 6 (prepared, not yet run)
+
+- **File:** `NLP_HW3_NTHU_115065538_submission6.ipynb` (outputs cleared).
+- **Changes vs sub 5:**
+  1. Round-2 re-ranker skipped (`USE_RERANK_ROUND2 = False`); it was better in only 1 of 4 runs.
+  2. Round-1 re-ranker weights saved to `bert_student_output/rerank_round1_<model>_<fingerprint>/`
+     and reloaded when the training pairs and settings match (`REUSE_RERANKER = True`). The first
+     run still trains it; later runs reuse it, so evidence stays fixed across runs.
+  3. Multi-hop adopted only if dev Evidence R@5 rises by at least 0.005, i.e. 10 of 2,000 claims
+     (`MULTI_HOP_MIN_GAIN`). Sub 5's +0.0005 would not pass, so multi-hop will likely be off.
+  4. Optional third classifier `IDEA-CCNL/Erlangshen-Roberta-330M-NLI`, kept only if the dev
+     ensemble accuracy rises with it (`OPTIONAL_MEMBERS`). It reuses its NLI head, mapping
+     ENTAILMENT / CONTRADICTION / NEUTRAL to supports / refutes / NEI (`NLI_HEAD_ORDER`). Its
+     input is (context, claim) rather than (claim, context) (`EVIDENCE_FIRST`).
+     - **Pre-check without CFEVER training**, on 600 dev claims with gold evidence:
+       - Evidence first: supports → ENTAILMENT 83%, refutes → CONTRADICTION 50%.
+       - Claim first: mostly NEUTRAL for both.
+     - This confirms the label mapping and input order. The notebook's remapping code was also
+       tested directly: on 200 claims, supports → supports 86%, refutes → refutes 40%.
+- **Expected effect:** change 3 makes the evidence differ slightly from sub 5, so the classifiers
+  retrain once. Change 4 adds one more classifier training run (~35–40 min). After that, classifier-only experiments reuse the same evidence and skip about
+  an hour of re-ranker training.
+
+## Models checked for the classifier (2026-11-07)
+
+| Model | Problem / fit | Verdict |
+|---|---|---|
+| `IDEA-CCNL/Erlangshen-DeBERTa-v2-710M/320M-Chinese` | 12,800-token vocab; **20.6% of tokens are `[UNK]`** on CFEVER text (traditional Chinese), 2,977/3,000 dev claims affected | Unusable as-is |
+| `MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7` | 6.0% `[UNK]`, base size only | Poor fit |
+| `IDEA-CCNL/Erlangshen-MegatronBert-1.3B-NLI` | Over the 1B-parameter limit | Not allowed |
+| `IDEA-CCNL/Erlangshen-Roberta-330M-NLI` | Same vocab as current models (0.42% `[UNK]`), already fine-tuned on Chinese NLI with a 3-way head | **Best candidate** |
+| `hfl/chinese-lert-large` | Same vocab (0.42% `[UNK]`), different pretraining objective | Second candidate |
 
 ## Tried and rejected (from notebook experiments)
 
@@ -112,7 +210,7 @@ Dev, sub 4: single RoBERTa-L acc. 0.7633 / CFEVER 0.7323; MacBERT-L 0.7570 / 0.7
 
 ## Planned next steps
 
-1. Retrain classifiers on current evidence (sub 5, prepared).
+1. ~~Retrain classifiers on current evidence~~ (done in sub 5).
 2. Train the final classifiers on train + dev.
 3. Start from a Chinese NLI-fine-tuned encoder (e.g. `IDEA-CCNL/Erlangshen-Roberta-330M-NLI`;
    check it exists on Hugging Face first).
