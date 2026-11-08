@@ -477,3 +477,8 @@ Moved completed submission8–10 CSV/JSON outputs (including blend, training, pr
 - Ensemble selection387/515 ties baseline; fallback activated. Overall accuracy0.7700, strict CFEVER0.7383, multi-page147/244. Selection/audit metrics unchanged; canonical evidence matches3000/3000.
 - Verified `submission-11.csv` identical to archived sub8 in all6000 parsed rows. Do not upload as a new candidate; no new public score is recorded.
 - Interpretation: contrastive continuation at these settings produced no selected-checkpoint gain, not proof that all contrastive methods fail. No zero-pair-loss continuation control exists. Next independent experiment is sub11b bridge retrieval.
+
+
+## Completed submission11 archived (2026-11-08)
+
+Moved the completed sub11 notebook to `past_notebooks/` and its `submission-11.csv`/`submission-11-*` outputs to `bert_student_output/past_submissions/`. Kept sub11b notebook/outputs, shared contrastive-training data, model checkpoints and probability caches in place.

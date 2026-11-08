@@ -1,0 +1,143 @@
+{
+  "baseline": 8,
+  "experiment": "submission-11b",
+  "dense_pages": 20,
+  "bridge_enabled": true,
+  "overall": {
+    "document_recall_at5": {
+      "sub8": 0.939,
+      "current": 0.949,
+      "delta": 0.010000000000000009
+    },
+    "evidence_recall_at5": {
+      "sub8": 0.8875,
+      "current": 0.8855,
+      "delta": -0.0020000000000000018
+    },
+    "classification_accuracy": {
+      "sub8": 0.77,
+      "current": 0.7736666666666666,
+      "delta": 0.003666666666666596
+    },
+    "cfever_score": {
+      "sub8": 0.7383333333333333,
+      "current": 0.7406666666666667,
+      "delta": 0.0023333333333334094
+    }
+  },
+  "multi_page_coverage": {
+    "candidate_pages": {
+      "sub8": 150,
+      "current": 179,
+      "delta": 29
+    },
+    "preselected_sentences": {
+      "sub8": 140,
+      "current": 169,
+      "delta": 29
+    },
+    "top5_sentences": {
+      "sub8": 95,
+      "current": 97,
+      "delta": 2
+    }
+  },
+  "baseline_evidence_fingerprint": "509f3c7b6af5",
+  "current_evidence_fingerprint": "adecec3da3a2",
+  "dev_fixed": 31,
+  "dev_broken": 20,
+  "multi_page_fixed": 8,
+  "multi_page_broken": 2,
+  "coverage_transitions": {
+    "candidate_pages": {
+      "gained_ids": [
+        4489,
+        4542,
+        6119,
+        6122,
+        6123,
+        8874,
+        11814,
+        12439,
+        12493,
+        13540,
+        13542,
+        21228,
+        21230,
+        21231,
+        21232,
+        21233,
+        24474,
+        26405,
+        27673,
+        27675,
+        27676,
+        27678,
+        27680,
+        27949,
+        27950,
+        27952,
+        29209,
+        29212,
+        30184
+      ],
+      "lost_ids": []
+    },
+    "preselected_sentences": {
+      "gained_ids": [
+        4489,
+        4542,
+        6119,
+        6122,
+        6123,
+        8874,
+        11814,
+        12439,
+        12493,
+        13540,
+        13542,
+        21228,
+        21230,
+        21231,
+        21232,
+        21233,
+        24474,
+        26405,
+        27673,
+        27675,
+        27676,
+        27678,
+        27680,
+        27949,
+        27950,
+        27952,
+        29209,
+        29212,
+        30184
+      ],
+      "lost_ids": []
+    },
+    "top5_sentences": {
+      "gained_ids": [
+        8874,
+        11814,
+        21230,
+        24474,
+        27949,
+        27950,
+        27952,
+        29209,
+        29212
+      ],
+      "lost_ids": [
+        10506,
+        20893,
+        25547,
+        27015,
+        27016,
+        27018,
+        27020
+      ]
+    }
+  }
+}

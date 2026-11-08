@@ -1,0 +1,21 @@
+{
+  "enabled": true,
+  "max_new_pages": 2,
+  "extra_sentence_budget": 20,
+  "gold_used_for_routing": false,
+  "fallback_query_count": 982,
+  "dev": {
+    "claims": 3000,
+    "claims_with_entity": 2996,
+    "claims_with_new_page": 2995,
+    "top5_changed": 1207,
+    "total_new_pages": 5889
+  },
+  "test": {
+    "claims": 6000,
+    "claims_with_entity": 5991,
+    "claims_with_new_page": 5987,
+    "top5_changed": 2976,
+    "total_new_pages": 11710
+  }
+}

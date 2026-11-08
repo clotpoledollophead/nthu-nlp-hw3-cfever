@@ -7,7 +7,7 @@ Chinese fact verification with document retrieval, sentence evidence ranking, an
 | File | Status |
 |---|---|
 | `NLP_HW3_NTHU_115065538_submission11b.ipynb` | **Prepared, not run.** Bounded bridge retrieval with frozen sub8 models; separate from sub11 training. |
-| `NLP_HW3_NTHU_115065538_submission11.ipynb` | Completed. Contrastive continuation found no selection gain; exported CSV duplicates sub8. |
+| `past_notebooks/NLP_HW3_NTHU_115065538_submission11.ipynb` | Completed. Contrastive continuation found no selection gain; exported CSV duplicates sub8. |
 | `past_notebooks/NLP_HW3_NTHU_115065538_submission10b.ipynb` | Completed. Both models selected step0; fallback CSV is identical to sub8. |
 | `past_notebooks/NLP_HW3_NTHU_115065538_submission10.ipynb` | Completed preselection200 experiment. Dev strict CFEVER0.7417; public LB0.88600. |
 | `past_notebooks/NLP_HW3_NTHU_115065538_submission9.ipynb` | Run. Public LB 0.88200; frozen sub-8 checkpoints, dense depth 40. |
@@ -209,3 +209,5 @@ Outputs use `submission-11b*`; `ENABLE_BRIDGE_RETRIEVAL=False` writes separate
 `submission-11b-control*` artifacts. Bridge trace records anchors/entities/queries/
 new pages, and diagnostics compare coverage gains/losses against sub8. Tests passed;
 full inference has not run. This heuristic may add irrelevant pages; no gain promised.
+
+Completed submission11 is archived under `past_notebooks/`; its CSV/JSON outputs are in `bert_student_output/past_submissions/`. The separate submission11b notebook remains at project root.
