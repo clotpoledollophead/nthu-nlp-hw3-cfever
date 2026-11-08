@@ -118,3 +118,8 @@ Submission 8 scored **0.88800**: +0.01400 vs sub 7, +0.00500 vs sub 6, and −0.
 ## Submission 9 result — 2026-11-08
 
 Public LB **0.88200** (user-reported), −0.00600 vs sub 8. With the same frozen sub-8 models, dense depth 40 gives dev accuracy **0.7707**, strict CFEVER **0.7393**, and evidence R@5 **0.8875**. Candidate multi-page coverage rises 150→165, but only two additional cases retain a complete group in the top five (95→97). Small dev gains did not translate into a public gain. Prioritize downstream complementary evidence selection before another depth increase. Sub 4 and sub 8 remain the strongest recorded public results.
+
+
+## Active notebook revision — 2026-11-08
+
+Submission10 is rewritten as the frozen-sub8 **sentence preselection100→200** experiment. Outputs have the distinct prefix `submission-10-preselect200`; all prior sub10 results remain historical, the completed training notebook is backed up, and sub10b is unchanged. A cap100 control uses a separate prefix. Validation passed; full inference is pending.

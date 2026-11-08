@@ -1,0 +1,26 @@
+{
+  "selection": {
+    "baseline": {
+      "n": 515,
+      "accuracy": 0.7766990291262136,
+      "strict_cfever": 0.7514563106796116
+    },
+    "selected": {
+      "n": 515,
+      "accuracy": 0.7766990291262136,
+      "strict_cfever": 0.7514563106796116
+    }
+  },
+  "audit": {
+    "baseline": {
+      "n": 2485,
+      "accuracy": 0.7686116700201208,
+      "strict_cfever": 0.7356136820925553
+    },
+    "selected": {
+      "n": 2485,
+      "accuracy": 0.7686116700201208,
+      "strict_cfever": 0.7356136820925553
+    }
+  }
+}

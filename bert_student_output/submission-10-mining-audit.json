@@ -1,0 +1,16 @@
+{
+  "original_refutes_scored": 7113,
+  "hard_visible_refutes": 321,
+  "factor": 2.0,
+  "source": "train only; frozen sub8 ensemble predicts NEI; gold group visible to both tokenizers",
+  "class_weight_before": {
+    "supports": 12582.0,
+    "refutes": 11618.0,
+    "NOT ENOUGH INFO": 11085.0
+  },
+  "class_weight_after": {
+    "supports": 12582.0,
+    "refutes": 11617.999999998334,
+    "NOT ENOUGH INFO": 11085.0
+  }
+}

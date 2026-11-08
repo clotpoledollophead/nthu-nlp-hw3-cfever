@@ -1,0 +1,22 @@
+{
+  "multi_page_n": 244,
+  "readable_gold_n": 241,
+  "excluded_unreadable_or_over_topk": 3,
+  "oracle_is_diagnostic_only": true,
+  "members": {
+    "hfl/chinese-roberta-wwm-ext-large": {
+      "retrieved_accuracy_same_subset": 0.5809128880500793,
+      "gold_assisted_accuracy": 0.7136929631233215,
+      "fixed": 35,
+      "broken": 3,
+      "gold_assisted_complete_group_visible": 235
+    },
+    "hfl/chinese-macbert-large": {
+      "retrieved_accuracy_same_subset": 0.5684647560119629,
+      "gold_assisted_accuracy": 0.7012448310852051,
+      "fixed": 35,
+      "broken": 3,
+      "gold_assisted_complete_group_visible": 235
+    }
+  }
+}

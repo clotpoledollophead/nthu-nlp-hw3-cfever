@@ -6,7 +6,8 @@ Chinese fact verification with document retrieval, sentence evidence ranking, an
 
 | File | Status |
 |---|---|
-| `NLP_HW3_NTHU_115065538_submission10.ipynb` | **Revised, untrained.** Frozen retrieval; continued training on hard original refutes with visible gold evidence. |
+| `NLP_HW3_NTHU_115065538_submission10b.ipynb` | Completed. Both models selected step0; fallback CSV is identical to sub8. |
+| `NLP_HW3_NTHU_115065538_submission10.ipynb` | **Rewritten, not run.** Frozen sub8 models; sentence preselection 100→200. Prior training version backed up. |
 | `NLP_HW3_NTHU_115065538_submission9.ipynb` | Run. Public LB 0.88200; frozen sub-8 checkpoints, dense depth 40. |
 | `NLP_HW3_NTHU_115065538_submission8.ipynb` | Run. Dev accuracy 0.7700, strict CFEVER 0.7383; public LB 0.88800. Multi-page weight 2×. |
 | `NLP_HW3_NTHU_115065538_submission7.ipynb` | Run. Public LB 0.87400. Synthetic evidence-removal NEI loss weight 0.25. |
@@ -92,6 +93,7 @@ classifiers where nothing changed. Datasets, weights, CSVs and caches are exclud
 | 7 | 0.7750 | 0.7430 | 0.8870 | 0.87400 |
 | 8 | 0.7700 | 0.7383 | 0.8875 | 0.88800 |
 | 9 | 0.7707 | 0.7393 | 0.8875 | 0.88200 |
+| 10 (training) | 0.7660 | 0.7380 | 0.8875 | pending |
 
 The public leaderboard uses only about 17% of the test set (about 1,000 claims), so differences of
 about ±0.01 are within noise. Final submissions are chosen by dev score.
@@ -147,7 +149,30 @@ refutes misclassified as NEI despite token-visible gold evidence. Relative weigh
 is normalized within class to preserve total class loss mass. Retrieval stays pinned
 to sub8 at dense depth 20. Factor 1.0 produces a matched continued-training control.
 
-Full training has not run; no 80% or hidden-test gain is guaranteed. The earlier
+The hard-refutes training run completed at accuracy 0.7660 / strict CFEVER 0.7380; it did not improve on sub8. No 80% or hidden-test gain is guaranteed. The earlier
 blend notebook is preserved in `backup/NLP_HW3_NTHU_115065538_submission10_blend.ipynb`;
 its evaluated metrics use `submission-10-blend-*` filenames and do not describe the
 new training experiment. Output of the new experiment is `submission-10.csv`.
+
+## Submission 10b: guarded checkpoint follow-up
+
+Preserves the completed sub10 notebook/results. Evaluates the starting checkpoint
+and four training checkpoints using strict CFEVER on a fixed source-grouped
+selection partition; reports an audit partition separately. The final ensemble
+falls back to original sub8 probabilities and submitted evidence if no selection
+gain is found. Canonical sub8 dev evidence is loaded exactly. Outputs use
+`submission-10b*` (or `submission-10b-control*` for hard factor1). No real-model
+training has run. Selection protection does not guarantee hidden-test improvement.
+
+## Active submission 10: sentence preselection 200
+
+The active `NLP_HW3_NTHU_115065538_submission10.ipynb` is now an inference-only
+hyperparameter experiment: `SENT_PRESELECT=200`, with sub8 dense depth20 and exact
+saved models. All prior results remain intact. The completed hard-refutes notebook
+is backed up at `backup/NLP_HW3_NTHU_115065538_submission10_hard_refutes_completed.ipynb`.
+Submission10b is unchanged.
+
+Run with **nlp-hw3**. New output is
+`bert_student_output/submission-10-preselect200.csv`, not the old training
+`submission-10.csv`. Setting the cap to100 writes `submission-10-preselect100*` as
+a separate reproduction control. Validation passed; full inference has not run.

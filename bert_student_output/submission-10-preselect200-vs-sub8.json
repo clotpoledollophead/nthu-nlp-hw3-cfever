@@ -1,0 +1,85 @@
+{
+  "baseline": 8,
+  "experiment": "submission-10-preselect200",
+  "dense_pages": 20,
+  "sentence_preselection": 200,
+  "overall": {
+    "document_recall_at5": {
+      "sub8": 0.939,
+      "current": 0.939,
+      "delta": 0.0
+    },
+    "evidence_recall_at5": {
+      "sub8": 0.8875,
+      "current": 0.8865,
+      "delta": -0.0010000000000000009
+    },
+    "classification_accuracy": {
+      "sub8": 0.77,
+      "current": 0.775,
+      "delta": 0.0050000000000000044
+    },
+    "cfever_score": {
+      "sub8": 0.7383333333333333,
+      "current": 0.7416666666666667,
+      "delta": 0.0033333333333334103
+    }
+  },
+  "multi_page_coverage": {
+    "candidate_pages": {
+      "sub8": 150,
+      "current": 150,
+      "delta": 0
+    },
+    "preselected_sentences": {
+      "sub8": 140,
+      "current": 147,
+      "delta": 7
+    },
+    "top5_sentences": {
+      "sub8": 95,
+      "current": 92,
+      "delta": -3
+    }
+  },
+  "baseline_evidence_fingerprint": "509f3c7b6af5",
+  "current_evidence_fingerprint": "cecb05472674",
+  "dev_fixed": 39,
+  "dev_broken": 24,
+  "multi_page_fixed": 2,
+  "multi_page_broken": 1,
+  "coverage_transitions": {
+    "candidate_pages": {
+      "gained_ids": [],
+      "lost_ids": [],
+      "net": 0
+    },
+    "preselected_sentences": {
+      "gained_ids": [
+        2199,
+        4323,
+        4370,
+        5059,
+        6061,
+        21592,
+        28455
+      ],
+      "lost_ids": [],
+      "net": 7
+    },
+    "top5_sentences": {
+      "gained_ids": [
+        2199,
+        21592
+      ],
+      "lost_ids": [
+        6120,
+        10506,
+        13344,
+        20893,
+        21622
+      ],
+      "net": -3
+    }
+  }
+}

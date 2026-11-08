@@ -379,3 +379,50 @@ Supersedes the earlier blend as the active sub-10 notebook at the user's request
 - Continue the exact sub8 classifier weights for one epoch at **5e-6**. Factor1.0 is the matched continued-training control; factor2.0 the intervention. Comparing only against sub8 confounds extra training with weighting.
 - Separate classifier fingerprints include initialization paths, method version, mined weights, factor and continuation schedule. Dev diagnostics retain overall/class/multi-page/token-coverage/gold-assisted metrics and evidence-match checks.
 - Validation passed: schema/code, original/synthetic provenance, class-total preservation, relative weighting and factor1 control, pinned initialization, no retrieval training calls. Full mining/training has not run. Former blend metrics are not claims for this revised experiment.
+
+
+## Submission 10 hard-refutes run completed (2026-11-08)
+
+- Accuracy **0.7660**, strict CFEVER **0.7380**, multi-page **135/244 = 0.5533**; public LB not supplied. Sub8 reference: 0.7700 / 0.7383 / 147/244.
+- Refutes recall 0.705→0.694; refutes→NEI errors 196→213. Full-dev fixes/breaks 44/56; multi-page 2/14. This run did not achieve the intended gain.
+- Mined 321/7113 original training refutes; class-weight totals preserved. Evidence matches 2997/3000 dev rows, with aggregate coverage unchanged. No matched weight1 continuation control exists.
+- Gold-assisted scores also decline (RoBERTa 0.7178→0.6971; MacBERT 0.7012→0.6846). Possible overfitting/noisy supervision is not proven.
+- CSV validates. [Diagnosis](analysis/submission10_review/REPORT.md). Next guarded experiment retains baseline and intermediate checkpoints rather than unconditionally accepting the last epoch.
+
+
+## Submission 10b guarded follow-up (prepared, 2026-11-08)
+
+- New notebook `NLP_HW3_NTHU_115065538_submission10b.ipynb`; completed sub10 is preserved. Same train data, mining, relative factor2, class-mass normalization, initialization and LR5e-6/one-epoch limit.
+- Evaluate step zero and four optimizer-update checkpoints on a fixed source-grouped selection split; baseline wins ties. Audit labels do not choose checkpoints or ensemble. All dev has historical exposure, so audit is protected within this run, not historically unseen.
+- Per-member checkpoints are selected on strict selection hits, followed by an equal-ensemble baseline guard. If no improvement, emit original sub8 probabilities and CSV evidence exactly. No claim of audit/public/private protection or 80% score guarantee.
+- Load canonical saved sub8 dev evidence exactly to eliminate the three-row retrieval drift observed in sub10. Checkpoint fingerprints include selection IDs/labels/contexts and policy; caches/checkpoints are separate from sub10.
+- Outputs include checkpoint histories, selection/audit metrics and fallback decisions under `submission-10b*`; factor1 control uses `submission-10b-control*`.
+- Validation: schema/code, real optimizer-loop evaluation callbacks on tiny CPU model, real dev source-group split, class counts, and fallback wiring. No real-model training run yet.
+
+
+## Submission 10b completed — baseline fallback (2026-11-08)
+
+- Both classifiers selected update **0** (original sub8 weights). No evaluated continuation checkpoint exceeded its starting selection strict score.
+- RoBERTa selection strict correct: 382 at step0; 370/379/377/374 at updates520/1040/1560/2079. MacBERT: 386 at step0; 376/378/385/385 afterward.
+- Ensemble selection strict correct 387/515 both baseline and candidate; baseline wins ties, so fallback activated. Audit partition 2485 cases: accuracy 0.7686, strict CFEVER 0.7356, identical to baseline.
+- Overall accuracy **0.7700**, strict CFEVER **0.7383**, multi-page **147/244**: unchanged from sub8, not an improvement. Canonical dev evidence matches all 3000 rows. Mined322 original training refutes; class loss totals preserved.
+- Verified exported `submission-10b.csv` is identical in every parsed row to archived sub8 (6000 rows). Do not upload as a new distinct candidate; its deterministic score should match sub8's 0.88800, but no new public score was reported.
+- Interpretation: the guard avoided accepting worse checkpoints. This continuation/mining recipe showed no selection gain; absent factor1 control, extra training and weighting effects remain inseparable. Prioritize complementary evidence selection over more of the same continuation training.
+
+
+## Submission 10 rewritten — preselection 100→200 (prepared, 2026-11-08)
+
+- User requested the hyperparameter test. Active `NLP_HW3_NTHU_115065538_submission10.ipynb` now supersedes the prior hard-refutes training design; that completed notebook is preserved in `backup/NLP_HW3_NTHU_115065538_submission10_hard_refutes_completed.ipynb`. Its 0.7660/0.7380 results remain historical, not results of the new design. Sub10b remains unchanged.
+- **Only intended inference change vs sub8:** sentence preselection cap **100→200**. Dense depth20, title depth30, evidence top5, reranker length128, classifier length512 and exact sub8 checkpoints remain fixed. No training, multi-hop, offsets or model writes.
+- **Hypothesis:** additional complementary candidates can improve final evidence sets. Direct preselection-loss headroom is only10/244 multi-page claims; gains are uncertain and extra candidates can change ranking adversely.
+- Outputs use `submission-10-preselect200*`, including CSV, diagnostics and `-vs-sub8.json` with per-stage gained/lost IDs. Setting cap100 uses `submission-10-preselect100*`. Existing blend/training/10b artifacts are not overwritten.
+- Validation passed: notebook schema/all code, required checkpoint preflight, both parameter configurations, no training/update/model-write calls, and actual preselection on a 250-sentence fixture retaining the original top100 within top200. Full inference has not run; no new score claimed.
+
+
+## Submission 10 preselection200 completed (2026-11-08)
+
+- Frozen sub8 models, dense depth20; only intended change sentence cap100→200. Dev accuracy **0.7750** (+15 labels), strict CFEVER **0.7417** (+10 strict-correct), evidence R@5 **0.8865** (−0.0010). Public LB pending.
+- Most accuracy gain is NEI recall0.782→0.796 (+14); supports0.823→0.824 (+1), refutes unchanged0.705.
+- Multi-page preselection complete groups140→147, but top5 groups95→92 (2 gained,5 lost). Multi-page label correct147→148; strict-correct79→76. Larger pool did not improve evidence-set quality.
+- CSV validated:6000 IDs in order and valid labels/evidence. Correct candidate file `submission-10-preselect200.csv`; earlier training output remains separate.
+- [Full interpretation](analysis/submission10_preselect200_review/REPORT.md). Modest overall dev gain, not an established public/private improvement; prioritize evidence-set selection rather than another cap increase.
