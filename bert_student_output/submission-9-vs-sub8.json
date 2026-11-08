@@ -1,0 +1,50 @@
+{
+  "baseline": 8,
+  "experiment": "submission-9",
+  "dense_pages": 40,
+  "overall": {
+    "document_recall_at5": {
+      "sub8": 0.939,
+      "current": 0.9445,
+      "delta": 0.00550000000000006
+    },
+    "evidence_recall_at5": {
+      "sub8": 0.8875,
+      "current": 0.8875,
+      "delta": 0.0
+    },
+    "classification_accuracy": {
+      "sub8": 0.77,
+      "current": 0.7706666666666667,
+      "delta": 0.0006666666666667043
+    },
+    "cfever_score": {
+      "sub8": 0.7383333333333333,
+      "current": 0.7393333333333333,
+      "delta": 0.0010000000000000009
+    }
+  },
+  "multi_page_coverage": {
+    "candidate_pages": {
+      "sub8": 150,
+      "current": 165,
+      "delta": 15
+    },
+    "preselected_sentences": {
+      "sub8": 140,
+      "current": 145,
+      "delta": 5
+    },
+    "top5_sentences": {
+      "sub8": 95,
+      "current": 97,
+      "delta": 2
+    }
+  },
+  "baseline_evidence_fingerprint": "509f3c7b6af5",
+  "current_evidence_fingerprint": "41bb1b13e82e",
+  "dev_fixed": 37,
+  "dev_broken": 35,
+  "multi_page_fixed": 6,
+  "multi_page_broken": 4
+}
