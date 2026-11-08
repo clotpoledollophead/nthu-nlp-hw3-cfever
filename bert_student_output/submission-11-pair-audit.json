@@ -1,0 +1,11 @@
+{
+  "raw_pairs": 2543,
+  "eligible_pairs": 2543,
+  "source": "official train labels, identical annotated evidence, readable and token-visible to both models",
+  "independently_human_verified": false,
+  "pair_loss_weight": 0.25,
+  "pair_margin": 1.0,
+  "pair_every_microbatches": 4,
+  "test_or_dev_examples_used_for_pairs": 0,
+  "note": "Annotation consistency is verified, not infallible semantic correctness. Audit sample is in analysis/contrastive_training/audit_100.csv."
+}

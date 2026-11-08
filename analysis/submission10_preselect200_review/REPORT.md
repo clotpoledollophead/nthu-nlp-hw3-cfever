@@ -1,6 +1,6 @@
 # Submission 10 preselection-200 results — 2026-11-08
 
-The inference-only cap100→200 experiment improves overall dev accuracy and strict CFEVER slightly, but worsens evidence recall and multi-page strict scoring. Public score is not yet supplied. This is distinct from the previous sub10 training and sub10b fallback runs.
+The inference-only cap100→200 experiment improves overall dev accuracy and strict CFEVER slightly, but worsens evidence recall and multi-page strict scoring. Public LB **0.88600**, user-reported on 2026-11-08: −0.00200 vs sub8, +0.00400 vs sub9, and −0.00400 vs sub4. This is distinct from the previous sub10 training and sub10b fallback runs.
 
 | Metric | Sub8 / cap100 | Cap200 |
 |---|---:|---:|
@@ -20,3 +20,5 @@ The cap expansion recovers seven complete gold groups into preselection, but top
 This is a modest measured dev candidate, not proof of public/private improvement; sub6 still has higher historical strict dev CFEVER (74.50%). No cap100 reproduction artifacts were supplied, so tiny reconstruction/batching differences remain possible despite pinned weights. The CSV passed 6000 unique IDs in test order, valid labels, evidence JSON and nonempty evidence for verifiable predictions.
 
 Do not raise the cap again solely on these results. Next test should target the five lost complete top5 groups and complementary set selection under fixed models, or a bounded selection rule that protects useful original candidates. Avoid selecting such a rule by looking at hidden test judgments. If uploaded, use `submission-10-preselect200.csv`, never the older `submission-10.csv` training output.
+
+Public result: the modest dev gain did not improve on sub8’s0.88800 public score. Keep sub4 and sub8 as the strongest public references; the result does not isolate why dev/public differ.

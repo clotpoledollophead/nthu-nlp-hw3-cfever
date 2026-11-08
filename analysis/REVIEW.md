@@ -123,3 +123,8 @@ Public LB **0.88200** (user-reported), −0.00600 vs sub 8. With the same frozen
 ## Active notebook revision — 2026-11-08
 
 Submission10 is rewritten as the frozen-sub8 **sentence preselection100→200** experiment. Outputs have the distinct prefix `submission-10-preselect200`; all prior sub10 results remain historical, the completed training notebook is backed up, and sub10b is unchanged. A cap100 control uses a separate prefix. Validation passed; full inference is pending.
+
+
+## Preselection200 public result — 2026-11-08
+
+The rewritten sub10 (`submission-10-preselect200.csv`) scored **0.88600** publicly: −0.00200 vs sub8 and −0.00400 vs sub4. Dev accuracy0.7750/strict CFEVER0.7417 are modest gains over sub8, but top5 evidence coverage worsened. This result belongs to the preselection experiment, not the earlier training/blend designs.

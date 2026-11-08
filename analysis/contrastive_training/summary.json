@@ -1,0 +1,10 @@
+{
+  "source": "train.jsonl only",
+  "n_train_rows": 24012,
+  "n_pairs": 2543,
+  "n_sources": 1299,
+  "audit_sample_n": 100,
+  "min_jaccard": 0.55,
+  "max_pairs_per_evidence_group": 2,
+  "independent_semantic_verification": false
+}

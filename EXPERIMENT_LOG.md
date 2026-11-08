@@ -421,8 +421,59 @@ Supersedes the earlier blend as the active sub-10 notebook at the user's request
 
 ## Submission 10 preselection200 completed (2026-11-08)
 
-- Frozen sub8 models, dense depth20; only intended change sentence cap100→200. Dev accuracy **0.7750** (+15 labels), strict CFEVER **0.7417** (+10 strict-correct), evidence R@5 **0.8865** (−0.0010). Public LB pending.
+- Frozen sub8 models, dense depth20; only intended change sentence cap100→200. Dev accuracy **0.7750** (+15 labels), strict CFEVER **0.7417** (+10 strict-correct), evidence R@5 **0.8865** (−0.0010). Public LB **0.88600**, subsequently reported by the user.
 - Most accuracy gain is NEI recall0.782→0.796 (+14); supports0.823→0.824 (+1), refutes unchanged0.705.
 - Multi-page preselection complete groups140→147, but top5 groups95→92 (2 gained,5 lost). Multi-page label correct147→148; strict-correct79→76. Larger pool did not improve evidence-set quality.
 - CSV validated:6000 IDs in order and valid labels/evidence. Correct candidate file `submission-10-preselect200.csv`; earlier training output remains separate.
 - [Full interpretation](analysis/submission10_preselect200_review/REPORT.md). Modest overall dev gain, not an established public/private improvement; prioritize evidence-set selection rather than another cap increase.
+
+
+## Submission 10 preselection200 public result (2026-11-08)
+
+- **Public LB 0.88600**, user-reported for `submission-10-preselect200.csv`, not the earlier sub10 training/blend or sub10b fallback.
+- −0.00200 vs sub8 (0.88800), +0.00400 vs sub9 (0.88200), −0.00400 vs sub4 (0.89000).
+- Dev accuracy0.7750 and strict CFEVER0.7417 improved slightly over sub8, but evidence recall0.8865 and multi-page top5 coverage92/244 declined. The small dev gain did not translate into a public gain over sub8.
+- Sub4 and sub8 remain the strongest recorded public references. Do not attribute hidden-test superiority or infer that increasing preselection beyond200 will help.
+
+
+## Completed artifact archive (2026-11-08)
+
+Moved completed submission8–10 CSV/JSON outputs (including blend, training, preselect200 and10b variants) into `bert_student_output/past_submissions/`. Model checkpoints and probability caches stay in their existing locations. Active notebook baseline readers now read archived sub8 diagnostics/predictions; new runs still write to the output root.
+
+
+## Updated qualitative prediction review (2026-11-08)
+
+- Compared6000 test IDs across12 archived variants (sub1–9, sub10-training, sub10b, sub10-preselect200). Extended the previous61 reviewed cases by10;71 provisional source-backed judgments total (65 high-confidence,6 medium-confidence).
+- Found18 high-confidence shared flags in proposed final candidates4/6 within this deliberately selected subset. Examples: IDs18458 (one award vs twelve),31101 (queen vs GeorgeV),13818 (waterfall vs city),6921 (parrot structural coloration vs pigment). These are inferred possible errors, not official test labels.
+- Cases and every variant's labels: [updated review](analysis/final_candidates_error_review/REPORT.md), [filterable CSV](analysis/final_candidates_error_review/possible_test_errors.csv). Counts cannot estimate full-test accuracy or justify changing final selections by themselves.
+- No submitted predictions changed and no inferred test labels added to training.
+
+
+## Submission 11 annotation-backed contrastive experiment (prepared, 2026-11-08)
+
+- New active notebook `NLP_HW3_NTHU_115065538_submission11.ipynb`. Official TRAIN supports/refutes claims sharing identical complete evidence groups, bigram Jaccard>=0.55, at most2 pairs/group. Prepared2543 readable pairs from1299 source pages; deterministic100-pair semantic audit sample exported, explicitly marked as pending independent review. No invented relation-swap or inferred test labels.
+- Notebook revalidates train IDs/claims/labels/evidence and token visibility for both claims and frozen sub8 tokenizers. Eligible count is logged at runtime.
+- Same sub8 replay weights and continued one-epoch/LR5e-6 schedule. Remove failed hard-refutes upweighting. Every fourth microbatch adds0.25 times a pair objective: original-label cross-entropy plus0.25 times margin1 support/refute ranking loss. Zero pair-loss weight is a matched replay-only control.
+- Frozen sub8 retrieval, canonical dev evidence, source-grouped checkpoint selection/audit split and exact baseline fallback retained. Pair dataset/objective/partition included in model cache identities. No guarantee of strict/public/private gain.
+- Validation passed: all2543 pair annotations/claims/labels, notebook schema/code, pair-loss gradients, extra forward scheduling, zero-weight control, checkpoint callbacks and frozen retrieval. Full training not run.
+- User-requested organization: older top-level notebooks moved to `past_notebooks/`, notebook backups to `past_notebooks/backup/`. Active sub11 remains at root; historical notebooks need project-root working directory. Dependent script paths updated; no model/output data moved.
+
+
+## Submission 11b bridge-retrieval design (prepared, 2026-11-08)
+
+- **Notebook:** `NLP_HW3_NTHU_115065538_submission11b.ipynb`, separate from sub11 contrastive classifier training. Uses exact frozen sub8 dense model/embeddings, reranker and two classifiers; no training.
+- Initial retrieval fixed at dense20/title30/preselection100. Extract at most2 new indexed entity/title mentions absent from the claim using top3 anchor sentences; filter generic/ambiguous/nested mentions. Direct new-title lookup first; if a selected mention has only existing pages, bge-m3 searches `entity + lexically least-covered claim clause` (fallback top5). At most2 new pages total.
+- Preserve original100 candidates/scores; append at most20 sentences from bridge pages using full-claim lexical preselection. Rerank new sentences against the unchanged full claim, deduplicate with stable tie handling, then select top5. No blanket per-page quota and no whole-anchor query concatenation.
+- Gold labels/evidence never decide bridge routing or queries. Trace per-claim anchors, entities, queries, new pages and changed top5. Compare candidate/preselection/top5/token-visible coverage, strict scores and gained/lost cases; report prior fixed selection/audit partitions separately when manifest exists. No audit-based automatic selection.
+- Control disables bridges under a separate `submission-11b-control*` prefix. Experimental output is `submission-11b.csv`, with bridge trace/summary, standard diagnostics and comparison JSONs.
+- Risks: false bridge mentions, incomplete aliases, bad anchors, lexical clause proxy failure, distractor top5 replacements. This differs from prior blanket multi-hop but remains untested; no score gain claimed.
+- Validation passed: actual pure-function entity/title/fallback logic, negation preservation, page limits, dedup/stable ties, notebook schema/code, model artifact preflight and no training calls. Full inference has not run.
+
+
+## Submission11 completed — contrastive continuation falls back (2026-11-08)
+
+- All2543 annotation-backed pairs passed runtime eligibility/token visibility; no dev/test pair labels used.
+- Both models selected update0. RoBERTa strict selection hits382 at start, then374/373/382/372; MacBERT386, then379/376/384/380. Tie policy keeps baseline.
+- Ensemble selection387/515 ties baseline; fallback activated. Overall accuracy0.7700, strict CFEVER0.7383, multi-page147/244. Selection/audit metrics unchanged; canonical evidence matches3000/3000.
+- Verified `submission-11.csv` identical to archived sub8 in all6000 parsed rows. Do not upload as a new candidate; no new public score is recorded.
+- Interpretation: contrastive continuation at these settings produced no selected-checkpoint gain, not proof that all contrastive methods fail. No zero-pair-loss continuation control exists. Next independent experiment is sub11b bridge retrieval.

@@ -6,14 +6,16 @@ Chinese fact verification with document retrieval, sentence evidence ranking, an
 
 | File | Status |
 |---|---|
-| `NLP_HW3_NTHU_115065538_submission10b.ipynb` | Completed. Both models selected step0; fallback CSV is identical to sub8. |
-| `NLP_HW3_NTHU_115065538_submission10.ipynb` | **Rewritten, not run.** Frozen sub8 models; sentence preselection 100→200. Prior training version backed up. |
-| `NLP_HW3_NTHU_115065538_submission9.ipynb` | Run. Public LB 0.88200; frozen sub-8 checkpoints, dense depth 40. |
-| `NLP_HW3_NTHU_115065538_submission8.ipynb` | Run. Dev accuracy 0.7700, strict CFEVER 0.7383; public LB 0.88800. Multi-page weight 2×. |
-| `NLP_HW3_NTHU_115065538_submission7.ipynb` | Run. Public LB 0.87400. Synthetic evidence-removal NEI loss weight 0.25. |
-| `NLP_HW3_NTHU_115065538_submission6.ipynb` | Run. Public LB 0.88300. |
-| `NLP_HW3_NTHU_115065538_submission5.ipynb` | Run. Best dev result so far; its report cell describes this run. Public LB 0.88100. |
-| `NLP_HW3_NTHU_115065538_submission4.ipynb` | Earlier snapshot. Public LB 0.89000. |
+| `NLP_HW3_NTHU_115065538_submission11b.ipynb` | **Prepared, not run.** Bounded bridge retrieval with frozen sub8 models; separate from sub11 training. |
+| `NLP_HW3_NTHU_115065538_submission11.ipynb` | Completed. Contrastive continuation found no selection gain; exported CSV duplicates sub8. |
+| `past_notebooks/NLP_HW3_NTHU_115065538_submission10b.ipynb` | Completed. Both models selected step0; fallback CSV is identical to sub8. |
+| `past_notebooks/NLP_HW3_NTHU_115065538_submission10.ipynb` | Completed preselection200 experiment. Dev strict CFEVER0.7417; public LB0.88600. |
+| `past_notebooks/NLP_HW3_NTHU_115065538_submission9.ipynb` | Run. Public LB 0.88200; frozen sub-8 checkpoints, dense depth 40. |
+| `past_notebooks/NLP_HW3_NTHU_115065538_submission8.ipynb` | Run. Dev accuracy 0.7700, strict CFEVER 0.7383; public LB 0.88800. Multi-page weight 2×. |
+| `past_notebooks/NLP_HW3_NTHU_115065538_submission7.ipynb` | Run. Public LB 0.87400. Synthetic evidence-removal NEI loss weight 0.25. |
+| `past_notebooks/NLP_HW3_NTHU_115065538_submission6.ipynb` | Run. Public LB 0.88300. |
+| `past_notebooks/NLP_HW3_NTHU_115065538_submission5.ipynb` | Run. Best dev result so far; its report cell describes this run. Public LB 0.88100. |
+| `past_notebooks/NLP_HW3_NTHU_115065538_submission4.ipynb` | Earlier snapshot. Public LB 0.89000. |
 
 `EXPERIMENT_LOG.md` records what changed in each submission, the scores, and which changes helped.
 Public leaderboard scores are also listed in `bert_student_output/past_submissions/record`.
@@ -44,7 +46,7 @@ Use Python 3.11 and a CUDA GPU; the runs so far used an RTX 3090 with 24 GB VRAM
 ```bash
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu130
 python -m pip install -r requirements.txt ipykernel
-python -m jupyter notebook NLP_HW3_NTHU_115065538_submission6.ipynb
+python -m jupyter notebook past_notebooks/NLP_HW3_NTHU_115065538_submission6.ipynb
 ```
 
 ### Local workspace environment
@@ -54,7 +56,7 @@ The environment for this checkout is `nlp-hw3` (Python 3.11):
 ```bash
 cd /workspace/S115065538/nthu-nlp-hw3-cfever
 source nlp-hw3/bin/activate
-python -m jupyter notebook NLP_HW3_NTHU_115065538_submission6.ipynb
+python -m jupyter notebook past_notebooks/NLP_HW3_NTHU_115065538_submission6.ipynb
 ```
 
 In VS Code, choose **Python 3.11 (nlp-hw3)** as the notebook kernel, or select
@@ -94,6 +96,7 @@ classifiers where nothing changed. Datasets, weights, CSVs and caches are exclud
 | 8 | 0.7700 | 0.7383 | 0.8875 | 0.88800 |
 | 9 | 0.7707 | 0.7393 | 0.8875 | 0.88200 |
 | 10 (training) | 0.7660 | 0.7380 | 0.8875 | pending |
+| 10 (preselect200) | 0.7750 | 0.7417 | 0.8865 | 0.88600 |
 
 The public leaderboard uses only about 17% of the test set (about 1,000 claims), so differences of
 about ±0.01 are within noise. Final submissions are chosen by dev score.
@@ -107,7 +110,7 @@ help are marked at the top. See each notebook's Generative AI Usage Statement.
 
 ## Submission 7 ablation
 
-Open `NLP_HW3_NTHU_115065538_submission7.ipynb` with the **Python 3.11 (nlp-hw3)**
+Open `past_notebooks/NLP_HW3_NTHU_115065538_submission7.ipynb` with the **Python 3.11 (nlp-hw3)**
 kernel and run from top to bottom. Only synthetic evidence-removal NEI examples
 have loss weight 0.25; all other examples retain weight 1.0. Classifiers retrain
 with separate fingerprints while retrieval checkpoints remain reusable. Output:
@@ -115,7 +118,7 @@ with separate fingerprints while retrieval checkpoints remain reusable. Output:
 
 ## Submission 8: revised from submission 4
 
-`NLP_HW3_NTHU_115065538_submission8.ipynb` restores the RoBERTa + MacBERT ensemble,
+`past_notebooks/NLP_HW3_NTHU_115065538_submission8.ipynb` restores the RoBERTa + MacBERT ensemble,
 no class offsets, and synthetic NEI weight 1.0. The proposed improvement is 2× loss
 weight for original multi-page examples. Corrected cache handling and all dev
 evidence-coverage/gold-assisted diagnostics remain in place. The 2× run is complete; the matched weight-1.0 control has not run.
@@ -130,7 +133,7 @@ Submission 8 diagnostics: [measured findings and next experiments](analysis/subm
 
 ## Submission 9: deeper dense candidates, frozen models
 
-Run `NLP_HW3_NTHU_115065538_submission9.ipynb` with **nlp-hw3**. The only intended
+Run `past_notebooks/NLP_HW3_NTHU_115065538_submission9.ipynb` with **nlp-hw3**. The only intended
 inference change is `DENSE_PAGES = 40` (sub 8: 20). Title depth 30, preselection 100,
 evidence count 5, and context length 512 are fixed. It pins the saved sub-8 dense
 retriever/embeddings, reranker, and both classifiers. Missing files raise an error;
@@ -143,7 +146,7 @@ provided separately if running outside this checkout. Sub 9 completed: dev accur
 
 ## Submission 10: hard-contradiction training (revised)
 
-The active `NLP_HW3_NTHU_115065538_submission10.ipynb` now continues the saved
+The active `past_notebooks/NLP_HW3_NTHU_115065538_submission10.ipynb` now continues the saved
 sub-8 RoBERTa/MacBERT classifiers for one epoch at 5e-6, emphasizing original train
 refutes misclassified as NEI despite token-visible gold evidence. Relative weight 2×
 is normalized within class to preserve total class loss mass. Retrieval stays pinned
@@ -166,7 +169,7 @@ training has run. Selection protection does not guarantee hidden-test improvemen
 
 ## Active submission 10: sentence preselection 200
 
-The active `NLP_HW3_NTHU_115065538_submission10.ipynb` is now an inference-only
+The active `past_notebooks/NLP_HW3_NTHU_115065538_submission10.ipynb` is now an inference-only
 hyperparameter experiment: `SENT_PRESELECT=200`, with sub8 dense depth20 and exact
 saved models. All prior results remain intact. The completed hard-refutes notebook
 is backed up at `backup/NLP_HW3_NTHU_115065538_submission10_hard_refutes_completed.ipynb`.
@@ -175,4 +178,34 @@ Submission10b is unchanged.
 Run with **nlp-hw3**. New output is
 `bert_student_output/submission-10-preselect200.csv`, not the old training
 `submission-10.csv`. Setting the cap to100 writes `submission-10-preselect100*` as
-a separate reproduction control. Validation passed; full inference has not run.
+a separate reproduction control. Completed preselection200 run: accuracy0.7750, strict CFEVER0.7417, public LB0.88600.
+
+## Submission 11: annotation-backed contrastive training
+
+The active notebook stays at project root. Older top-level notebooks are in
+`past_notebooks/`; notebook backups are in `past_notebooks/backup/`. Run historical
+notebooks with the PROJECT ROOT as the working directory so relative data/model
+paths resolve. Existing CSVs, model weights and prediction caches were not moved.
+
+Sub11 adds a same-evidence supports/refutes pair objective to sub8 replay training.
+The prepared training-only dataset contains2543 pairs;100 pairs are exported to
+`analysis/contrastive_training/audit_100.csv`. Official labels and identical readable
+evidence are checked; this is not independent semantic verification. The notebook
+also requires token-visible evidence for both claims/models. Pair-loss weight0.25
+versus0.0 control; same source-grouped selection/audit split, intermediate checkpoints
+and baseline fallback. No full training run or new score yet.
+
+## Submission 11b: bridge retrieval
+
+Separate inference-only experiment using frozen sub8 models. Extract indexed new
+entity mentions from the top3 evidence sentences, resolve titles directly, and
+use bge-m3 entity-plus-clause queries only as bounded fallback. Add at most2 new
+pages and20 candidate sentences while preserving the original100. The unchanged
+RoBERTa reranker scores against the full claim; frozen RoBERTa/MacBERT classifiers
+predict the label. No training, gold-based routing or use of sub11 trained weights.
+
+Run `NLP_HW3_NTHU_115065538_submission11b.ipynb` from project root with **nlp-hw3**.
+Outputs use `submission-11b*`; `ENABLE_BRIDGE_RETRIEVAL=False` writes separate
+`submission-11b-control*` artifacts. Bridge trace records anchors/entities/queries/
+new pages, and diagnostics compare coverage gains/losses against sub8. Tests passed;
+full inference has not run. This heuristic may add irrelevant pages; no gain promised.

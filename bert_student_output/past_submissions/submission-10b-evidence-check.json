@@ -1,0 +1,6 @@
+{
+  "exact_rows": 3000,
+  "n": 3000,
+  "all_equal": true,
+  "warning": "If evidence differs, the comparison does not isolate training."
+}
