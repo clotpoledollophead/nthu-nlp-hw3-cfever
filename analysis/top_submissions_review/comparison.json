@@ -1,0 +1,75 @@
+{
+  "4": {
+    "accuracy": 0.7656666666666667,
+    "confusion": [
+      [
+        810,
+        91,
+        99
+      ],
+      [
+        97,
+        708,
+        195
+      ],
+      [
+        78,
+        143,
+        779
+      ]
+    ],
+    "multi_page_accuracy": 0.5983606557377049,
+    "multi_page_correct": 146,
+    "label_counts": {
+      "NOT ENOUGH INFO": 2149,
+      "supports": 1962,
+      "refutes": 1889
+    }
+  },
+  "8": {
+    "accuracy": 0.77,
+    "confusion": [
+      [
+        823,
+        89,
+        88
+      ],
+      [
+        99,
+        705,
+        196
+      ],
+      [
+        78,
+        140,
+        782
+      ]
+    ],
+    "multi_page_accuracy": 0.6024590163934426,
+    "multi_page_correct": 147,
+    "label_counts": {
+      "NOT ENOUGH INFO": 2123,
+      "supports": 1993,
+      "refutes": 1884
+    }
+  },
+  "paired_dev": {
+    "fixed_by8": 129,
+    "broken_by8": 116,
+    "both_wrong": 574,
+    "either_correct_oracle": 0.8086666666666666,
+    "equal_probability_blend_accuracy": 0.7753333333333333
+  },
+  "test": {
+    "label_changes": 295,
+    "transitions": {
+      "refutes -> NOT ENOUGH INFO": 62,
+      "NOT ENOUGH INFO -> supports": 49,
+      "NOT ENOUGH INFO -> refutes": 66,
+      "supports -> NOT ENOUGH INFO": 27,
+      "supports -> refutes": 41,
+      "refutes -> supports": 50
+    },
+    "mean_shared_evidence_both_verifiable": 3.576289207868155
+  }
+}

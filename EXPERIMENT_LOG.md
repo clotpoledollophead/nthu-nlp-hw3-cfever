@@ -43,6 +43,7 @@ and the analysis in the notebook's report cells. "Dev CFEVER" is the notebook's 
 | 6 | 0.88300 | 0.7767 | 0.7450 | 0.8850 (round 1, no multi-hop) | RoBERTa-L + MacBERT-L + Erlangshen-NLI | synthetic augmentation | none |
 | 7 | 0.87400 | 0.7750 | 0.7430 | 0.8870 (round 1, no multi-hop) | RoBERTa-L + MacBERT-L + Erlangshen-NLI | synthetic NEI weight 0.25 | none |
 | 8 | 0.88800 | 0.7700 | 0.7383 | 0.8875 (round 1, no multi-hop) | RoBERTa-L + MacBERT-L | synthetic NEI 1.0; original multi-page 2.0 | none |
+| 9 | 0.88200 | 0.7707 | 0.7393 | 0.8875 (frozen sub-8 reranker) | Frozen sub-8 RoBERTa-L + MacBERT-L | no training; dense depth 40 | none |
 
 \* Submission 1 is probably the "before improvements" baseline described in the sub-2 report
 (title matching only, `bert-base-chinese` re-ranker on 30 sentences, single base classifier, no
@@ -328,7 +329,7 @@ This supersedes the earlier sub-7-based submission-8 design above. User requeste
 - Next priority remains pinning retrieval for controlled comparisons and improving missing second-page/top-5 evidence coverage. No new training or submission edits were made when recording this result.
 
 
-## Submission 9 (prepared, not yet run; 2026-11-08)
+## Submission 9 (completed; public LB 0.88200; 2026-11-08)
 
 - **Notebook:** `NLP_HW3_NTHU_115065538_submission9.ipynb`; baseline sub 8 public LB 0.88800, dev accuracy 0.7700, strict CFEVER 0.7383, evidence R@5 0.8875.
 - **Only intended inference change:** dense candidate pages **20→40**. Title depth 30, preselection 100, evidence top 5, 512-token classifier input, two-model averaging, no offsets, no round 2, and no multi-hop remain fixed.
@@ -336,4 +337,45 @@ This supersedes the earlier sub-7-based submission-8 design above. User requeste
 - **Inference:** dev/test contexts and probabilities are recomputed (or reused only from matching new context caches); original sub-8 checkpoints are never overwritten. Training claims are excluded from retrieval.
 - **Evaluation:** recover complete second-page groups without losing them in the fixed preselection budget. Compare baseline coverage 150→140→95/244 at candidate pages/preselection/top five, plus full-dev accuracy/strict CFEVER and multi-page fixes/breaks. Gold-assisted inference remains diagnostic only.
 - **Artifacts:** `submission-9.csv`, `submission-9-dev-diagnostics.json`, `submission-9-dev-predictions.csv`, `submission-9-gold-diagnostic.json`, `submission-9-vs-sub8.json`. Setting dense depth to 20 produces `submission-9-depth20*` for a reproduction check.
-- **Validation:** schema/code compilation, artifact preflight, pinned configuration, absence of training/update/save-model calls, and synthetic top-k/empty-training retrieval handling. Full inference has not run; no dev/public result is claimed.
+- **Validation:** schema/code compilation, artifact preflight, pinned configuration, absence of training/update/save-model calls, and synthetic top-k/empty-training retrieval handling. Full inference is complete; measured results are recorded below.
+
+
+## Submission 9 results (2026-11-08)
+
+- **Public LB 0.88200**, user-reported: −0.00600 vs sub 8, −0.00100 vs sub 6, +0.00800 vs sub 7, −0.00800 vs sub 4.
+- Frozen sub-8 models; dense candidate depth 20→40. Dev document R@5 0.9445 (+0.0055), evidence R@5 0.8875 (unchanged), accuracy 0.7707 (+2 correct labels), strict CFEVER 0.7393 (+3 strict-correct).
+- Multi-page coverage: candidate pages 150→165, preselection 140→145, top-five complete evidence 95→97. Multi-page label fixes/breaks: 6/4; full-dev fixes/breaks: 37/35. Most new candidate coverage did not survive the later stages.
+- **Interpretation:** deeper retrieval slightly improved dev but did not improve this public submission. This does not establish that depth 40 is worse on private data; do not promote it as a demonstrated score improvement. Sub 4 (0.89000) and sub 8 (0.88800) remain the strongest public references.
+- **Next direction:** complementary sentence/evidence-set selection and the fixed preselection budget, rather than increasing candidate depth again without checking downstream losses.
+
+
+## Top public submissions compared directly (2026-11-08)
+
+- Sub 4 public 0.89000 vs sub 8 public 0.88800. Verified both classifier-cache ensembles reproduce all archived test labels.
+- New direct comparison: multi-page dev correct **146/244 vs 147/244**. The previous +10 claim applies to sub 8 vs sub 6, not vs sub 4; 2× weighting is not established as the cause of the high score.
+- Shared choices: RoBERTa/MacBERT equal averaging, no class offsets, full synthetic-NEI influence, adopted round-1 reranker. These are associations across confounded runs, not isolated causal effects.
+- Fixed 50/50 blend of the two archived probability ensembles, using sub-8 dev evidence, scores accuracy **0.7753**, strict CFEVER **0.7403**, multi-page **148/244**. Fixes 77 sub-8 errors and breaks 61. No weight search, training, test submission, or public gain claimed.
+- [Full comparison and improvement priorities](analysis/top_submissions_review/REPORT.md). The blend is a low-cost measured candidate; complementary evidence selection remains the main retrieval hypothesis.
+
+
+## Submission 10 (prepared; 2026-11-08)
+
+- **Notebook:** `NLP_HW3_NTHU_115065538_submission10.ipynb`. Fixed equal average of sub-4 and sub-8 ensemble probabilities, no ratio tuning/training/offsets. Hidden-test improvement cannot be guaranteed.
+- **Verified dev evaluation:** accuracy 0.7753, strict CFEVER 0.7403 using unchanged sub-8 dev evidence; 77 sub-8 errors fixed, 61 correct predictions broken. Gain is exploratory and below sub-6 strict dev score.
+- **Evidence recovery:** 43 predictions change from sub-8 NEI to verifiable; their archived evidence was empty. Reconstruct only missing evidence using sub-8 dense model/embeddings, depth 20, title depth 30, preselection 100, reranker `46e534f81a07`; check 20 existing verifiable rows for reconstruction consistency. Preserve existing sub-8 evidence elsewhere.
+- **Provenance limitation:** old sub-4 probabilities came from earlier evidence and remain so. The dev check scores the blend against sub-8 evidence; no gold test evidence is available.
+- **Artifacts:** `submission-10.csv`, `submission-10-dev-diagnostics.json`, `submission-10-dev-predictions.csv`, `submission-10-recovered-evidence.json`, `submission-10-audit.json`.
+- **Validation:** notebook schema/code compilation and actual cache-provenance/dev-score checks passed; no training or model writes. Full recovery/export has not run; public/private scores pending.
+
+
+## Submission 10 revision — hard original refutes with sufficient evidence (2026-11-08)
+
+Supersedes the earlier blend as the active sub-10 notebook at the user's request. Target is progress toward strict dev CFEVER >0.80; no outcome is promised.
+
+- Preserved old blend notebook in `backup/NLP_HW3_NTHU_115065538_submission10_blend.ipynb`; prior blend dev outputs are retained as `submission-10-blend-*`, not current training results.
+- Frozen sub8 dense retrieval at depth20, embeddings, and reranker `46e534f81a07`; no retriever/reranker training. Rebuild the original sub8 classifier training examples and provenance.
+- Mine original **train** refutes that the frozen sub8 ensemble predicts NEI, requiring a complete gold group to survive both tokenizers. Never mine dev/test errors or use inferred test labels. No unchecked relation-swap labels are introduced.
+- Relative hard-example weight 2.0; renormalize within each class to preserve its previous total loss mass. Existing sub8 synthetic NEI weight1.0 and multi-page-original weight2.0 remain as base weights.
+- Continue the exact sub8 classifier weights for one epoch at **5e-6**. Factor1.0 is the matched continued-training control; factor2.0 the intervention. Comparing only against sub8 confounds extra training with weighting.
+- Separate classifier fingerprints include initialization paths, method version, mined weights, factor and continuation schedule. Dev diagnostics retain overall/class/multi-page/token-coverage/gold-assisted metrics and evidence-match checks.
+- Validation passed: schema/code, original/synthetic provenance, class-total preservation, relative weighting and factor1 control, pinned initialization, no retrieval training calls. Full mining/training has not run. Former blend metrics are not claims for this revised experiment.

@@ -1,0 +1,78 @@
+{
+  "sub8": {
+    "accuracy": 0.77,
+    "strict_cfever": 0.7383333333333333,
+    "multi_page_accuracy": 0.6024590163934426,
+    "confusion": [
+      [
+        823,
+        89,
+        88
+      ],
+      [
+        99,
+        705,
+        196
+      ],
+      [
+        78,
+        140,
+        782
+      ]
+    ]
+  },
+  "sub4_labels_sub8_evidence": {
+    "accuracy": 0.7656666666666667,
+    "strict_cfever": 0.73,
+    "multi_page_accuracy": 0.5983606557377049,
+    "confusion": [
+      [
+        810,
+        91,
+        99
+      ],
+      [
+        97,
+        708,
+        195
+      ],
+      [
+        78,
+        143,
+        779
+      ]
+    ]
+  },
+  "sub10_fixed_blend": {
+    "accuracy": 0.7753333333333333,
+    "strict_cfever": 0.7403333333333333,
+    "multi_page_accuracy": 0.6065573770491803,
+    "confusion": [
+      [
+        820,
+        87,
+        93
+      ],
+      [
+        95,
+        718,
+        187
+      ],
+      [
+        75,
+        137,
+        788
+      ]
+    ]
+  },
+  "comparison": {
+    "fixed": 77,
+    "broken": 61,
+    "ratio": [
+      0.5,
+      0.5
+    ],
+    "ratio_search_performed": false,
+    "warning": "Repeatedly inspected dev set; modest exploratory gain does not guarantee hidden-test improvement."
+  }
+}

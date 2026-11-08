@@ -6,7 +6,8 @@ Chinese fact verification with document retrieval, sentence evidence ranking, an
 
 | File | Status |
 |---|---|
-| `NLP_HW3_NTHU_115065538_submission9.ipynb` | **Prepared, not run.** Frozen sub-8 checkpoints; dense depth 20→40, inference only. |
+| `NLP_HW3_NTHU_115065538_submission10.ipynb` | **Revised, untrained.** Frozen retrieval; continued training on hard original refutes with visible gold evidence. |
+| `NLP_HW3_NTHU_115065538_submission9.ipynb` | Run. Public LB 0.88200; frozen sub-8 checkpoints, dense depth 40. |
 | `NLP_HW3_NTHU_115065538_submission8.ipynb` | Run. Dev accuracy 0.7700, strict CFEVER 0.7383; public LB 0.88800. Multi-page weight 2×. |
 | `NLP_HW3_NTHU_115065538_submission7.ipynb` | Run. Public LB 0.87400. Synthetic evidence-removal NEI loss weight 0.25. |
 | `NLP_HW3_NTHU_115065538_submission6.ipynb` | Run. Public LB 0.88300. |
@@ -90,6 +91,7 @@ classifiers where nothing changed. Datasets, weights, CSVs and caches are exclud
 | 6 | 0.7767 | 0.7450 | 0.8850 | 0.88300 |
 | 7 | 0.7750 | 0.7430 | 0.8870 | 0.87400 |
 | 8 | 0.7700 | 0.7383 | 0.8875 | 0.88800 |
+| 9 | 0.7707 | 0.7393 | 0.8875 | 0.88200 |
 
 The public leaderboard uses only about 17% of the test set (about 1,000 claims), so differences of
 about ±0.01 are within noise. Final submissions are chosen by dev score.
@@ -135,4 +137,17 @@ there is no training fallback. No full-corpus re-encoding is performed.
 Outputs: `bert_student_output/submission-9.csv`, dev diagnostics/predictions,
 gold-assisted diagnostics, and `submission-9-vs-sub8.json`. An optional depth-20
 reproduction run writes `submission-9-depth20*` artifacts. Model artifacts must be
-provided separately if running outside this checkout. Sub 9 has not been run.
+provided separately if running outside this checkout. Sub 9 completed: dev accuracy 0.7707, strict CFEVER 0.7393, public LB 0.88200.
+
+## Submission 10: hard-contradiction training (revised)
+
+The active `NLP_HW3_NTHU_115065538_submission10.ipynb` now continues the saved
+sub-8 RoBERTa/MacBERT classifiers for one epoch at 5e-6, emphasizing original train
+refutes misclassified as NEI despite token-visible gold evidence. Relative weight 2×
+is normalized within class to preserve total class loss mass. Retrieval stays pinned
+to sub8 at dense depth 20. Factor 1.0 produces a matched continued-training control.
+
+Full training has not run; no 80% or hidden-test gain is guaranteed. The earlier
+blend notebook is preserved in `backup/NLP_HW3_NTHU_115065538_submission10_blend.ipynb`;
+its evaluated metrics use `submission-10-blend-*` filenames and do not describe the
+new training experiment. Output of the new experiment is `submission-10.csv`.

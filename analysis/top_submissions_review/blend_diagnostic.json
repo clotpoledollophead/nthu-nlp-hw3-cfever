@@ -1,0 +1,12 @@
+{
+  "blend_accuracy": 0.7753333333333333,
+  "blend_strict_using_sub8_evidence": 0.7403333333333333,
+  "sub8_strict_recomputed": 0.7383333333333333,
+  "blend_fixes_sub8": 77,
+  "blend_breaks_sub8": 61,
+  "blend_minus_sub8_accuracy_ci95": [
+    -0.002,
+    0.013
+  ],
+  "multi_page_blend_accuracy": 0.6065573770491803
+}
