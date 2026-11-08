@@ -1,6 +1,6 @@
 # Submission review — 2026-11-07
 
-**Status updated 2026-11-08:** Sub 7 is complete (dev accuracy **0.7750**, strict CFEVER **0.7430**, public LB **0.87400**). Its reranker changed, so weighting effects are confounded. Detailed submission-6 diagnostics below retain their original scope. Active sub 8 is unrun: sub-4-style two-model ensemble, synthetic NEI weight **1.0**, and original multi-page weight **2.0**, with a separate weight-1.0 control.
+**Status updated (2026-11-08):** Sub 8 completed: dev accuracy **0.7700**, strict CFEVER **0.7383**, multi-page accuracy **0.6025**, public LB **0.88800** (user-reported). This is +0.01400 vs sub 7, +0.00500 vs sub 6, and −0.00200 vs sub 4 (0.89000), the best public result. The weight-1.0 matched control is still unrun; retrieval and ensemble changes prevent attributing the score to weighting alone.
 
 Based on all six archived CSVs, the saved outputs of submission 6, and its three current probability caches. No models were retrained or submissions changed. Test labels are unavailable, so CSV differences cannot identify which individual test predictions are wrong.
 
@@ -102,9 +102,14 @@ The full-coverage findings above describe **submission 6**, not the latest run. 
 
 Sub 7 gained 12 correct refutes and 3 supports but lost 20 correct NEI: overall −5 dev labels. Its reranker changed from `a57270abb0a7` to `a9de9287eb17`; the comparison does not isolate NEI weighting. The reduced-NEI policy is not established as an improvement. Full per-class and cache details: [submission7_results.json](submission7_results.json).
 
-**Active next experiment:** revised `NLP_HW3_NTHU_115065538_submission8.ipynb`, not yet run. It uses sub-4-style RoBERTa + MacBERT, full synthetic NEI weight 1.0, and original multi-page weight 2.0. Use weight 1.0 as its corrected control (`submission-8-control*` outputs), then 2.0 (`submission-8*`). Keep corrected cache handling; the original sub-4 stale-probability mismatch is not reproduced. Compare evidence fingerprints before attributing changes to weighting. The earlier sub-7-based sub-8 design is superseded.
+**Completed experiment:** revised `NLP_HW3_NTHU_115065538_submission8.ipynb`; public LB **0.88800**, dev accuracy **0.7700**, strict CFEVER **0.7383**. The weight-1.0 control remains unrun. It uses sub-4-style RoBERTa + MacBERT, full synthetic NEI weight 1.0, and original multi-page weight 2.0. Use weight 1.0 as its corrected control (`submission-8-control*` outputs), then 2.0 (`submission-8*`). Keep corrected cache handling; the original sub-4 stale-probability mismatch is not reproduced. Compare evidence fingerprints before attributing changes to weighting. The earlier sub-7-based sub-8 design is superseded.
 
 
 ## Submission 8 results supersede the pending status above
 
-Sub 8 is complete: accuracy **77.00%**, strict CFEVER **73.83%**, multi-page accuracy **60.25%**. Public LB is not supplied. No matched weight-1.0 control exists and the reranker changed, so weighting effects remain confounded. Top-5 evidence fully covers only **95/244** multi-page claims; gold-assisted inference improves frozen models to **70–72%**. The next priority is missing second-page retrieval and complementary evidence selection, rather than increasing weighting or max length. [Full diagnosis](submission8_review/REPORT.md).
+Sub 8 is complete: accuracy **77.00%**, strict CFEVER **73.83%**, multi-page accuracy **60.25%**. Public LB is **0.88800**, user-reported on 2026-11-08. No matched weight-1.0 control exists and the reranker changed, so weighting effects remain confounded. Top-5 evidence fully covers only **95/244** multi-page claims; gold-assisted inference improves frozen models to **70–72%**. The next priority is missing second-page retrieval and complementary evidence selection, rather than increasing weighting or max length. [Full diagnosis](submission8_review/REPORT.md).
+
+
+### Public score update — 2026-11-08
+
+Submission 8 scored **0.88800**: +0.01400 vs sub 7, +0.00500 vs sub 6, and −0.00200 vs sub 4. It is the second-best recorded public result. Its lower dev scores still matter; neither the public score nor the unmatched comparison establishes a causal weighting benefit or private-test superiority.

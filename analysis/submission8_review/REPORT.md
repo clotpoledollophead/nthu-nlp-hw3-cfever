@@ -4,7 +4,7 @@
 
 The completed 2× multi-page run improves the targeted slice relative to submission 6 but does not improve overall dev performance. This is not an isolated estimate of the weighting effect: no matched weight-1.0 control artifact exists, the reranker was retrained again, and sub 8 uses two classifiers rather than sub 6/7's three.
 
-Both dev and test IDs align with their datasets. Saved classifier probabilities exactly reproduce all 3000 dev predictions and 6000 submitted test labels. No format/cache-label mismatch was detected. No public leaderboard score for sub 8 has been supplied.
+Both dev and test IDs align with their datasets. Saved classifier probabilities exactly reproduce all 3000 dev predictions and 6000 submitted test labels. No format/cache-label mismatch was detected. Public LB **0.88800**, reported by the user on 2026-11-08: +0.01400 vs sub 7, +0.00500 vs sub 6, and −0.00200 vs sub 4. Sub 8 is second-best on the recorded public leaderboard.
 
 | Metric | Sub 6 | Sub 7 | Sub 8 |
 |---|---:|---:|---:|
@@ -12,6 +12,7 @@ Both dev and test IDs align with their datasets. Saved classifier probabilities 
 | Evidence R@5 | 88.50% | 88.70% | 88.75% |
 | Label accuracy | 77.67% | 77.50% | **77.00%** |
 | Strict CFEVER | 74.50% | 74.30% | **73.83%** |
+| Public LB | 0.88300 | 0.87400 | **0.88800** |
 | Multi-page correct | 137/244 | 144/244 | **147/244** |
 | Multi-page accuracy | 56.15% | 59.02% | **60.25%** |
 | Supports recall | 81.0% | 81.3% | **82.3%** |
@@ -79,7 +80,7 @@ The notebook constructs some reranker pairs by iterating Python sets, then finge
 
 ## Recommended next actions
 
-1. **Do not increase the multi-page weight or add class offsets now.** A stronger weight is not supported by these results. Keep sub 8 as a diagnostic candidate; no overall gain has been shown.
+1. **Do not increase the multi-page weight or add class offsets now.** A stronger weight is not supported by these results. Keep sub 8 as a candidate: public LB improved over sub 6/7, but overall dev accuracy declined and no matched weighting benefit has been established.
 2. **Complete the matched control if the goal is evaluating 2× weighting.** Pin the current retriever and reranker, preserve the exact evidence contexts/fingerprint, and train the same two classifiers with original multi-page weight 1.0. Hold synthetic NEI at 1.0. This separates weighting from retrieval and ensemble changes.
 3. **Next retrieval experiment: target missing second pages.** Inspect the 53 current classification errors whose first evidence loss is at document retrieval. Audit missing page aliases and bridge entities. A cheap first candidate is dense candidate depth 20→40 with title depth 30 unchanged, evaluated on frozen models/selection rules before any classifier retraining. Track candidate-page coverage AND final evidence recall—more pages may dilute the 100-sentence preselection. Treat this as a hypothesis, not a promised gain.
 4. **Address the 45 reranking losses as an evidence-set problem.** Audit whether individually lower-ranked sentences complete a necessary second page or relation. Test a bounded complementary/bridge-evidence selection rule on a separate validation partition. Earlier blanket per-page quotas and unchanged multi-hop/hard-negative schemes underperformed; do not simply repeat them without a targeted hypothesis.

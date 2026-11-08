@@ -104,5 +104,13 @@
     "supports": 1993,
     "refutes": 1884
   },
-  "artifact_checks": "Dev and test IDs align; saved probability caches reproduce all 3000 dev and 6000 test labels."
+  "artifact_checks": "Dev and test IDs align; saved probability caches reproduce all 3000 dev and 6000 test labels.",
+  "public_lb": 0.888,
+  "public_lb_reported_date": "2026-11-08",
+  "public_lb_source": "user-reported",
+  "public_lb_changes": {
+    "vs_sub4": -0.002,
+    "vs_sub6": 0.005,
+    "vs_sub7": 0.014
+  }
 }

@@ -6,7 +6,8 @@ Chinese fact verification with document retrieval, sentence evidence ranking, an
 
 | File | Status |
 |---|---|
-| `NLP_HW3_NTHU_115065538_submission8.ipynb` | Run. Dev accuracy 0.7700, strict CFEVER 0.7383; public LB pending. Multi-page weight 2×. |
+| `NLP_HW3_NTHU_115065538_submission9.ipynb` | **Prepared, not run.** Frozen sub-8 checkpoints; dense depth 20→40, inference only. |
+| `NLP_HW3_NTHU_115065538_submission8.ipynb` | Run. Dev accuracy 0.7700, strict CFEVER 0.7383; public LB 0.88800. Multi-page weight 2×. |
 | `NLP_HW3_NTHU_115065538_submission7.ipynb` | Run. Public LB 0.87400. Synthetic evidence-removal NEI loss weight 0.25. |
 | `NLP_HW3_NTHU_115065538_submission6.ipynb` | Run. Public LB 0.88300. |
 | `NLP_HW3_NTHU_115065538_submission5.ipynb` | Run. Best dev result so far; its report cell describes this run. Public LB 0.88100. |
@@ -88,7 +89,7 @@ classifiers where nothing changed. Datasets, weights, CSVs and caches are exclud
 | 5 | **0.7777** | **0.7427** | 0.8860 | 0.88100 |
 | 6 | 0.7767 | 0.7450 | 0.8850 | 0.88300 |
 | 7 | 0.7750 | 0.7430 | 0.8870 | 0.87400 |
-| 8 | 0.7700 | 0.7383 | 0.8875 | pending |
+| 8 | 0.7700 | 0.7383 | 0.8875 | 0.88800 |
 
 The public leaderboard uses only about 17% of the test set (about 1,000 claims), so differences of
 about ±0.01 are within noise. Final submissions are chosen by dev score.
@@ -122,3 +123,16 @@ this corrected pipeline does not recreate that mismatch or guarantee that score.
 The previous sub-7-based design is preserved under `backup/`.
 
 Submission 8 diagnostics: [measured findings and next experiments](analysis/submission8_review/REPORT.md).
+
+## Submission 9: deeper dense candidates, frozen models
+
+Run `NLP_HW3_NTHU_115065538_submission9.ipynb` with **nlp-hw3**. The only intended
+inference change is `DENSE_PAGES = 40` (sub 8: 20). Title depth 30, preselection 100,
+evidence count 5, and context length 512 are fixed. It pins the saved sub-8 dense
+retriever/embeddings, reranker, and both classifiers. Missing files raise an error;
+there is no training fallback. No full-corpus re-encoding is performed.
+
+Outputs: `bert_student_output/submission-9.csv`, dev diagnostics/predictions,
+gold-assisted diagnostics, and `submission-9-vs-sub8.json`. An optional depth-20
+reproduction run writes `submission-9-depth20*` artifacts. Model artifacts must be
+provided separately if running outside this checkout. Sub 9 has not been run.

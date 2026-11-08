@@ -2,7 +2,7 @@
 
 What was run, what changed between runs, and which changes helped or hurt.
 
-**Current status (2026-11-08):** Sub 7 completed: dev accuracy 0.7750, strict CFEVER 0.7430, public LB 0.87400. Sub 8 is the revised, unrun sub-4-style two-model experiment (synthetic NEI 1.0, original multi-page 2.0); compare with its weight-1.0 control. Sub-7 retrieval changed, so its weighting effect is confounded.
+**Current status (2026-11-08):** Sub 8 completed: dev accuracy **0.7700**, strict CFEVER **0.7383**, multi-page accuracy **0.6025**, public LB **0.88800** (user-reported). This is +0.01400 vs sub 7, +0.00500 vs sub 6, and −0.00200 vs sub 4 (0.89000), the best public result. The weight-1.0 matched control is still unrun; retrieval and ensemble changes prevent attributing the score to weighting alone.
 
 **Review update (2026-11-07):** See [the diagnostic review](analysis/REVIEW.md) for measured submission-6 weaknesses and corrections to the causal and statistical interpretations below. Earlier explanations of leaderboard changes remain hypotheses.
 
@@ -42,6 +42,7 @@ and the analysis in the notebook's report cells. "Dev CFEVER" is the notebook's 
 | 5 | 0.88100 | 0.7777 | 0.7427 | 0.8860 (round 1 + multi-hop) | RoBERTa-L + MacBERT-L, retrained | synthetic augmentation | none |
 | 6 | 0.88300 | 0.7767 | 0.7450 | 0.8850 (round 1, no multi-hop) | RoBERTa-L + MacBERT-L + Erlangshen-NLI | synthetic augmentation | none |
 | 7 | 0.87400 | 0.7750 | 0.7430 | 0.8870 (round 1, no multi-hop) | RoBERTa-L + MacBERT-L + Erlangshen-NLI | synthetic NEI weight 0.25 | none |
+| 8 | 0.88800 | 0.7700 | 0.7383 | 0.8875 (round 1, no multi-hop) | RoBERTa-L + MacBERT-L | synthetic NEI 1.0; original multi-page 2.0 | none |
 
 \* Submission 1 is probably the "before improvements" baseline described in the sub-2 report
 (title matching only, `bert-base-chinese` re-ranker on 30 sentences, single base classifier, no
@@ -310,10 +311,29 @@ This supersedes the earlier sub-7-based submission-8 design above. User requeste
 
 ## Submission 8 completed diagnostic (2026-11-08)
 
-- Run completed: document R@5 0.9390, evidence R@5 0.8875, accuracy **0.7700**, strict CFEVER **0.7383**. Public LB not supplied.
+- Run completed: document R@5 0.9390, evidence R@5 0.8875, accuracy **0.7700**, strict CFEVER **0.7383**. Public LB **0.88800**, reported by the user on 2026-11-08.
 - Multi-page accuracy **147/244 = 0.6025**, versus 137/244 in sub 6 and 144/244 in sub 7. All ten net gains vs sub 6 are supports; multi-page refutes remains 47/89. Other dev claims lose 30 net correct labels vs sub 6, yielding −20 overall.
 - Complete multi-page annotated coverage: candidate pages 150/244 → preselection 140 → top 5 95 → token-visible gold 91 per member. Of 97 multi-page label errors, 81 lack a complete annotated group in the top five.
 - Frozen-checkpoint gold-assisted intervention on 241 claims: RoBERTa 0.5726→0.7178 (37 fixed, 2 broken); MacBERT 0.5685→0.7012 (35 fixed, 3 broken). Only 234 oracle groups remain token-visible per model.
 - Reranker retrained as `46e534f81a07`; no weight-1.0 matched control artifacts exist. Cannot attribute the outcome solely to 2× weighting. Evidence fingerprint `509f3c7b6af5`.
 - Corrected earlier emphasis: selected 50-error findings did not represent all multi-page claims. Full diagnostics prioritize second-page retrieval and complementary evidence selection alongside refutation reasoning.
 - [Full diagnosis](analysis/submission8_review/REPORT.md). Current dev/test caches reproduce all saved labels; no submission-file issue found.
+
+
+## Submission 8 public leaderboard result (2026-11-08)
+
+- **Public LB: 0.88800**, user-reported; +0.01400 vs sub 7 (0.87400), +0.00500 vs sub 6 (0.88300), and −0.00200 vs sub 4 (0.89000). Sub 8 is second-best among recorded public results; sub 4 remains the best public reference.
+- Dev accuracy 0.7700 and strict CFEVER 0.7383 are lower than sub 6/7 despite the public-score gain. Multi-page accuracy is 147/244 (0.6025). The dev/public divergence persists.
+- No matched weight-1.0 control was run; the reranker and ensemble changed. The result supports keeping sub 8 as a candidate, not claiming that 2× multi-page weighting caused the gain or that it is best on private data.
+- Next priority remains pinning retrieval for controlled comparisons and improving missing second-page/top-5 evidence coverage. No new training or submission edits were made when recording this result.
+
+
+## Submission 9 (prepared, not yet run; 2026-11-08)
+
+- **Notebook:** `NLP_HW3_NTHU_115065538_submission9.ipynb`; baseline sub 8 public LB 0.88800, dev accuracy 0.7700, strict CFEVER 0.7383, evidence R@5 0.8875.
+- **Only intended inference change:** dense candidate pages **20→40**. Title depth 30, preselection 100, evidence top 5, 512-token classifier input, two-model averaging, no offsets, no round 2, and no multi-hop remain fixed.
+- **Pinned artifacts:** `dense_finetuned`, saved fine-tuned page embeddings, reranker `46e534f81a07`, RoBERTa `707e8da5eafb`, MacBERT `19086f3bbca6`. No training, training-data augmentation, pretrained retrieval pass, or full-corpus re-encoding. Missing artifacts fail explicitly.
+- **Inference:** dev/test contexts and probabilities are recomputed (or reused only from matching new context caches); original sub-8 checkpoints are never overwritten. Training claims are excluded from retrieval.
+- **Evaluation:** recover complete second-page groups without losing them in the fixed preselection budget. Compare baseline coverage 150→140→95/244 at candidate pages/preselection/top five, plus full-dev accuracy/strict CFEVER and multi-page fixes/breaks. Gold-assisted inference remains diagnostic only.
+- **Artifacts:** `submission-9.csv`, `submission-9-dev-diagnostics.json`, `submission-9-dev-predictions.csv`, `submission-9-gold-diagnostic.json`, `submission-9-vs-sub8.json`. Setting dense depth to 20 produces `submission-9-depth20*` for a reproduction check.
+- **Validation:** schema/code compilation, artifact preflight, pinned configuration, absence of training/update/save-model calls, and synthetic top-k/empty-training retrieval handling. Full inference has not run; no dev/public result is claimed.
