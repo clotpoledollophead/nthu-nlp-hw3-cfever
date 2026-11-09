@@ -183,3 +183,8 @@ Validation: every cell compiles, actual saved evidence IDs/checkpoint paths veri
 ## Sub12 fixed sub6/sub8 blend completed (2026-11-09)
 
 Control reproduction passed: historical sub6 2235 strict dev hits and identical test labels/evidence. Fixed 50:50 blend: accuracy 0.7720, strict 2222/3000 = 0.740667 vs sub6 0.745000; 35 strict fixes/48 breaks, net −13. Supports strict +2, refutes −13, NEI −2. Multi-page strict improves 73→77/244 (four fixes/no breaks), but multi-page label accuracy remains 137/244. Sub8 classifiers alone on sub6 contexts score 0.735667 strict, not the historical sub8 score. Test labels change 105/6000; correctness unknown. CSV format/evidence checks passed; no public score supplied. Keep sub6 ahead on current strict-dev evidence. Detailed review: `analysis/sub12_blend_review/REPORT.md`.
+
+
+## Sub12 blend results archived (2026-11-09)
+
+Moved 5 current submission12 CSV/JSON result files to `bert_student_output/past_submissions/`, including blend, sub6 control, sub8 same-context outputs and diagnostics/changed-dev review. No conflicts or overwrites. Notebook, model/probability caches, analysis reports and LoRA outputs remain in place. Historical references to output-root results describe their original run locations.
