@@ -1,0 +1,48 @@
+{
+  "model": "/workspace/hf_cache/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28",
+  "model_name": "qwen2.5-7b",
+  "n": 3000,
+  "accuracy": 0.751,
+  "strict_cfever": 0.7123333333333334,
+  "strict_hits": 2137,
+  "truncated_inputs": 796,
+  "evidence_fingerprint": "c0d2f9a050c9",
+  "historical_sub6_full_dev_strict": 0.745,
+  "decision_rule": "highest next-token logit among A/B/C",
+  "confusion_gold_rows_pred_columns": [
+    [
+      816,
+      108,
+      76
+    ],
+    [
+      137,
+      706,
+      157
+    ],
+    [
+      116,
+      153,
+      731
+    ]
+  ],
+  "per_class": {
+    "supports": {
+      "n": 1000,
+      "accuracy": 0.816
+    },
+    "refutes": {
+      "n": 1000,
+      "accuracy": 0.706
+    },
+    "NOT ENOUGH INFO": {
+      "n": 1000,
+      "accuracy": 0.731
+    }
+  },
+  "elapsed_seconds": 18488.934448719025,
+  "training_run": "e8dc633785ff6279",
+  "training_recipe": "sub6 gold-first and balanced synthetic augmentation; LoRA three-class CE",
+  "matched_control_strict": 0.5633333333333334,
+  "delta_strict": 0.14900000000000002
+}

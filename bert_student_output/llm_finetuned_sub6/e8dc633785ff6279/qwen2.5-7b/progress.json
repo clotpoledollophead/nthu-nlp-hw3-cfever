@@ -1,1 +1,1 @@
-{"model": "qwen2.5-7b", "epoch": 2, "examples": 4016, "total": 33255, "mean_loss": 0.5367326732570386}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 32816, "total": 33255, "mean_loss": 0.5171984361679806}

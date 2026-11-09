@@ -108,3 +108,374 @@ trainable params: 2,523,136 || all params: 7,618,139,648 || trainable%: 0.0331
 {"model": "qwen2.5-7b", "epoch": 2, "examples": 2416, "total": 33255, "mean_loss": 0.5353537879905492}
 {"model": "qwen2.5-7b", "epoch": 2, "examples": 3216, "total": 33255, "mean_loss": 0.5341908321022051}
 {"model": "qwen2.5-7b", "epoch": 2, "examples": 4016, "total": 33255, "mean_loss": 0.5367326732570386}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 4816, "total": 33255, "mean_loss": 0.5340887103425741}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 5616, "total": 33255, "mean_loss": 0.5353947830374758}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 6416, "total": 33255, "mean_loss": 0.5323613739314296}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 7216, "total": 33255, "mean_loss": 0.5360979281382755}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 8016, "total": 33255, "mean_loss": 0.5304020767694845}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 8816, "total": 33255, "mean_loss": 0.5313950494313322}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 9616, "total": 33255, "mean_loss": 0.5272882545994316}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 10416, "total": 33255, "mean_loss": 0.529225468906622}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 11216, "total": 33255, "mean_loss": 0.5294743187313959}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 12016, "total": 33255, "mean_loss": 0.5300486385428658}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 12816, "total": 33255, "mean_loss": 0.5267567937972307}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 13616, "total": 33255, "mean_loss": 0.5272182480041885}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 14416, "total": 33255, "mean_loss": 0.5271642664399095}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 15216, "total": 33255, "mean_loss": 0.5276520484606032}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 16016, "total": 33255, "mean_loss": 0.5256663435624929}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 16816, "total": 33255, "mean_loss": 0.5227368480568687}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 17616, "total": 33255, "mean_loss": 0.5230031194333357}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 18416, "total": 33255, "mean_loss": 0.5231950053118566}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 19216, "total": 33255, "mean_loss": 0.5237550680150153}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 20016, "total": 33255, "mean_loss": 0.5230049867619051}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 20816, "total": 33255, "mean_loss": 0.5235405260434103}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 21616, "total": 33255, "mean_loss": 0.5220439038728903}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 22416, "total": 33255, "mean_loss": 0.5211181787615976}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 23216, "total": 33255, "mean_loss": 0.5208126378655014}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 24016, "total": 33255, "mean_loss": 0.5200764338338355}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 24816, "total": 33255, "mean_loss": 0.5180833499780237}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 25616, "total": 33255, "mean_loss": 0.5188743470599808}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 26416, "total": 33255, "mean_loss": 0.5184701828131398}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 27216, "total": 33255, "mean_loss": 0.5175638745564347}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 28016, "total": 33255, "mean_loss": 0.5167473707989655}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 28816, "total": 33255, "mean_loss": 0.5171350733926723}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 29616, "total": 33255, "mean_loss": 0.517754357635738}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 30416, "total": 33255, "mean_loss": 0.5170484305898639}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 31216, "total": 33255, "mean_loss": 0.5164004171763471}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 32016, "total": 33255, "mean_loss": 0.5165998169939044}
+{"model": "qwen2.5-7b", "epoch": 2, "examples": 32816, "total": 33255, "mean_loss": 0.5171984361679806}
+trained 8 / 3000
+trained 208 / 3000
+trained 408 / 3000
+trained 608 / 3000
+trained 808 / 3000
+trained 1008 / 3000
+trained 1208 / 3000
+trained 1408 / 3000
+trained 1608 / 3000
+trained 1808 / 3000
+trained 2008 / 3000
+trained 2208 / 3000
+trained 2408 / 3000
+trained 2608 / 3000
+trained 2808 / 3000
+{
+  "model": "/workspace/hf_cache/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28",
+  "model_name": "qwen2.5-7b",
+  "n": 3000,
+  "accuracy": 0.751,
+  "strict_cfever": 0.7123333333333334,
+  "strict_hits": 2137,
+  "truncated_inputs": 796,
+  "evidence_fingerprint": "c0d2f9a050c9",
+  "historical_sub6_full_dev_strict": 0.745,
+  "decision_rule": "highest next-token logit among A/B/C",
+  "confusion_gold_rows_pred_columns": [
+    [
+      816,
+      108,
+      76
+    ],
+    [
+      137,
+      706,
+      157
+    ],
+    [
+      116,
+      153,
+      731
+    ]
+  ],
+  "per_class": {
+    "supports": {
+      "n": 1000,
+      "accuracy": 0.816
+    },
+    "refutes": {
+      "n": 1000,
+      "accuracy": 0.706
+    },
+    "NOT ENOUGH INFO": {
+      "n": 1000,
+      "accuracy": 0.731
+    }
+  },
+  "elapsed_seconds": 18488.934448719025
+}
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 303/398 [00:00<00:00, 3018.00it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 1560.02it/s]
+control 8 / 3000
+control 208 / 3000
+control 408 / 3000
+control 608 / 3000
+control 808 / 3000
+control 1008 / 3000
+control 1208 / 3000
+control 1408 / 3000
+control 1608 / 3000
+control 1808 / 3000
+control 2008 / 3000
+control 2208 / 3000
+control 2408 / 3000
+control 2608 / 3000
+control 2808 / 3000
+{
+  "model": "/workspace/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554",
+  "model_name": "qwen3-4b",
+  "n": 3000,
+  "accuracy": 0.6076666666666667,
+  "strict_cfever": 0.5683333333333334,
+  "strict_hits": 1705,
+  "truncated_inputs": 617,
+  "evidence_fingerprint": "c0d2f9a050c9",
+  "historical_sub6_full_dev_strict": 0.745,
+  "decision_rule": "highest next-token logit among A/B/C",
+  "confusion_gold_rows_pred_columns": [
+    [
+      872,
+      58,
+      70
+    ],
+    [
+      348,
+      402,
+      250
+    ],
+    [
+      342,
+      109,
+      549
+    ]
+  ],
+  "per_class": {
+    "supports": {
+      "n": 1000,
+      "accuracy": 0.872
+    },
+    "refutes": {
+      "n": 1000,
+      "accuracy": 0.402
+    },
+    "NOT ENOUGH INFO": {
+      "n": 1000,
+      "accuracy": 0.549
+    }
+  },
+  "elapsed_seconds": 141.75382709503174
+}
+trainable params: 2,949,120 || all params: 4,025,417,216 || trainable%: 0.0733
+{"model": "qwen3-4b", "epoch": 1, "examples": 16, "total": 33255, "mean_loss": 7.295281475409865}
+{"model": "qwen3-4b", "epoch": 1, "examples": 816, "total": 33255, "mean_loss": 6.414671778425984}
+{"model": "qwen3-4b", "epoch": 1, "examples": 1616, "total": 33255, "mean_loss": 5.821472759593799}
+{"model": "qwen3-4b", "epoch": 1, "examples": 2416, "total": 33255, "mean_loss": 5.2863402884141895}
+{"model": "qwen3-4b", "epoch": 1, "examples": 3216, "total": 33255, "mean_loss": 4.3678185664078795}
+{"model": "qwen3-4b", "epoch": 1, "examples": 4016, "total": 33255, "mean_loss": 3.6657881220685518}
+{"model": "qwen3-4b", "epoch": 1, "examples": 4816, "total": 33255, "mean_loss": 3.1824589211854692}
+{"model": "qwen3-4b", "epoch": 1, "examples": 5616, "total": 33255, "mean_loss": 2.832847732054418}
+{"model": "qwen3-4b", "epoch": 1, "examples": 6416, "total": 33255, "mean_loss": 2.5684599777747312}
+{"model": "qwen3-4b", "epoch": 1, "examples": 7216, "total": 33255, "mean_loss": 2.357068225689426}
+{"model": "qwen3-4b", "epoch": 1, "examples": 8016, "total": 33255, "mean_loss": 2.187811384106485}
+{"model": "qwen3-4b", "epoch": 1, "examples": 8816, "total": 33255, "mean_loss": 2.0472484498655863}
+{"model": "qwen3-4b", "epoch": 1, "examples": 9616, "total": 33255, "mean_loss": 1.9287396202556937}
+{"model": "qwen3-4b", "epoch": 1, "examples": 10416, "total": 33255, "mean_loss": 1.8246852321045137}
+{"model": "qwen3-4b", "epoch": 1, "examples": 11216, "total": 33255, "mean_loss": 1.7396267106472545}
+{"model": "qwen3-4b", "epoch": 1, "examples": 12016, "total": 33255, "mean_loss": 1.6614810838448333}
+{"model": "qwen3-4b", "epoch": 1, "examples": 12816, "total": 33255, "mean_loss": 1.5945934400104935}
+{"model": "qwen3-4b", "epoch": 1, "examples": 13616, "total": 33255, "mean_loss": 1.534766827747381}
+{"model": "qwen3-4b", "epoch": 1, "examples": 14416, "total": 33255, "mean_loss": 1.478166254382519}
+{"model": "qwen3-4b", "epoch": 1, "examples": 15216, "total": 33255, "mean_loss": 1.4299813918473694}
+{"model": "qwen3-4b", "epoch": 1, "examples": 16016, "total": 33255, "mean_loss": 1.38716958153487}
+{"model": "qwen3-4b", "epoch": 1, "examples": 16816, "total": 33255, "mean_loss": 1.347696358009099}
+{"model": "qwen3-4b", "epoch": 1, "examples": 17616, "total": 33255, "mean_loss": 1.310303015389705}
+{"model": "qwen3-4b", "epoch": 1, "examples": 18416, "total": 33255, "mean_loss": 1.2775048094538672}
+{"model": "qwen3-4b", "epoch": 1, "examples": 19216, "total": 33255, "mean_loss": 1.245434156049537}
+{"model": "qwen3-4b", "epoch": 1, "examples": 20016, "total": 33255, "mean_loss": 1.2153451165239075}
+{"model": "qwen3-4b", "epoch": 1, "examples": 20816, "total": 33255, "mean_loss": 1.1892921443203643}
+{"model": "qwen3-4b", "epoch": 1, "examples": 21616, "total": 33255, "mean_loss": 1.1651279629338653}
+{"model": "qwen3-4b", "epoch": 1, "examples": 22416, "total": 33255, "mean_loss": 1.1427691112613432}
+{"model": "qwen3-4b", "epoch": 1, "examples": 23216, "total": 33255, "mean_loss": 1.1195657841584121}
+{"model": "qwen3-4b", "epoch": 1, "examples": 24016, "total": 33255, "mean_loss": 1.0989319505491082}
+{"model": "qwen3-4b", "epoch": 1, "examples": 24816, "total": 33255, "mean_loss": 1.0798722073699671}
+{"model": "qwen3-4b", "epoch": 1, "examples": 25616, "total": 33255, "mean_loss": 1.0617627898157536}
+{"model": "qwen3-4b", "epoch": 1, "examples": 26416, "total": 33255, "mean_loss": 1.0453755413196095}
+{"model": "qwen3-4b", "epoch": 1, "examples": 27216, "total": 33255, "mean_loss": 1.0288021281198276}
+{"model": "qwen3-4b", "epoch": 1, "examples": 28016, "total": 33255, "mean_loss": 1.0140647689885245}
+{"model": "qwen3-4b", "epoch": 1, "examples": 28816, "total": 33255, "mean_loss": 1.0000072519526708}
+{"model": "qwen3-4b", "epoch": 1, "examples": 29616, "total": 33255, "mean_loss": 0.9858901586924932}
+{"model": "qwen3-4b", "epoch": 1, "examples": 30416, "total": 33255, "mean_loss": 0.9733319965592382}
+{"model": "qwen3-4b", "epoch": 1, "examples": 31216, "total": 33255, "mean_loss": 0.9603711042353981}
+{"model": "qwen3-4b", "epoch": 1, "examples": 32016, "total": 33255, "mean_loss": 0.950020922614163}
+{"model": "qwen3-4b", "epoch": 1, "examples": 32816, "total": 33255, "mean_loss": 0.938721582318251}
+{"model": "qwen3-4b", "epoch": 2, "examples": 16, "total": 33255, "mean_loss": 0.46332169059314765}
+{"model": "qwen3-4b", "epoch": 2, "examples": 816, "total": 33255, "mean_loss": 0.4631870713918961}
+{"model": "qwen3-4b", "epoch": 2, "examples": 1616, "total": 33255, "mean_loss": 0.4744333959616678}
+{"model": "qwen3-4b", "epoch": 2, "examples": 2416, "total": 33255, "mean_loss": 0.4603302701187155}
+{"model": "qwen3-4b", "epoch": 2, "examples": 3216, "total": 33255, "mean_loss": 0.4646217461715912}
+{"model": "qwen3-4b", "epoch": 2, "examples": 4016, "total": 33255, "mean_loss": 0.45919637944847547}
+{"model": "qwen3-4b", "epoch": 2, "examples": 4816, "total": 33255, "mean_loss": 0.45557934757982177}
+{"model": "qwen3-4b", "epoch": 2, "examples": 5616, "total": 33255, "mean_loss": 0.4594793040803914}
+{"model": "qwen3-4b", "epoch": 2, "examples": 6416, "total": 33255, "mean_loss": 0.45849564612095794}
+{"model": "qwen3-4b", "epoch": 2, "examples": 7216, "total": 33255, "mean_loss": 0.4585136672998681}
+{"model": "qwen3-4b", "epoch": 2, "examples": 8016, "total": 33255, "mean_loss": 0.4560984148249659}
+{"model": "qwen3-4b", "epoch": 2, "examples": 8816, "total": 33255, "mean_loss": 0.4618151381563639}
+{"model": "qwen3-4b", "epoch": 2, "examples": 9616, "total": 33255, "mean_loss": 0.4588682128701846}
+{"model": "qwen3-4b", "epoch": 2, "examples": 10416, "total": 33255, "mean_loss": 0.4591205405539531}
+{"model": "qwen3-4b", "epoch": 2, "examples": 11216, "total": 33255, "mean_loss": 0.4600706371947802}
+{"model": "qwen3-4b", "epoch": 2, "examples": 12016, "total": 33255, "mean_loss": 0.46245043215788656}
+{"model": "qwen3-4b", "epoch": 2, "examples": 12816, "total": 33255, "mean_loss": 0.4587530487742958}
+{"model": "qwen3-4b", "epoch": 2, "examples": 13616, "total": 33255, "mean_loss": 0.4601388981284037}
+{"model": "qwen3-4b", "epoch": 2, "examples": 14416, "total": 33255, "mean_loss": 0.4610553013384102}
+{"model": "qwen3-4b", "epoch": 2, "examples": 15216, "total": 33255, "mean_loss": 0.461408596725627}
+{"model": "qwen3-4b", "epoch": 2, "examples": 16016, "total": 33255, "mean_loss": 0.4588960915607313}
+{"model": "qwen3-4b", "epoch": 2, "examples": 16816, "total": 33255, "mean_loss": 0.4567989770838662}
+{"model": "qwen3-4b", "epoch": 2, "examples": 17616, "total": 33255, "mean_loss": 0.4575749258987076}
+{"model": "qwen3-4b", "epoch": 2, "examples": 18416, "total": 33255, "mean_loss": 0.45698585569975675}
+{"model": "qwen3-4b", "epoch": 2, "examples": 19216, "total": 33255, "mean_loss": 0.45655505308619154}
+{"model": "qwen3-4b", "epoch": 2, "examples": 20016, "total": 33255, "mean_loss": 0.4566634913246553}
+{"model": "qwen3-4b", "epoch": 2, "examples": 20816, "total": 33255, "mean_loss": 0.45680166768794545}
+{"model": "qwen3-4b", "epoch": 2, "examples": 21616, "total": 33255, "mean_loss": 0.4557852129395398}
+{"model": "qwen3-4b", "epoch": 2, "examples": 22416, "total": 33255, "mean_loss": 0.45629055934360574}
+{"model": "qwen3-4b", "epoch": 2, "examples": 23216, "total": 33255, "mean_loss": 0.4560192214787387}
+{"model": "qwen3-4b", "epoch": 2, "examples": 24016, "total": 33255, "mean_loss": 0.4553643260525828}
+{"model": "qwen3-4b", "epoch": 2, "examples": 24816, "total": 33255, "mean_loss": 0.45261631861831003}
+{"model": "qwen3-4b", "epoch": 2, "examples": 25616, "total": 33255, "mean_loss": 0.4530903292861064}
+{"model": "qwen3-4b", "epoch": 2, "examples": 26416, "total": 33255, "mean_loss": 0.4527324787845065}
+{"model": "qwen3-4b", "epoch": 2, "examples": 27216, "total": 33255, "mean_loss": 0.451416726122507}
+{"model": "qwen3-4b", "epoch": 2, "examples": 28016, "total": 33255, "mean_loss": 0.45083057904289064}
+{"model": "qwen3-4b", "epoch": 2, "examples": 28816, "total": 33255, "mean_loss": 0.45099457846997326}
+{"model": "qwen3-4b", "epoch": 2, "examples": 29616, "total": 33255, "mean_loss": 0.4509263904702296}
+{"model": "qwen3-4b", "epoch": 2, "examples": 30416, "total": 33255, "mean_loss": 0.4497603519345224}
+{"model": "qwen3-4b", "epoch": 2, "examples": 31216, "total": 33255, "mean_loss": 0.44973308270627216}
+{"model": "qwen3-4b", "epoch": 2, "examples": 32016, "total": 33255, "mean_loss": 0.44953214121632373}
+{"model": "qwen3-4b", "epoch": 2, "examples": 32816, "total": 33255, "mean_loss": 0.45049966605562014}
+trained 8 / 3000
+trained 208 / 3000
+trained 408 / 3000
+trained 608 / 3000
+trained 808 / 3000
+trained 1008 / 3000
+trained 1208 / 3000
+trained 1408 / 3000
+trained 1608 / 3000
+trained 1808 / 3000
+trained 2008 / 3000
+trained 2208 / 3000
+trained 2408 / 3000
+trained 2608 / 3000
+trained 2808 / 3000
+{
+  "model": "/workspace/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554",
+  "model_name": "qwen3-4b",
+  "n": 3000,
+  "accuracy": 0.777,
+  "strict_cfever": 0.7393333333333333,
+  "strict_hits": 2218,
+  "truncated_inputs": 617,
+  "evidence_fingerprint": "c0d2f9a050c9",
+  "historical_sub6_full_dev_strict": 0.745,
+  "decision_rule": "highest next-token logit among A/B/C",
+  "confusion_gold_rows_pred_columns": [
+    [
+      845,
+      84,
+      71
+    ],
+    [
+      114,
+      712,
+      174
+    ],
+    [
+      96,
+      130,
+      774
+    ]
+  ],
+  "per_class": {
+    "supports": {
+      "n": 1000,
+      "accuracy": 0.845
+    },
+    "refutes": {
+      "n": 1000,
+      "accuracy": 0.712
+    },
+    "NOT ENOUGH INFO": {
+      "n": 1000,
+      "accuracy": 0.774
+    }
+  },
+  "elapsed_seconds": 20362.878292798996
+}
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/291 [00:00<00:24, 11.86it/s]Loading weights:   4%|▍         | 12/291 [00:01<00:26, 10.38it/s]Loading weights:   5%|▍         | 14/291 [00:01<00:24, 11.40it/s]Loading weights:   5%|▌         | 16/291 [00:01<00:33,  8.27it/s]Loading weights:   9%|▊         | 25/291 [00:02<00:18, 14.22it/s]Loading weights:  11%|█         | 32/291 [00:02<00:15, 16.50it/s]Loading weights:  12%|█▏        | 36/291 [00:02<00:17, 14.46it/s]Loading weights:  13%|█▎        | 38/291 [00:02<00:18, 13.44it/s]Loading weights:  14%|█▍        | 41/291 [00:03<00:17, 14.39it/s]Loading weights:  16%|█▌        | 47/291 [00:03<00:19, 12.77it/s]Loading weights:  19%|█▊        | 54/291 [00:03<00:15, 15.14it/s]Loading weights:  19%|█▉        | 56/291 [00:04<00:17, 13.10it/s]Loading weights:  20%|█▉        | 58/291 [00:04<00:22, 10.38it/s]Loading weights:  21%|██        | 60/291 [00:05<00:24,  9.46it/s]Loading weights:  24%|██▍       | 70/291 [00:05<00:15, 14.30it/s]Loading weights:  26%|██▋       | 77/291 [00:05<00:13, 15.52it/s]Loading weights:  27%|██▋       | 79/291 [00:06<00:15, 14.10it/s]Loading weights:  29%|██▉       | 85/291 [00:06<00:12, 15.94it/s]Loading weights:  31%|███       | 90/291 [00:06<00:10, 18.42it/s]Loading weights:  32%|███▏      | 92/291 [00:06<00:10, 18.27it/s]Loading weights:  32%|███▏      | 94/291 [00:06<00:12, 15.54it/s]Loading weights:  33%|███▎      | 96/291 [00:07<00:17, 11.35it/s]Loading weights:  34%|███▍      | 100/291 [00:07<00:13, 14.69it/s]Loading weights:  36%|███▌      | 105/291 [00:07<00:10, 17.78it/s]Loading weights:  37%|███▋      | 108/291 [00:07<00:13, 13.62it/s]Loading weights:  38%|███▊      | 110/291 [00:08<00:20,  8.76it/s]Loading weights:  38%|███▊      | 112/291 [00:08<00:18,  9.74it/s]Loading weights:  41%|████      | 119/291 [00:09<00:14, 12.03it/s]Loading weights:  42%|████▏     | 121/291 [00:09<00:16, 10.53it/s]Loading weights:  42%|████▏     | 123/291 [00:09<00:17,  9.71it/s]Loading weights:  44%|████▍     | 128/291 [00:09<00:12, 12.98it/s]Loading weights:  45%|████▍     | 130/291 [00:09<00:12, 12.98it/s]Loading weights:  46%|████▌     | 134/291 [00:10<00:13, 11.77it/s]Loading weights:  48%|████▊     | 140/291 [00:10<00:13, 11.58it/s]Loading weights:  49%|████▉     | 142/291 [00:11<00:13, 11.38it/s]Loading weights:  49%|████▉     | 144/291 [00:11<00:14, 10.42it/s]Loading weights:  50%|█████     | 146/291 [00:11<00:20,  7.08it/s]Loading weights:  53%|█████▎    | 153/291 [00:12<00:13, 10.58it/s]Loading weights:  55%|█████▍    | 159/291 [00:12<00:13, 10.15it/s]Loading weights:  58%|█████▊    | 169/291 [00:13<00:09, 13.13it/s]Loading weights:  60%|█████▉    | 174/291 [00:13<00:07, 14.89it/s]Loading weights:  60%|██████    | 176/291 [00:13<00:08, 13.56it/s]Loading weights:  61%|██████    | 178/291 [00:14<00:10, 11.25it/s]Loading weights:  62%|██████▏   | 181/291 [00:14<00:09, 11.14it/s]Loading weights:  65%|██████▌   | 190/291 [00:15<00:07, 13.22it/s]Loading weights:  66%|██████▌   | 192/291 [00:15<00:09, 10.27it/s]Loading weights:  68%|██████▊   | 198/291 [00:15<00:06, 13.91it/s]Loading weights:  69%|██████▉   | 201/291 [00:16<00:08, 10.79it/s]Loading weights:  72%|███████▏  | 209/291 [00:16<00:06, 13.31it/s]Loading weights:  81%|████████  | 236/291 [00:16<00:01, 33.79it/s]Loading weights:  87%|████████▋ | 252/291 [00:16<00:00, 45.71it/s]Loading weights:  89%|████████▉ | 259/291 [00:17<00:00, 48.44it/s]Loading weights:  91%|█████████▏| 266/291 [00:17<00:00, 51.26it/s]Loading weights:  94%|█████████▍| 273/291 [00:17<00:00, 53.85it/s]Loading weights: 100%|██████████| 291/291 [00:17<00:00, 16.80it/s]
+control 8 / 3000
+control 208 / 3000
+control 408 / 3000
+control 608 / 3000
+control 808 / 3000
+control 1008 / 3000
+control 1208 / 3000
+control 1408 / 3000
+control 1608 / 3000
+control 1808 / 3000
+control 2008 / 3000
+control 2208 / 3000
+control 2408 / 3000
+control 2608 / 3000
+control 2808 / 3000
+{
+  "model": "/workspace/hf_cache/hub/models--mistralai--Mistral-7B-Instruct-v0.3/snapshots/c170c708c41dac9275d15a8fff4eca08d52bab71",
+  "model_name": "mistral-7b",
+  "n": 3000,
+  "accuracy": 0.424,
+  "strict_cfever": 0.4026666666666667,
+  "strict_hits": 1208,
+  "truncated_inputs": 2681,
+  "evidence_fingerprint": "c0d2f9a050c9",
+  "historical_sub6_full_dev_strict": 0.745,
+  "decision_rule": "highest next-token logit among A/B/C",
+  "confusion_gold_rows_pred_columns": [
+    [
+      652,
+      2,
+      346
+    ],
+    [
+      431,
+      2,
+      567
+    ],
+    [
+      381,
+      1,
+      618
+    ]
+  ],
+  "per_class": {
+    "supports": {
+      "n": 1000,
+      "accuracy": 0.652
+    },
+    "refutes": {
+      "n": 1000,
+      "accuracy": 0.002
+    },
+    "NOT ENOUGH INFO": {
+      "n": 1000,
+      "accuracy": 0.618
+    }
+  },
+  "elapsed_seconds": 337.90452218055725
+}
+trainable params: 3,407,872 || all params: 7,251,431,424 || trainable%: 0.0470
+{"model": "mistral-7b", "epoch": 1, "examples": 16, "total": 33255, "mean_loss": 6.283723462538369}
+{"model": "mistral-7b", "epoch": 1, "examples": 816, "total": 33255, "mean_loss": 5.455688708058021}
+{"model": "mistral-7b", "epoch": 1, "examples": 1616, "total": 33255, "mean_loss": 3.8413710948051065}
+{"model": "mistral-7b", "epoch": 1, "examples": 2416, "total": 33255, "mean_loss": 2.9190960841061466}
+{"model": "mistral-7b", "epoch": 1, "examples": 3216, "total": 33255, "mean_loss": 2.4423513443493636}
+{"model": "mistral-7b", "epoch": 1, "examples": 4016, "total": 33255, "mean_loss": 2.141823936342607}
+{"model": "mistral-7b", "epoch": 1, "examples": 4816, "total": 33255, "mean_loss": 1.9326686125778167}
+{"model": "mistral-7b", "epoch": 1, "examples": 5616, "total": 33255, "mean_loss": 1.7843632810905676}
+{"model": "mistral-7b", "epoch": 1, "examples": 6416, "total": 33255, "mean_loss": 1.6704004750839052}
+{"model": "mistral-7b", "epoch": 1, "examples": 7216, "total": 33255, "mean_loss": 1.577732494430558}
+{"model": "mistral-7b", "epoch": 1, "examples": 8016, "total": 33255, "mean_loss": 1.504404276601289}

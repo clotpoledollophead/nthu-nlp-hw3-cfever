@@ -188,3 +188,8 @@ Control reproduction passed: historical sub6 2235 strict dev hits and identical 
 ## Sub12 blend results archived (2026-11-09)
 
 Moved 5 current submission12 CSV/JSON result files to `bert_student_output/past_submissions/`, including blend, sub6 control, sub8 same-context outputs and diagnostics/changed-dev review. No conflicts or overwrites. Notebook, model/probability caches, analysis reports and LoRA outputs remain in place. Historical references to output-root results describe their original run locations.
+
+
+## Sub12 qualified-title public result (2026-11-09)
+
+User reported public LB **0.88200** for `submission-12-qualified-titles-qualified.csv` (archived in `bert_student_output/past_submissions/`). This result belongs to the qualified-title variant, not the blend or bounded-bridge experiments. Strict dev remains **0.7450**, tying sub6; public score is −0.00100 vs sub6 (0.88300), −0.00600 vs sub8 (0.88800), and −0.00800 vs sub4 (0.89000). No demonstrated public gain from qualifier preservation; the small gap alone does not establish a general effect. Sub4 remains the best recorded public submission. Blend public score remains unreported; ongoing LoRA experiments are separate. Earlier statements that this variant had no reported public score are superseded by this entry.

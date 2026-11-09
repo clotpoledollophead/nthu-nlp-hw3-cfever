@@ -2,7 +2,7 @@
 
 What was run, what changed between runs, and which changes helped or hurt.
 
-**Current status (2026-11-09):** All 11 user-reported public scores are recorded; best public is sub 4 **0.89000**, followed by sub 8 **0.88800**. Latest sub 12 qualified-title experiment is complete: strict dev **0.7450**, tying its sub-6 control, with no reported public score. Control test labels/evidence exactly reproduce sub 6. See the complete summary below; historical prepared/pending entries describe their original dates.
+**Current status (2026-11-09):** All 12 user-reported public scores are recorded; best public is sub 4 **0.89000**, followed by sub 8 **0.88800**. Latest sub 12 qualified-title experiment is complete: strict dev **0.7450**, tying its sub-6 control; public LB **0.88200** (user-reported). Control test labels/evidence exactly reproduce sub 6. See the complete summary below; historical prepared/pending entries describe their original dates.
 
 **Review update (2026-11-07):** See [the diagnostic review](analysis/REVIEW.md) for measured submission-6 weaknesses and corrections to the causal and statistical interpretations below. Earlier explanations of leaderboard changes remain hypotheses.
 
@@ -53,7 +53,7 @@ and the analysis in the notebook's report cells. "Dev CFEVER" is the notebook's 
 | 11b | 0.88100 | 0.7737 | 0.7407 | 0.8855 | Frozen sub-8 ensemble | unrestricted bridge retrieval | none |
 | 12 bounded bridge | not reported | 0.7720 | 0.7393 | 0.8870 | Frozen sub-8 ensemble; archived notebook | bounded bridge selection | none |
 | 12 title control | not reported | 0.7767 | 0.7450 | 0.8850 | Frozen sub-6 ensemble; exact historical test reproduction | simplified classifier titles | none |
-| 12 qualified titles | not reported | 0.7763 | 0.7450 | 0.8850 | Frozen sub-6 ensemble | preserve classifier title qualifiers | none |
+| 12 qualified titles | 0.88200 | 0.7763 | 0.7450 | 0.8850 | Frozen sub-6 ensemble | preserve classifier title qualifiers | none |
 
 \* Submission 1 is probably the "before improvements" baseline described in the sub-2 report
 (title matching only, `bert-base-chinese` re-ranker on 30 sentences, single base classifier, no
@@ -598,3 +598,8 @@ Control reproduction passed: historical sub6 2235 strict dev hits and identical 
 ## Sub12 blend results archived (2026-11-09)
 
 Moved 5 current submission12 CSV/JSON result files to `bert_student_output/past_submissions/`, including blend, sub6 control, sub8 same-context outputs and diagnostics/changed-dev review. No conflicts or overwrites. Notebook, model/probability caches, analysis reports and LoRA outputs remain in place. Historical references to output-root results describe their original run locations.
+
+
+## Sub12 qualified-title public result (2026-11-09)
+
+User reported public LB **0.88200** for `submission-12-qualified-titles-qualified.csv` (archived in `bert_student_output/past_submissions/`). This result belongs to the qualified-title variant, not the blend or bounded-bridge experiments. Strict dev remains **0.7450**, tying sub6; public score is −0.00100 vs sub6 (0.88300), −0.00600 vs sub8 (0.88800), and −0.00800 vs sub4 (0.89000). No demonstrated public gain from qualifier preservation; the small gap alone does not establish a general effect. Sub4 remains the best recorded public submission. Blend public score remains unreported; ongoing LoRA experiments are separate. Earlier statements that this variant had no reported public score are superseded by this entry.

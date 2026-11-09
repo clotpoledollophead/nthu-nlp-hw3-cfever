@@ -1,0 +1,36 @@
+{
+  "sub6-reference": {
+    "dev_accuracy": 0.7766666666666666,
+    "dev_strict_cfever": 0.745,
+    "strict_fixed_vs_sub6": 0,
+    "strict_broken_vs_sub6": 0
+  },
+  "deberta": {
+    "dev_accuracy": 0.765,
+    "dev_strict_cfever": 0.7326666666666667,
+    "strict_fixed_vs_sub6": 99,
+    "strict_broken_vs_sub6": 136,
+    "test_label_counts": {
+      "NOT ENOUGH INFO": 2095,
+      "supports": 2006,
+      "refutes": 1899
+    }
+  },
+  "deberta-plus-sub6": {
+    "dev_accuracy": 0.776,
+    "dev_strict_cfever": 0.745,
+    "strict_fixed_vs_sub6": 34,
+    "strict_broken_vs_sub6": 34,
+    "test_label_counts": {
+      "NOT ENOUGH INFO": 2140,
+      "supports": 1981,
+      "refutes": 1879
+    }
+  },
+  "sub6-deberta-50-50": {
+    "dev_accuracy": 0.7773333333333333,
+    "dev_strict_cfever": 0.7446666666666667,
+    "strict_fixed_vs_sub6": 69,
+    "strict_broken_vs_sub6": 70
+  }
+}
