@@ -1,0 +1,35 @@
+{
+  "enabled": true,
+  "max_new_pages": 2,
+  "extra_sentence_budget": 20,
+  "gold_used_for_routing": false,
+  "selection_policy": "one_bridge_protected_anchor",
+  "replacement_margin": 0.5,
+  "fallback_query_count": 982,
+  "dev": {
+    "claims": 3000,
+    "claims_with_entity": 2996,
+    "claims_with_new_page": 2995,
+    "top5_changed": 1080,
+    "total_new_pages": 5889,
+    "bridge_sentences_admitted": 1080,
+    "replacement_reasons": {
+      "score_margin_passed": 1080,
+      "score_margin_not_passed": 1828,
+      "no_new_bridge": 92
+    }
+  },
+  "test": {
+    "claims": 6000,
+    "claims_with_entity": 5991,
+    "claims_with_new_page": 5987,
+    "top5_changed": 2719,
+    "total_new_pages": 11710,
+    "bridge_sentences_admitted": 2719,
+    "replacement_reasons": {
+      "score_margin_passed": 2719,
+      "score_margin_not_passed": 3046,
+      "no_new_bridge": 235
+    }
+  }
+}

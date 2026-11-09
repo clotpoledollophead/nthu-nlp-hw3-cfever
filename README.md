@@ -6,7 +6,8 @@ Chinese fact verification with document retrieval, sentence evidence ranking, an
 
 | File | Status |
 |---|---|
-| `NLP_HW3_NTHU_115065538_submission11b.ipynb` | **Prepared, not run.** Bounded bridge retrieval with frozen sub8 models; separate from sub11 training. |
+| `NLP_HW3_NTHU_115065538_submission12.ipynb` | Completed. Strict dev CFEVER0.7393; slightly below11b, improved evidence coverage. |
+| `NLP_HW3_NTHU_115065538_submission11b.ipynb` | Completed. Public LB0.88100; strict dev CFEVER0.7407. |
 | `past_notebooks/NLP_HW3_NTHU_115065538_submission11.ipynb` | Completed. Contrastive continuation found no selection gain; exported CSV duplicates sub8. |
 | `past_notebooks/NLP_HW3_NTHU_115065538_submission10b.ipynb` | Completed. Both models selected step0; fallback CSV is identical to sub8. |
 | `past_notebooks/NLP_HW3_NTHU_115065538_submission10.ipynb` | Completed preselection200 experiment. Dev strict CFEVER0.7417; public LB0.88600. |
@@ -211,3 +212,15 @@ new pages, and diagnostics compare coverage gains/losses against sub8. Tests pas
 full inference has not run. This heuristic may add irrelevant pages; no gain promised.
 
 Completed submission11 is archived under `past_notebooks/`; its CSV/JSON outputs are in `bert_student_output/past_submissions/`. The separate submission11b notebook remains at project root.
+
+## Submission 12: bounded bridge evidence replacement
+
+Keeps sub11b bridge discovery and exact frozen sub8 checkpoints, but protects the
+original top1 sentence and admits at most one new bridge sentence into the final5.
+The bridge must exceed the lowest-scored non-anchor original by more than0.5 in
+reranker logit-difference units. Margin is predeclared, not tuned on audit.
+
+Run root `NLP_HW3_NTHU_115065538_submission12.ipynb` with **nlp-hw3**. Output:
+`bert_student_output/submission-12.csv`, plus trace/replacement reasons and comparisons
+against sub8 and sub11b. Bridge-disabled control uses `submission-12-control*`.
+Validation passed; full inference has not run. Prior notebooks/results are unchanged.

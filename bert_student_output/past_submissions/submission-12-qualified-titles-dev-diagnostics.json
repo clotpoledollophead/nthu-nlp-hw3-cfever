@@ -1,0 +1,27 @@
+{
+  "control": {
+    "accuracy": 0.7766666412353516,
+    "strict_hits": 2235,
+    "cfever": 0.7450000047683716
+  },
+  "qualified": {
+    "accuracy": 0.7763333320617676,
+    "strict_hits": 2235,
+    "cfever": 0.7450000047683716
+  },
+  "comparison": {
+    "changed_dev_labels": 15,
+    "strict_fixes": 6,
+    "strict_breaks": 6,
+    "changed_test_labels": 15,
+    "historical_sub6_strict": 0.745,
+    "control_minus_historical": 4.768371586472142e-09,
+    "qualified_minus_control": 0.0,
+    "evidence_fingerprint": "c0d2f9a050c9"
+  },
+  "checkpoints": {
+    "hfl/chinese-roberta-wwm-ext-large": "bert_student_output/cls_model_chinese-roberta-wwm-ext-large_7d41bb9ec79b",
+    "hfl/chinese-macbert-large": "bert_student_output/cls_model_chinese-macbert-large_87be5b9b6e28",
+    "IDEA-CCNL/Erlangshen-Roberta-330M-NLI": "bert_student_output/cls_model_Erlangshen-Roberta-330M-NLI_5302a67f6d90"
+  }
+}

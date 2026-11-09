@@ -128,3 +128,58 @@ Submission10 is rewritten as the frozen-sub8 **sentence preselection100→200** 
 ## Preselection200 public result — 2026-11-08
 
 The rewritten sub10 (`submission-10-preselect200.csv`) scored **0.88600** publicly: −0.00200 vs sub8 and −0.00400 vs sub4. Dev accuracy0.7750/strict CFEVER0.7417 are modest gains over sub8, but top5 evidence coverage worsened. This result belongs to the preselection experiment, not the earlier training/blend designs.
+
+
+## Submission 12 rebase: sub-6 classifier title qualifiers (2026-11-09)
+
+The active submission12 notebook replaces bounded bridge retrieval with an inference-only ablation of the best historical strict-dev ensemble, sub 6 (0.7450 strict dev; 0.88300 public). The completed bounded-bridge notebook is preserved as `past_notebooks/backup/NLP_HW3_NTHU_115065538_submission12_bounded_bridge_completed.ipynb`; its old metrics describe that archived experiment.
+
+Pinned sub-6 artifacts: reranker `a57270abb0a7`; classifiers RoBERTa `7d41bb9ec79b`, MacBERT `87be5b9b6e28`, Erlangshen `5302a67f6d90`. Dense depth 20, title candidates 30, preselection 100, top five evidence, reranker max length 128, classifier max length 512, equal averaging, no class offsets or bridge retrieval. Erlangshen uses evidence first and its saved remapped head without remapping again.
+
+Only experimental change: classifier context prefixes retain disambiguation qualifiers (`水星_(行星)` becomes `水星(行星)` rather than `水星`). Retriever title normalization, reranker sentence text, evidence IDs, sentence text/order and ensemble remain fixed. Longer prefixes may alter truncation; that is part of this title ablation.
+
+The notebook reconstructs retrieval once and runs simplified-title control and qualified-title candidate on identical evidence coordinates. Full historical sub-6 dev evidence was not archived, so exact historical reproduction is checked rather than assumed. New outputs are `submission-12-qualified-titles-{control,qualified}.csv`, `submission-12-qualified-titles-evidence.json` and `submission-12-qualified-titles-dev-diagnostics.json`. Earlier sub12 files remain historical bounded-bridge outputs.
+
+Validation: all code cells compile; pinned checkpoint files exist; pure-function checks verify qualifier preservation, unchanged unqualified titles, sentence/page ordering and Erlangshen pair order. Full GPU inference has not been run for this revision; no new score or leaderboard gain is claimed.
+
+
+## Completed sub12 title ablation and record audit (2026-11-09)
+
+Both title arms completed successfully. Simplified control: accuracy 2330/3000 (0.776667), strict 2235/3000 (0.745000). Qualified titles: accuracy 2329/3000 (0.776333), strict 2235/3000 (0.745000). Of 15 changed dev labels, six strict fixes cancel six strict breaks; test labels change on 15/6000 claims. Classifier contexts changed on 751 dev and 1371 test claims. No demonstrated strict-dev improvement and no public score reported for either arm.
+
+Both 6000-row exports passed ID/order/label/evidence checks. The simplified control exactly matches archived sub6 test labels AND parsed evidence for all 6000 claims, and reproduces its aggregate strict-dev count. This resolves the reconstruction uncertainty noted in the prepared entry; it does not establish per-claim historical dev equality because that archive is unavailable.
+
+Record audit: all eleven reported public scores (sub1–9, sub10-preselect200, sub11b) are present in `bert_student_output/past_submissions/record`. Sub10 blend/training, sub10b, sub11, sub12 bounded bridge and both title arms have no separately reported public score; do not substitute dev metrics or inherited baseline scores. Prepared/pending descriptions above are historical and superseded by completion entries. Sub8 weight-1.0 and other proposed controls must not be marked completed without execution artifacts.
+
+
+## Completed sub11b/sub12 archive (2026-11-09)
+
+Moved the current sub11b and sub12 notebooks to `past_notebooks/`. Moved all 21 current submission CSV/JSON results to `bert_student_output/past_submissions/`, including sub11b bridge results, the earlier sub12 bounded-bridge results and both sub12 title-ablation arms. No archive conflicts or overwrites. Shared model checkpoints, probability caches and analysis artifacts remain in place. Historical notebooks should be run from the project root; their output paths describe the original run locations.
+
+
+## Queued sub6-recipe LLM fine-tuning (2026-11-09)
+
+User explicitly requested task fine-tuning after the active LLM comparison. Separate notebook: `llm_finetuned_sub6.ipynb`; config/scripts and frozen baseline snapshot in `analysis/llm_finetune/`. Three models: local Qwen2.5-7B, Qwen3-4B-Instruct-2507, Mistral-7B-Instruct-v0.3. Installed PEFT/Accelerate in nlp-hw3. Original sub6 TRAIN gold-first construction and synthetic class-balancing code is reused unchanged after reconstructing frozen sub6 retrieval. Training evidence is cached in resumable reranking shards. No dev/test gold used for training.
+
+LLM adaptation: LoRA rank8/alpha16 on q/v, three-choice discriminative CE, LR2e-5, two epochs, effective batch16, max512, 10% warmup. These are adaptations, not exact encoder/full-parameter reproduction. Fixed final epoch and equal probability ensemble, no offsets/checkpoint selection. Each model has a matched zero-shot prompt/token-limit control; older zero-shot 2048-token results are not a matched control. No test submission is generated automatically.
+
+Queue checks that every baseline model has a recorded result/failure and that GPU allocated memory is below 2 GiB before starting. It times out after 24h if those conditions never occur. Single-instance file lock prevents duplicate queue workers. Runtime state, preparation/training logs, dataset manifests and results live in `bert_student_output/llm_finetuned_sub6/`. Code compiles; CPU LoRA choice-CE backward/checkpointing test passed. Full training results are pending; no gain claimed.
+
+
+## LLM fine-tuning preparation fix; manual execution (2026-11-09)
+
+Preparation failed before dense retrieval/training because reused title-helper cells also executed notebook demonstrations requiring test_df/example_claim. Changed helper loading to function definitions only, retaining MAX_TITLE_LENGTH=40. Regression check loads and exercises title retrieval without those demonstration variables; scripts compile. Notebook now prints log excerpts before raising subprocess failure errors. Per user request, automatic queue is disabled and will not be restarted; user will run llm_finetuned_sub6.ipynb manually. Previous execution did not train any model.
+
+
+## Sub12 variation: fixed sub6/sub8 blend on sub6 evidence (prepared, 2026-11-09)
+
+New manual notebook `NLP_HW3_NTHU_115065538_submission12_blend.ipynb`. Reuses archived, verified sub6 dev/test top-five coordinates and exact simplified sub6 context construction. Frozen sub6 three-model average and frozen sub8 two-model average are blended 50:50; implied per-checkpoint weights 1/6 for each sub6 member and 1/4 for each sub8 member. No training, retrieval changes, qualifier preservation, offsets, weight search or checkpoint selection. Erlangshen keeps evidence-first ordering and already-remapped saved head.
+
+Recomputes classifier probabilities on identical contexts under new input/model/order-keyed caches; historical sub8 probabilities are never substituted. Reports all three arms (sub6 control, sub8 on sub6 contexts, fixed blend), strict fixes/breaks, class recalls and multi-page metrics, changed dev cases, test label changes and control reproduction against historical sub6. Separate CSV/JSON prefix `submission-12-blend-sub6-sub8`. No GPU inference launched because the user is running LoRA; execute manually when GPU is available.
+
+Validation: every cell compiles, actual saved evidence IDs/checkpoint paths verified, CPU regression covers source-group weights, simplified title/sentence ordering, Erlangshen pair order, strict fixes/breaks, malformed NEI placeholder handling and export. Full-dev/public scores remain unmeasured; no improvement claimed.
+
+
+## Sub12 fixed sub6/sub8 blend completed (2026-11-09)
+
+Control reproduction passed: historical sub6 2235 strict dev hits and identical test labels/evidence. Fixed 50:50 blend: accuracy 0.7720, strict 2222/3000 = 0.740667 vs sub6 0.745000; 35 strict fixes/48 breaks, net −13. Supports strict +2, refutes −13, NEI −2. Multi-page strict improves 73→77/244 (four fixes/no breaks), but multi-page label accuracy remains 137/244. Sub8 classifiers alone on sub6 contexts score 0.735667 strict, not the historical sub8 score. Test labels change 105/6000; correctness unknown. CSV format/evidence checks passed; no public score supplied. Keep sub6 ahead on current strict-dev evidence. Detailed review: `analysis/sub12_blend_review/REPORT.md`.

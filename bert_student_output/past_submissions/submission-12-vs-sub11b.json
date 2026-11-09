@@ -1,0 +1,44 @@
+{
+  "baseline": "11b_unrestricted",
+  "experiment": "submission-12",
+  "margin": 0.5,
+  "overall": {
+    "document_recall_at5": {
+      "sub11b": 0.949,
+      "current": 0.9495,
+      "delta": 0.000500000000000056
+    },
+    "evidence_recall_at5": {
+      "sub11b": 0.8855,
+      "current": 0.887,
+      "delta": 0.0015000000000000568
+    },
+    "classification_accuracy": {
+      "sub11b": 0.7736666666666666,
+      "current": 0.772,
+      "delta": -0.0016666666666665941
+    },
+    "cfever_score": {
+      "sub11b": 0.7406666666666667,
+      "current": 0.7393333333333333,
+      "delta": -0.0013333333333334085
+    }
+  },
+  "multi_page_coverage": {
+    "candidate_pages": {
+      "sub11b": 179,
+      "current": 179,
+      "delta": 0
+    },
+    "preselected_sentences": {
+      "sub11b": 169,
+      "current": 169,
+      "delta": 0
+    },
+    "top5_sentences": {
+      "sub11b": 97,
+      "current": 98,
+      "delta": 1
+    }
+  }
+}

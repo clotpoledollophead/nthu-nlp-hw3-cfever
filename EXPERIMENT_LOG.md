@@ -2,7 +2,7 @@
 
 What was run, what changed between runs, and which changes helped or hurt.
 
-**Current status (2026-11-08):** Sub 8 completed: dev accuracy **0.7700**, strict CFEVER **0.7383**, multi-page accuracy **0.6025**, public LB **0.88800** (user-reported). This is +0.01400 vs sub 7, +0.00500 vs sub 6, and −0.00200 vs sub 4 (0.89000), the best public result. The weight-1.0 matched control is still unrun; retrieval and ensemble changes prevent attributing the score to weighting alone.
+**Current status (2026-11-09):** All 11 user-reported public scores are recorded; best public is sub 4 **0.89000**, followed by sub 8 **0.88800**. Latest sub 12 qualified-title experiment is complete: strict dev **0.7450**, tying its sub-6 control, with no reported public score. Control test labels/evidence exactly reproduce sub 6. See the complete summary below; historical prepared/pending entries describe their original dates.
 
 **Review update (2026-11-07):** See [the diagnostic review](analysis/REVIEW.md) for measured submission-6 weaknesses and corrections to the causal and statistical interpretations below. Earlier explanations of leaderboard changes remain hypotheses.
 
@@ -44,6 +44,16 @@ and the analysis in the notebook's report cells. "Dev CFEVER" is the notebook's 
 | 7 | 0.87400 | 0.7750 | 0.7430 | 0.8870 (round 1, no multi-hop) | RoBERTa-L + MacBERT-L + Erlangshen-NLI | synthetic NEI weight 0.25 | none |
 | 8 | 0.88800 | 0.7700 | 0.7383 | 0.8875 (round 1, no multi-hop) | RoBERTa-L + MacBERT-L | synthetic NEI 1.0; original multi-page 2.0 | none |
 | 9 | 0.88200 | 0.7707 | 0.7393 | 0.8875 (frozen sub-8 reranker) | Frozen sub-8 RoBERTa-L + MacBERT-L | no training; dense depth 40 | none |
+
+| 10 blend | not reported | see diagnostic | see diagnostic | sub-8 evidence | Sub-4/sub-8 probability blend; historical diagnostic | no training | none |
+| 10 training | not reported | 0.7660 | 0.7380 | 0.8875 | Hard-refutes continuation | completed historical variant | none |
+| 10 preselect200 | 0.88600 | 0.7750 | 0.7417 | 0.8865 | Frozen sub-8 ensemble | preselection 100→200 | none |
+| 10b | not reported | 0.7700 | 0.7383 | 0.8875 | Baseline fallback; CSV identical to sub 8 | guarded continuation | none |
+| 11 | not reported | 0.7700 | 0.7383 | 0.8875 | Baseline fallback; CSV identical to sub 8 | contrastive continuation | none |
+| 11b | 0.88100 | 0.7737 | 0.7407 | 0.8855 | Frozen sub-8 ensemble | unrestricted bridge retrieval | none |
+| 12 bounded bridge | not reported | 0.7720 | 0.7393 | 0.8870 | Frozen sub-8 ensemble; archived notebook | bounded bridge selection | none |
+| 12 title control | not reported | 0.7767 | 0.7450 | 0.8850 | Frozen sub-6 ensemble; exact historical test reproduction | simplified classifier titles | none |
+| 12 qualified titles | not reported | 0.7763 | 0.7450 | 0.8850 | Frozen sub-6 ensemble | preserve classifier title qualifiers | none |
 
 \* Submission 1 is probably the "before improvements" baseline described in the sub-2 report
 (title matching only, `bert-base-chinese` re-ranker on 30 sentences, single base classifier, no
@@ -482,3 +492,104 @@ Moved completed submission8–10 CSV/JSON outputs (including blend, training, pr
 ## Completed submission11 archived (2026-11-08)
 
 Moved the completed sub11 notebook to `past_notebooks/` and its `submission-11.csv`/`submission-11-*` outputs to `bert_student_output/past_submissions/`. Kept sub11b notebook/outputs, shared contrastive-training data, model checkpoints and probability caches in place.
+
+
+## Submission 12 bounded bridge selection (prepared, 2026-11-09)
+
+- New root notebook `NLP_HW3_NTHU_115065538_submission12.ipynb`; inference only. Keep sub11b bridge proposal and exact sub8 models/initial retrieval.
+- Start with reconstructed original top5, protect its top1 anchor, admit at most ONE genuinely new bridge sentence by replacing the weakest non-anchor original only if score gap>0.5. Preserve at least4 original sentences when5 exist. Short pools fill at most1 vacancy. No gold-based routing, ratio/margin search or class offsets.
+- Score margin is a fixed heuristic in reranker positive-minus-negative logit units, not calibrated confidence. This could reduce distractor damage but also prevent necessary two-sentence bridges; no gain promised.
+- Diagnostics store accepted/rejected replacement reasons, score gaps, evidence coordinates, stage gains/losses, full/multi-page strict scores, class recall and fixed selection/audit reporting. Comparisons to both sub8 and unrestricted11b are saved when available. Bridge-disabled control has distinct prefix.
+- Outputs `submission-12.csv`, bridge summary/trace, standard dev/gold/partition reports and `submission-12-vs-sub8.json`/`submission-12-vs-sub11b.json`. All prior outputs remain intact.
+- Validation: schema/code, exact model preflight, no training calls; margin ties, anchor preservation, one-replacement/four-original bounds, duplicates, empty/short pools and81 randomized pool-size cases. Full inference not run.
+
+
+## Submission12 completed — bounded bridge selection (2026-11-09)
+
+- CSV validated:6000 IDs in order, recognized labels, valid evidence and nonempty evidence for verifiable predictions. Public LB not supplied.
+- Accuracy **0.7720**, strict CFEVER **0.7393**, evidence R@5 **0.8870**. Sub8 reference0.7700/0.7383/0.8875; sub11b0.7737/0.7407/0.8855.
+- Multi-page complete top5 groups **98/244**, vs97 for11b and95 for8. Multi-page strict correct **83/244**, vs82 for11b and79 for8. Multi-page label correct153/244, same as11b.
+- Restriction improves evidence recall vs11b but loses4 overall strict-correct claims: supports strict+1, refutes−1, NEI−4. NEI recall0.781→0.777.
+- Selection strict389/515 matches11b; audit strict1829/2485 (0.7360) vs1833/2485 (0.7376) for11b. No measured overall advantage over unrestricted11b; differences are small.
+- Accepted1080 dev and2719 test replacements with margin0.5; candidate page/preselection coverage unchanged179/169. Original sub8 top5 coverage gains9, loses6 (net+3).
+- Keep11b ahead of12 on current strict-dev evidence; neither exceeds sub6's0.7450. Avoid promoting this fixed restriction as a demonstrated score improvement.
+
+
+## Paired sub12 versus11b case audit (2026-11-09)
+
+- Confirmed identical initial evidence, bridge entity plans and bridge pages across all dev/test claims. Selection changes581 dev evidence sets,15 labels:4 fixes/9 breaks/2 wrong-to-wrong. Strict5 fixes/9 breaks yields−4 net.
+- Main class regression is NEI:1 fix,5 breaks. Illustrative cases:15874 loses useful Germany/Stuttgart context;24185 restores ZhangXueliang birthplace evidence;28678 retains similarly named wrong-school facts;31444 removes misleading talent-show versus election association.
+- Test full evidence differs1803/6000, labels17/6000; correctness unavailable. No test changes labeled as confirmed errors.
+- [Detailed comparison](analysis/sub12_vs_11b/REPORT.md) and per-case artifacts saved. No submissions changed.
+
+
+## Submission11b public result and daily budget (2026-11-09)
+
+- Public LB **0.88100**, user-reported: −0.00700 vs sub8 (0.88800), −0.00900 vs sub4 (0.89000), −0.00200 vs sub6 (0.88300).
+- User reports **two submission slots remaining today**. Recommend preserving them rather than uploading sub12, whose strict dev/audit results are below11b. No new experiment has established a public improvement over sub4/sub8.
+- Bridge retrieval improved candidate coverage but only slightly improved final evidence/dev strict scoring, and did not improve this public result. Further proposals need measured validation before spending the remaining slots; do not tune to public score alone.
+
+
+## Submission 12 rebase: sub-6 classifier title qualifiers (2026-11-09)
+
+The active submission12 notebook replaces bounded bridge retrieval with an inference-only ablation of the best historical strict-dev ensemble, sub 6 (0.7450 strict dev; 0.88300 public). The completed bounded-bridge notebook is preserved as `past_notebooks/backup/NLP_HW3_NTHU_115065538_submission12_bounded_bridge_completed.ipynb`; its old metrics describe that archived experiment.
+
+Pinned sub-6 artifacts: reranker `a57270abb0a7`; classifiers RoBERTa `7d41bb9ec79b`, MacBERT `87be5b9b6e28`, Erlangshen `5302a67f6d90`. Dense depth 20, title candidates 30, preselection 100, top five evidence, reranker max length 128, classifier max length 512, equal averaging, no class offsets or bridge retrieval. Erlangshen uses evidence first and its saved remapped head without remapping again.
+
+Only experimental change: classifier context prefixes retain disambiguation qualifiers (`水星_(行星)` becomes `水星(行星)` rather than `水星`). Retriever title normalization, reranker sentence text, evidence IDs, sentence text/order and ensemble remain fixed. Longer prefixes may alter truncation; that is part of this title ablation.
+
+The notebook reconstructs retrieval once and runs simplified-title control and qualified-title candidate on identical evidence coordinates. Full historical sub-6 dev evidence was not archived, so exact historical reproduction is checked rather than assumed. New outputs are `submission-12-qualified-titles-{control,qualified}.csv`, `submission-12-qualified-titles-evidence.json` and `submission-12-qualified-titles-dev-diagnostics.json`. Earlier sub12 files remain historical bounded-bridge outputs.
+
+Validation: all code cells compile; pinned checkpoint files exist; pure-function checks verify qualifier preservation, unchanged unqualified titles, sentence/page ordering and Erlangshen pair order. Full GPU inference has not been run for this revision; no new score or leaderboard gain is claimed.
+
+
+## Completed sub12 title ablation and record audit (2026-11-09)
+
+Both title arms completed successfully. Simplified control: accuracy 2330/3000 (0.776667), strict 2235/3000 (0.745000). Qualified titles: accuracy 2329/3000 (0.776333), strict 2235/3000 (0.745000). Of 15 changed dev labels, six strict fixes cancel six strict breaks; test labels change on 15/6000 claims. Classifier contexts changed on 751 dev and 1371 test claims. No demonstrated strict-dev improvement and no public score reported for either arm.
+
+Both 6000-row exports passed ID/order/label/evidence checks. The simplified control exactly matches archived sub6 test labels AND parsed evidence for all 6000 claims, and reproduces its aggregate strict-dev count. This resolves the reconstruction uncertainty noted in the prepared entry; it does not establish per-claim historical dev equality because that archive is unavailable.
+
+Record audit: all eleven reported public scores (sub1–9, sub10-preselect200, sub11b) are present in `bert_student_output/past_submissions/record`. Sub10 blend/training, sub10b, sub11, sub12 bounded bridge and both title arms have no separately reported public score; do not substitute dev metrics or inherited baseline scores. Prepared/pending descriptions above are historical and superseded by completion entries. Sub8 weight-1.0 and other proposed controls must not be marked completed without execution artifacts.
+
+
+## Completed sub11b/sub12 archive (2026-11-09)
+
+Moved the current sub11b and sub12 notebooks to `past_notebooks/`. Moved all 21 current submission CSV/JSON results to `bert_student_output/past_submissions/`, including sub11b bridge results, the earlier sub12 bounded-bridge results and both sub12 title-ablation arms. No archive conflicts or overwrites. Shared model checkpoints, probability caches and analysis artifacts remain in place. Historical notebooks should be run from the project root; their output paths describe the original run locations.
+
+
+## Local LLM baseline prepared (2026-11-09)
+
+`llm_baseline.ipynb`: local Qwen2.5-7B-Instruct, frozen inference on all 3000 dev claims using saved sub6 evidence and simplified titles. Constrained next-token A/B/C scoring, no training or gold in prompts. Separate outputs in `bert_student_output/llm_baseline/`; optional test export disabled. Initial agent execution stopped at user request before completion; partial notebook outputs cleared, GPU released. User will execute the notebook. No completed metrics or public score recorded.
+
+
+## Multi-model LLM baseline prepared (2026-11-09)
+
+`llm_baseline.ipynb` now accepts a MODELS list, defaulting to local unquantized Qwen2.5-7B-Instruct, Qwen3-4B-Instruct-2507 and Mistral-7B-Instruct-v0.3. Sequential inference with GPU cleanup, per-model output directories/caches, comparison CSV and explicit failure reporting. Same saved sub6 evidence and constrained A/B/C task across models; common single-user instruction with native templates. Tokenizers/templates/single-token answer choices verified; no model inference run for this revision, per user preference.
+
+
+## Queued sub6-recipe LLM fine-tuning (2026-11-09)
+
+User explicitly requested task fine-tuning after the active LLM comparison. Separate notebook: `llm_finetuned_sub6.ipynb`; config/scripts and frozen baseline snapshot in `analysis/llm_finetune/`. Three models: local Qwen2.5-7B, Qwen3-4B-Instruct-2507, Mistral-7B-Instruct-v0.3. Installed PEFT/Accelerate in nlp-hw3. Original sub6 TRAIN gold-first construction and synthetic class-balancing code is reused unchanged after reconstructing frozen sub6 retrieval. Training evidence is cached in resumable reranking shards. No dev/test gold used for training.
+
+LLM adaptation: LoRA rank8/alpha16 on q/v, three-choice discriminative CE, LR2e-5, two epochs, effective batch16, max512, 10% warmup. These are adaptations, not exact encoder/full-parameter reproduction. Fixed final epoch and equal probability ensemble, no offsets/checkpoint selection. Each model has a matched zero-shot prompt/token-limit control; older zero-shot 2048-token results are not a matched control. No test submission is generated automatically.
+
+Queue checks that every baseline model has a recorded result/failure and that GPU allocated memory is below 2 GiB before starting. It times out after 24h if those conditions never occur. Single-instance file lock prevents duplicate queue workers. Runtime state, preparation/training logs, dataset manifests and results live in `bert_student_output/llm_finetuned_sub6/`. Code compiles; CPU LoRA choice-CE backward/checkpointing test passed. Full training results are pending; no gain claimed.
+
+
+## LLM fine-tuning preparation fix; manual execution (2026-11-09)
+
+Preparation failed before dense retrieval/training because reused title-helper cells also executed notebook demonstrations requiring test_df/example_claim. Changed helper loading to function definitions only, retaining MAX_TITLE_LENGTH=40. Regression check loads and exercises title retrieval without those demonstration variables; scripts compile. Notebook now prints log excerpts before raising subprocess failure errors. Per user request, automatic queue is disabled and will not be restarted; user will run llm_finetuned_sub6.ipynb manually. Previous execution did not train any model.
+
+
+## Sub12 variation: fixed sub6/sub8 blend on sub6 evidence (prepared, 2026-11-09)
+
+New manual notebook `NLP_HW3_NTHU_115065538_submission12_blend.ipynb`. Reuses archived, verified sub6 dev/test top-five coordinates and exact simplified sub6 context construction. Frozen sub6 three-model average and frozen sub8 two-model average are blended 50:50; implied per-checkpoint weights 1/6 for each sub6 member and 1/4 for each sub8 member. No training, retrieval changes, qualifier preservation, offsets, weight search or checkpoint selection. Erlangshen keeps evidence-first ordering and already-remapped saved head.
+
+Recomputes classifier probabilities on identical contexts under new input/model/order-keyed caches; historical sub8 probabilities are never substituted. Reports all three arms (sub6 control, sub8 on sub6 contexts, fixed blend), strict fixes/breaks, class recalls and multi-page metrics, changed dev cases, test label changes and control reproduction against historical sub6. Separate CSV/JSON prefix `submission-12-blend-sub6-sub8`. No GPU inference launched because the user is running LoRA; execute manually when GPU is available.
+
+Validation: every cell compiles, actual saved evidence IDs/checkpoint paths verified, CPU regression covers source-group weights, simplified title/sentence ordering, Erlangshen pair order, strict fixes/breaks, malformed NEI placeholder handling and export. Full-dev/public scores remain unmeasured; no improvement claimed.
+
+
+## Sub12 fixed sub6/sub8 blend completed (2026-11-09)
+
+Control reproduction passed: historical sub6 2235 strict dev hits and identical test labels/evidence. Fixed 50:50 blend: accuracy 0.7720, strict 2222/3000 = 0.740667 vs sub6 0.745000; 35 strict fixes/48 breaks, net −13. Supports strict +2, refutes −13, NEI −2. Multi-page strict improves 73→77/244 (four fixes/no breaks), but multi-page label accuracy remains 137/244. Sub8 classifiers alone on sub6 contexts score 0.735667 strict, not the historical sub8 score. Test labels change 105/6000; correctness unknown. CSV format/evidence checks passed; no public score supplied. Keep sub6 ahead on current strict-dev evidence. Detailed review: `analysis/sub12_blend_review/REPORT.md`.

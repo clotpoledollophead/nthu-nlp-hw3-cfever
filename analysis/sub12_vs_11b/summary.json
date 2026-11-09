@@ -1,0 +1,77 @@
+{
+  "dev": {
+    "n": 3000,
+    "labels_changed": 15,
+    "evidence_order_changed": 581,
+    "evidence_set_changed": 581,
+    "label_fixed": 4,
+    "label_broken": 9,
+    "strict_fixed": 5,
+    "strict_broken": 9
+  },
+  "by_gold_class": {
+    "supports": {
+      "n": 1000,
+      "labels_changed": 3,
+      "evidence_order_changed": 161,
+      "evidence_set_changed": 161,
+      "label_fixed": 1,
+      "label_broken": 1,
+      "strict_fixed": 2,
+      "strict_broken": 1
+    },
+    "refutes": {
+      "n": 1000,
+      "labels_changed": 6,
+      "evidence_order_changed": 185,
+      "evidence_set_changed": 185,
+      "label_fixed": 2,
+      "label_broken": 3,
+      "strict_fixed": 2,
+      "strict_broken": 3
+    },
+    "NOT ENOUGH INFO": {
+      "n": 1000,
+      "labels_changed": 6,
+      "evidence_order_changed": 235,
+      "evidence_set_changed": 235,
+      "label_fixed": 1,
+      "label_broken": 5,
+      "strict_fixed": 1,
+      "strict_broken": 5
+    }
+  },
+  "label_transitions": {
+    "supports -> NOT ENOUGH INFO": 3,
+    "NOT ENOUGH INFO -> refutes": 5,
+    "refutes -> NOT ENOUGH INFO": 4,
+    "NOT ENOUGH INFO -> supports": 3
+  },
+  "dev_trace": {
+    "n": 3000,
+    "different_initial_top5": 0,
+    "different_bridge_pages": 0,
+    "different_entity_plans": 0,
+    "different_final_top5": 581
+  },
+  "test_trace": {
+    "n": 6000,
+    "different_initial_top5": 0,
+    "different_bridge_pages": 0,
+    "different_entity_plans": 0,
+    "different_final_top5": 1803
+  },
+  "test": {
+    "n": 6000,
+    "label_changes": 17,
+    "label_transitions": {
+      "NOT ENOUGH INFO -> refutes": 6,
+      "supports -> refutes": 1,
+      "refutes -> NOT ENOUGH INFO": 6,
+      "NOT ENOUGH INFO -> supports": 3,
+      "refutes -> supports": 1
+    },
+    "evidence_csv_changes": 771,
+    "warning": "NEI CSV evidence is empty, so CSV evidence differences partly reflect label changes; use bridge trace to compare full retrieved top5."
+  }
+}

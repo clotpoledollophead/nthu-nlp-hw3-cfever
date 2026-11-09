@@ -1,0 +1,182 @@
+{
+  "inputs_key": "9c4b24bb5e2c",
+  "evidence_fingerprint": "c0d2f9a050c9",
+  "blend_weights": {
+    "sub6": 0.5,
+    "sub8": 0.5
+  },
+  "checkpoints": {
+    "sub6": {
+      "hfl/chinese-roberta-wwm-ext-large": "/workspace/S115065538/nthu-nlp-hw3-cfever/bert_student_output/cls_model_chinese-roberta-wwm-ext-large_7d41bb9ec79b",
+      "hfl/chinese-macbert-large": "/workspace/S115065538/nthu-nlp-hw3-cfever/bert_student_output/cls_model_chinese-macbert-large_87be5b9b6e28",
+      "IDEA-CCNL/Erlangshen-Roberta-330M-NLI": "/workspace/S115065538/nthu-nlp-hw3-cfever/bert_student_output/cls_model_Erlangshen-Roberta-330M-NLI_5302a67f6d90"
+    },
+    "sub8": {
+      "hfl/chinese-roberta-wwm-ext-large": "/workspace/S115065538/nthu-nlp-hw3-cfever/bert_student_output/cls_model_chinese-roberta-wwm-ext-large_707e8da5eafb",
+      "hfl/chinese-macbert-large": "/workspace/S115065538/nthu-nlp-hw3-cfever/bert_student_output/cls_model_chinese-macbert-large_19086f3bbca6"
+    }
+  },
+  "arms": {
+    "sub6-control": {
+      "all": {
+        "n": 3000,
+        "accuracy": 0.7766666412353516,
+        "strict_hits": 2235,
+        "cfever": 0.7450000047683716
+      },
+      "multi_page": {
+        "n": 244,
+        "accuracy": 0.561475396156311,
+        "strict_hits": 73,
+        "cfever": 0.2991803288459778
+      },
+      "supports": {
+        "n": 1000,
+        "accuracy": 0.8100000023841858,
+        "strict_hits": 759,
+        "cfever": 0.7590000033378601
+      },
+      "refutes": {
+        "n": 1000,
+        "accuracy": 0.7170000076293945,
+        "strict_hits": 673,
+        "cfever": 0.6729999780654907
+      },
+      "NOT ENOUGH INFO": {
+        "n": 1000,
+        "accuracy": 0.8029999732971191,
+        "strict_hits": 803,
+        "cfever": 0.8029999732971191
+      }
+    },
+    "sub8-same-context": {
+      "all": {
+        "n": 3000,
+        "accuracy": 0.7683333158493042,
+        "strict_hits": 2207,
+        "cfever": 0.7356666922569275
+      },
+      "multi_page": {
+        "n": 244,
+        "accuracy": 0.5819672346115112,
+        "strict_hits": 77,
+        "cfever": 0.3155737817287445
+      },
+      "supports": {
+        "n": 1000,
+        "accuracy": 0.8220000267028809,
+        "strict_hits": 767,
+        "cfever": 0.7670000195503235
+      },
+      "refutes": {
+        "n": 1000,
+        "accuracy": 0.6990000009536743,
+        "strict_hits": 656,
+        "cfever": 0.656000018119812
+      },
+      "NOT ENOUGH INFO": {
+        "n": 1000,
+        "accuracy": 0.7839999794960022,
+        "strict_hits": 784,
+        "cfever": 0.7839999794960022
+      }
+    },
+    "blend": {
+      "all": {
+        "n": 3000,
+        "accuracy": 0.7720000147819519,
+        "strict_hits": 2222,
+        "cfever": 0.7406666874885559
+      },
+      "multi_page": {
+        "n": 244,
+        "accuracy": 0.561475396156311,
+        "strict_hits": 77,
+        "cfever": 0.3155737817287445
+      },
+      "supports": {
+        "n": 1000,
+        "accuracy": 0.8140000104904175,
+        "strict_hits": 761,
+        "cfever": 0.7609999775886536
+      },
+      "refutes": {
+        "n": 1000,
+        "accuracy": 0.7009999752044678,
+        "strict_hits": 660,
+        "cfever": 0.6600000262260437
+      },
+      "NOT ENOUGH INFO": {
+        "n": 1000,
+        "accuracy": 0.8009999990463257,
+        "strict_hits": 801,
+        "cfever": 0.8009999990463257
+      }
+    }
+  },
+  "comparisons": {
+    "sub8-same-context": {
+      "all": {
+        "changed_labels": 228,
+        "strict_fixes": 69,
+        "strict_breaks": 97
+      },
+      "multi_page": {
+        "changed_labels": 34,
+        "strict_fixes": 5,
+        "strict_breaks": 1
+      },
+      "supports": {
+        "changed_labels": 70,
+        "strict_fixes": 25,
+        "strict_breaks": 17
+      },
+      "refutes": {
+        "changed_labels": 88,
+        "strict_fixes": 23,
+        "strict_breaks": 40
+      },
+      "NOT ENOUGH INFO": {
+        "changed_labels": 70,
+        "strict_fixes": 21,
+        "strict_breaks": 40
+      },
+      "changed_test_labels": 200
+    },
+    "blend": {
+      "all": {
+        "changed_labels": 116,
+        "strict_fixes": 35,
+        "strict_breaks": 48
+      },
+      "multi_page": {
+        "changed_labels": 21,
+        "strict_fixes": 4,
+        "strict_breaks": 0
+      },
+      "supports": {
+        "changed_labels": 41,
+        "strict_fixes": 13,
+        "strict_breaks": 11
+      },
+      "refutes": {
+        "changed_labels": 44,
+        "strict_fixes": 9,
+        "strict_breaks": 22
+      },
+      "NOT ENOUGH INFO": {
+        "changed_labels": 31,
+        "strict_fixes": 13,
+        "strict_breaks": 15
+      },
+      "changed_test_labels": 105
+    }
+  },
+  "reproduction": {
+    "dev_strict_hits": 2235,
+    "historical_dev_strict_hits": 2235,
+    "test_label_differences": 0,
+    "test_evidence_differences": 0,
+    "passed": true
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "model": "/workspace/hf_cache/hub/models--mistralai--Mistral-7B-Instruct-v0.3/snapshots/c170c708c41dac9275d15a8fff4eca08d52bab71",
+  "model_name": "mistral-7b",
+  "n": 3000,
+  "accuracy": 0.42533333333333334,
+  "strict_cfever": 0.40166666666666667,
+  "strict_hits": 1205,
+  "truncated_inputs": 0,
+  "evidence_fingerprint": "c0d2f9a050c9",
+  "historical_sub6_full_dev_strict": 0.745,
+  "decision_rule": "highest next-token logit among A/B/C",
+  "confusion_gold_rows_pred_columns": [
+    [
+      709,
+      1,
+      290
+    ],
+    [
+      440,
+      0,
+      560
+    ],
+    [
+      432,
+      1,
+      567
+    ]
+  ],
+  "per_class": {
+    "supports": {
+      "n": 1000,
+      "accuracy": 0.709
+    },
+    "refutes": {
+      "n": 1000,
+      "accuracy": 0.0
+    },
+    "NOT ENOUGH INFO": {
+      "n": 1000,
+      "accuracy": 0.567
+    }
+  },
+  "elapsed_seconds": 426.6509418487549
+}

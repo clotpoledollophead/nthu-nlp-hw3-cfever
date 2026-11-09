@@ -1,0 +1,5 @@
+{
+  "state": "manual_execution_only",
+  "time_unix": 1794187056.3018494,
+  "reason": "User requested manual execution; previous queue failed and is not restarted."
+}

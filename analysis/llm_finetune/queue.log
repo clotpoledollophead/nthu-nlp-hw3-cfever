@@ -1,0 +1,66 @@
+Traceback (most recent call last):
+  File "/workspace/S115065538/nthu-nlp-hw3-cfever/analysis/llm_finetune/queue.py", line 5, in <module>
+    from nbclient import NotebookClient
+  File "/workspace/S115065538/nthu-nlp-hw3-cfever/nlp-hw3/lib/python3.11/site-packages/nbclient/__init__.py", line 2, in <module>
+    from .client import NotebookClient, execute
+  File "/workspace/S115065538/nthu-nlp-hw3-cfever/nlp-hw3/lib/python3.11/site-packages/nbclient/client.py", line 13, in <module>
+    from queue import Empty
+  File "/workspace/S115065538/nthu-nlp-hw3-cfever/analysis/llm_finetune/queue.py", line 5, in <module>
+    from nbclient import NotebookClient
+ImportError: cannot import name 'NotebookClient' from partially initialized module 'nbclient' (most likely due to a circular import) (/workspace/S115065538/nthu-nlp-hw3-cfever/nlp-hw3/lib/python3.11/site-packages/nbclient/__init__.py)
+{"state": "waiting_for_baseline", "pid": 3950511, "time_unix": 1794186871.0236127, "expected_models": ["mistral-7b", "qwen2.5-7b", "qwen3-4b"]}
+{"state": "running_notebook", "pid": 3950511, "time_unix": 1794186931.130912, "baseline_successful": ["mistral-7b", "qwen2.5-7b", "qwen3-4b"], "baseline_failed": []}
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+{"state": "failed", "pid": 3950511, "time_unix": 1794186948.6835806, "error": "CellExecutionError(\"An error occurred while executing the following cell:\\n------------------\\n# Run in a separate process; persistent logs remain visible while this cell runs.\\nlog_dir = ROOT / 'bert_student_output/llm_finetuned_sub6'\\nlog_dir.mkdir(parents=True, exist_ok=True)\\nlog = log_dir / 'preparation.log'\\nprint('Progress log:', log, flush=True)\\nwith log.open('a', buffering=1) as output:\\n    subprocess.run([sys.executable, '-u', str(ROOT / 'analysis/llm_finetune/prepare_sub6.py')], cwd=ROOT, stdout=output, stderr=subprocess.STDOUT, check=True)\\nprint(log.read_text()[-6000:])\\n\\n------------------\\n\\n----- stdout -----\\nProgress log: /workspace/S115065538/nthu-nlp-hw3-cfever/bert_student_output/llm_finetuned_sub6/preparation.log\\n------------------\\n\\n\\x1b[31m---------------------------------------------------------------------------\\x1b[39m\\n\\x1b[31mCalledProcessError\\x1b[39m                        Traceback (most recent call last)\\n\\x1b[36mCell\\x1b[39m\\x1b[36m \\x1b[39m\\x1b[32mIn[2]\\x1b[39m\\x1b[32m, line 7\\x1b[39m\\n\\x1b[32m      3\\x1b[39m log_dir.mkdir(parents=\\x1b[38;5;28;01mTrue\\x1b[39;00m, exist_ok=\\x1b[38;5;28;01mTrue\\x1b[39;00m)\\n\\x1b[32m      4\\x1b[39m log = log_dir / \\x1b[33m'preparation.log'\\x1b[39m\\n\\x1b[32m      5\\x1b[39m print(\\x1b[33m'Progress log:'\\x1b[39m, log, flush=\\x1b[38;5;28;01mTrue\\x1b[39;00m)\\n\\x1b[32m      6\\x1b[39m \\x1b[38;5;28;01mwith\\x1b[39;00m log.open(\\x1b[33m'a'\\x1b[39m, buffering=\\x1b[32m1\\x1b[39m) \\x1b[38;5;28;01mas\\x1b[39;00m output:\\n\\x1b[32m----> \\x1b[39m\\x1b[32m7\\x1b[39m     subprocess.run([sys.executable, \\x1b[33m'-u'\\x1b[39m, str(ROOT / \\x1b[33m'analysis/llm_finetune/prepare_sub6.py'\\x1b[39m)], cwd=ROOT, stdout=output, stderr=subprocess.STDOUT, check=\\x1b[38;5;28;01mTrue\\x1b[39;00m)\\n\\x1b[32m      8\\x1b[39m print(log.read_text()[-\\x1b[32m6000\\x1b[39m:])\\n\\n\\x1b[36mFile \\x1b[39m\\x1b[32m/workspace/S115065538/venv/lib/python3.11/subprocess.py:571\\x1b[39m, in \\x1b[36mrun\\x1b[39m\\x1b[34m(input, capture_output, timeout, check, *popenargs, **kwargs)\\x1b[39m\\n\\x1b[32m    569\\x1b[39m     retcode = process.poll()\\n\\x1b[32m    570\\x1b[39m     \\x1b[38;5;28;01mif\\x1b[39;00m check \\x1b[38;5;129;01mand\\x1b[39;00m retcode:\\n\\x1b[32m--> \\x1b[39m\\x1b[32m571\\x1b[39m         \\x1b[38;5;28;01mraise\\x1b[39;00m CalledProcessError(retcode, process.args,\\n\\x1b[32m    572\\x1b[39m                                  output=stdout, stderr=stderr)\\n\\x1b[32m    573\\x1b[39m \\x1b[38;5;28;01mreturn\\x1b[39;00m CompletedProcess(process.args, retcode, stdout, stderr)\\n\\n\\x1b[31mCalledProcessError\\x1b[39m: Command '['/workspace/S115065538/nthu-nlp-hw3-cfever/nlp-hw3/bin/python', '-u', '/workspace/S115065538/nthu-nlp-hw3-cfever/analysis/llm_finetune/prepare_sub6.py']' returned non-zero exit status 1.\\n\")"}
+Traceback (most recent call last):
+  File "/workspace/S115065538/nthu-nlp-hw3-cfever/analysis/llm_finetune/wait_then_run.py", line 36, in <module>
+    try:client.execute()
+        ^^^^^^^^^^^^^^^^
+  File "/workspace/S115065538/nthu-nlp-hw3-cfever/nlp-hw3/lib/python3.11/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/S115065538/venv/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/S115065538/nthu-nlp-hw3-cfever/nlp-hw3/lib/python3.11/site-packages/nbclient/client.py", line 709, in async_execute
+    await self.async_execute_cell(
+  File "/workspace/S115065538/nthu-nlp-hw3-cfever/nlp-hw3/lib/python3.11/site-packages/nbclient/client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "/workspace/S115065538/nthu-nlp-hw3-cfever/nlp-hw3/lib/python3.11/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+# Run in a separate process; persistent logs remain visible while this cell runs.
+log_dir = ROOT / 'bert_student_output/llm_finetuned_sub6'
+log_dir.mkdir(parents=True, exist_ok=True)
+log = log_dir / 'preparation.log'
+print('Progress log:', log, flush=True)
+with log.open('a', buffering=1) as output:
+    subprocess.run([sys.executable, '-u', str(ROOT / 'analysis/llm_finetune/prepare_sub6.py')], cwd=ROOT, stdout=output, stderr=subprocess.STDOUT, check=True)
+print(log.read_text()[-6000:])
+
+------------------
+
+----- stdout -----
+Progress log: /workspace/S115065538/nthu-nlp-hw3-cfever/bert_student_output/llm_finetuned_sub6/preparation.log
+------------------
+
+[31m---------------------------------------------------------------------------[39m
+[31mCalledProcessError[39m                        Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[2][39m[32m, line 7[39m
+[32m      3[39m log_dir.mkdir(parents=[38;5;28;01mTrue[39;00m, exist_ok=[38;5;28;01mTrue[39;00m)
+[32m      4[39m log = log_dir / [33m'preparation.log'[39m
+[32m      5[39m print([33m'Progress log:'[39m, log, flush=[38;5;28;01mTrue[39;00m)
+[32m      6[39m [38;5;28;01mwith[39;00m log.open([33m'a'[39m, buffering=[32m1[39m) [38;5;28;01mas[39;00m output:
+[32m----> [39m[32m7[39m     subprocess.run([sys.executable, [33m'-u'[39m, str(ROOT / [33m'analysis/llm_finetune/prepare_sub6.py'[39m)], cwd=ROOT, stdout=output, stderr=subprocess.STDOUT, check=[38;5;28;01mTrue[39;00m)
+[32m      8[39m print(log.read_text()[-[32m6000[39m:])
+
+[36mFile [39m[32m/workspace/S115065538/venv/lib/python3.11/subprocess.py:571[39m, in [36mrun[39m[34m(input, capture_output, timeout, check, *popenargs, **kwargs)[39m
+[32m    569[39m     retcode = process.poll()
+[32m    570[39m     [38;5;28;01mif[39;00m check [38;5;129;01mand[39;00m retcode:
+[32m--> [39m[32m571[39m         [38;5;28;01mraise[39;00m CalledProcessError(retcode, process.args,
+[32m    572[39m                                  output=stdout, stderr=stderr)
+[32m    573[39m [38;5;28;01mreturn[39;00m CompletedProcess(process.args, retcode, stdout, stderr)
+
+[31mCalledProcessError[39m: Command '['/workspace/S115065538/nthu-nlp-hw3-cfever/nlp-hw3/bin/python', '-u', '/workspace/S115065538/nthu-nlp-hw3-cfever/analysis/llm_finetune/prepare_sub6.py']' returned non-zero exit status 1.
+

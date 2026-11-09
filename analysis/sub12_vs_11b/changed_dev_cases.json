@@ -1,0 +1,1144 @@
+[
+  {
+    "id": 831,
+    "claim": "愛爾蘭的體積約爲七萬平方公里。",
+    "domain": "世界地理",
+    "gold_label": "refutes",
+    "label_11b": "supports",
+    "label_12": "NOT ENOUGH INFO",
+    "label_changed": true,
+    "label_correct_11b": false,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": false,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "愛爾蘭",
+        0
+      ],
+      [
+        "島嶼國家",
+        0
+      ],
+      [
+        "島嶼國家",
+        2
+      ],
+      [
+        "愛爾蘭_(印地安納州)",
+        1
+      ],
+      [
+        "島嶼國家",
+        1
+      ]
+    ],
+    "evidence_12": [
+      [
+        "愛爾蘭",
+        0
+      ],
+      [
+        "島嶼國家",
+        0
+      ],
+      [
+        "愛爾蘭_(印地安納州)",
+        1
+      ],
+      [
+        "愛爾蘭島",
+        4
+      ],
+      [
+        "愛爾蘭海",
+        3
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          778,
+          785,
+          "愛爾蘭",
+          0
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 1118,
+    "claim": "根據2018年的數據，糖尿病指引MacOS使用份額位居第二。",
+    "domain": "工程與科技",
+    "gold_label": "NOT ENOUGH INFO",
+    "label_11b": "NOT ENOUGH INFO",
+    "label_12": "refutes",
+    "label_changed": true,
+    "label_correct_11b": true,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": true,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "MacOS",
+        58
+      ],
+      [
+        ".Mac",
+        2
+      ],
+      [
+        "StatCounter",
+        6
+      ],
+      [
+        "StatCounter",
+        14
+      ],
+      [
+        "StatCounter",
+        7
+      ]
+    ],
+    "evidence_12": [
+      [
+        "MacOS",
+        58
+      ],
+      [
+        ".Mac",
+        2
+      ],
+      [
+        "StatCounter",
+        6
+      ],
+      [
+        "MacOS",
+        62
+      ],
+      [
+        "MacOS",
+        65
+      ]
+    ],
+    "gold_evidence": [
+      [
+        493,
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  {
+    "id": 5658,
+    "claim": "《易傳》中將爻分爲陽爻和陰爻兩種，二爻的本義在孟嘗君眼中認爲「 爻 」 ， 皎也 。",
+    "domain": "人文與社會科學",
+    "gold_label": "refutes",
+    "label_11b": "refutes",
+    "label_12": "NOT ENOUGH INFO",
+    "label_changed": true,
+    "label_correct_11b": true,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": true,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "爻",
+        7
+      ],
+      [
+        "爻",
+        6
+      ],
+      [
+        "爻",
+        0
+      ],
+      [
+        "爻",
+        4
+      ],
+      [
+        "周文王",
+        1
+      ]
+    ],
+    "evidence_12": [
+      [
+        "爻",
+        7
+      ],
+      [
+        "爻",
+        6
+      ],
+      [
+        "爻",
+        0
+      ],
+      [
+        "爻",
+        4
+      ],
+      [
+        "爻",
+        26
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          6295,
+          6107,
+          "爻",
+          7
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 8132,
+    "claim": "圓葉菝葜的種子外果皮較薄，中果皮和內果皮肉質多汁。",
+    "domain": "自然科學",
+    "gold_label": "NOT ENOUGH INFO",
+    "label_11b": "NOT ENOUGH INFO",
+    "label_12": "supports",
+    "label_changed": true,
+    "label_correct_11b": true,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": true,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "漿果",
+        1
+      ],
+      [
+        "果實",
+        13
+      ],
+      [
+        "圓葉菝葜_(北美)",
+        8
+      ],
+      [
+        "圓葉菝葜_(北美)",
+        0
+      ],
+      [
+        "果實",
+        14
+      ]
+    ],
+    "evidence_12": [
+      [
+        "漿果",
+        1
+      ],
+      [
+        "圓葉菝葜_(北美)",
+        8
+      ],
+      [
+        "圓葉菝葜_(北美)",
+        0
+      ],
+      [
+        "圓葉菝葜",
+        2
+      ],
+      [
+        "圓葉菝葜",
+        4
+      ]
+    ],
+    "gold_evidence": [
+      [
+        13008,
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  {
+    "id": 8547,
+    "claim": "趙青的父母離異。",
+    "domain": "人物",
+    "gold_label": "supports",
+    "label_11b": "refutes",
+    "label_12": "NOT ENOUGH INFO",
+    "label_changed": true,
+    "label_correct_11b": false,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": false,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "趙青",
+        1
+      ],
+      [
+        "子葉",
+        0
+      ],
+      [
+        "趙青",
+        0
+      ],
+      [
+        "子葉",
+        3
+      ],
+      [
+        "趙青_(1961年)",
+        0
+      ]
+    ],
+    "evidence_12": [
+      [
+        "趙青",
+        1
+      ],
+      [
+        "子葉",
+        0
+      ],
+      [
+        "趙青",
+        0
+      ],
+      [
+        "趙青_(1961年)",
+        0
+      ],
+      [
+        "趙家人",
+        0
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          7895,
+          7424,
+          "趙青",
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 8693,
+    "claim": "蔡卓妍國中三年級開始以兼職模範生爲業。",
+    "domain": "人物",
+    "gold_label": "refutes",
+    "label_11b": "NOT ENOUGH INFO",
+    "label_12": "refutes",
+    "label_changed": true,
+    "label_correct_11b": false,
+    "label_correct_12": true,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": false,
+    "strict_correct_12": true,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "蔡卓妍",
+        0
+      ],
+      [
+        "大溫哥華",
+        0
+      ],
+      [
+        "大溫哥華",
+        4
+      ],
+      [
+        "兼職",
+        13
+      ],
+      [
+        "高中生",
+        2
+      ]
+    ],
+    "evidence_12": [
+      [
+        "蔡卓妍",
+        0
+      ],
+      [
+        "大溫哥華",
+        0
+      ],
+      [
+        "兼職",
+        13
+      ],
+      [
+        "高中生",
+        2
+      ],
+      [
+        "兼職",
+        30
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          7795,
+          7347,
+          "蔡卓妍",
+          0
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 12494,
+    "claim": "使用望遠鏡所發現的天衛十七環繞天王星運行，靈感來自戲劇《暴風雨》中角色的天衛十七可能是被天王星捕獲的太陽系小天體。",
+    "domain": "自然科學",
+    "gold_label": "NOT ENOUGH INFO",
+    "label_11b": "NOT ENOUGH INFO",
+    "label_12": "supports",
+    "label_changed": true,
+    "label_correct_11b": true,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": true,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "天衛十七",
+        4
+      ],
+      [
+        "天衛十七",
+        0
+      ],
+      [
+        "彗星",
+        0
+      ],
+      [
+        "小行星",
+        1
+      ],
+      [
+        "天王星",
+        8
+      ]
+    ],
+    "evidence_12": [
+      [
+        "天衛十七",
+        4
+      ],
+      [
+        "天衛十七",
+        0
+      ],
+      [
+        "彗星",
+        0
+      ],
+      [
+        "天王星",
+        8
+      ],
+      [
+        "天衛十七",
+        1
+      ]
+    ],
+    "gold_evidence": [
+      [
+        11516,
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  {
+    "id": 14089,
+    "claim": "曾因鄰水教案保護被教民禍害之百姓，而被清廷罰銀七千兩的清朝官員李大林是浙江人",
+    "domain": "人物",
+    "gold_label": "supports",
+    "label_11b": "NOT ENOUGH INFO",
+    "label_12": "supports",
+    "label_changed": true,
+    "label_correct_11b": false,
+    "label_correct_12": true,
+    "complete_gold_11b": false,
+    "complete_gold_12": true,
+    "strict_correct_11b": false,
+    "strict_correct_12": true,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "李大林",
+        0
+      ],
+      [
+        "會稽縣",
+        0
+      ],
+      [
+        "李大林",
+        4
+      ],
+      [
+        "李大林",
+        6
+      ],
+      [
+        "會稽縣",
+        3
+      ]
+    ],
+    "evidence_12": [
+      [
+        "李大林",
+        0
+      ],
+      [
+        "會稽縣",
+        0
+      ],
+      [
+        "李大林",
+        4
+      ],
+      [
+        "李大林",
+        6
+      ],
+      [
+        "李大林",
+        3
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          13013,
+          11268,
+          "李大林",
+          0
+        ],
+        [
+          13013,
+          11268,
+          "李大林",
+          3
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 14419,
+    "claim": "出演過樑山伯與祝英臺的上海人趙青是出色的歌舞劇演員，她的父親是趙丹。",
+    "domain": "其他",
+    "gold_label": "supports",
+    "label_11b": "supports",
+    "label_12": "NOT ENOUGH INFO",
+    "label_changed": true,
+    "label_correct_11b": true,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": true,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "趙青",
+        0
+      ],
+      [
+        "趙青",
+        1
+      ],
+      [
+        "中國舞",
+        0
+      ],
+      [
+        "趙青_(1961年)",
+        0
+      ],
+      [
+        "中國舞",
+        3
+      ]
+    ],
+    "evidence_12": [
+      [
+        "趙青",
+        0
+      ],
+      [
+        "趙青",
+        1
+      ],
+      [
+        "中國舞",
+        0
+      ],
+      [
+        "趙青_(1961年)",
+        0
+      ],
+      [
+        "演員",
+        0
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          13860,
+          11841,
+          "趙青",
+          1
+        ],
+        [
+          13860,
+          11841,
+          "趙青",
+          0
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 15874,
+    "claim": "位於法國的卡魯斯出版社創立於1972年，迄2016年1月已有超過兩萬六千部作品出版。",
+    "domain": "生活",
+    "gold_label": "refutes",
+    "label_11b": "refutes",
+    "label_12": "NOT ENOUGH INFO",
+    "label_changed": true,
+    "label_correct_11b": true,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": true,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "卡魯斯出版社",
+        39
+      ],
+      [
+        "卡魯斯出版社",
+        42
+      ],
+      [
+        "巴黎",
+        72
+      ],
+      [
+        "德國",
+        47
+      ],
+      [
+        "斯圖加特",
+        0
+      ]
+    ],
+    "evidence_12": [
+      [
+        "卡魯斯出版社",
+        39
+      ],
+      [
+        "卡魯斯出版社",
+        42
+      ],
+      [
+        "巴黎",
+        72
+      ],
+      [
+        "德國",
+        47
+      ],
+      [
+        "出版社",
+        0
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          15307,
+          12689,
+          "卡魯斯出版社",
+          39
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 17166,
+    "claim": "中華人民共和國開國元勳任弼時，1950年因爲疲勞過度引起疾病而在北京逝世。",
+    "domain": "人物",
+    "gold_label": "NOT ENOUGH INFO",
+    "label_11b": "NOT ENOUGH INFO",
+    "label_12": "refutes",
+    "label_changed": true,
+    "label_correct_11b": true,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": true,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "任弼時",
+        7
+      ],
+      [
+        "任弼時",
+        0
+      ],
+      [
+        "陝北",
+        0
+      ],
+      [
+        "河北省",
+        56
+      ],
+      [
+        "蘇聯",
+        0
+      ]
+    ],
+    "evidence_12": [
+      [
+        "任弼時",
+        7
+      ],
+      [
+        "任弼時",
+        0
+      ],
+      [
+        "陝北",
+        0
+      ],
+      [
+        "河北省",
+        56
+      ],
+      [
+        "下半旗_(中華人民共和國)",
+        0
+      ]
+    ],
+    "gold_evidence": [
+      [
+        16650,
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  {
+    "id": 24185,
+    "claim": "張學良是湖北省人，爲中國軍事將領。",
+    "domain": "人物",
+    "gold_label": "refutes",
+    "label_11b": "NOT ENOUGH INFO",
+    "label_12": "refutes",
+    "label_changed": true,
+    "label_correct_11b": false,
+    "label_correct_12": true,
+    "complete_gold_11b": false,
+    "complete_gold_12": true,
+    "strict_correct_11b": false,
+    "strict_correct_12": true,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "張學良",
+        1
+      ],
+      [
+        "張學良",
+        0
+      ],
+      [
+        "政治人物",
+        0
+      ],
+      [
+        "中華民國陸軍",
+        0
+      ],
+      [
+        "張學良",
+        10
+      ]
+    ],
+    "evidence_12": [
+      [
+        "張學良",
+        1
+      ],
+      [
+        "張學良",
+        0
+      ],
+      [
+        "政治人物",
+        0
+      ],
+      [
+        "張學良",
+        10
+      ],
+      [
+        "張學良",
+        2
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          23591,
+          18240,
+          "張學良",
+          2
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 25547,
+    "claim": "田能村竹田是一位藝術家，曾經通過書信得到谷文晁的指導。",
+    "domain": "人物",
+    "gold_label": "supports",
+    "label_11b": "supports",
+    "label_12": "supports",
+    "label_changed": false,
+    "label_correct_11b": true,
+    "label_correct_12": true,
+    "complete_gold_11b": false,
+    "complete_gold_12": true,
+    "strict_correct_11b": false,
+    "strict_correct_12": true,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "田能村竹田",
+        0
+      ],
+      [
+        "文人畫",
+        0
+      ],
+      [
+        "江戶時代",
+        0
+      ],
+      [
+        "藝術家",
+        0
+      ],
+      [
+        "書信_(文體)",
+        0
+      ]
+    ],
+    "evidence_12": [
+      [
+        "田能村竹田",
+        0
+      ],
+      [
+        "文人畫",
+        0
+      ],
+      [
+        "藝術家",
+        0
+      ],
+      [
+        "書信_(文體)",
+        0
+      ],
+      [
+        "竹田",
+        23
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          24884,
+          19213,
+          "竹田",
+          23
+        ],
+        [
+          24884,
+          19213,
+          "田能村竹田",
+          0
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 28678,
+    "claim": "2017年創校百年的臺南市私立南英高級商工職業學校位於臺南市中西區永福路。",
+    "domain": "其他",
+    "gold_label": "NOT ENOUGH INFO",
+    "label_11b": "NOT ENOUGH INFO",
+    "label_12": "refutes",
+    "label_changed": true,
+    "label_correct_11b": true,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": true,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "臺南市私立南英高級商工職業學校",
+        0
+      ],
+      [
+        "臺灣日治時期",
+        0
+      ],
+      [
+        "臺灣日治時期",
+        7
+      ],
+      [
+        "臺灣日治時期",
+        9
+      ],
+      [
+        "臺灣日治時期",
+        10
+      ]
+    ],
+    "evidence_12": [
+      [
+        "臺南市私立南英高級商工職業學校",
+        0
+      ],
+      [
+        "臺灣日治時期",
+        0
+      ],
+      [
+        "國立臺南高級商業職業學校",
+        0
+      ],
+      [
+        "國立臺南高級商業職業學校",
+        1
+      ],
+      [
+        "臺南市私立南光高級中學",
+        12
+      ]
+    ],
+    "gold_evidence": [
+      [
+        27730,
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  {
+    "id": 28751,
+    "claim": "霍伊巴赫與德國距離25公里。",
+    "domain": "世界地理",
+    "gold_label": "refutes",
+    "label_11b": "refutes",
+    "label_12": "NOT ENOUGH INFO",
+    "label_changed": true,
+    "label_correct_11b": true,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": true,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "霍伊巴赫",
+        0
+      ],
+      [
+        "霍伊巴赫",
+        1
+      ],
+      [
+        "巴登-符騰堡",
+        3
+      ],
+      [
+        "巴登-符騰堡",
+        0
+      ],
+      [
+        "巴登-符騰堡",
+        12
+      ]
+    ],
+    "evidence_12": [
+      [
+        "霍伊巴赫",
+        0
+      ],
+      [
+        "霍伊巴赫",
+        1
+      ],
+      [
+        "巴登-符騰堡",
+        3
+      ],
+      [
+        "霍伊巴赫河_(代蓋恩巴赫河支流)",
+        0
+      ],
+      [
+        "霍伊巴赫河_(美因河支流)",
+        0
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          27639,
+          21109,
+          "霍伊巴赫",
+          0
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 31444,
+    "claim": "香港男子組合成員盧瀚霆曾參與過選舉活動。",
+    "domain": "人物",
+    "gold_label": "NOT ENOUGH INFO",
+    "label_11b": "supports",
+    "label_12": "NOT ENOUGH INFO",
+    "label_changed": true,
+    "label_correct_11b": false,
+    "label_correct_12": true,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": false,
+    "strict_correct_12": true,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "盧瀚霆",
+        1
+      ],
+      [
+        "盧瀚霆",
+        0
+      ],
+      [
+        "盧瀚霆",
+        2
+      ],
+      [
+        "胡國興2017年香港行政長官選舉活動",
+        37
+      ],
+      [
+        "Good_Night_Show_全民造星",
+        0
+      ]
+    ],
+    "evidence_12": [
+      [
+        "盧瀚霆",
+        1
+      ],
+      [
+        "盧瀚霆",
+        0
+      ],
+      [
+        "盧瀚霆",
+        2
+      ],
+      [
+        "胡國興2017年香港行政長官選舉活動",
+        37
+      ],
+      [
+        "盧瀚霆",
+        4
+      ]
+    ],
+    "gold_evidence": [
+      [
+        31469,
+        null,
+        null,
+        null
+      ]
+    ]
+  }
+]

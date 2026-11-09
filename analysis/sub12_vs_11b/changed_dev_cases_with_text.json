@@ -1,0 +1,1428 @@
+[
+  {
+    "id": 831,
+    "claim": "愛爾蘭的體積約爲七萬平方公里。",
+    "domain": "世界地理",
+    "gold_label": "refutes",
+    "label_11b": "supports",
+    "label_12": "NOT ENOUGH INFO",
+    "label_changed": true,
+    "label_correct_11b": false,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": false,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "愛爾蘭",
+        0
+      ],
+      [
+        "島嶼國家",
+        0
+      ],
+      [
+        "島嶼國家",
+        2
+      ],
+      [
+        "愛爾蘭_(印地安納州)",
+        1
+      ],
+      [
+        "島嶼國家",
+        1
+      ]
+    ],
+    "evidence_12": [
+      [
+        "愛爾蘭",
+        0
+      ],
+      [
+        "島嶼國家",
+        0
+      ],
+      [
+        "愛爾蘭_(印地安納州)",
+        1
+      ],
+      [
+        "愛爾蘭島",
+        4
+      ],
+      [
+        "愛爾蘭海",
+        3
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          778,
+          785,
+          "愛爾蘭",
+          0
+        ]
+      ]
+    ],
+    "only_11b_text": [
+      {
+        "page": "島嶼國家",
+        "sid": 2,
+        "text": "相對的概念是 「 內陸國家 」 ， 指四面均與陸地接壤而完全沒有海岸線的國家 。"
+      },
+      {
+        "page": "島嶼國家",
+        "sid": 1,
+        "text": "2004年中旬爲止 ， 世界上共有49個島國 ， 由於許多獨立與半獨立自治區都是位於島嶼之上且隨時都有可能改變政府狀態 ， 因此這數字很有機會因此而增減 。"
+      }
+    ],
+    "only_12_text": [
+      {
+        "page": "愛爾蘭島",
+        "sid": 4,
+        "text": "整個愛爾蘭島的人口爲620萬人 。"
+      },
+      {
+        "page": "愛爾蘭海",
+        "sid": 3,
+        "text": "愛爾蘭海面積10萬平方公里 ， 平均水深61米 ， 西北部最深處達272米 。"
+      }
+    ]
+  },
+  {
+    "id": 1118,
+    "claim": "根據2018年的數據，糖尿病指引MacOS使用份額位居第二。",
+    "domain": "工程與科技",
+    "gold_label": "NOT ENOUGH INFO",
+    "label_11b": "NOT ENOUGH INFO",
+    "label_12": "refutes",
+    "label_changed": true,
+    "label_correct_11b": true,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": true,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "MacOS",
+        58
+      ],
+      [
+        ".Mac",
+        2
+      ],
+      [
+        "StatCounter",
+        6
+      ],
+      [
+        "StatCounter",
+        14
+      ],
+      [
+        "StatCounter",
+        7
+      ]
+    ],
+    "evidence_12": [
+      [
+        "MacOS",
+        58
+      ],
+      [
+        ".Mac",
+        2
+      ],
+      [
+        "StatCounter",
+        6
+      ],
+      [
+        "MacOS",
+        62
+      ],
+      [
+        "MacOS",
+        65
+      ]
+    ],
+    "gold_evidence": [
+      [
+        493,
+        null,
+        null,
+        null
+      ]
+    ],
+    "only_11b_text": [
+      {
+        "page": "StatCounter",
+        "sid": 14,
+        "text": "網站由奧德罕 · 卡倫在16歲時創立 ， 並且擔任StatCounter執行長一執至今 ， 隨後在2008年獲得了金蜘蛛獎的網路英雄這個獎項 ， 也獲得了2007年彭博商業週刊年輕歐洲年度企業家這一項殊榮 。"
+      },
+      {
+        "page": "StatCounter",
+        "sid": 7,
+        "text": "StatCounter的總部位於都柏林 ， 另外StatCounter約被3 % 的網站所採用 。"
+      }
+    ],
+    "only_12_text": [
+      {
+        "page": "MacOS",
+        "sid": 62,
+        "text": "1999 年發佈 macOS Server 的首個版本 Mac OS X Server 1.0 ， 桌面版 Mac OS X 10.0 「 Cheetah 」 於 2001 年 3 月 24 日發佈 。"
+      },
+      {
+        "page": "MacOS",
+        "sid": 65,
+        "text": "2016 年 6 月 ， 蘋果公司宣佈 OS X 更名爲macOS ， 以便與蘋果其他操作系統 iOS 、 watchOS 和 tvOS 保持統一的命名風格 。"
+      }
+    ]
+  },
+  {
+    "id": 5658,
+    "claim": "《易傳》中將爻分爲陽爻和陰爻兩種，二爻的本義在孟嘗君眼中認爲「 爻 」 ， 皎也 。",
+    "domain": "人文與社會科學",
+    "gold_label": "refutes",
+    "label_11b": "refutes",
+    "label_12": "NOT ENOUGH INFO",
+    "label_changed": true,
+    "label_correct_11b": true,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": true,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "爻",
+        7
+      ],
+      [
+        "爻",
+        6
+      ],
+      [
+        "爻",
+        0
+      ],
+      [
+        "爻",
+        4
+      ],
+      [
+        "周文王",
+        1
+      ]
+    ],
+    "evidence_12": [
+      [
+        "爻",
+        7
+      ],
+      [
+        "爻",
+        6
+      ],
+      [
+        "爻",
+        0
+      ],
+      [
+        "爻",
+        4
+      ],
+      [
+        "爻",
+        26
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          6295,
+          6107,
+          "爻",
+          7
+        ]
+      ]
+    ],
+    "only_11b_text": [
+      {
+        "page": "周文王",
+        "sid": 1,
+        "text": "姬姓 ， 周氏 ， 名昌 ， 中國商朝末期諸侯國周國君主 。"
+      }
+    ],
+    "only_12_text": [
+      {
+        "page": "爻",
+        "sid": 26,
+        "text": "奇數即爲陽數 ， 偶數則爲陰數 。"
+      }
+    ]
+  },
+  {
+    "id": 8132,
+    "claim": "圓葉菝葜的種子外果皮較薄，中果皮和內果皮肉質多汁。",
+    "domain": "自然科學",
+    "gold_label": "NOT ENOUGH INFO",
+    "label_11b": "NOT ENOUGH INFO",
+    "label_12": "supports",
+    "label_changed": true,
+    "label_correct_11b": true,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": true,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "漿果",
+        1
+      ],
+      [
+        "果實",
+        13
+      ],
+      [
+        "圓葉菝葜_(北美)",
+        8
+      ],
+      [
+        "圓葉菝葜_(北美)",
+        0
+      ],
+      [
+        "果實",
+        14
+      ]
+    ],
+    "evidence_12": [
+      [
+        "漿果",
+        1
+      ],
+      [
+        "圓葉菝葜_(北美)",
+        8
+      ],
+      [
+        "圓葉菝葜_(北美)",
+        0
+      ],
+      [
+        "圓葉菝葜",
+        2
+      ],
+      [
+        "圓葉菝葜",
+        4
+      ]
+    ],
+    "gold_evidence": [
+      [
+        13008,
+        null,
+        null,
+        null
+      ]
+    ],
+    "only_11b_text": [
+      {
+        "page": "果實",
+        "sid": 13,
+        "text": "果皮又可分爲外果皮 、 中果皮和內果皮 （ 但在多數情況下難於區分 ） ， 其中外果皮的表面有時有各種形態的附屬物 ， 如腺毛草屬 、 鉤 、 翅等 。"
+      },
+      {
+        "page": "果實",
+        "sid": 14,
+        "text": "對於可食用的果實來說 ， 一般所謂的果肉 ， 實際上是果皮的一部分 ， 比如桃的肉質部分即爲中果皮 。"
+      }
+    ],
+    "only_12_text": [
+      {
+        "page": "圓葉菝葜",
+        "sid": 2,
+        "text": "圓葉菝葜 （ Smilax rotundifolia ）"
+      },
+      {
+        "page": "圓葉菝葜",
+        "sid": 4,
+        "text": "圓葉菝葜 （ Smilax bauhinioides ）"
+      }
+    ]
+  },
+  {
+    "id": 8547,
+    "claim": "趙青的父母離異。",
+    "domain": "人物",
+    "gold_label": "supports",
+    "label_11b": "refutes",
+    "label_12": "NOT ENOUGH INFO",
+    "label_changed": true,
+    "label_correct_11b": false,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": false,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "趙青",
+        1
+      ],
+      [
+        "子葉",
+        0
+      ],
+      [
+        "趙青",
+        0
+      ],
+      [
+        "子葉",
+        3
+      ],
+      [
+        "趙青_(1961年)",
+        0
+      ]
+    ],
+    "evidence_12": [
+      [
+        "趙青",
+        1
+      ],
+      [
+        "子葉",
+        0
+      ],
+      [
+        "趙青",
+        0
+      ],
+      [
+        "趙青_(1961年)",
+        0
+      ],
+      [
+        "趙家人",
+        0
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          7895,
+          7424,
+          "趙青",
+          1
+        ]
+      ]
+    ],
+    "only_11b_text": [
+      {
+        "page": "子葉",
+        "sid": 3,
+        "text": "無胚乳種子的子葉 ， 因爲貯存養料較多 ， 所以特別肥厚 ， 如豆科 、 葫蘆科等植物的種子 ； 禾本科植物的子葉稱 “ 內子葉 ” 或 “ 盾片 ” ， 其功能較爲特殊 ， 具有吸收和消化作用 ； 某些禾本科植物 ， 胚外相對的一側有一突起稱爲 “ 外子葉 ” 。"
+      }
+    ],
+    "only_12_text": [
+      {
+        "page": "趙家人",
+        "sid": 0,
+        "text": "趙家人源自中國大陸網路流行語 ， 泛指與中國共產黨有密切關係的高級官僚 、 機構高層 、 企業主 、 大富豪 、 藝人 、 體制內幹部以及他們的家屬子女等紅色權貴階層 ， 語出魯迅的 《 阿Q正傳 》 。"
+      }
+    ]
+  },
+  {
+    "id": 8693,
+    "claim": "蔡卓妍國中三年級開始以兼職模範生爲業。",
+    "domain": "人物",
+    "gold_label": "refutes",
+    "label_11b": "NOT ENOUGH INFO",
+    "label_12": "refutes",
+    "label_changed": true,
+    "label_correct_11b": false,
+    "label_correct_12": true,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": false,
+    "strict_correct_12": true,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "蔡卓妍",
+        0
+      ],
+      [
+        "大溫哥華",
+        0
+      ],
+      [
+        "大溫哥華",
+        4
+      ],
+      [
+        "兼職",
+        13
+      ],
+      [
+        "高中生",
+        2
+      ]
+    ],
+    "evidence_12": [
+      [
+        "蔡卓妍",
+        0
+      ],
+      [
+        "大溫哥華",
+        0
+      ],
+      [
+        "兼職",
+        13
+      ],
+      [
+        "高中生",
+        2
+      ],
+      [
+        "兼職",
+        30
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          7795,
+          7347,
+          "蔡卓妍",
+          0
+        ]
+      ]
+    ],
+    "only_11b_text": [
+      {
+        "page": "大溫哥華",
+        "sid": 4,
+        "text": "但嚴格來說 ， 「 Metro Vancouver 」 專指的是1966年建立的大溫哥華區域局 ， 是一個有法律地位的地方行政區劃機構 。"
+      }
+    ],
+    "only_12_text": [
+      {
+        "page": "兼職",
+        "sid": 30,
+        "text": "現今社會資訊發達 ， 加盟創業亦成爲兼職及副業的一個選擇 ， 特許經營讓創業人士可以投入較少時間營運自己的副業兼職 。"
+      }
+    ]
+  },
+  {
+    "id": 12494,
+    "claim": "使用望遠鏡所發現的天衛十七環繞天王星運行，靈感來自戲劇《暴風雨》中角色的天衛十七可能是被天王星捕獲的太陽系小天體。",
+    "domain": "自然科學",
+    "gold_label": "NOT ENOUGH INFO",
+    "label_11b": "NOT ENOUGH INFO",
+    "label_12": "supports",
+    "label_changed": true,
+    "label_correct_11b": true,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": true,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "天衛十七",
+        4
+      ],
+      [
+        "天衛十七",
+        0
+      ],
+      [
+        "彗星",
+        0
+      ],
+      [
+        "小行星",
+        1
+      ],
+      [
+        "天王星",
+        8
+      ]
+    ],
+    "evidence_12": [
+      [
+        "天衛十七",
+        4
+      ],
+      [
+        "天衛十七",
+        0
+      ],
+      [
+        "彗星",
+        0
+      ],
+      [
+        "天王星",
+        8
+      ],
+      [
+        "天衛十七",
+        1
+      ]
+    ],
+    "gold_evidence": [
+      [
+        11516,
+        null,
+        null,
+        null
+      ]
+    ],
+    "only_11b_text": [
+      {
+        "page": "小行星",
+        "sid": 1,
+        "text": "以太陽系而言 ， 小行星屬於太陽系小天體 （ SSSB ） ， 和行星一樣環繞太陽運動 ， 但體積和質量比行星小得多 。"
+      }
+    ],
+    "only_12_text": [
+      {
+        "page": "天衛十七",
+        "sid": 1,
+        "text": "它的英文名Sycorax來自威廉 · 莎士比亞戲劇 《 暴風雨 》 中的母親 。"
+      }
+    ]
+  },
+  {
+    "id": 14089,
+    "claim": "曾因鄰水教案保護被教民禍害之百姓，而被清廷罰銀七千兩的清朝官員李大林是浙江人",
+    "domain": "人物",
+    "gold_label": "supports",
+    "label_11b": "NOT ENOUGH INFO",
+    "label_12": "supports",
+    "label_changed": true,
+    "label_correct_11b": false,
+    "label_correct_12": true,
+    "complete_gold_11b": false,
+    "complete_gold_12": true,
+    "strict_correct_11b": false,
+    "strict_correct_12": true,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "李大林",
+        0
+      ],
+      [
+        "會稽縣",
+        0
+      ],
+      [
+        "李大林",
+        4
+      ],
+      [
+        "李大林",
+        6
+      ],
+      [
+        "會稽縣",
+        3
+      ]
+    ],
+    "evidence_12": [
+      [
+        "李大林",
+        0
+      ],
+      [
+        "會稽縣",
+        0
+      ],
+      [
+        "李大林",
+        4
+      ],
+      [
+        "李大林",
+        6
+      ],
+      [
+        "李大林",
+        3
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          13013,
+          11268,
+          "李大林",
+          0
+        ],
+        [
+          13013,
+          11268,
+          "李大林",
+          3
+        ]
+      ]
+    ],
+    "only_11b_text": [
+      {
+        "page": "會稽縣",
+        "sid": 3,
+        "text": "始設於南朝陳永定 （ 557年 — 559年 ） 年間 ， 得名於南部的會稽山 ， 當時由於中原人士大量南遷 ， 會稽郡首縣山陰縣人口衆多 ， 於是將其分爲西部的山陰縣和東部的會稽縣 ， 兩縣同城而治 ， 同爲會稽郡首縣 。"
+      }
+    ],
+    "only_12_text": [
+      {
+        "page": "李大林",
+        "sid": 3,
+        "text": "監生 ， 同治二年捐縣丞分四川 ， 三年投效貴州鎮寧州軍營隨同剿匪 ， 五年奉著候補缺後以知縣用 ， 八年三月奉委赴黔坐探軍情 ， 克復平越州城在事出力 ， 九年奉上諭著免補縣丞以知縣仍留四川歸候補班補用 ， 光緒元年 ， 奉上諭著候補缺後以直隸州知州儘先補用 ， 光緒二年 （ 1876年 ） ， 署四川鄰水縣知縣 ， 鄰水教案時 ， 其保護被教民禍害之百姓 ， 最後被清廷罰銀七千兩 。"
+      }
+    ]
+  },
+  {
+    "id": 14419,
+    "claim": "出演過樑山伯與祝英臺的上海人趙青是出色的歌舞劇演員，她的父親是趙丹。",
+    "domain": "其他",
+    "gold_label": "supports",
+    "label_11b": "supports",
+    "label_12": "NOT ENOUGH INFO",
+    "label_changed": true,
+    "label_correct_11b": true,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": true,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "趙青",
+        0
+      ],
+      [
+        "趙青",
+        1
+      ],
+      [
+        "中國舞",
+        0
+      ],
+      [
+        "趙青_(1961年)",
+        0
+      ],
+      [
+        "中國舞",
+        3
+      ]
+    ],
+    "evidence_12": [
+      [
+        "趙青",
+        0
+      ],
+      [
+        "趙青",
+        1
+      ],
+      [
+        "中國舞",
+        0
+      ],
+      [
+        "趙青_(1961年)",
+        0
+      ],
+      [
+        "演員",
+        0
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          13860,
+          11841,
+          "趙青",
+          1
+        ],
+        [
+          13860,
+          11841,
+          "趙青",
+          0
+        ]
+      ]
+    ],
+    "only_11b_text": [
+      {
+        "page": "中國舞",
+        "sid": 3,
+        "text": "古典舞包括宮廷舞蹈以及貴族 、 士人宴會中的舞蹈 ， 按照功能又可分爲雅舞和雜舞 ， 雅舞用於國家大祭 ， 是禮儀用舞 ， 雜舞則是用作娛樂 。"
+      }
+    ],
+    "only_12_text": [
+      {
+        "page": "演員",
+        "sid": 0,
+        "text": "演員是指專職演出或在表演藝術作品扮演某個角色的人 ， 廣義上分爲演技 、 雜技 、 特技 、 歌唱 、 舞蹈 、 戲曲 、 曲藝 、 樂器 、 配音等表演工作 。"
+      }
+    ]
+  },
+  {
+    "id": 15874,
+    "claim": "位於法國的卡魯斯出版社創立於1972年，迄2016年1月已有超過兩萬六千部作品出版。",
+    "domain": "生活",
+    "gold_label": "refutes",
+    "label_11b": "refutes",
+    "label_12": "NOT ENOUGH INFO",
+    "label_changed": true,
+    "label_correct_11b": true,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": true,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "卡魯斯出版社",
+        39
+      ],
+      [
+        "卡魯斯出版社",
+        42
+      ],
+      [
+        "巴黎",
+        72
+      ],
+      [
+        "德國",
+        47
+      ],
+      [
+        "斯圖加特",
+        0
+      ]
+    ],
+    "evidence_12": [
+      [
+        "卡魯斯出版社",
+        39
+      ],
+      [
+        "卡魯斯出版社",
+        42
+      ],
+      [
+        "巴黎",
+        72
+      ],
+      [
+        "德國",
+        47
+      ],
+      [
+        "出版社",
+        0
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          15307,
+          12689,
+          "卡魯斯出版社",
+          39
+        ]
+      ]
+    ],
+    "only_11b_text": [
+      {
+        "page": "斯圖加特",
+        "sid": 0,
+        "text": "斯圖加特 （ Stuttgart ， -LSB- ˈʃtʊtɡaʁt -RSB- ； 中國大陸譯爲斯圖 - { } - 加特 ； 臺灣譯爲司徒 - { } - 加特或司徒 - { } - 加 ； 香港譯爲史特 - { } - 加 ） 位於德國西南部的巴登 - 符騰堡州中部內卡河谷地 ， 靠近黑森林 。"
+      }
+    ],
+    "only_12_text": [
+      {
+        "page": "出版社",
+        "sid": 0,
+        "text": "出版社是指從事書籍 、 報紙及刊物出版 ， - { zh - cn : 通過 ; zh - tw : 透過 ; } - 經營獲得利益 、 名聲或者知識積累目標的企業 。"
+      }
+    ]
+  },
+  {
+    "id": 17166,
+    "claim": "中華人民共和國開國元勳任弼時，1950年因爲疲勞過度引起疾病而在北京逝世。",
+    "domain": "人物",
+    "gold_label": "NOT ENOUGH INFO",
+    "label_11b": "NOT ENOUGH INFO",
+    "label_12": "refutes",
+    "label_changed": true,
+    "label_correct_11b": true,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": true,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "任弼時",
+        7
+      ],
+      [
+        "任弼時",
+        0
+      ],
+      [
+        "陝北",
+        0
+      ],
+      [
+        "河北省",
+        56
+      ],
+      [
+        "蘇聯",
+        0
+      ]
+    ],
+    "evidence_12": [
+      [
+        "任弼時",
+        7
+      ],
+      [
+        "任弼時",
+        0
+      ],
+      [
+        "陝北",
+        0
+      ],
+      [
+        "河北省",
+        56
+      ],
+      [
+        "下半旗_(中華人民共和國)",
+        0
+      ]
+    ],
+    "gold_evidence": [
+      [
+        16650,
+        null,
+        null,
+        null
+      ]
+    ],
+    "only_11b_text": [
+      {
+        "page": "蘇聯",
+        "sid": 0,
+        "text": "蘇維埃社會主義共和國聯盟 （ Союз Советских Социалистических Республик ［ ］ ， 縮寫 ： СССР ） ， 簡稱蘇聯 ， 是一個存在於1922年至1991年的聯邦制共產主義國家 ， 也是當時世界上領土面積最大的國家 ， 涵蓋東歐大部分區域 ， 以及幾乎整個中亞和北亞 。"
+      }
+    ],
+    "only_12_text": [
+      {
+        "page": "下半旗_(中華人民共和國)",
+        "sid": 0,
+        "text": "中華人民共和國曆史上首次下半旗是1950年爲逝世的中共中央書記處書記任弼時誌哀 ， 後來友好國家領導人逝世後也有下半旗誌哀 。"
+      }
+    ]
+  },
+  {
+    "id": 24185,
+    "claim": "張學良是湖北省人，爲中國軍事將領。",
+    "domain": "人物",
+    "gold_label": "refutes",
+    "label_11b": "NOT ENOUGH INFO",
+    "label_12": "refutes",
+    "label_changed": true,
+    "label_correct_11b": false,
+    "label_correct_12": true,
+    "complete_gold_11b": false,
+    "complete_gold_12": true,
+    "strict_correct_11b": false,
+    "strict_correct_12": true,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "張學良",
+        1
+      ],
+      [
+        "張學良",
+        0
+      ],
+      [
+        "政治人物",
+        0
+      ],
+      [
+        "中華民國陸軍",
+        0
+      ],
+      [
+        "張學良",
+        10
+      ]
+    ],
+    "evidence_12": [
+      [
+        "張學良",
+        1
+      ],
+      [
+        "張學良",
+        0
+      ],
+      [
+        "政治人物",
+        0
+      ],
+      [
+        "張學良",
+        10
+      ],
+      [
+        "張學良",
+        2
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          23591,
+          18240,
+          "張學良",
+          2
+        ]
+      ]
+    ],
+    "only_11b_text": [
+      {
+        "page": "中華民國陸軍",
+        "sid": 0,
+        "text": "中華民國陸軍 （ Republic of China Army ， 縮寫爲ROCA ） ， 是中華民國國軍的陸上武裝部隊 ， 隸屬於國防部陸軍司令部 ， 現有3個軍團 、 4個防衛指揮部 、 1個航空特戰指揮部 、 4個地區指揮部 、 4個裝甲兵旅 、 3個機械化步兵旅 、 3個砲兵指揮部 、 2個航空旅 、 1個飛行訓練指揮部 、 1個特種作戰指揮部 、 10個步兵旅和5個守備大隊 ， 總人數約爲10萬人 ， 人數爲三軍之最 。"
+      }
+    ],
+    "only_12_text": [
+      {
+        "page": "張學良",
+        "sid": 2,
+        "text": "中國奉天省海城 （ 今遼寧省鞍山市海城市 ） 人 ， 祖籍河北大城 。"
+      }
+    ]
+  },
+  {
+    "id": 25547,
+    "claim": "田能村竹田是一位藝術家，曾經通過書信得到谷文晁的指導。",
+    "domain": "人物",
+    "gold_label": "supports",
+    "label_11b": "supports",
+    "label_12": "supports",
+    "label_changed": false,
+    "label_correct_11b": true,
+    "label_correct_12": true,
+    "complete_gold_11b": false,
+    "complete_gold_12": true,
+    "strict_correct_11b": false,
+    "strict_correct_12": true,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "田能村竹田",
+        0
+      ],
+      [
+        "文人畫",
+        0
+      ],
+      [
+        "江戶時代",
+        0
+      ],
+      [
+        "藝術家",
+        0
+      ],
+      [
+        "書信_(文體)",
+        0
+      ]
+    ],
+    "evidence_12": [
+      [
+        "田能村竹田",
+        0
+      ],
+      [
+        "文人畫",
+        0
+      ],
+      [
+        "藝術家",
+        0
+      ],
+      [
+        "書信_(文體)",
+        0
+      ],
+      [
+        "竹田",
+        23
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          24884,
+          19213,
+          "竹田",
+          23
+        ],
+        [
+          24884,
+          19213,
+          "田能村竹田",
+          0
+        ]
+      ]
+    ],
+    "only_11b_text": [
+      {
+        "page": "江戶時代",
+        "sid": 0,
+        "text": "江戶時代 （ 1603年 － 1867年 ） ， 又稱德川時代 ， 是指日本歷史中在江戶幕府 （ 德川幕府 ） 統治下的時期 ， 從慶長八年二月十二 （ 1603年3月24日 ） 德川家康被委任爲徵夷大將軍在江戶 （ 現在的東京 ） 開設幕府時開始 ， 到慶應三年十月十四 （ 1867年11月15日 ） 大政奉還後結束 ， 爲期264年 。"
+      }
+    ],
+    "only_12_text": [
+      {
+        "page": "竹田",
+        "sid": 23,
+        "text": "田能村竹田 。"
+      }
+    ]
+  },
+  {
+    "id": 28678,
+    "claim": "2017年創校百年的臺南市私立南英高級商工職業學校位於臺南市中西區永福路。",
+    "domain": "其他",
+    "gold_label": "NOT ENOUGH INFO",
+    "label_11b": "NOT ENOUGH INFO",
+    "label_12": "refutes",
+    "label_changed": true,
+    "label_correct_11b": true,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": true,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "臺南市私立南英高級商工職業學校",
+        0
+      ],
+      [
+        "臺灣日治時期",
+        0
+      ],
+      [
+        "臺灣日治時期",
+        7
+      ],
+      [
+        "臺灣日治時期",
+        9
+      ],
+      [
+        "臺灣日治時期",
+        10
+      ]
+    ],
+    "evidence_12": [
+      [
+        "臺南市私立南英高級商工職業學校",
+        0
+      ],
+      [
+        "臺灣日治時期",
+        0
+      ],
+      [
+        "國立臺南高級商業職業學校",
+        0
+      ],
+      [
+        "國立臺南高級商業職業學校",
+        1
+      ],
+      [
+        "臺南市私立南光高級中學",
+        12
+      ]
+    ],
+    "gold_evidence": [
+      [
+        27730,
+        null,
+        null,
+        null
+      ]
+    ],
+    "only_11b_text": [
+      {
+        "page": "臺灣日治時期",
+        "sid": 7,
+        "text": "自大正時期後 ， 日本對臺灣統治已漸趨穩固以及大正民主風潮的政治風氣改變 ， 日本統治當局於日治中後期改取較爲柔和的內地延長主義統治方針 、 以及改派任文官總督 ， 臺灣亦在短時期內發展蓬勃的本土政治運動及社會運動 。"
+      },
+      {
+        "page": "臺灣日治時期",
+        "sid": 9,
+        "text": "中國抗日戰爭爆發後 ， 日方因應戰爭需要更進一步推行全面性的皇民化政策 ， 以期將臺灣人同化於日本 ， 不過儘管有高砂族加入及被徵入日軍 ， 仍有臺灣人前往中國大陸參戰抗日 ， 日本統治當局在民族認同問題下 ， 改派臺灣兵赴南洋即可看出官方與日籍臺灣人的煎熬 。"
+      },
+      {
+        "page": "臺灣日治時期",
+        "sid": 10,
+        "text": "基於日本殖民統治的需求 ， 臺灣在日治時期於基礎設施 、 教育設施 、 公共衛生 、 農業以及工業等各方面得到一定程度的現代化 ， 但在對外經濟關係上則被日本化 。"
+      }
+    ],
+    "only_12_text": [
+      {
+        "page": "國立臺南高級商業職業學校",
+        "sid": 0,
+        "text": "國立臺南高級商業職業學校 ， 簡稱爲臺南高商 、 南商 ， 是一所位於中華民國臺灣台南市的技術型高級中等學校 。"
+      },
+      {
+        "page": "國立臺南高級商業職業學校",
+        "sid": 1,
+        "text": "創校於1921年4月 ， 最初校名爲 「 公立臺南商業補習學校 」 。"
+      },
+      {
+        "page": "臺南市私立南光高級中學",
+        "sid": 12,
+        "text": "| type = 私立高級中等學校"
+      }
+    ]
+  },
+  {
+    "id": 28751,
+    "claim": "霍伊巴赫與德國距離25公里。",
+    "domain": "世界地理",
+    "gold_label": "refutes",
+    "label_11b": "refutes",
+    "label_12": "NOT ENOUGH INFO",
+    "label_changed": true,
+    "label_correct_11b": true,
+    "label_correct_12": false,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": true,
+    "strict_correct_12": false,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "霍伊巴赫",
+        0
+      ],
+      [
+        "霍伊巴赫",
+        1
+      ],
+      [
+        "巴登-符騰堡",
+        3
+      ],
+      [
+        "巴登-符騰堡",
+        0
+      ],
+      [
+        "巴登-符騰堡",
+        12
+      ]
+    ],
+    "evidence_12": [
+      [
+        "霍伊巴赫",
+        0
+      ],
+      [
+        "霍伊巴赫",
+        1
+      ],
+      [
+        "巴登-符騰堡",
+        3
+      ],
+      [
+        "霍伊巴赫河_(代蓋恩巴赫河支流)",
+        0
+      ],
+      [
+        "霍伊巴赫河_(美因河支流)",
+        0
+      ]
+    ],
+    "gold_evidence": [
+      [
+        [
+          27639,
+          21109,
+          "霍伊巴赫",
+          0
+        ]
+      ]
+    ],
+    "only_11b_text": [
+      {
+        "page": "巴登-符騰堡",
+        "sid": 0,
+        "text": "巴登 - 符騰堡州 （ Baden - Württemberg ） ， 通常簡稱爲巴符州  ， 是德國西南部的一個州 ， 位於萊茵河以東 ， 巴伐利州以西 。"
+      },
+      {
+        "page": "巴登-符騰堡",
+        "sid": 12,
+        "text": "巴登 - 符騰堡州以其強勁的經濟而聞名 ， 它擁有汽車製造 、 電氣工業 、 機械工業 、 服務業等多個行業 。"
+      }
+    ],
+    "only_12_text": [
+      {
+        "page": "霍伊巴赫河_(代蓋恩巴赫河支流)",
+        "sid": 0,
+        "text": "霍伊巴赫河是德國的河流 ， 位於該國東南部 ， 由巴伐利亞負責管轄 ， 屬於代蓋恩巴赫河的右支流 ， 河道全長 2.3 公里 ， 流域面積 1.9 平方公里 ， 流經施特勞賓 - 博根縣 。"
+      },
+      {
+        "page": "霍伊巴赫河_(美因河支流)",
+        "sid": 0,
+        "text": "霍伊巴赫河  ， 是德國的河流 ， 位於該國東南部 ， 由巴伐利亞負責管轄 ， 屬於美因河的右支流 ， 河道全長 6.1 公里 ， 流域面積 12.2 平方公里 。"
+      }
+    ]
+  },
+  {
+    "id": 31444,
+    "claim": "香港男子組合成員盧瀚霆曾參與過選舉活動。",
+    "domain": "人物",
+    "gold_label": "NOT ENOUGH INFO",
+    "label_11b": "supports",
+    "label_12": "NOT ENOUGH INFO",
+    "label_changed": true,
+    "label_correct_11b": false,
+    "label_correct_12": true,
+    "complete_gold_11b": true,
+    "complete_gold_12": true,
+    "strict_correct_11b": false,
+    "strict_correct_12": true,
+    "evidence_order_changed": true,
+    "evidence_set_changed": true,
+    "evidence_11b": [
+      [
+        "盧瀚霆",
+        1
+      ],
+      [
+        "盧瀚霆",
+        0
+      ],
+      [
+        "盧瀚霆",
+        2
+      ],
+      [
+        "胡國興2017年香港行政長官選舉活動",
+        37
+      ],
+      [
+        "Good_Night_Show_全民造星",
+        0
+      ]
+    ],
+    "evidence_12": [
+      [
+        "盧瀚霆",
+        1
+      ],
+      [
+        "盧瀚霆",
+        0
+      ],
+      [
+        "盧瀚霆",
+        2
+      ],
+      [
+        "胡國興2017年香港行政長官選舉活動",
+        37
+      ],
+      [
+        "盧瀚霆",
+        4
+      ]
+    ],
+    "gold_evidence": [
+      [
+        31469,
+        null,
+        null,
+        null
+      ]
+    ],
+    "only_11b_text": [
+      {
+        "page": "Good_Night_Show_全民造星",
+        "sid": 0,
+        "text": "《 Good Night Show 全民造星 》  是香港電視娛樂製作的選秀節目 ， 前奏節目 《 Good Night Show 全民造星前傳 》  於2018年7月15日於ViuTV播出 ， 正式比賽則由2018年7月16日起於ViuTV播出 ， 而 《 Good Night Show 全民造星總決賽 》  於2018年10月14日在九龍灣國際展貿中心舉行 ， ViuTV現場直播 ， 總決賽結束後緊接播出 《 造星彩蛋 》  。"
+      }
+    ],
+    "only_12_text": [
+      {
+        "page": "盧瀚霆",
+        "sid": 4,
+        "text": "出道同年即獲得第四十三屆十大中文金曲的新人獎金獎及2020年度叱吒樂壇流行榜頒獎典禮的生力軍銅獎 。"
+      }
+    ]
+  }
+]
