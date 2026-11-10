@@ -1,0 +1,54 @@
+{
+  "submission 14（對照）": {
+    "accuracy": 0.7806666493415833,
+    "strict_hits": 2247,
+    "cfever": 0.7490000128746033,
+    "multi_page_strict": 72,
+    "recall_by_class": {
+      "supports": 0.821,
+      "refutes": 0.727,
+      "NOT ENOUGH INFO": 0.794
+    }
+  },
+  "submission 15（本次）": {
+    "accuracy": 0.7850000262260437,
+    "strict_hits": 2259,
+    "cfever": 0.753000020980835,
+    "multi_page_strict": 70,
+    "recall_by_class": {
+      "supports": 0.826,
+      "refutes": 0.721,
+      "NOT ENOUGH INFO": 0.808
+    }
+  },
+  "submission 14＋15 八模型平均（參考）": {
+    "accuracy": 0.7853333353996277,
+    "strict_hits": 2262,
+    "cfever": 0.7540000081062317,
+    "multi_page_strict": 72,
+    "recall_by_class": {
+      "supports": 0.826,
+      "refutes": 0.725,
+      "NOT ENOUGH INFO": 0.805
+    }
+  },
+  "strict_fixed_vs_sub14": 63,
+  "strict_broken_vs_sub14": 51,
+  "confusion": {
+    "supports": {
+      "supports": 826,
+      "refutes": 100,
+      "NOT ENOUGH INFO": 65
+    },
+    "refutes": {
+      "supports": 72,
+      "refutes": 721,
+      "NOT ENOUGH INFO": 127
+    },
+    "NOT ENOUGH INFO": {
+      "supports": 102,
+      "refutes": 179,
+      "NOT ENOUGH INFO": 808
+    }
+  }
+}

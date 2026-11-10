@@ -4,10 +4,19 @@ Chinese fact verification with document retrieval, sentence evidence ranking, an
 
 ## Notebooks
 
+Active notebooks are in the project root; finished ones are in `past_notebooks/`. Run every notebook
+from the project root (they read `train.jsonl`, `wiki_pages.jsonl` and `bert_student_output/` by relative path).
+
 | File | Status |
 |---|---|
-| `NLP_HW3_NTHU_115065538_submission12.ipynb` | Completed. Strict dev CFEVER0.7393; slightly below11b, improved evidence coverage. |
-| `NLP_HW3_NTHU_115065538_submission11b.ipynb` | Completed. Public LB0.88100; strict dev CFEVER0.7407. |
+| `NLP_HW3_NTHU_115065538_submission16.ipynb` | Ready, not run. Sub 15 + `microsoft/mdeberta-v3-base` (NFKC input) as a fifth classifier. Needs `pip install protobuf`. |
+| `NLP_HW3_NTHU_115065538_submission15.ipynb` | Completed. Classifiers retrained on sub-14 reranker contexts. Strict dev 0.7530 (best). |
+| `past_notebooks/NLP_HW3_NTHU_115065538_submission14.ipynb` | Completed. DeBERTa-710M reranker averaged with RoBERTa. Strict dev 0.7490; public LB 0.88700. |
+| `past_notebooks/NLP_HW3_NTHU_115065538_submission13.ipynb` | Completed. Adds Erlangshen-DeBERTa-v2-710M classifier (t2s input). Strict dev 0.7450; public LB 0.88700. |
+| `past_notebooks/NLP_HW3_NTHU_115065538_submission12_blend.ipynb` | Completed. Fixed sub6/sub8 blend; strict dev 0.7407. |
+| `past_notebooks/llm_diagnostics/` | LLM baseline / LoRA notebooks. Diagnostic only; not submittable. |
+| `past_notebooks/NLP_HW3_NTHU_115065538_submission12.ipynb` | Completed. Strict dev CFEVER0.7393; slightly below11b, improved evidence coverage. |
+| `past_notebooks/NLP_HW3_NTHU_115065538_submission11b.ipynb` | Completed. Public LB0.88100; strict dev CFEVER0.7407. |
 | `past_notebooks/NLP_HW3_NTHU_115065538_submission11.ipynb` | Completed. Contrastive continuation found no selection gain; exported CSV duplicates sub8. |
 | `past_notebooks/NLP_HW3_NTHU_115065538_submission10b.ipynb` | Completed. Both models selected step0; fallback CSV is identical to sub8. |
 | `past_notebooks/NLP_HW3_NTHU_115065538_submission10.ipynb` | Completed preselection200 experiment. Dev strict CFEVER0.7417; public LB0.88600. |

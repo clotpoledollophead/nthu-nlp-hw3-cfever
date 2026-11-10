@@ -631,4 +631,17 @@ Notebook `NLP_HW3_NTHU_115065538_submission14.ipynb` (run manually by the user).
 | DeBERTa | 0.5030 | 0.8920 | 0.9210 | 0.393 |
 | **Average (z-scored, chosen)** | 0.5015 | **0.8955** | 0.9215 | 0.406 |
 
-Four classifiers (sub-6 three + sub-13 DeBERTa, no retraining) on the new evidence: individual dev accuracy 0.764 / 0.768 / 0.778 / 0.774; equal average **accuracy 0.7807, strict 2247/3000 = 0.7490** vs sub 13 0.7450 (+12 net: 49 fixed / 37 broken; sign test p ≈ 0.24). Multi-page strict unchanged at 72/244. Class recall S/R/N 0.821 / 0.727 / 0.794. Test: 99/6000 labels differ from sub 13; label counts NEI 2114 / S 1982 / R 1904. Best strict dev so far, but the gain is not statistically separable from noise. Public score: pending.
+Four classifiers (sub-6 three + sub-13 DeBERTa, no retraining) on the new evidence: individual dev accuracy 0.764 / 0.768 / 0.778 / 0.774; equal average **accuracy 0.7807, strict 2247/3000 = 0.7490** vs sub 13 0.7450 (+12 net: 49 fixed / 37 broken; sign test p ≈ 0.24). Multi-page strict unchanged at 72/244. Class recall S/R/N 0.821 / 0.727 / 0.794. Test: 99/6000 labels differ from sub 13; label counts NEI 2114 / S 1982 / R 1904. Best strict dev so far, but the gain is not statistically separable from noise. **Public LB 0.88700** (user-reported), identical to sub 13 despite 99 label and 3,401 evidence changes on test; files archived in `past_submissions/`.
+
+
+## Submission 15: classifiers retrained on sub-14 (averaged) reranker contexts (2026-11-10)
+
+Notebook `NLP_HW3_NTHU_115065538_submission15.ipynb` (sub-4 layout, run manually). Train claims are reranked with the sub-14 averaged reranker (RoBERTa + DeBERTa, z-scored with dev stats); the sub-6 classifier recipe is rebuilt unchanged (33,255 examples; claims/labels identical to sub 6; 23,332 contexts changed). All four classifiers retrained from scratch. Dev/test evidence verified identical to sub 14, so differences come only from the classifiers.
+
+| Dev (same evidence) | Accuracy | Strict | Multi-page strict | Recall S/R/N |
+|---|---:|---:|---:|---:|
+| Sub 14 | 0.7807 | 0.7490 (2247) | 72/244 | 0.821/0.727/0.794 |
+| **Sub 15 (predeclared)** | **0.7850** | **0.7530 (2259)** | 70/244 | 0.826/0.721/0.808 |
+| Sub 14 + 15 eight-model (reference only) | 0.7853 | 0.7540 (2262) | 72/244 | 0.826/0.725/0.805 |
+
+Members: RoBERTa-L 0.7640→0.7570, MacBERT-L 0.7680→0.7667, Erlangshen-NLI 0.7780→0.7727, DeBERTa-710M 0.7740→0.7760. Individual members are mostly slightly worse, yet the ensemble is better: retraining changed which errors members make. Vs sub 14: 63 strict fixed / 51 broken (sign test p ≈ 0.30). Gain is in NEI recall (+0.014); refutes recall −0.006. Test: 135 labels differ from sub 14 (eight-model: 73). Best strict dev so far; gain still within noise. Public score: pending.

@@ -13,7 +13,7 @@
 
 # Large local artifacts exceed GitHub's regular Git file size limit.
 *.safetensors
-/bert_student_output/page_embeddings*.pt
+/bert_student_output/**/page_embeddings*.pt
 /wiki_pages.jsonl
 
 # Local notebook snapshots and course handout
