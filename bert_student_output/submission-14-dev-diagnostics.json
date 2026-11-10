@@ -1,0 +1,43 @@
+{
+  "rerank_arm": "average",
+  "evidence_recall": {
+    "roberta": {
+      "R@1": 0.4875,
+      "R@5": 0.885,
+      "R@10": 0.917,
+      "multi_page_R@5": 0.39344262295081966
+    },
+    "deberta": {
+      "R@1": 0.503,
+      "R@5": 0.892,
+      "R@10": 0.921,
+      "multi_page_R@5": 0.39344262295081966
+    },
+    "average": {
+      "R@1": 0.5015,
+      "R@5": 0.8955,
+      "R@10": 0.9215,
+      "multi_page_R@5": 0.4057377049180328
+    }
+  },
+  "sub13": {
+    "accuracy": 0.7760000228881836,
+    "strict_hits": 2235,
+    "cfever": 0.7450000047683716,
+    "multi_page_strict": 72
+  },
+  "sub14": {
+    "accuracy": 0.7806666493415833,
+    "strict_hits": 2247,
+    "cfever": 0.7490000128746033,
+    "multi_page_strict": 72
+  },
+  "strict_fixed": 49,
+  "strict_broken": 37,
+  "multi_page_claims": 244,
+  "recall_by_class": {
+    "supports": 0.821,
+    "refutes": 0.727,
+    "NOT ENOUGH INFO": 0.794
+  }
+}

@@ -603,3 +603,32 @@ Moved 5 current submission12 CSV/JSON result files to `bert_student_output/past_
 ## Sub12 qualified-title public result (2026-11-09)
 
 User reported public LB **0.88200** for `submission-12-qualified-titles-qualified.csv` (archived in `bert_student_output/past_submissions/`). This result belongs to the qualified-title variant, not the blend or bounded-bridge experiments. Strict dev remains **0.7450**, tying sub6; public score is −0.00100 vs sub6 (0.88300), −0.00600 vs sub8 (0.88800), and −0.00800 vs sub4 (0.89000). No demonstrated public gain from qualifier preservation; the small gap alone does not establish a general effect. Sub4 remains the best recorded public submission. Blend public score remains unreported; ongoing LoRA experiments are separate. Earlier statements that this variant had no reported public score are superseded by this entry.
+
+
+## Submission 13: Erlangshen-DeBERTa-v2-710M with simplified-Chinese input (2026-11-09)
+
+Notebook `NLP_HW3_NTHU_115065538_submission13.ipynb`. Adds `IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese` (encoder, 710M) as a fourth classifier. It was rejected earlier for 20.6% `[UNK]`; converting claims and evidence with OpenCC `t2s` reduces this to 0.21%. Trained on the exact sub-6 classifier examples (33,255, balanced), sub-6 dev/test evidence, 2 epochs, batch 4 × accum 4, max length 512, LR 1e-5 (sub 6: 2e-5), seed 2026. The fp16 checkpoint must be loaded as fp32; otherwise AdamW writes NaN on the first update. No LLM is used anywhere.
+
+| Dev, sub-6 evidence | Accuracy | Strict CFEVER | vs sub 6 strict fixed / broken |
+|---|---:|---:|---:|
+| Sub 6 | 0.7767 | 0.7450 | — |
+| DeBERTa alone (epoch 1 / 2) | 0.7580 / 0.7650 | 0.7253 / 0.7327 | — |
+| **Sub 13: equal 4-model average (submitted)** | 0.7760 | **0.7450** | +34 / −34 |
+| Sub-6 ensemble 50 : DeBERTa 50 (comparison) | 0.7773 | 0.7447 | +69 / −70 |
+
+- **Public LB 0.88700** (user-reported, `submission-13-deberta-plus-sub6.csv`): +0.004 vs sub 6, −0.001 vs sub 8, −0.003 vs sub 4. 87/6000 test labels differ from sub 6; the public gain is about 4 claims, within noise.
+- Interpretation: DeBERTa matches the RoBERTa/MacBERT-large members rather than exceeding them; adding it reshuffles correct claims without a dev gain. Classifier size is not the limiting factor.
+- Context diagnostic (not submittable): Qwen2.5-7B LoRA on the same examples scores 0.736 (epoch 1) / 0.751 (epoch 2) dev accuracy, below the BERT ensemble. Main remaining strict losses for sub 6: 230 supports/refutes claims without a complete gold group in the top 5 (multi-page claims only 39% covered) and 535 label errors with complete evidence, half refutes ↔ NEI.
+
+
+## Submission 14: DeBERTa-710M reranker, averaged with the sub-6 RoBERTa reranker (2026-11-10)
+
+Notebook `NLP_HW3_NTHU_115065538_submission14.ipynb` (run manually by the user). Trains `Erlangshen-DeBERTa-v2-710M-Chinese` as a cross-encoder reranker (t2s input, fp32 load, LR 1e-5, 2 epochs) on sub-6-style pairs (173,912 pairs / 28,328 positives; pair order is now deterministic via sorted gold, because sub 6 used set order affected by hash randomization). Output: `rerank_round1_Erlangshen-DeBERTa-v2-710M-Chinese-t2s_23dd55c67189`. Arm choice was fixed in advance: switch from RoBERTa only if dev R@5 gains ≥ 0.005.
+
+| Dev evidence | R@1 | R@5 | R@10 | multi-page R@5 |
+|---|---:|---:|---:|---:|
+| RoBERTa (sub 6, frozen) | 0.4875 | 0.8850 | 0.9170 | 0.393 |
+| DeBERTa | 0.5030 | 0.8920 | 0.9210 | 0.393 |
+| **Average (z-scored, chosen)** | 0.5015 | **0.8955** | 0.9215 | 0.406 |
+
+Four classifiers (sub-6 three + sub-13 DeBERTa, no retraining) on the new evidence: individual dev accuracy 0.764 / 0.768 / 0.778 / 0.774; equal average **accuracy 0.7807, strict 2247/3000 = 0.7490** vs sub 13 0.7450 (+12 net: 49 fixed / 37 broken; sign test p ≈ 0.24). Multi-page strict unchanged at 72/244. Class recall S/R/N 0.821 / 0.727 / 0.794. Test: 99/6000 labels differ from sub 13; label counts NEI 2114 / S 1982 / R 1904. Best strict dev so far, but the gain is not statistically separable from noise. Public score: pending.
