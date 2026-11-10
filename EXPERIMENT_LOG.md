@@ -685,3 +685,45 @@ Test:
 Ideas checked:
 - **Sibling claims:** dev keeps the 7 claims written from each source passage together (97.6% of S/R claims have a dev sibling sharing a gold sentence). True siblings' top 5 would complete evidence for 75/209 claims, but siblings detected from predictions give no gain (−2 to −37 strict). Dropped.
 - **Wikipedia hyperlinks:** `wiki_pages.jsonl` stores (anchor, target) pairs after each sentence, and the pipeline ignores them. For 57 of the 128 page-missing claims, the missing gold page is linked from the claim's own top-3 evidence sentences (median 5 linked pages per claim). This bounds what a link-following second hop can recover; it still needs the linked page's sentence to rank into the top 5.
+
+
+## Submission 16 results: + mDeBERTa (2026-11-10, not uploaded)
+
+The four sub-15 members were retrained rather than reused: unranked gold sentences in `gold_first_evidence` tie and keep Python set order, which changed one training context (23,331 vs 23,332 changed) and therefore the fingerprints. The comparison below uses this run's retrained four-model ensemble.
+
+| Dev (sub-14 evidence) | Accuracy | Strict | Multi-page strict | Recall S/R/N |
+|---|---:|---:|---:|---:|
+| Sub 15 four-model (retrained in this run) | 0.7820 | 0.7503 (2251) | 70/244 | 0.833/0.705/0.808 |
+| Sub 16 five-model | 0.7863 | 0.7527 (2258) | 74/244 | 0.840/0.720/0.799 |
+| Sub 15 as uploaded | 0.7850 | 0.7530 (2259) | 70/244 | 0.826/0.721/0.808 |
+
+mDeBERTa alone: 0.7560, the weakest member. Vs its own four-model arm: 37 fixed / 30 broken. Below the predeclared 0.7580 rule and 1 claim below the uploaded sub 15, so not uploaded. Test: 120 labels differ from sub 15.
+
+
+## Submission 16b: hyperlink second hop (2026-11-10)
+
+Notebook `NLP_HW3_NTHU_115065538_submission16b.ipynb`. Sub-15 pipeline frozen (retrieval, rerankers, the four uploaded classifiers pinned by path). For each claim, link targets of the top-3 evidence sentences that are not among its top-5 pages become hop pages; 20 bigram-preselected sentences from them are scored by both rerankers (same dev z-score stats). The best hop sentence replaces slot 5 only if it scores higher. Only claims whose evidence changed are re-classified; the rest keep sub 15's probabilities (verified to reproduce `submission-15.csv`).
+
+- Hop pages per claim: dev 3.5, test 2.2. Claims with hop candidates: dev 2014/3000, test 3396/6000. Upper bound recall 0.9215.
+- Slot 5 replaced: dev 960/3000, test 1880/6000.
+- Dev Evidence R@5 0.8955 → 0.9030 (+0.0075, rule +0.005 → hop adopted). Complete evidence gained 23, lost 8. Multi-page R@5 0.406 → 0.488. Document R@5 0.9395 → 0.9535.
+
+| Dev | Accuracy | Strict | Multi-page strict | Recall S/R/N |
+|---|---:|---:|---:|---:|
+| Sub 15 | 0.7850 | 0.7530 (2259) | 70/244 | 0.826/0.721/0.808 |
+| **Sub 16b** | 0.7850 | **0.7557 (2267)** | **86/244** | 0.828/0.719/0.808 |
+
+Vs sub 15: 23 strict fixed / 15 broken. Test: 33 labels and 889 evidence fields differ from sub 15. Best strict dev so far. **Public LB 0.88800** (user-reported), −0.002 vs sub 15: about 2 of ~1,000 public claims, within noise, and the public score cannot see most of the evidence changes. Files in `past_submissions/`.
+
+
+## Submissions 17 and 17b prepared (2026-11-10, not run)
+
+Both keep sub 16b's dev/test evidence (asserted identical to `submission-16b-evidence.json`), so differences come only from the classifiers. Same predeclared rule for both: upload only if strict dev ≥ sub 16b + 9 (≥ 2276/3000); otherwise keep sub 16b. If both pass, take the higher.
+
+- **Sub 17** (`NLP_HW3_NTHU_115065538_submission17.ipynb`): the hop is applied to the 24,012 training claims with the same rule (train hop scores cached as `rerank_scores_sub17_*_trainhop*`), the sub-6 recipe is rebuilt on those rankings, and the four classifiers are retrained (`cls_model_sub17_*`). `gold_first_evidence` now breaks rank ties by (page, sentence id) instead of set order. The control arm rebuilds sub 16b's probabilities and asserts they reproduce `submission-16b.csv`. A 16b+17 eight-model CSV is written for reference only. About 5 h.
+- **Sub 17b** (`NLP_HW3_NTHU_115065538_submission17b.ipynb`): the four uploaded sub-15 classifiers plus the four sub-15 copies that sub 16 retrained (dev agreement 0.90–0.93 with the originals), equally averaged. No training; only the claims whose evidence the hop changed are re-run. mDeBERTa excluded. About 30–45 min; can run alongside sub 17.
+
+
+## Disk cleanup (2026-11-10)
+
+Deleted `bert_student_output/archive/` (21 GB: checkpoints and probability caches of submissions 1–14 and the sub-16 mDeBERTa) and the LLM diagnostic outputs `llm_baseline/` and `llm_finetuned_sub6/`. Kept everything the final picks (sub 16b, and sub 15 whose classifiers it loads) and the pending subs 17/17b read. Sub 15's optional comparison with the sub-6 training examples now prints "skipped". Old notebooks in `past_notebooks/` would retrain if rerun.

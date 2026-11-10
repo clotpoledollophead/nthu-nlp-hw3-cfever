@@ -1,79 +1,0 @@
-索引標題數： 1078590
-頁面數： 1187751
-lead 範例： 數學：數學，是研究數量、結構以及空間等概念及其變化的一門學科，屬於形式科學的一種。基礎數學的知識與運用是生活中不可或缺的一環。
-Traceback (most recent call last):
-  File "/workspace/S115065538/nthu-nlp-hw3-cfever/analysis/llm_finetune/prepare_sub6.py", line 40, in <module>
-    exec(cell(7),globals());exec(cell(9),globals());exec(cell(11),globals())
-                            ^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 15, in <module>
-NameError: name 'test_df' is not defined
-索引標題數： 1078590
-頁面數： 1187751
-lead 範例： 數學：數學，是研究數量、結構以及空間等概念及其變化的一門學科，屬於形式科學的一種。基礎數學的知識與運用是生活中不可或缺的一環。
-Traceback (most recent call last):
-  File "/workspace/S115065538/nthu-nlp-hw3-cfever/analysis/llm_finetune/prepare_sub6.py", line 40, in <module>
-    exec(cell(7),globals());exec(cell(9),globals());exec(cell(11),globals())
-                            ^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 15, in <module>
-NameError: name 'test_df' is not defined
-索引標題數： 1078590
-頁面數： 1187751
-lead 範例： 數學：數學，是研究數量、結構以及空間等概念及其變化的一門學科，屬於形式科學的一種。基礎數學的知識與運用是生活中不可或缺的一環。
-Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:   1%|          | 3/391 [00:01<03:21,  1.92it/s]Loading weights:   1%|▏         | 5/391 [00:06<09:46,  1.52s/it]Loading weights:  14%|█▎        | 53/391 [00:07<00:34,  9.81it/s]Loading weights:  24%|██▎       | 92/391 [00:07<00:14, 19.95it/s]Loading weights:  28%|██▊       | 108/391 [00:07<00:12, 23.38it/s]Loading weights:  31%|███       | 121/391 [00:08<00:09, 27.23it/s]Loading weights:  34%|███▍      | 132/391 [00:08<00:08, 29.76it/s]Loading weights:  37%|███▋      | 146/391 [00:08<00:06, 36.16it/s]Loading weights:  40%|███▉      | 155/391 [00:08<00:07, 33.65it/s]Loading weights:  45%|████▌     | 177/391 [00:09<00:04, 47.99it/s]Loading weights:  48%|████▊     | 186/391 [00:09<00:04, 51.05it/s]Loading weights:  50%|████▉     | 194/391 [00:09<00:04, 47.43it/s]Loading weights:  52%|█████▏    | 205/391 [00:09<00:03, 51.21it/s]Loading weights:  55%|█████▌    | 217/391 [00:09<00:03, 55.06it/s]Loading weights:  58%|█████▊    | 225/391 [00:09<00:03, 52.25it/s]Loading weights:  60%|██████    | 236/391 [00:10<00:02, 58.93it/s]Loading weights:  62%|██████▏   | 243/391 [00:10<00:02, 50.54it/s]Loading weights:  65%|██████▍   | 253/391 [00:10<00:02, 54.18it/s]Loading weights:  66%|██████▌   | 259/391 [00:10<00:02, 52.09it/s]Loading weights:  69%|██████▉   | 269/391 [00:10<00:02, 52.21it/s]Loading weights:  72%|███████▏  | 281/391 [00:10<00:01, 55.00it/s]Loading weights:  74%|███████▍  | 289/391 [00:11<00:01, 54.05it/s]Loading weights:  77%|███████▋  | 302/391 [00:11<00:01, 60.58it/s]Loading weights:  79%|███████▉  | 309/391 [00:11<00:01, 51.46it/s]Loading weights:  82%|████████▏ | 321/391 [00:11<00:01, 46.30it/s]Loading weights:  86%|████████▌ | 337/391 [00:12<00:01, 53.51it/s]Loading weights:  90%|████████▉ | 350/391 [00:12<00:00, 62.35it/s]Loading weights:  91%|█████████▏| 357/391 [00:12<00:00, 39.93it/s]Loading weights:  94%|█████████▍| 369/391 [00:12<00:00, 49.31it/s]Loading weights:  96%|█████████▌| 376/391 [00:12<00:00, 51.17it/s]Loading weights: 100%|██████████| 391/391 [00:12<00:00, 30.28it/s]
-Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   4%|▎         | 14/393 [00:00<00:05, 69.97it/s]Loading weights:   7%|▋         | 28/393 [00:00<00:06, 56.37it/s]Loading weights:  11%|█▏        | 45/393 [00:00<00:05, 69.11it/s]Loading weights:  13%|█▎        | 53/393 [00:00<00:05, 62.31it/s]Loading weights:  15%|█▌        | 60/393 [00:00<00:05, 60.32it/s]Loading weights:  17%|█▋        | 66/393 [00:01<00:06, 53.72it/s]Loading weights:  19%|█▉        | 74/393 [00:01<00:05, 55.80it/s]Loading weights:  20%|██        | 80/393 [00:01<00:05, 55.52it/s]Loading weights:  23%|██▎       | 89/393 [00:01<00:06, 47.04it/s]Loading weights:  27%|██▋       | 106/393 [00:01<00:04, 62.21it/s]Loading weights:  30%|██▉       | 117/393 [00:02<00:05, 52.63it/s]Loading weights:  34%|███▍      | 133/393 [00:02<00:03, 65.72it/s]Loading weights:  36%|███▌      | 141/393 [00:02<00:04, 53.83it/s]Loading weights:  39%|███▉      | 155/393 [00:02<00:04, 54.27it/s]Loading weights:  43%|████▎     | 168/393 [00:02<00:03, 64.65it/s]Loading weights:  45%|████▌     | 177/393 [00:03<00:04, 51.95it/s]Loading weights:  47%|████▋     | 186/393 [00:03<00:03, 52.64it/s]Loading weights:  51%|█████▏    | 202/393 [00:03<00:02, 69.42it/s]Loading weights:  54%|█████▎    | 211/393 [00:03<00:02, 62.28it/s]Loading weights:  56%|█████▌    | 219/393 [00:03<00:02, 58.57it/s]Loading weights:  58%|█████▊    | 226/393 [00:03<00:02, 58.65it/s]Loading weights:  60%|█████▉    | 234/393 [00:04<00:02, 54.73it/s]Loading weights:  61%|██████    | 240/393 [00:04<00:02, 54.61it/s]Loading weights:  64%|██████▍   | 253/393 [00:04<00:02, 52.13it/s]Loading weights:  68%|██████▊   | 266/393 [00:04<00:01, 66.59it/s]Loading weights:  70%|██████▉   | 274/393 [00:04<00:02, 45.92it/s]Loading weights:  74%|███████▍  | 291/393 [00:05<00:01, 60.99it/s]Loading weights:  76%|███████▌  | 299/393 [00:05<00:01, 60.46it/s]Loading weights:  79%|███████▉  | 310/393 [00:05<00:01, 60.34it/s]Loading weights:  81%|████████  | 317/393 [00:05<00:01, 60.47it/s]Loading weights:  82%|████████▏ | 324/393 [00:05<00:01, 56.40it/s]Loading weights:  84%|████████▍ | 332/393 [00:05<00:01, 51.55it/s]Loading weights:  88%|████████▊ | 346/393 [00:06<00:00, 54.62it/s]Loading weights:  90%|█████████ | 355/393 [00:06<00:00, 56.90it/s]Loading weights:  92%|█████████▏| 363/393 [00:06<00:00, 56.87it/s]Loading weights:  95%|█████████▌| 375/393 [00:06<00:00, 64.34it/s]Loading weights:  97%|█████████▋| 383/393 [00:06<00:00, 56.00it/s]Loading weights: 100%|██████████| 393/393 [00:06<00:00, 58.93it/s]
-TRAIN reranked 128 / 24012
-TRAIN reranked 640 / 24012
-TRAIN reranked 1152 / 24012
-TRAIN reranked 1664 / 24012
-TRAIN reranked 2176 / 24012
-TRAIN reranked 2688 / 24012
-TRAIN reranked 3200 / 24012
-TRAIN reranked 3712 / 24012
-TRAIN reranked 4224 / 24012
-TRAIN reranked 4736 / 24012
-TRAIN reranked 5248 / 24012
-TRAIN reranked 5760 / 24012
-TRAIN reranked 6272 / 24012
-TRAIN reranked 6784 / 24012
-TRAIN reranked 7296 / 24012
-TRAIN reranked 7808 / 24012
-TRAIN reranked 8320 / 24012
-TRAIN reranked 8832 / 24012
-TRAIN reranked 9344 / 24012
-TRAIN reranked 9856 / 24012
-TRAIN reranked 10368 / 24012
-TRAIN reranked 10880 / 24012
-TRAIN reranked 11392 / 24012
-TRAIN reranked 11904 / 24012
-TRAIN reranked 12416 / 24012
-TRAIN reranked 12928 / 24012
-TRAIN reranked 13440 / 24012
-TRAIN reranked 13952 / 24012
-TRAIN reranked 14464 / 24012
-TRAIN reranked 14976 / 24012
-TRAIN reranked 15488 / 24012
-TRAIN reranked 16000 / 24012
-TRAIN reranked 16512 / 24012
-TRAIN reranked 17024 / 24012
-TRAIN reranked 17536 / 24012
-TRAIN reranked 18048 / 24012
-TRAIN reranked 18560 / 24012
-TRAIN reranked 19072 / 24012
-TRAIN reranked 19584 / 24012
-TRAIN reranked 20096 / 24012
-TRAIN reranked 20608 / 24012
-TRAIN reranked 21120 / 24012
-TRAIN reranked 21632 / 24012
-TRAIN reranked 22144 / 24012
-TRAIN reranked 22656 / 24012
-TRAIN reranked 23168 / 24012
-TRAIN reranked 23680 / 24012
-原始各類別筆數： Counter({'supports': 11085, 'refutes': 7113, 'NOT ENOUGH INFO': 5814})
-refutes：改數字 範例：美國的阿爾·戈爾曾獲得過2007年度諾貝爾和平獎，是一名政治家並擔任過美國副總統。 → 美國的阿爾·戈爾曾獲得過1987年度諾貝爾和平獎，是一名政治家並擔任過美國副總統。
-refutes：改數字 範例：育有一子的謝玖是晉武帝姬妾，而在司馬遹被陷害入罪時謝玖也連帶被陷害爲同謀，於300年時被逮捕杖殺。 → 育有一子的謝玖是晉武帝姬妾，而在司馬遹被陷害入罪時謝玖也連帶被陷害爲同謀，於383年時被逮捕杖殺。
-refutes：反義詞 範例：伯明翰大學的紅色鐘塔爲目前世界最高的獨立鐘塔。 → 伯明翰大學的紅色鐘塔爲目前世界最低的獨立鐘塔。
-refutes：反義詞 範例：徐志摩出生在富裕家庭，且留學於英國倫敦政經學院攻讀經濟學。 → 徐志摩逝世在富裕家庭，且留學於英國倫敦政經學院攻讀經濟學。
-Data augmentation： {'NEI：移除證據': 5271, 'refutes：改數字': 3365, 'refutes：反義詞': 607}
-分類器訓練筆數： 33255
-各類別筆數： Counter({'supports': 11085, 'NOT ENOUGH INFO': 11085, 'refutes': 11085})
-Prepared 33255 balanced TRAIN examples {0: 11085, 2: 11085, 1: 11085}

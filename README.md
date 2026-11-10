@@ -2,6 +2,22 @@
 
 Chinese fact verification with document retrieval, sentence evidence ranking, and claim classification.
 
+## Repository layout
+
+```text
+NLP_HW3_NTHU_115065538_submission*.ipynb   current notebooks (15, 16b, 17, 17b); run from this folder
+train.jsonl dev.jsonl test.jsonl           course data (not in git)
+wiki_pages.jsonl sample_submission.csv
+README.md EXPERIMENT_LOG.md requirements.txt
+docs/                                      course handout (PDF)
+past_notebooks/                            finished notebooks (subs 4–16); backup/ drafts; llm_diagnostics/
+analysis/                                  review scripts and reports; notebook_builders/ generated subs 13–17b
+bert_student_output/                       models, caches and outputs used by the current notebooks
+  past_submissions/                        every submitted CSV, evidence file and diagnostics; record = public scores
+bert-base-chinese/                         tokenizer files used by the earliest notebooks
+nlp-hw3/                                   local Python environment (not in git)
+```
+
 ## Notebooks
 
 Active notebooks are in the project root; finished ones are in `past_notebooks/`. Run every notebook
@@ -9,17 +25,20 @@ from the project root (they read `train.jsonl`, `wiki_pages.jsonl` and `bert_stu
 
 | File | Status |
 |---|---|
-| `NLP_HW3_NTHU_115065538_submission16.ipynb` | Ready, not run. Sub 15 + `microsoft/mdeberta-v3-base` (NFKC input) as a fifth classifier. Upload only if strict dev ≥ 0.7580 (sub 15 + 0.005). |
-| `NLP_HW3_NTHU_115065538_submission15.ipynb` | Completed. Classifiers retrained on sub-14 reranker contexts. Strict dev 0.7530 (best); public LB 0.89000 (ties best). |
+| `NLP_HW3_NTHU_115065538_submission17.ipynb` | Ready, not run. Sub 16b evidence; four classifiers retrained on hop contexts (deterministic gold order). Upload only if strict dev ≥ 16b + 9 (2276). |
+| `NLP_HW3_NTHU_115065538_submission17b.ipynb` | Ready, not run. Sub 16b evidence; 8-model seed ensemble (sub-15 classifiers + the sub-16 retrained copies), no training. Upload only if strict dev ≥ 2276. |
+| `NLP_HW3_NTHU_115065538_submission16b.ipynb` | Completed. Sub 15 + hyperlink second hop for evidence slot 5. Strict dev 0.7557 (best); public LB 0.88800. |
+| `NLP_HW3_NTHU_115065538_submission15.ipynb` | Completed. Classifiers retrained on sub-14 reranker contexts. Strict dev 0.7530; public LB 0.89000 (ties best). |
+| `past_notebooks/NLP_HW3_NTHU_115065538_submission16.ipynb` | Completed, not uploaded. Sub 15 + `microsoft/mdeberta-v3-base`. Strict dev 0.7527, below its 0.7580 rule. |
 | `past_notebooks/NLP_HW3_NTHU_115065538_submission14.ipynb` | Completed. DeBERTa-710M reranker averaged with RoBERTa. Strict dev 0.7490; public LB 0.88700. |
 | `past_notebooks/NLP_HW3_NTHU_115065538_submission13.ipynb` | Completed. Adds Erlangshen-DeBERTa-v2-710M classifier (t2s input). Strict dev 0.7450; public LB 0.88700. |
 | `past_notebooks/NLP_HW3_NTHU_115065538_submission12_blend.ipynb` | Completed. Fixed sub6/sub8 blend; strict dev 0.7407. |
 | `past_notebooks/llm_diagnostics/` | LLM baseline / LoRA notebooks. Diagnostic only; not submittable. |
-| `past_notebooks/NLP_HW3_NTHU_115065538_submission12.ipynb` | Completed. Strict dev CFEVER0.7393; slightly below11b, improved evidence coverage. |
-| `past_notebooks/NLP_HW3_NTHU_115065538_submission11b.ipynb` | Completed. Public LB0.88100; strict dev CFEVER0.7407. |
+| `past_notebooks/NLP_HW3_NTHU_115065538_submission12.ipynb` | Completed. Strict dev CFEVER 0.7393; slightly below 11b, improved evidence coverage. |
+| `past_notebooks/NLP_HW3_NTHU_115065538_submission11b.ipynb` | Completed. Public LB 0.88100; strict dev CFEVER 0.7407. |
 | `past_notebooks/NLP_HW3_NTHU_115065538_submission11.ipynb` | Completed. Contrastive continuation found no selection gain; exported CSV duplicates sub8. |
 | `past_notebooks/NLP_HW3_NTHU_115065538_submission10b.ipynb` | Completed. Both models selected step0; fallback CSV is identical to sub8. |
-| `past_notebooks/NLP_HW3_NTHU_115065538_submission10.ipynb` | Completed preselection200 experiment. Dev strict CFEVER0.7417; public LB0.88600. |
+| `past_notebooks/NLP_HW3_NTHU_115065538_submission10.ipynb` | Completed preselection200 experiment. Dev strict CFEVER 0.7417; public LB 0.88600. |
 | `past_notebooks/NLP_HW3_NTHU_115065538_submission9.ipynb` | Run. Public LB 0.88200; frozen sub-8 checkpoints, dense depth 40. |
 | `past_notebooks/NLP_HW3_NTHU_115065538_submission8.ipynb` | Run. Dev accuracy 0.7700, strict CFEVER 0.7383; public LB 0.88800. Multi-page weight 2×. |
 | `past_notebooks/NLP_HW3_NTHU_115065538_submission7.ipynb` | Run. Public LB 0.87400. Synthetic evidence-removal NEI loss weight 0.25. |
@@ -30,7 +49,7 @@ from the project root (they read `train.jsonl`, `wiki_pages.jsonl` and `bert_stu
 `EXPERIMENT_LOG.md` records what changed in each submission, the scores, and which changes helped.
 Public leaderboard scores are also listed in `bert_student_output/past_submissions/record`.
 
-## Pipeline (current best: submission 15)
+## Pipeline (current best on dev: submission 16b)
 
 1. **Document retrieval:** match Wikipedia titles in the claim (30 pages) and retrieve pages with a
    fine-tuned `BAAI/bge-m3` dense retriever (20 pages). Merge both lists, then re-rank pages by their
@@ -39,12 +58,15 @@ Public leaderboard scores are also listed in `bert_student_output/past_submissio
    cross-encoders and add their scores (each standardised with dev mean/std): fine-tuned
    `hfl/chinese-roberta-wwm-ext-large` and `IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese`
    (input converted to simplified Chinese with OpenCC). Top 5 sentences are the evidence.
+   Hyperlink second hop (sub 16b): pages linked from the top-3 sentences are searched, and their best
+   sentence replaces slot 5 if it scores higher.
 3. **Classification:** equal average of four fine-tuned classifiers: `hfl/chinese-roberta-wwm-ext-large`,
    `hfl/chinese-macbert-large`, `IDEA-CCNL/Erlangshen-Roberta-330M-NLI` (NLI head reused, evidence-first
    input) and `IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese` (simplified input, loaded in fp32).
    Training data: gold-evidence-first contexts plus synthetic NEI (evidence removed) and refutes
    (number/antonym/negation edits), three classes balanced at 11,085 each; contexts come from the same
-   averaged reranker used at test time. No class offsets.
+   averaged reranker used at test time (sub 15 weights; sub 16b re-runs them only on claims whose
+   evidence the hop changed). No class offsets.
 
 All models are encoders under 1B parameters; no LLM is used for predictions.
 
@@ -55,7 +77,7 @@ Use Python 3.11 and a CUDA GPU; the runs so far used an RTX 3090 with 24 GB VRAM
 ```bash
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu130
 python -m pip install -r requirements.txt ipykernel
-python -m jupyter notebook NLP_HW3_NTHU_115065538_submission15.ipynb
+python -m jupyter notebook NLP_HW3_NTHU_115065538_submission16b.ipynb
 ```
 
 `requirements.txt` includes `opencc` (DeBERTa models, sub 13+) and `protobuf` (mDeBERTa tokenizer, sub 16).
@@ -67,7 +89,7 @@ The environment for this checkout is `nlp-hw3` (Python 3.11):
 ```bash
 cd /workspace/S115065538/nthu-nlp-hw3-cfever
 source nlp-hw3/bin/activate
-python -m jupyter notebook NLP_HW3_NTHU_115065538_submission15.ipynb
+python -m jupyter notebook NLP_HW3_NTHU_115065538_submission16b.ipynb
 ```
 
 In VS Code, choose **Python 3.11 (nlp-hw3)** as the notebook kernel, or select
@@ -97,9 +119,10 @@ results. A first full run takes several hours; later runs reuse the saved retrie
 classifiers where nothing changed. Datasets (`*.jsonl`), `*.safetensors` weights and page embeddings are
 excluded from Git; submission CSVs, diagnostics and prediction caches are tracked.
 
-Layout of `bert_student_output/`: artifacts used by submissions 12_blend–16 at the top level;
-uploaded CSVs, evidence files and diagnostics in `past_submissions/` (scores in `past_submissions/record`);
-artifacts from submissions 1–12 that no active notebook reads in `archive/` (see `archive/README.md`).
+Layout of `bert_student_output/`: artifacts used by the root notebooks (submissions 15–17b) at the top level;
+uploaded CSVs, evidence files and diagnostics in `past_submissions/` (scores in `past_submissions/record`).
+Checkpoints and caches of submissions 1–14 and 16, and the LLM diagnostic outputs, were deleted on
+2026-11-10; the notebooks in `past_notebooks/` would retrain them if rerun.
 
 ## Results
 
@@ -116,7 +139,9 @@ artifacts from submissions 1–12 that no active notebook reads in `archive/` (s
 | 12 (qualified titles) | — | 0.7450 | 0.8850 | 0.88200 |
 | 13 (+ DeBERTa classifier) | 0.7760 | 0.7450 | 0.8850 | 0.88700 |
 | 14 (+ DeBERTa reranker) | 0.7807 | 0.7490 | **0.8955** | 0.88700 |
-| 15 (retrained on sub-14 contexts) | **0.7850** | **0.7530** | **0.8955** | **0.89000** |
+| 15 (retrained on sub-14 contexts) | **0.7850** | 0.7530 | 0.8955 | **0.89000** |
+| 16 (+ mDeBERTa, not uploaded) | **0.7863** | 0.7527 | 0.8955 | — |
+| 16b (+ hyperlink hop) | **0.7850** | **0.7557** | **0.9030** | 0.88800 |
 
 The public leaderboard uses only about 17% of the test set (about 1,000 claims), so differences of
 about ±0.01 are within noise. Final submissions are chosen by dev score.
@@ -198,7 +223,7 @@ Submission10b is unchanged.
 Run with **nlp-hw3**. New output is
 `bert_student_output/submission-10-preselect200.csv`, not the old training
 `submission-10.csv`. Setting the cap to100 writes `submission-10-preselect100*` as
-a separate reproduction control. Completed preselection200 run: accuracy0.7750, strict CFEVER0.7417, public LB0.88600.
+a separate reproduction control. Completed preselection200 run: accuracy 0.7750, strict CFEVER 0.7417, public LB 0.88600.
 
 ## Submission 11: annotation-backed contrastive training
 
@@ -244,7 +269,7 @@ Run root `NLP_HW3_NTHU_115065538_submission12.ipynb` with **nlp-hw3**. Output:
 against sub8 and sub11b. Bridge-disabled control uses `submission-12-control*`.
 Validation passed; full inference has not run. Prior notebooks/results are unchanged.
 
-## Submissions 13–16: DeBERTa models and retrained ensemble
+## Submissions 13–16b: DeBERTa models, retrained ensemble, hyperlink hop
 
 Details and full tables are in `EXPERIMENT_LOG.md`.
 
@@ -257,7 +282,12 @@ Details and full tables are in `EXPERIMENT_LOG.md`.
   Python set ordering had made earlier pair orders irreproducible.
 - **15:** retrains all four classifiers on contexts from the sub-14 reranker, so training and test
   contexts come from the same reranker. Dev/test evidence verified identical to sub 14. Strict 0.7530;
-  public **0.89000**. Current best.
-- **16 (not run):** sub 15 + `microsoft/mdeberta-v3-base`. Its tokenizer maps full-width punctuation
-  to `[UNK]` (6.6%); NFKC normalisation brings it to 0.1%. Reuses sub 15's four classifiers and
-  trains only mDeBERTa. Pre-set rule: upload only if strict dev ≥ 0.7580.
+  public **0.89000** (best public score).
+- **16 (not uploaded):** sub 15 + `microsoft/mdeberta-v3-base`. Its tokenizer maps full-width punctuation
+  to `[UNK]` (6.6%); NFKC normalisation brings it to 0.1%. Strict 0.7527, below the pre-set 0.7580 rule.
+  Python set ordering in `gold_first_evidence` changed one training context, so the four sub-15
+  members were retrained too.
+- **16b:** sub 15 plus a hyperlink second hop. Pages linked from the top-3 evidence sentences are
+  searched, and the best of their sentences replaces evidence slot 5 if it scores higher. Sub 15's
+  classifiers are reused and only changed claims are re-classified. R@5 0.8955 → 0.9030; multi-page
+  strict 70 → 86/244; strict 0.7557, the best dev score. Public 0.88800 (−0.002 vs sub 15, within noise).
