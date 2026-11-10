@@ -13,9 +13,12 @@ submission-11b: 0.88100
 submission-12-qualified-titles-qualified: 0.88200
 submission-13-deberta-plus-sub6: 0.88700
 submission-14: 0.88700
+submission-15: 0.89000
 # Public scores above are user-reported; dev scores are tracked in EXPERIMENT_LOG.md.
 # No separately reported public score: submission-10-blend, submission-10-training,
 # submission-10b, submission-11, submission-12-bounded-bridge,
 # submission-12-qualified-titles-control.
 # sub10b/sub11 reproduce sub8; sub12 title control reproduces sub6.
 # Equality to an older CSV is not a new leaderboard submission/result.
+# submission-13-deberta, submission-15-eight-model: comparison CSVs only, not uploaded.
+# submission-16: notebook prepared, not run (upload only if strict dev >= 0.7580).

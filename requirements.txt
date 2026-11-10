@@ -4,4 +4,8 @@ transformers==5.22.1
 numpy==2.4.6
 pandas==3.1.1
 sentencepiece==0.2.3
+# Traditional -> simplified conversion for the Erlangshen-DeBERTa models (submission 13+).
+opencc==1.4.2
+# Needed to load the microsoft/mdeberta-v3-base SentencePiece tokenizer (submission 16).
+protobuf==7.36.2
 jupyter

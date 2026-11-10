@@ -644,4 +644,23 @@ Notebook `NLP_HW3_NTHU_115065538_submission15.ipynb` (sub-4 layout, run manually
 | **Sub 15 (predeclared)** | **0.7850** | **0.7530 (2259)** | 70/244 | 0.826/0.721/0.808 |
 | Sub 14 + 15 eight-model (reference only) | 0.7853 | 0.7540 (2262) | 72/244 | 0.826/0.725/0.805 |
 
-Members: RoBERTa-L 0.7640→0.7570, MacBERT-L 0.7680→0.7667, Erlangshen-NLI 0.7780→0.7727, DeBERTa-710M 0.7740→0.7760. Individual members are mostly slightly worse, yet the ensemble is better: retraining changed which errors members make. Vs sub 14: 63 strict fixed / 51 broken (sign test p ≈ 0.30). Gain is in NEI recall (+0.014); refutes recall −0.006. Test: 135 labels differ from sub 14 (eight-model: 73). Best strict dev so far; gain still within noise. Public score: pending.
+Members: RoBERTa-L 0.7640→0.7570, MacBERT-L 0.7680→0.7667, Erlangshen-NLI 0.7780→0.7727, DeBERTa-710M 0.7740→0.7760. Individual members are mostly slightly worse, yet the ensemble is better: retraining changed which errors members make. Vs sub 14: 63 strict fixed / 51 broken (sign test p ≈ 0.30). Gain is in NEI recall (+0.014); refutes recall −0.006. Test: 135 labels differ from sub 14 (eight-model: 73). Best strict dev so far; gain still within noise. **Public LB 0.89000** (user-reported, `submission-15.csv`): +0.003 vs sub 13/14 (0.88700), ties sub 4 for the best recorded public score.
+
+
+## Classifier candidates considered for submission 16 (2026-11-10, not run)
+
+Checked on Hugging Face before choosing a fifth classifier. `ckip/albert-xxlarge-zh` and `IDEA-CCNL/Erlangshen-UER-DeBERTa-v2-970M-Chinese` do not exist (CKIP publishes only ALBERT tiny/base; IDEA's Chinese DeBERTa-v2 sizes are 97M/186M/320M/710M/1.4B, and 1.4B exceeds the 1B limit). `ckiplab/bert-base-chinese` (102M; use the plain checkpoint, not `-ws/-pos/-ner`) is expected to be clearly weaker than the 710M member and was not added. `hfl/chinese-lert-large` is a drop-in candidate (same tokenizer as RoBERTa-wwm) but likely correlated with RoBERTa/MacBERT; best tested as a swap for MacBERT. `hfl/chinese-pert-large` has mixed published results on classification. `Erlangshen-ZEN2-668M` needs IDEA's `fengshen` code (no transformers support). Chosen: `microsoft/mdeberta-v3-base` for architectural/pre-training diversity.
+
+
+## Submission 16 prepared: + mDeBERTa-v3-base (2026-11-10, not run)
+
+Notebook `NLP_HW3_NTHU_115065538_submission16.ipynb` (sub-4 layout). Sub 15 unchanged plus `microsoft/mdeberta-v3-base` (LR 2e-5, bf16 autocast, fp32 weights) as a fifth classifier; equal five-way average, no member selection, no offsets. The four sub-15 members keep identical fingerprints/filenames, so their weights and probabilities are reused and only mDeBERTa trains (~1 h).
+
+Tokenizer check on CFEVER training text: mDeBERTa's multilingual SentencePiece vocabulary covers traditional characters, but full-width punctuation (：，（）；) is all `[UNK]` (6.56% of tokens). OpenCC t2s makes it slightly worse (7.03%); Unicode NFKC brings it to 0.10% (RoBERTa-L: 0.42%), so inputs are NFKC-normalised, traditional script kept. Loading the tokenizer requires `protobuf`.
+
+Predeclared rule: upload `submission-16.csv` only if strict dev ≥ 0.7580 (sub 15 + 0.005); otherwise keep sub 15 as the final pick.
+
+
+## Repository cleanup and requirements (2026-11-10)
+
+Moved the sub-12-blend/13/14 notebooks to `past_notebooks/`, the LLM notebooks to `past_notebooks/llm_diagnostics/`, sub-15 outputs to `bert_student_output/past_submissions/`, and 11 GB of sub-1–12 checkpoints/caches that no active notebook reads to `bert_student_output/archive/` (nothing deleted; see its README). Removed the empty `backup/` folder. `.gitignore` now ignores page embeddings in subfolders. `requirements.txt` adds `opencc==1.4.2` and `protobuf==7.36.2`.
