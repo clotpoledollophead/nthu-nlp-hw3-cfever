@@ -45,7 +45,7 @@ print('Training examples:', len(examples), 'class counts:', np.bincount(tr_y))
 # Dev/test evidence: saved sub-6 top-5 coordinates (control run reproduced sub 6 exactly).
 dev = pd.read_json(ROOT / 'dev.jsonl', lines=True)
 test = pd.read_json(ROOT / 'test.jsonl', lines=True)
-art = json.loads((OUT / 'past_submissions/submission-12-qualified-titles-evidence.json').read_text())
+art = json.loads((OUT / 'past_submissions/submission-12/submission-12-qualified-titles-evidence.json').read_text())
 assert dev['id'].tolist() == art['dev_ids'] and test['id'].tolist() == art['test_ids']
 needed = {p for k in ('dev_evidence', 'test_evidence') for ev in art[k] for p, s in ev}
 sentences = {}

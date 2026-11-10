@@ -727,3 +727,18 @@ Both keep sub 16b's dev/test evidence (asserted identical to `submission-16b-evi
 ## Disk cleanup (2026-11-10)
 
 Deleted `bert_student_output/archive/` (21 GB: checkpoints and probability caches of submissions 1–14 and the sub-16 mDeBERTa) and the LLM diagnostic outputs `llm_baseline/` and `llm_finetuned_sub6/`. Kept everything the final picks (sub 16b, and sub 15 whose classifiers it loads) and the pending subs 17/17b read. Sub 15's optional comparison with the sub-6 training examples now prints "skipped". Old notebooks in `past_notebooks/` would retrain if rerun.
+
+
+## Submission 15/16 variants reorganised (2026-11-10)
+
+- Notebooks 15, 16 and 16b moved to `past_notebooks/submission15-16/`; the root keeps only 17 and 17b (still to run).
+- Outputs grouped into `past_submissions/submission-15/` (main, eight-model, diagnostics), `submission-16/` (not uploaded) and `submission-16b/` (uploaded; CSV, evidence, diagnostics).
+- The four sub-15 classifier copies retrained during the sub-16 run renamed `cls_model_sub15_*` → `cls_model_sub15r_*` (probabilities `cls_probs_sub15r_*`), so the uploaded sub-15 models (`cls_model_sub15_*`) are unambiguous.
+- Path updates: the 16b notebook's `SUB15_SUBMISSION` (source only, outputs unchanged); 17/17b regenerated from their builders (not yet run). The past sub-16 notebook finds its members by fingerprint, so it would retrain them if rerun.
+
+
+## bert_student_output and submissions 1–14 reorganised (2026-11-10)
+
+- `bert_student_output/` now has `models/{retriever,rerankers,classifiers}/`, `cache/{rerank_scores,cls_probs}/` and `past_submissions/`. Notebooks 15, 16b, 17 and 17b were updated by `analysis/notebook_builders/relayout_outputs.py` (code only). Cache keys that hashed a model path still use the old top-level path, so every existing reranker-score and classifier-probability cache is reused; verified by running each notebook's parameter cell (all pinned files found) and comparing the key paths.
+- `past_submissions/` holds one folder per submission (`submission-1/` … `submission-16b/`; variants such as 10-preselect200, 12-blend and 13-deberta sit in their parent's folder; 10b, 11b and 16b have their own). All references in notebooks, analysis scripts, builders and README were rewritten.
+- `past_notebooks/` grouped by phase: `submission04-09/`, `submission10-12/`, `submission13-14/`, `submission15-16/`, plus `backup/` and `llm_diagnostics/`.

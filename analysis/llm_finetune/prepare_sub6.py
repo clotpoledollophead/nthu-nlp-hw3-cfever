@@ -20,7 +20,7 @@ CANDIDATE_PAGES=30;DENSE_PAGES=20;SENT_PRESELECT=100;EVIDENCE_TOP_K=5
 RERANK_MAX_LENGTH=128;RERANK_BATCH_SIZE=16;BALANCE_CLASSES=True
 PINNED_DENSE_DIR=ROOT/'bert_student_output/dense_finetuned'
 PINNED_RERANK_DIR=ROOT/'bert_student_output/rerank_round1_chinese-roberta-wwm-ext-large_a57270abb0a7'
-source=ROOT/'past_notebooks/NLP_HW3_NTHU_115065538_submission6.ipynb'
+source=ROOT/'past_notebooks/submission04-09/NLP_HW3_NTHU_115065538_submission6.ipynb'
 nb=json.loads(source.read_text())
 def cell(i):return ''.join(nb['cells'][i]['source'])
 def definitions(i):
@@ -42,7 +42,7 @@ MAX_TITLE_LENGTH=40
 definitions(9);definitions(11)
 train_title_documents=[retrieve_documents(c,CANDIDATE_PAGES) for c in train_df['claim']]
 # Frozen inference helpers from the already verified sub12 control.
-frozen=json.loads((ROOT/'past_notebooks/NLP_HW3_NTHU_115065538_submission12.ipynb').read_text())
+frozen=json.loads((ROOT/'past_notebooks/submission10-12/NLP_HW3_NTHU_115065538_submission12.ipynb').read_text())
 exec(''.join(frozen['cells'][15]['source']),globals())
 cache=OUT/f'train-documents-{key}.json'
 if cache.exists():train_documents=json.loads(cache.read_text())

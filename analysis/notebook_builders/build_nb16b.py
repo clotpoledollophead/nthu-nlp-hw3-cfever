@@ -48,9 +48,9 @@ params = R(params, '# Modified with help from Claude (Anthropic): submission 15 
 params = R(params, 'EXPERIMENT_TAG = "submission-15"', 'EXPERIMENT_TAG = "submission-16b"')
 params = R(params, '# Submission 15：檢索與 re-ranker 全部沿用 submission 14 的權重；只重新訓練分類器。',
            '# Submission 16b：檢索、re-ranker、分類器全部沿用 submission 15；只新增超連結第二跳。')
-params = R(params, 'SUB14_SUBMISSION = OUTPUT_DIR / "past_submissions/submission-14.csv"',
-           '''SUB14_SUBMISSION = OUTPUT_DIR / "past_submissions/submission-14.csv"
-SUB15_SUBMISSION = OUTPUT_DIR / "past_submissions/submission-15.csv"
+params = R(params, 'SUB14_SUBMISSION = OUTPUT_DIR / "past_submissions/submission-14/submission-14.csv"',
+           '''SUB14_SUBMISSION = OUTPUT_DIR / "past_submissions/submission-14/submission-14.csv"
+SUB15_SUBMISSION = OUTPUT_DIR / "past_submissions/submission-15/submission-15.csv"
 # submission 15 實際上傳版本所用的分類器權重與預測機率（直接指定路徑，不依 fingerprint 搜尋）
 SUB15_CLASSIFIERS = {
     "hfl/chinese-roberta-wwm-ext-large": ("cls_model_sub15_chinese-roberta-wwm-ext-large_886c9f757288",

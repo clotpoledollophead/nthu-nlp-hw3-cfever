@@ -2,7 +2,7 @@
 import json, nbformat as nbf
 from pathlib import Path
 ROOT = Path('/workspace/S115065538/nthu-nlp-hw3-cfever')
-src = json.loads((ROOT / 'past_notebooks/NLP_HW3_NTHU_115065538_submission12.ipynb').read_text())
+src = json.loads((ROOT / 'past_notebooks/submission10-12/NLP_HW3_NTHU_115065538_submission12.ipynb').read_text())
 def cell(i): return ''.join(src['cells'][i]['source'])
 md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
 cells = []
@@ -99,7 +99,7 @@ Gold sentences are positives; 8 bigram-preselected non-gold sentences per claim 
 RoBERTa settings must give `a57270abb0a7`, the saved sub-6 reranker: this proves both rerankers train on identical data."""))
 helpers = cell(22)
 helpers = helpers[:helpers.index('rerank_dir = PINNED_RERANK_DIR')]
-train_fn = json.loads((ROOT / 'past_notebooks/NLP_HW3_NTHU_115065538_submission6.ipynb').read_text())
+train_fn = json.loads((ROOT / 'past_notebooks/submission04-09/NLP_HW3_NTHU_115065538_submission6.ipynb').read_text())
 train_fn = ''.join(train_fn['cells'][22]['source'])
 train_fn = train_fn[train_fn.index('def train_pair_model'):train_fn.index('def pair_logits')]
 helpers = helpers.replace('def pair_logits', train_fn + 'def pair_logits', 1)
@@ -258,7 +258,7 @@ evidence_artifact = {"source": f"sub6 frozen retrieval; reranker arm {RERANK_ARM
                      "dev_evidence": dev_evidence, "test_evidence": test_evidence,
                      "fingerprint": fingerprint(dev_evidence, test_evidence)}
 (OUTPUT_DIR / f"{EXPERIMENT_TAG}-evidence.json").write_text(json.dumps(evidence_artifact, ensure_ascii=False), encoding="utf-8")
-sub13_evidence = json.loads((OUTPUT_DIR / "past_submissions/submission-12-qualified-titles-evidence.json").read_text())
+sub13_evidence = json.loads((OUTPUT_DIR / "past_submissions/submission-12/submission-12-qualified-titles-evidence.json").read_text())
 print("Dev claims whose top-5 evidence changed vs sub 13:", sum(a != b for a, b in zip(dev_evidence, sub13_evidence["dev_evidence"])))
 for k in (1, 5, 10):
     print(f"Document Recall@{k}: {document_recall(dev_page_ranking, dev_df, k):.4f}   Evidence Recall@{k}: {evidence_recall(dev_ranked, dev_df, k):.4f}")'''))
@@ -335,7 +335,7 @@ sample_submission = pd.read_csv(find_data_file("sample_submission.csv"))
 assert list(submission.columns) == list(sample_submission.columns) and submission["id"].tolist() == sample_submission["id"].tolist()
 output = OUTPUT_DIR / f"{EXPERIMENT_TAG}.csv"
 submission.to_csv(output, index=False, encoding="utf-8")
-sub13 = pd.read_csv(OUTPUT_DIR / "past_submissions/submission-13-deberta-plus-sub6.csv")
+sub13 = pd.read_csv(OUTPUT_DIR / "past_submissions/submission-13/submission-13-deberta-plus-sub6.csv")
 print(output, submission["predicted_label"].value_counts().to_dict())
 print("Test labels differing from sub 13:", int((sub13["predicted_label"] != submission["predicted_label"]).sum()))'''))
 

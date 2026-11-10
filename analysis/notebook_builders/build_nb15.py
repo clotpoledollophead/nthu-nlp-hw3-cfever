@@ -2,10 +2,10 @@
 import json, nbformat as nbf
 from pathlib import Path
 ROOT = Path('/workspace/S115065538/nthu-nlp-hw3-cfever')
-s12 = json.loads((ROOT / 'past_notebooks/NLP_HW3_NTHU_115065538_submission12.ipynb').read_text())
+s12 = json.loads((ROOT / 'past_notebooks/submission10-12/NLP_HW3_NTHU_115065538_submission12.ipynb').read_text())
 s14 = json.loads((ROOT / 'NLP_HW3_NTHU_115065538_submission14.ipynb').read_text())
-s6 = json.loads((ROOT / 'past_notebooks/NLP_HW3_NTHU_115065538_submission6.ipynb').read_text())
-s4 = json.loads((ROOT / 'past_notebooks/NLP_HW3_NTHU_115065538_submission4.ipynb').read_text())
+s6 = json.loads((ROOT / 'past_notebooks/submission04-09/NLP_HW3_NTHU_115065538_submission6.ipynb').read_text())
+s4 = json.loads((ROOT / 'past_notebooks/submission04-09/NLP_HW3_NTHU_115065538_submission4.ipynb').read_text())
 def c12(i): return ''.join(s12['cells'][i]['source'])
 def c14(i): return ''.join(s14['cells'][i]['source'])
 def c6(i): return ''.join(s6['cells'][i]['source'])
@@ -65,8 +65,8 @@ PINNED_DENSE_DIR = OUTPUT_DIR / "dense_finetuned"
 PINNED_EMBEDDINGS = OUTPUT_DIR / "page_embeddings_bge_m3_finetuned.pt"
 PINNED_RERANK_DIR = OUTPUT_DIR / "rerank_round1_chinese-roberta-wwm-ext-large_a57270abb0a7"           # submission 6
 DEBERTA_RERANK_DIR = OUTPUT_DIR / "rerank_round1_Erlangshen-DeBERTa-v2-710M-Chinese-t2s_23dd55c67189"  # submission 14
-SUB14_EVIDENCE = OUTPUT_DIR / "past_submissions/submission-14-evidence.json"
-SUB14_SUBMISSION = OUTPUT_DIR / "past_submissions/submission-14.csv"
+SUB14_EVIDENCE = OUTPUT_DIR / "past_submissions/submission-14/submission-14-evidence.json"
+SUB14_SUBMISSION = OUTPUT_DIR / "past_submissions/submission-14/submission-14.csv"
 RERANK_ARM = "average"     # submission 14 依事先定好的規則（dev R@5 至少 +0.005）選出，此處固定
 T2S = {DEBERTA_NAME}       # 這些模型的輸入先轉為簡體（DeBERTa 詞表以簡體為主）
 to_simplified = opencc.OpenCC("t2s").convert

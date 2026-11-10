@@ -6,7 +6,7 @@ import torch
 from transformers import AutoTokenizer,AutoModel,AutoModelForSequenceClassification
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'analysis/refutes_diagnostic';OUT.mkdir(exist_ok=True)
-nb=json.loads((ROOT/'past_notebooks/NLP_HW3_NTHU_115065538_submission6.ipynb').read_text())
+nb=json.loads((ROOT/'past_notebooks/submission04-09/NLP_HW3_NTHU_115065538_submission6.ipynb').read_text())
 # Reuse only function definitions from notebook; never execute training cells.
 WIKI_PATH=ROOT/'wiki_pages.jsonl';device=torch.device('cuda');USE_AMP=True;AMP_DTYPE=torch.bfloat16
 RERANK_BATCH_SIZE=16;RERANK_MAX_LENGTH=128;MAX_TITLE_LENGTH=40

@@ -5,46 +5,50 @@ Chinese fact verification with document retrieval, sentence evidence ranking, an
 ## Repository layout
 
 ```text
-NLP_HW3_NTHU_115065538_submission*.ipynb   current notebooks (15, 16b, 17, 17b); run from this folder
+NLP_HW3_NTHU_115065538_submission*.ipynb   notebooks still to run (17, 17b); run from this folder
 train.jsonl dev.jsonl test.jsonl           course data (not in git)
 wiki_pages.jsonl sample_submission.csv
 README.md EXPERIMENT_LOG.md requirements.txt
 docs/                                      course handout (PDF)
-past_notebooks/                            finished notebooks (subs 4–16); backup/ drafts; llm_diagnostics/
+past_notebooks/                            finished notebooks, grouped by phase
+  submission04-09/ submission10-12/        subs 4–9; subs 10, 10b, 11, 11b, 12, 12_blend
+  submission13-14/ submission15-16/        subs 13–14; subs 15, 16, 16b (16b = current final pick)
+  backup/ llm_diagnostics/                 drafts (incl. sub 2); LLM diagnostic notebooks
 analysis/                                  review scripts and reports; notebook_builders/ generated subs 13–17b
-bert_student_output/                       models, caches and outputs used by the current notebooks
-  past_submissions/                        every submitted CSV, evidence file and diagnostics; record = public scores
+bert_student_output/                       models/, cache/ and past_submissions/ (see "Run" below)
+  past_submissions/submission-N/           one folder per submission 1–16b (10b, 11b, 16b separate);
+                                           record = public scores
 bert-base-chinese/                         tokenizer files used by the earliest notebooks
 nlp-hw3/                                   local Python environment (not in git)
 ```
 
 ## Notebooks
 
-Active notebooks are in the project root; finished ones are in `past_notebooks/`. Run every notebook
-from the project root (they read `train.jsonl`, `wiki_pages.jsonl` and `bert_student_output/` by relative path).
+Notebooks still to run are in the project root; finished ones are in `past_notebooks/`. Run every notebook
+with the project root as the working directory, wherever the file is (they read `train.jsonl`, `wiki_pages.jsonl` and `bert_student_output/` by relative path).
 
 | File | Status |
 |---|---|
 | `NLP_HW3_NTHU_115065538_submission17.ipynb` | Ready, not run. Sub 16b evidence; four classifiers retrained on hop contexts (deterministic gold order). Upload only if strict dev ≥ 16b + 9 (2276). |
 | `NLP_HW3_NTHU_115065538_submission17b.ipynb` | Ready, not run. Sub 16b evidence; 8-model seed ensemble (sub-15 classifiers + the sub-16 retrained copies), no training. Upload only if strict dev ≥ 2276. |
-| `NLP_HW3_NTHU_115065538_submission16b.ipynb` | Completed. Sub 15 + hyperlink second hop for evidence slot 5. Strict dev 0.7557 (best); public LB 0.88800. |
-| `NLP_HW3_NTHU_115065538_submission15.ipynb` | Completed. Classifiers retrained on sub-14 reranker contexts. Strict dev 0.7530; public LB 0.89000 (ties best). |
-| `past_notebooks/NLP_HW3_NTHU_115065538_submission16.ipynb` | Completed, not uploaded. Sub 15 + `microsoft/mdeberta-v3-base`. Strict dev 0.7527, below its 0.7580 rule. |
-| `past_notebooks/NLP_HW3_NTHU_115065538_submission14.ipynb` | Completed. DeBERTa-710M reranker averaged with RoBERTa. Strict dev 0.7490; public LB 0.88700. |
-| `past_notebooks/NLP_HW3_NTHU_115065538_submission13.ipynb` | Completed. Adds Erlangshen-DeBERTa-v2-710M classifier (t2s input). Strict dev 0.7450; public LB 0.88700. |
-| `past_notebooks/NLP_HW3_NTHU_115065538_submission12_blend.ipynb` | Completed. Fixed sub6/sub8 blend; strict dev 0.7407. |
+| `past_notebooks/submission15-16/NLP_HW3_NTHU_115065538_submission16b.ipynb` | Completed. Sub 15 + hyperlink second hop for evidence slot 5. Strict dev 0.7557 (best); public LB 0.88800. |
+| `past_notebooks/submission15-16/NLP_HW3_NTHU_115065538_submission15.ipynb` | Completed. Classifiers retrained on sub-14 reranker contexts. Strict dev 0.7530; public LB 0.89000 (ties best). |
+| `past_notebooks/submission15-16/NLP_HW3_NTHU_115065538_submission16.ipynb` | Completed, not uploaded. Sub 15 + `microsoft/mdeberta-v3-base`. Strict dev 0.7527, below its 0.7580 rule. |
+| `past_notebooks/submission13-14/NLP_HW3_NTHU_115065538_submission14.ipynb` | Completed. DeBERTa-710M reranker averaged with RoBERTa. Strict dev 0.7490; public LB 0.88700. |
+| `past_notebooks/submission13-14/NLP_HW3_NTHU_115065538_submission13.ipynb` | Completed. Adds Erlangshen-DeBERTa-v2-710M classifier (t2s input). Strict dev 0.7450; public LB 0.88700. |
+| `past_notebooks/submission10-12/NLP_HW3_NTHU_115065538_submission12_blend.ipynb` | Completed. Fixed sub6/sub8 blend; strict dev 0.7407. |
 | `past_notebooks/llm_diagnostics/` | LLM baseline / LoRA notebooks. Diagnostic only; not submittable. |
-| `past_notebooks/NLP_HW3_NTHU_115065538_submission12.ipynb` | Completed. Strict dev CFEVER 0.7393; slightly below 11b, improved evidence coverage. |
-| `past_notebooks/NLP_HW3_NTHU_115065538_submission11b.ipynb` | Completed. Public LB 0.88100; strict dev CFEVER 0.7407. |
-| `past_notebooks/NLP_HW3_NTHU_115065538_submission11.ipynb` | Completed. Contrastive continuation found no selection gain; exported CSV duplicates sub8. |
-| `past_notebooks/NLP_HW3_NTHU_115065538_submission10b.ipynb` | Completed. Both models selected step0; fallback CSV is identical to sub8. |
-| `past_notebooks/NLP_HW3_NTHU_115065538_submission10.ipynb` | Completed preselection200 experiment. Dev strict CFEVER 0.7417; public LB 0.88600. |
-| `past_notebooks/NLP_HW3_NTHU_115065538_submission9.ipynb` | Run. Public LB 0.88200; frozen sub-8 checkpoints, dense depth 40. |
-| `past_notebooks/NLP_HW3_NTHU_115065538_submission8.ipynb` | Run. Dev accuracy 0.7700, strict CFEVER 0.7383; public LB 0.88800. Multi-page weight 2×. |
-| `past_notebooks/NLP_HW3_NTHU_115065538_submission7.ipynb` | Run. Public LB 0.87400. Synthetic evidence-removal NEI loss weight 0.25. |
-| `past_notebooks/NLP_HW3_NTHU_115065538_submission6.ipynb` | Run. Public LB 0.88300. |
-| `past_notebooks/NLP_HW3_NTHU_115065538_submission5.ipynb` | Run. Best dev result so far; its report cell describes this run. Public LB 0.88100. |
-| `past_notebooks/NLP_HW3_NTHU_115065538_submission4.ipynb` | Earlier snapshot. Public LB 0.89000. |
+| `past_notebooks/submission10-12/NLP_HW3_NTHU_115065538_submission12.ipynb` | Completed. Strict dev CFEVER 0.7393; slightly below 11b, improved evidence coverage. |
+| `past_notebooks/submission10-12/NLP_HW3_NTHU_115065538_submission11b.ipynb` | Completed. Public LB 0.88100; strict dev CFEVER 0.7407. |
+| `past_notebooks/submission10-12/NLP_HW3_NTHU_115065538_submission11.ipynb` | Completed. Contrastive continuation found no selection gain; exported CSV duplicates sub8. |
+| `past_notebooks/submission10-12/NLP_HW3_NTHU_115065538_submission10b.ipynb` | Completed. Both models selected step0; fallback CSV is identical to sub8. |
+| `past_notebooks/submission10-12/NLP_HW3_NTHU_115065538_submission10.ipynb` | Completed preselection200 experiment. Dev strict CFEVER 0.7417; public LB 0.88600. |
+| `past_notebooks/submission04-09/NLP_HW3_NTHU_115065538_submission9.ipynb` | Run. Public LB 0.88200; frozen sub-8 checkpoints, dense depth 40. |
+| `past_notebooks/submission04-09/NLP_HW3_NTHU_115065538_submission8.ipynb` | Run. Dev accuracy 0.7700, strict CFEVER 0.7383; public LB 0.88800. Multi-page weight 2×. |
+| `past_notebooks/submission04-09/NLP_HW3_NTHU_115065538_submission7.ipynb` | Run. Public LB 0.87400. Synthetic evidence-removal NEI loss weight 0.25. |
+| `past_notebooks/submission04-09/NLP_HW3_NTHU_115065538_submission6.ipynb` | Run. Public LB 0.88300. |
+| `past_notebooks/submission04-09/NLP_HW3_NTHU_115065538_submission5.ipynb` | Run. Best dev result so far; its report cell describes this run. Public LB 0.88100. |
+| `past_notebooks/submission04-09/NLP_HW3_NTHU_115065538_submission4.ipynb` | Earlier snapshot. Public LB 0.89000. |
 
 `EXPERIMENT_LOG.md` records what changed in each submission, the scores, and which changes helped.
 Public leaderboard scores are also listed in `bert_student_output/past_submissions/record`.
@@ -77,7 +81,7 @@ Use Python 3.11 and a CUDA GPU; the runs so far used an RTX 3090 with 24 GB VRAM
 ```bash
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu130
 python -m pip install -r requirements.txt ipykernel
-python -m jupyter notebook NLP_HW3_NTHU_115065538_submission16b.ipynb
+python -m jupyter notebook NLP_HW3_NTHU_115065538_submission17b.ipynb
 ```
 
 `requirements.txt` includes `opencc` (DeBERTa models, sub 13+) and `protobuf` (mDeBERTa tokenizer, sub 16).
@@ -89,7 +93,7 @@ The environment for this checkout is `nlp-hw3` (Python 3.11):
 ```bash
 cd /workspace/S115065538/nthu-nlp-hw3-cfever
 source nlp-hw3/bin/activate
-python -m jupyter notebook NLP_HW3_NTHU_115065538_submission16b.ipynb
+python -m jupyter notebook NLP_HW3_NTHU_115065538_submission17b.ipynb
 ```
 
 In VS Code, choose **Python 3.11 (nlp-hw3)** as the notebook kernel, or select
@@ -119,10 +123,24 @@ results. A first full run takes several hours; later runs reuse the saved retrie
 classifiers where nothing changed. Datasets (`*.jsonl`), `*.safetensors` weights and page embeddings are
 excluded from Git; submission CSVs, diagnostics and prediction caches are tracked.
 
-Layout of `bert_student_output/`: artifacts used by the root notebooks (submissions 15–17b) at the top level;
-uploaded CSVs, evidence files and diagnostics in `past_submissions/` (scores in `past_submissions/record`).
+Layout of `bert_student_output/` (submissions 15–17b):
+
+```text
+models/retriever/      dense_finetuned/, page_embeddings_bge_m3_finetuned.pt
+models/rerankers/      rerank_round1_* (RoBERTa a57270abb0a7 from sub 6, DeBERTa 23dd55c67189 from sub 14)
+models/classifiers/    cls_model_sub15_* = uploaded sub-15 classifiers;
+                       cls_model_sub15r_* = the copies the sub-16 run retrained (used by 17b);
+                       cls_model_sub17_* will appear here
+cache/rerank_scores/   reranker score caches (sub 14 dev/test, sub 15 train, sub 16b hop)
+cache/cls_probs/       classifier probability caches
+past_submissions/      submission-N/ per submission (CSV, variants, evidence, diagnostics); record = public scores
+submission-*.csv …     a new run writes its CSV, evidence and diagnostics here; move them to past_submissions/
+```
+
+Cache keys still hash the reranker/classifier paths as they were before this layout, so caches made
+earlier are reused (`analysis/notebook_builders/relayout_outputs.py` applied the change).
 Checkpoints and caches of submissions 1–14 and 16, and the LLM diagnostic outputs, were deleted on
-2026-11-10; the notebooks in `past_notebooks/` would retrain them if rerun.
+2026-11-10; the notebooks in `past_notebooks/` before sub 15 use the old flat layout and would retrain if rerun.
 
 ## Results
 
@@ -155,7 +173,7 @@ help are marked at the top. See each notebook's Generative AI Usage Statement.
 
 ## Submission 7 ablation
 
-Open `past_notebooks/NLP_HW3_NTHU_115065538_submission7.ipynb` with the **Python 3.11 (nlp-hw3)**
+Open `past_notebooks/submission04-09/NLP_HW3_NTHU_115065538_submission7.ipynb` with the **Python 3.11 (nlp-hw3)**
 kernel and run from top to bottom. Only synthetic evidence-removal NEI examples
 have loss weight 0.25; all other examples retain weight 1.0. Classifiers retrain
 with separate fingerprints while retrieval checkpoints remain reusable. Output:
@@ -163,7 +181,7 @@ with separate fingerprints while retrieval checkpoints remain reusable. Output:
 
 ## Submission 8: revised from submission 4
 
-`past_notebooks/NLP_HW3_NTHU_115065538_submission8.ipynb` restores the RoBERTa + MacBERT ensemble,
+`past_notebooks/submission04-09/NLP_HW3_NTHU_115065538_submission8.ipynb` restores the RoBERTa + MacBERT ensemble,
 no class offsets, and synthetic NEI weight 1.0. The proposed improvement is 2× loss
 weight for original multi-page examples. Corrected cache handling and all dev
 evidence-coverage/gold-assisted diagnostics remain in place. The 2× run is complete; the matched weight-1.0 control has not run.
@@ -178,7 +196,7 @@ Submission 8 diagnostics: [measured findings and next experiments](analysis/subm
 
 ## Submission 9: deeper dense candidates, frozen models
 
-Run `past_notebooks/NLP_HW3_NTHU_115065538_submission9.ipynb` with **nlp-hw3**. The only intended
+Run `past_notebooks/submission04-09/NLP_HW3_NTHU_115065538_submission9.ipynb` with **nlp-hw3**. The only intended
 inference change is `DENSE_PAGES = 40` (sub 8: 20). Title depth 30, preselection 100,
 evidence count 5, and context length 512 are fixed. It pins the saved sub-8 dense
 retriever/embeddings, reranker, and both classifiers. Missing files raise an error;
@@ -191,7 +209,7 @@ provided separately if running outside this checkout. Sub 9 completed: dev accur
 
 ## Submission 10: hard-contradiction training (revised)
 
-The active `past_notebooks/NLP_HW3_NTHU_115065538_submission10.ipynb` now continues the saved
+The active `past_notebooks/submission10-12/NLP_HW3_NTHU_115065538_submission10.ipynb` now continues the saved
 sub-8 RoBERTa/MacBERT classifiers for one epoch at 5e-6, emphasizing original train
 refutes misclassified as NEI despite token-visible gold evidence. Relative weight 2×
 is normalized within class to preserve total class loss mass. Retrieval stays pinned
@@ -214,7 +232,7 @@ training has run. Selection protection does not guarantee hidden-test improvemen
 
 ## Active submission 10: sentence preselection 200
 
-The active `past_notebooks/NLP_HW3_NTHU_115065538_submission10.ipynb` is now an inference-only
+The active `past_notebooks/submission10-12/NLP_HW3_NTHU_115065538_submission10.ipynb` is now an inference-only
 hyperparameter experiment: `SENT_PRESELECT=200`, with sub8 dense depth20 and exact
 saved models. All prior results remain intact. The completed hard-refutes notebook
 is backed up at `past_notebooks/backup/NLP_HW3_NTHU_115065538_submission10_hard_refutes_completed.ipynb`.

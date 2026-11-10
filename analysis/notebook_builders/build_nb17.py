@@ -2,8 +2,8 @@
 import json, nbformat as nbf
 from pathlib import Path
 ROOT = Path('/workspace/S115065538/nthu-nlp-hw3-cfever')
-s15 = json.loads((ROOT / 'NLP_HW3_NTHU_115065538_submission15.ipynb').read_text())
-s16b = json.loads((ROOT / 'NLP_HW3_NTHU_115065538_submission16b.ipynb').read_text())
+s15 = json.loads((ROOT / 'past_notebooks/submission15-16/NLP_HW3_NTHU_115065538_submission15.ipynb').read_text())
+s16b = json.loads((ROOT / 'past_notebooks/submission15-16/NLP_HW3_NTHU_115065538_submission16b.ipynb').read_text())
 def c15(i): return ''.join(s15['cells'][i]['source'])
 def cb(i): return ''.join(s16b['cells'][i]['source'])
 md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
@@ -51,8 +51,8 @@ params = R(params, '# submission 15 實際上傳版本所用的分類器權重�
            '# submission 15 上傳版本的分類器（submission 16b 沿用），用來重建 submission 16b 的機率作為對照組')
 params = R(params, 'HOP_MIN_GAIN = 0.005    # dev Evidence Recall@5 至少提升這麼多才採用',
            '''HOP_MIN_GAIN = 0.005    # dev Evidence Recall@5 至少提升這麼多才採用（submission 16b 已採用）
-SUB16B_EVIDENCE = OUTPUT_DIR / "past_submissions/submission-16b-evidence.json"
-SUB16B_SUBMISSION = OUTPUT_DIR / "past_submissions/submission-16b.csv"
+SUB16B_EVIDENCE = OUTPUT_DIR / "past_submissions/submission-16b/submission-16b-evidence.json"
+SUB16B_SUBMISSION = OUTPUT_DIR / "past_submissions/submission-16b/submission-16b.csv"
 UPLOAD_MIN_GAIN = 9     # strict dev 至少比 submission 16b 多 9 題（0.003）才上傳''')
 params = R(params, 'for path in [PINNED_EMBEDDINGS, SUB14_EVIDENCE, SUB14_SUBMISSION, SUB15_SUBMISSION]:',
            'for path in [PINNED_EMBEDDINGS, SUB14_EVIDENCE, SUB14_SUBMISSION, SUB15_SUBMISSION, SUB16B_EVIDENCE, SUB16B_SUBMISSION]:')

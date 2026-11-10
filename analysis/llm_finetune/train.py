@@ -18,7 +18,7 @@ OUT=ROOT/'bert_student_output/llm_finetuned_sub6';OUT.mkdir(exist_ok=True)
 MAX_INPUT_TOKENS=cfg['max_tokens'];BATCH_SIZE=cfg['eval_batch_size'];SEED=cfg['seed']
 # Exact sub6 display helper instead of a new normalizer.
 import ast
-sub6=json.loads((ROOT/'past_notebooks/NLP_HW3_NTHU_115065538_submission6.ipynb').read_text())
+sub6=json.loads((ROOT/'past_notebooks/submission04-09/NLP_HW3_NTHU_115065538_submission6.ipynb').read_text())
 tree=ast.parse(''.join(sub6['cells'][7]['source']));tree.body=[n for n in tree.body if isinstance(n,ast.FunctionDef)]
 exec(compile(tree,'sub6-title','exec'),globals())
 contexts=[context(ev) for ev in evidence]

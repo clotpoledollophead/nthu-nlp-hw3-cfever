@@ -2,7 +2,7 @@
 import json, nbformat as nbf
 from pathlib import Path
 ROOT = Path('/workspace/S115065538/nthu-nlp-hw3-cfever')
-s16b = json.loads((ROOT / 'NLP_HW3_NTHU_115065538_submission16b.ipynb').read_text())
+s16b = json.loads((ROOT / 'past_notebooks/submission15-16/NLP_HW3_NTHU_115065538_submission16b.ipynb').read_text())
 def cb(i): return ''.join(s16b['cells'][i]['source'])
 md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
 def R(text, old, new):
@@ -49,17 +49,17 @@ params = R(params, 'HOP_MIN_GAIN = 0.005    # dev Evidence Recall@5 至少提升
            '''HOP_MIN_GAIN = 0.005    # dev Evidence Recall@5 至少提升這麼多才採用（submission 16b 已採用）
 # 第二組權重：submission 16 執行時重新訓練的 submission 15 分類器（相同設定，獨立的訓練過程）
 RETRAINED_CLASSIFIERS = {
-    "hfl/chinese-roberta-wwm-ext-large": ("cls_model_sub15_chinese-roberta-wwm-ext-large_886cae00502b",
-                                          "cls_probs_sub15_chinese-roberta-wwm-ext-large_418dabf729f5.pt"),
-    "hfl/chinese-macbert-large": ("cls_model_sub15_chinese-macbert-large_5c7cb3ceb064",
-                                  "cls_probs_sub15_chinese-macbert-large_23e261cffc3f.pt"),
-    "IDEA-CCNL/Erlangshen-Roberta-330M-NLI": ("cls_model_sub15_Erlangshen-Roberta-330M-NLI_be2c2cbd829f",
-                                              "cls_probs_sub15_Erlangshen-Roberta-330M-NLI_b034f6d4ce0f.pt"),
-    "IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese": ("cls_model_sub15_Erlangshen-DeBERTa-v2-710M-Chinese_f4627bf42fa8",
-                                                     "cls_probs_sub15_Erlangshen-DeBERTa-v2-710M-Chinese_ddc5919ca056.pt"),
+    "hfl/chinese-roberta-wwm-ext-large": ("cls_model_sub15r_chinese-roberta-wwm-ext-large_886cae00502b",
+                                          "cls_probs_sub15r_chinese-roberta-wwm-ext-large_418dabf729f5.pt"),
+    "hfl/chinese-macbert-large": ("cls_model_sub15r_chinese-macbert-large_5c7cb3ceb064",
+                                  "cls_probs_sub15r_chinese-macbert-large_23e261cffc3f.pt"),
+    "IDEA-CCNL/Erlangshen-Roberta-330M-NLI": ("cls_model_sub15r_Erlangshen-Roberta-330M-NLI_be2c2cbd829f",
+                                              "cls_probs_sub15r_Erlangshen-Roberta-330M-NLI_b034f6d4ce0f.pt"),
+    "IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese": ("cls_model_sub15r_Erlangshen-DeBERTa-v2-710M-Chinese_f4627bf42fa8",
+                                                     "cls_probs_sub15r_Erlangshen-DeBERTa-v2-710M-Chinese_ddc5919ca056.pt"),
 }
-SUB16B_EVIDENCE = OUTPUT_DIR / "past_submissions/submission-16b-evidence.json"
-SUB16B_SUBMISSION = OUTPUT_DIR / "past_submissions/submission-16b.csv"
+SUB16B_EVIDENCE = OUTPUT_DIR / "past_submissions/submission-16b/submission-16b-evidence.json"
+SUB16B_SUBMISSION = OUTPUT_DIR / "past_submissions/submission-16b/submission-16b.csv"
 UPLOAD_MIN_GAIN = 9     # strict dev 至少比 submission 16b 多 9 題（0.003）才上傳''')
 params = R(params, 'for model_dir, probs_file in SUB15_CLASSIFIERS.values():',
            'for model_dir, probs_file in list(SUB15_CLASSIFIERS.values()) + list(RETRAINED_CLASSIFIERS.values()):')

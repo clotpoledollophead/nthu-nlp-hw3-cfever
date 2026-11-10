@@ -16,3 +16,7 @@ existing notebook.
 | `build_nb16b.py` | submission 16b | submission 15 |
 | `build_nb17.py` | submission 17 | submissions 15, 16b |
 | `build_nb17b.py` | submission 17b | submission 16b |
+
+After building, `relayout_outputs.py` was applied to the 15, 16b, 17 and 17b notebooks to point them
+at the organised `bert_student_output/` layout (`models/…`, `cache/…`); rebuild 17/17b with
+`build_nb17*.py` and then run `relayout_outputs.py` on the result.
