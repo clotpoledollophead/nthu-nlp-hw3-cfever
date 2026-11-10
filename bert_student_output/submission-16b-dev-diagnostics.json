@@ -1,0 +1,40 @@
+{
+  "use_hop": true,
+  "evidence_recall_at5": {
+    "submission 15": 0.8955,
+    "hop": 0.903
+  },
+  "multi_page_recall_at5": {
+    "submission 15": 0.4057377049180328,
+    "hop": 0.48770491803278687
+  },
+  "slot5_replaced": {
+    "dev": 960,
+    "test": 1880
+  },
+  "submission 15": {
+    "accuracy": 0.7850000262260437,
+    "strict_hits": 2259,
+    "cfever": 0.753000020980835,
+    "multi_page_strict": 70,
+    "recall_by_class": {
+      "supports": 0.826,
+      "refutes": 0.721,
+      "NOT ENOUGH INFO": 0.808
+    }
+  },
+  "submission 16b（本次）": {
+    "accuracy": 0.7850000262260437,
+    "strict_hits": 2267,
+    "cfever": 0.7556666731834412,
+    "multi_page_strict": 86,
+    "recall_by_class": {
+      "supports": 0.828,
+      "refutes": 0.719,
+      "NOT ENOUGH INFO": 0.808
+    }
+  },
+  "strict_fixed": 23,
+  "strict_broken": 15,
+  "upload": true
+}

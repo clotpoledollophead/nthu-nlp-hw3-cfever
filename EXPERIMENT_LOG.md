@@ -664,3 +664,24 @@ Predeclared rule: upload `submission-16.csv` only if strict dev ≥ 0.7580 (sub 
 ## Repository cleanup and requirements (2026-11-10)
 
 Moved the sub-12-blend/13/14 notebooks to `past_notebooks/`, the LLM notebooks to `past_notebooks/llm_diagnostics/`, sub-15 outputs to `bert_student_output/past_submissions/`, and 11 GB of sub-1–12 checkpoints/caches that no active notebook reads to `bert_student_output/archive/` (nothing deleted; see its README). Removed the empty `backup/` folder. `.gitignore` now ignores page embeddings in subfolders. `requirements.txt` adds `opencc==1.4.2` and `protobuf==7.36.2`.
+
+
+## Error analysis of submission 15: dev and test (2026-11-10)
+
+Dev (sub-15 ensemble, sub-14 evidence):
+- Confidence is well calibrated: 1,809 claims with max prob ≥ 0.9 are 89.3% correct; 609 claims < 0.7 are ~53% correct. Members split on 701 claims (56.1% correct) vs unanimous 2,299 (85.3%).
+- Claims needing ≥ 2 pages (244): label accuracy only 0.566, strict 0.287, so the label is wrong too, not just the evidence. Claims needing ≥ 2 sentences: strict 0.652.
+- Refutes with complete evidence: 0.748 accuracy (supports: 0.873), so about 228 refutes are misread with the right evidence in hand.
+- 209 S/R claims lack complete evidence: 128 because a gold page never reaches the top 5, 81 because the page is present but a sentence is missing.
+- Gold NEI predicted S/R (192) have top reranker scores like real evidence (11.34 vs 11.50): NEI claims sit next to related sentences.
+- 124 claims are predicted S/R with incomplete evidence, and none is gold NEI, so NEI thresholds/offsets cannot gain strict score.
+- Numbers or negation in the claim are not harder. Weakest domains: 自然科學 (strict 0.689), 生活 (0.696).
+
+Test:
+- The ensemble is much more confident on test (mean max prob 0.931 vs 0.860 dev; 4/4 members agree on 89.4% vs 76.6%). Applying dev calibration predicts test label accuracy ≈ 0.84 and strict ≈ 0.82. This is part of why public scores (~0.89) exceed dev.
+- Not explained by train overlap: test and dev have the same nearest-train-claim similarity (median char-bigram cosine 0.21) and similar overlap of top evidence with train gold sentences (2.6% vs 1.5%).
+- Predicted label shares are the same as on dev. Subs 4/6/8/13/14/15 agree on 5,523/6,000 test labels; only about 80 contested claims fall in the 17% public split, which explains the flat leaderboard.
+
+Ideas checked:
+- **Sibling claims:** dev keeps the 7 claims written from each source passage together (97.6% of S/R claims have a dev sibling sharing a gold sentence). True siblings' top 5 would complete evidence for 75/209 claims, but siblings detected from predictions give no gain (−2 to −37 strict). Dropped.
+- **Wikipedia hyperlinks:** `wiki_pages.jsonl` stores (anchor, target) pairs after each sentence, and the pipeline ignores them. For 57 of the 128 page-missing claims, the missing gold page is linked from the claim's own top-3 evidence sentences (median 5 linked pages per claim). This bounds what a link-following second hop can recover; it still needs the linked page's sentence to rank into the top 5.

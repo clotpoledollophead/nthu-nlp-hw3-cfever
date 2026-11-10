@@ -1,0 +1,56 @@
+{
+  "submission 14": {
+    "accuracy": 0.7806666493415833,
+    "strict_hits": 2247,
+    "cfever": 0.7490000128746033,
+    "multi_page_strict": 72,
+    "recall_by_class": {
+      "supports": 0.821,
+      "refutes": 0.727,
+      "NOT ENOUGH INFO": 0.794
+    }
+  },
+  "submission 15（四模型）": {
+    "accuracy": 0.7820000052452087,
+    "strict_hits": 2251,
+    "cfever": 0.750333309173584,
+    "multi_page_strict": 70,
+    "recall_by_class": {
+      "supports": 0.833,
+      "refutes": 0.705,
+      "NOT ENOUGH INFO": 0.808
+    }
+  },
+  "submission 16（本次）": {
+    "accuracy": 0.7863333225250244,
+    "strict_hits": 2258,
+    "cfever": 0.7526666522026062,
+    "multi_page_strict": 74,
+    "recall_by_class": {
+      "supports": 0.84,
+      "refutes": 0.72,
+      "NOT ENOUGH INFO": 0.799
+    }
+  },
+  "strict_fixed_vs_sub15": 37,
+  "strict_broken_vs_sub15": 30,
+  "strict_fixed_vs_sub14": 68,
+  "strict_broken_vs_sub14": 57,
+  "confusion": {
+    "supports": {
+      "supports": 840,
+      "refutes": 105,
+      "NOT ENOUGH INFO": 71
+    },
+    "refutes": {
+      "supports": 71,
+      "refutes": 720,
+      "NOT ENOUGH INFO": 130
+    },
+    "NOT ENOUGH INFO": {
+      "supports": 89,
+      "refutes": 175,
+      "NOT ENOUGH INFO": 799
+    }
+  }
+}
