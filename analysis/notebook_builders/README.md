@@ -1,6 +1,6 @@
 # Notebook builders
 
-Scripts that generated the submission 13–19c notebooks from earlier notebooks (cell copies plus
+Scripts that generated the submission 13–19d notebooks from earlier notebooks (cell copies plus
 targeted edits, each checked with an `assert`). They record exactly what changed between versions.
 
 They are kept as a record, not as runnable tools: each reads its source notebooks from the paths

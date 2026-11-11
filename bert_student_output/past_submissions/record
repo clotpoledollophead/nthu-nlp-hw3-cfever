@@ -29,4 +29,5 @@ submission-18b: 0.88200
 # submission-18: not uploaded (strict dev 0.7590 = 17b, below its 0.7640 rule).
 # submission-19: not uploaded (strict dev 0.7583 = 2275 < 17b, below its 0.7640 rule).
 # submission-18b: uploaded for reference although it missed its rule (strict dev 0.7610 < 0.7640).
+# submission-19d (formerly 20, BEVERS XGBoost aggregation): uploaded for reference although it missed its rule (OOF strict dev 0.7617 = 2285 < 0.7640); public 0.88200.
 # Current final pick: submission-17b (best strict dev 0.7590; public 0.88800).

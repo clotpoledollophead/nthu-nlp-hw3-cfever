@@ -5,7 +5,6 @@ Chinese fact verification with document retrieval, sentence evidence ranking, an
 ## Repository layout
 
 ```text
-NLP_HW3_NTHU_115065538_submission*.ipynb   notebooks 19 (completed), 19b, 19c and 20 (queued/running); run from this folder
 train.jsonl dev.jsonl test.jsonl           course data (not in git)
 wiki_pages.jsonl sample_submission.csv
 README.md EXPERIMENT_LOG.md requirements.txt
@@ -15,10 +14,11 @@ past_notebooks/                            finished notebooks, grouped by phase
   submission13-14/ submission15-16/        subs 13–14; subs 15, 16, 16b
   submission17/                            subs 17 (not uploaded), 17b (current final pick)
   submission18/                            subs 18 (not uploaded), 18b
+  submission19/                            subs 19, 19b, 19c (not uploaded), 19d
   backup/ llm_diagnostics/                 drafts (incl. sub 2); LLM diagnostic notebooks
-analysis/                                  review scripts and reports; notebook_builders/ generated subs 13–18b
+analysis/                                  review scripts and reports; notebook_builders/ generated subs 13–19d
 bert_student_output/                       models/, cache/ and past_submissions/ (see "Run" below)
-  past_submissions/submission-N/           one folder per submission 1–18b (10b, 11b, 16b, 17b, 18, 18b separate);
+  past_submissions/submission-N/           one folder per submission 1–19d (10b, 11b, 16b, 17b, 18, 18b, 19b–19d separate);
                                            record = public scores
 bert-base-chinese/                         tokenizer files used by the earliest notebooks
 nlp-hw3/                                   local Python environment (not in git)
@@ -26,15 +26,15 @@ nlp-hw3/                                   local Python environment (not in git)
 
 ## Notebooks
 
-Notebooks still to run are in the project root; finished ones are in `past_notebooks/`. Run every notebook
+All notebooks are finished and in `past_notebooks/`. Run every notebook
 with the project root as the working directory, wherever the file is (they read `train.jsonl`, `wiki_pages.jsonl` and `bert_student_output/` by relative path).
 
 | File | Status |
 |---|---|
-| `NLP_HW3_NTHU_115065538_submission19d.ipynb` | Queued after 19b (executed by Claude at the user's request). BEVERS-style aggregation (DeHaven & Scott 2023): XGBoost on dev over 39 features (six groups' concatenated-input probabilities, 17b's 8 models on each evidence sentence alone, retrieval scores, page count); strict-aligned weights; dev scored out-of-fold by nested CV. No new classifiers. Needs 19c. Upload only if out-of-fold strict ≥ 2292. |
-| `NLP_HW3_NTHU_115065538_submission19b.ipynb` | Running (executed by Claude at the user's request, after 19c). Sub 16b candidates re-ordered by a conditional re-ranker (claim + top sentence → next sentence; mu chosen on 2,000 held-out training claims); the 17b classifiers re-predict the claims whose evidence changed. Upload only if strict dev ≥ 2292. |
-| `NLP_HW3_NTHU_115065538_submission19c.ipynb` | Running (executed by Claude at the user's request). A new classifier group (O) identical to sub 18's C (seed 2027) except that 3,000 of the 5,271 synthetic NEI examples omit key information while staying on-topic (1,500 partial evidence, 1,500 key-clause deletions), after Atanasova et al., *Fact Checking with Insufficient Evidence* (TACL 2022); 12-model average A + B + O. About 4 h. Upload only if strict dev ≥ 2292. |
-| `NLP_HW3_NTHU_115065538_submission19.ipynb` | Completed. A new classifier group (G, seed 2028) whose synthetic refutes are implicit contradictions written by `Qwen/Qwen2.5-7B-Instruct` (training data only). Strict dev 0.7583 (2275), 34 fixed / 36 broken vs 17b; refutes recall up, NEI recall down. Fails its rule (≥ 2292) → not uploaded. |
+| `past_notebooks/submission19/NLP_HW3_NTHU_115065538_submission19d.ipynb` | Completed (formerly sub 20; executed by Claude at the user's request). BEVERS-style aggregation (DeHaven & Scott 2023): XGBoost on dev over 39 features (six groups' concatenated-input probabilities, 17b's 8 models on each evidence sentence alone, retrieval scores, page count); strict-aligned weights; dev scored out-of-fold. Out-of-fold strict dev 0.7617 (2285), 69 fixed / 61 broken vs 17b; failed its rule (≥ 2292) but was uploaded for reference: public LB 0.88200. |
+| `past_notebooks/submission19/NLP_HW3_NTHU_115065538_submission19b.ipynb` | Completed (executed by Claude at the user's request). Sub 16b candidates re-ordered by a conditional re-ranker (claim + top sentence → next sentence; mu = 1 chosen on 2,000 held-out training claims). Evidence Recall@5 0.9030 → 0.9075; strict dev 0.7603 (2281), all from evidence. Fails its rule (≥ 2292) → not uploaded. |
+| `past_notebooks/submission19/NLP_HW3_NTHU_115065538_submission19c.ipynb` | Completed (executed by Claude at the user's request). A new classifier group (O) like sub 18's C but with 3,000 on-topic omission NEI examples, after Atanasova et al. (TACL 2022); A + B + O. Strict dev 0.7583 (2275); O alone 2272. Fails its rule (≥ 2292) → not uploaded. |
+| `past_notebooks/submission19/NLP_HW3_NTHU_115065538_submission19.ipynb` | Completed. A new classifier group (G, seed 2028) whose synthetic refutes are implicit contradictions written by `Qwen/Qwen2.5-7B-Instruct` (training data only). Strict dev 0.7583 (2275), 34 fixed / 36 broken vs 17b; refutes recall up, NEI recall down. Fails its rule (≥ 2292) → not uploaded. |
 | `past_notebooks/submission17/NLP_HW3_NTHU_115065538_submission17.ipynb` | Completed. Sub 16b evidence; four classifiers retrained on hop contexts (deterministic gold order). Strict dev 0.7503 (2251), below 16b and 17b; fails its rule (≥ 0.7640, 2292) → not uploaded. |
 | `past_notebooks/submission17/NLP_HW3_NTHU_115065538_submission17b.ipynb` | Completed. Sub 16b evidence; 8-model seed ensemble (sub-15 classifiers + the `sub15r` copies). Strict dev 0.7590 (best); passed its rule (≥ 2276) → uploaded. Public LB 0.88800 (same as 16b). Current final pick. |
 | `past_notebooks/submission18/NLP_HW3_NTHU_115065538_submission18.ipynb` | Completed. 17b + a third group trained with the sub-15 recipe and only a new seed (2027). Strict dev 0.7590 (2277), identical to 17b (22 fixed / 22 broken); fails its rule (≥ 2292) → not uploaded. |

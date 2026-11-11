@@ -1027,3 +1027,23 @@ Sub 18 finished at 14:16. The earlier "unfinished" note was wrong: its DeBERTa m
   | Six-group average | 2271 |
 
   Unweighted XGBoost raised accuracy +0.9 pt but strict only +6, by fitting S/R labels on claims that can't score; this motivated the weights. All code paths run, and A+B / A+B+C / A+B+N reproduce their CSVs.
+
+## Sub 19b / 19c / 19d (formerly 20) results (2026-11-12)
+
+| Sub | Change | Strict dev | Fixed / broken vs 17b | Public |
+|---|---|---:|---:|---:|
+| 17b | final pick | 2277 | — | 0.888 |
+| 19b | conditional reranker (mu=1 on holdout); Evidence R@5 0.9030 -> 0.9075 | 2281 | 27 / 23 | not uploaded |
+| 19c | A+B+O, omission NEI (O alone 2272) | 2275 | 23 / 25 | not uploaded |
+| 19d | BEVERS XGBoost on dev, strict-weighted, out-of-fold | 2285 | 69 / 61 | **0.882** |
+
+None met the 2292 rule. The user uploaded 19d anyway: public 0.882, 0.006 below 17b. 19d changes 135 of 6,000 test labels vs 17b, mostly toward refutes: NEI->refutes 53, refutes->NEI 26, supports->refutes 20, NEI->supports 19, refutes->supports 11, supports->NEI 6. Moving NEI to refutes hurts on a test set with more NEI than dev. The aggregator is fit on dev's balanced classes, which matches the user's report that public/private have more NEI. 17b stays the final pick.
+
+## Label-shift check on 17b (2026-11-12, CPU, no new submission)
+
+Sources: Saerens et al. 2002 (EM prior correction); Lipton et al. 2018 (BBSE); Alexandari et al. ICML 2020 (EM with bias-corrected temperature scaling). Script: scratchpad `labelshift/em.py`, `em2.py`. Rebuilt the A+B probabilities from the caches (reproduces all 6,000 17b test labels).
+
+- BCTS on dev: T 1.49, bias S/R/N 0.098/0.145/−0.243.
+- Estimated test prior S/R/N: EM 0.326/0.330/0.344, BBSE 0.330/0.346/0.324. By half: id<32000 has NEI 0.368 (EM) / 0.359 (BBSE); id≥32000 has 0.331 / 0.289. The models see only a mild NEI excess.
+- Dev resampled to a given NEI share (200 draws each), strict base vs EM-adjusted: 0.40 gives 0.7639 vs 0.7605; 0.45 gives 0.7663 vs 0.7655; 0.50 gives 0.7703 vs 0.7732; 0.55 gives 0.7738 vs 0.7824. EM recovers the true share within 0.005.
+- Conclusion: prior correction helps only if the test is ≥50% NEI. EM says it is about 34%, so it is not applied. 17b stays.
