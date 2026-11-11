@@ -5,7 +5,7 @@
 # Large local artifacts exceed GitHub's regular Git file size limit.
 *.safetensors
 /bert_student_output/**/page_embeddings*.pt
-/wiki_pages.jsonl
+# /wiki_pages.jsonl
 
 # Python/editor state and credentials
 *.py[cod]
