@@ -1,0 +1,143 @@
+{
+  "final_params": {
+    "max_depth": 3,
+    "n_estimators": 100,
+    "learning_rate": 0.05
+  },
+  "outer_params": [
+    {
+      "max_depth": 4,
+      "n_estimators": 100,
+      "learning_rate": 0.05
+    },
+    {
+      "max_depth": 4,
+      "n_estimators": 100,
+      "learning_rate": 0.05
+    },
+    {
+      "max_depth": 4,
+      "n_estimators": 100,
+      "learning_rate": 0.05
+    },
+    {
+      "max_depth": 3,
+      "n_estimators": 100,
+      "learning_rate": 0.05
+    },
+    {
+      "max_depth": 3,
+      "n_estimators": 100,
+      "learning_rate": 0.05
+    }
+  ],
+  "submission 17b（對照，A＋B 平均）": {
+    "accuracy": 0.7873333096504211,
+    "strict_hits": 2277,
+    "cfever": 0.7590000033378601,
+    "multi_page_strict": 85,
+    "refutes_as_nei": 182,
+    "nei_as_refutes": 127,
+    "recall_by_class": {
+      "supports": 0.836,
+      "refutes": 0.721,
+      "NOT ENOUGH INFO": 0.805
+    }
+  },
+  "submission 19d（本次，XGBoost out-of-fold）": {
+    "accuracy": 0.7919999957084656,
+    "strict_hits": 2285,
+    "cfever": 0.7616666555404663,
+    "multi_page_strict": 86,
+    "refutes_as_nei": 153,
+    "nei_as_refutes": 137,
+    "recall_by_class": {
+      "supports": 0.829,
+      "refutes": 0.755,
+      "NOT ENOUGH INFO": 0.792
+    }
+  },
+  "六組平均（參考，A＋B＋C＋N＋G＋O）": {
+    "accuracy": 0.7879999876022339,
+    "strict_hits": 2282,
+    "cfever": 0.7606666684150696,
+    "multi_page_strict": 85,
+    "refutes_as_nei": 175,
+    "nei_as_refutes": 134,
+    "recall_by_class": {
+      "supports": 0.823,
+      "refutes": 0.74,
+      "NOT ENOUGH INFO": 0.801
+    }
+  },
+  "XGBoost 不加權（參考，BEVERS 原版，out-of-fold）": {
+    "accuracy": 0.7946666479110718,
+    "strict_hits": 2274,
+    "cfever": 0.7580000162124634,
+    "multi_page_strict": 91,
+    "refutes_as_nei": 134,
+    "nei_as_refutes": 153,
+    "recall_by_class": {
+      "supports": 0.861,
+      "refutes": 0.761,
+      "NOT ENOUGH INFO": 0.762
+    }
+  },
+  "XGBoost 只用串接特徵（參考，out-of-fold）": {
+    "accuracy": 0.7913333177566528,
+    "strict_hits": 2284,
+    "cfever": 0.7613333463668823,
+    "multi_page_strict": 88,
+    "refutes_as_nei": 156,
+    "nei_as_refutes": 136,
+    "recall_by_class": {
+      "supports": 0.834,
+      "refutes": 0.751,
+      "NOT ENOUGH INFO": 0.789
+    }
+  },
+  "strict_fixed_vs_sub17b": 69,
+  "strict_broken_vs_sub17b": 61,
+  "upload": false,
+  "feature_importance": {
+    "A_S": 55.8367919921875,
+    "N_S": 53.17877960205078,
+    "A_N": 41.14691162109375,
+    "N_R": 40.09252166748047,
+    "O_R": 31.949106216430664,
+    "G_S": 31.388565063476562,
+    "N_N": 27.528038024902344,
+    "C_N": 24.229633331298828,
+    "B_R": 22.959163665771484,
+    "G_N": 20.82830810546875,
+    "A_R": 20.459693908691406,
+    "O_N": 19.63248634338379,
+    "O_S": 15.937005043029785,
+    "C_R": 14.804686546325684,
+    "B_N": 10.942485809326172,
+    "B_S": 10.89208698272705,
+    "G_R": 10.209192276000977,
+    "C_S": 4.518514633178711,
+    "single1_R": 4.09536600112915,
+    "single4_N": 3.732177257537842,
+    "single1_N": 3.722435235977173,
+    "single4_R": 3.591721773147583,
+    "single5_R": 3.4997072219848633,
+    "score2": 3.305203676223755,
+    "single2_R": 3.264582395553589,
+    "score3": 3.195232629776001,
+    "single4_S": 3.115621566772461,
+    "single2_N": 3.1058855056762695,
+    "single3_S": 3.1029820442199707,
+    "single1_S": 3.01607608795166,
+    "single5_S": 2.9703173637390137,
+    "score4": 2.9683523178100586,
+    "single5_N": 2.962979555130005,
+    "score5": 2.7447941303253174,
+    "single2_S": 2.700186014175415,
+    "single3_N": 2.6993815898895264,
+    "single3_R": 2.5725321769714355,
+    "score1": 2.463344097137451,
+    "pages": 1.9881770610809326
+  }
+}

@@ -1,6 +1,6 @@
 # Notebook builders
 
-Scripts that generated the submission 13–19 notebooks from earlier notebooks (cell copies plus
+Scripts that generated the submission 13–19c notebooks from earlier notebooks (cell copies plus
 targeted edits, each checked with an `assert`). They record exactly what changed between versions.
 
 They are kept as a record, not as runnable tools: each reads its source notebooks from the paths
@@ -17,7 +17,11 @@ existing notebook.
 | `build_nb17.py` | submission 17 | submissions 15, 16b |
 | `build_nb17b.py` | submission 17b | submission 16b |
 | `build_nb18.py` | submissions 18 and 18b | submission 17 (already relayouted; no `relayout_outputs.py` needed) |
-| `build_nb19.py` | submission 19 | submission 18b (cell sources; outputs not copied) |
+| `build_nb19.py` | submission 19 (LLM-written implicit refutes) | submission 18 (cell sources; outputs not copied) |
+| `build_nb19b.py` | submission 19b (conditional re-ranker for evidence slots 2–5) | submission 18 (cell sources; outputs not copied) |
+| `build_nb19d.py` | submission 19d (BEVERS-style XGBoost aggregation) | submission 18 (cell sources; outputs not copied) |
+| `build_nb19c.py` | submission 19c (omission-based NEI, after Atanasova et al. 2022) | submission 18 (cell sources; outputs not copied) |
+| `build_nb19_cmnli_dropped.py` | first sub-19 design (OCNLI + CMNLI warm-up), dropped before running | submission 18b |
 
 After building, `relayout_outputs.py` was applied to the 15, 16b, 17 and 17b notebooks to point them
 at the organised `bert_student_output/` layout (`models/…`, `cache/…`); rebuild 17/17b with

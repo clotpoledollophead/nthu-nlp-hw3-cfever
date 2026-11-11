@@ -849,7 +849,7 @@ Run note: the first pass of the training cell stopped silently after the third m
 - Member accuracy A / B / N: RoBERTa-L 0.7567 / 0.7643 / 0.7673; MacBERT-L 0.7647 / 0.7613 / 0.7720; Erlangshen-NLI (no warm-up) 0.7713 / 0.7713 / 0.7727; DeBERTa-710M 0.7780 / 0.7873 / 0.7860.
 - OCNLI dev accuracy after the 1-epoch warm-up: RoBERTa 0.7715, MacBERT 0.7922.
 - Against 17b: 28 claims fixed, 22 broken (net +6). Test: 47 labels differ from 17b.
-- **Rule (≥ 2292) failed by 9 → not uploaded.** 17b stays the final pick.
+- **Rule (≥ 2292) failed by 9.** The user uploaded it anyway for reference: **public LB 0.882** (user-reported 2026-11-11), against 0.888 for 17b. Only 47 test labels differ from 17b (about 8 in the public split), so the -0.006 means about 6 of those few public claims went the wrong way. On a sample that small this is noise, not evidence the warm-up hurts, and it doesn't change the pick. 17b stays the final pick.
 - Reading:
   - The warm-up helped as targeted, but only a little. N is the best 4-model group (+4 to +6 over A and B), and refutes recall rises to 0.734 against 0.707–0.719.
   - The two BERT-style members gained about +0.007–0.011 accuracy; DeBERTa did not gain (0.7860 vs 0.7780 / 0.7873).
@@ -861,7 +861,7 @@ Run note: the first pass of the training cell stopped silently after the third m
 - Files: `past_submissions/submission-18b/`.
 
 
-## Submission 19 prepared: larger NLI warm-up (2026-11-11, not run)
+## First sub-19 design: larger NLI warm-up (2026-11-11, dropped before running)
 
 `analysis/notebook_builders/build_nb19.py`, built from the 18b notebook.
 
@@ -879,3 +879,151 @@ Run note: the first pass of the training cell stopped silently after the third m
 - **Fixes over 18b:** the stray `2303` output in section 5 is suppressed, and the confusion matrix in the diagnostics JSON is stored with gold labels as rows.
 - **Estimate:** warm-up about 3.5–4 h plus fine-tuning about 4 h. Must not run alongside another training notebook (two DeBERTa-710M runs don't fit in GPU memory).
 
+
+## Why the NLI warm-up was dropped: 18b on dev (2026-11-11)
+
+CPU analysis from saved caches (script in the session scratchpad; numbers reproducible from `cls_probs`).
+
+| Check | Result |
+|---|---|
+| Same 3 BERT-type members (no DeBERTa, since 18 has none): A / B / C (18, plain seed 2027) / N (OCNLI) strict | 2255 / 2244 / 2252 / 2254. The warm-up gives no group-level gain over a plain new seed |
+| Target errors (gold evidence in top 5): refutes → NEI | AB 140, N 135, ABN 138 |
+| Same set: refutes → supports / supports → refutes | AB 85 / 53, N 75 / 63. Errors moved toward "refutes" |
+| Gold NEI predicted refutes | AB 127, N 134 |
+| ABN label errors where all 12 members are wrong | 302 of 635 (62 of the 138 refutes → NEI) |
+| Error overlap (Jaccard) | same model A vs B 0.741, A/B vs N 0.684, different models within A 0.593 |
+
+**Conclusion:** the warm-up shifted bias toward refutes rather than teaching implicit contradiction, and more groups trained on the same data can't fix errors that all members share. The OCNLI + CMNLI design was dropped (builder kept as `build_nb19_cmnli_dropped.py`). Sub 19 changes the training data instead.
+
+## Submission 19 prepared: LLM-written implicit refutes (2026-11-11, not run)
+
+`analysis/notebook_builders/build_nb19.py`, built from the sub-18 notebook.
+
+- **User decision (2026-11-11):** an open LLM may generate synthetic training data. Predictions still come only from the <1B encoders.
+- **New group G:**
+  - Sub-15 recipe and seed 2028, with no warm-up.
+  - The 3,972 refutes slots that sub 15 fills with rule edits (3,365 number swaps, 607 antonyms) are filled first with rewrites by `Qwen/Qwen2.5-7B-Instruct` (Qwen2.5 Technical Report, arXiv:2412.15115; Apache-2.0; downloaded in code by transformers).
+  - Rule edits stay only as a fallback.
+- **Generation (predeclared):**
+  - Input: the first 6,000 supports claims in sub 15's shuffled order, each with its gold evidence (title-prefixed, at most 600 chars).
+  - Prompt: change one key fact so the claim is contradicted only implicitly; no negation words, no plain antonym swaps, nothing the evidence doesn't cover. Three hand-written examples, not from CFEVER.
+  - Greedy decoding, bf16, batch 32. Raw outputs cached in `bert_student_output/data/llm_refutes_<fp>.jsonl`.
+  - Filters: first line, prefix and quotes stripped, s2t; drop empty, unchanged, length outside 0.5–2× the original, or more negation characters than the original.
+  - Each supports claim gives at most one refutes example, with the original gold evidence.
+- **The NEI side and the sampling rng sequence are unchanged from sub 15.**
+- **Prediction (predeclared):** A + B + G (12 models). Rule: strict dev ≥ 2292.
+- **Section 5 references:**
+  - 18b (A+B+N); G alone; N alone.
+  - A 3-BERT-member comparison of A / B / C / N / G.
+  - Refutes → NEI and NEI → refutes counts, to check G isn't just more refutes-happy.
+  - 18b's and 18's groups are read from their caches; A+B+N must reproduce `submission-18b.csv`.
+- **Estimate:** LLM generation 20–40 min (plus a 15 GB download on first run) and about 4 h of training. Run alone on the GPU.
+
+
+## Submission 18 results and sub-18 tidy-up (2026-11-11)
+
+Sub 18 finished at 14:16. The earlier "unfinished" note was wrong: its DeBERTa member did complete.
+
+| Arm | Accuracy | Strict |
+|---|---:|---:|
+| 17b (A+B, control) | 0.7873 | 2277 |
+| **18 (A+B+C)** | 0.7870 | **2277** |
+| C alone (seed 2027) | 0.7853 | 2268 |
+| A / B alone | 0.7850 / 0.7850 | 2267 / 2265 |
+
+- Member accuracy, C: RoBERTa 0.7583, MacBERT 0.7620, NLI 0.7727, DeBERTa 0.7750.
+- Against 17b: 22 fixed, 22 broken. **Rule failed → not uploaded.**
+- A third plain-seed group adds nothing, which confirms the 18b analysis: more groups on the same training data are saturated. 18b's N (2271) vs C (2268) puts the OCNLI warm-up at +3, within noise.
+- Tidy-up:
+  - Notebooks 18 and 18b moved to `past_notebooks/submission18/`.
+  - Sub-18 outputs moved to `past_submissions/submission-18/` (18b's were already filed).
+  - Nothing deleted: sub 19 reads the sub-18/18b probability caches. The weights (`cls_model_sub18_*`, `cls_model_sub18b_*`, `nli_warm_*`; about 17 GB) are no longer read by anything.
+- Sub 19 rebuilt to use the complete group C:
+  - The section 5 references now include A+B+C, which must reproduce `submission-18.csv` (it does), and C alone.
+  - The 3-member comparison was removed.
+  - `build_nb19.py` now reads the moved sub-18 notebook.
+
+**Sub-19 LLM dry run (2026-11-11, 24 random training supports claims, GPU; Qwen now in the HF cache):**
+- 18 of 24 pass the filters: 4 rejected for an added negation word, 2 for length. At that rate 6,000 candidates give about 4,500, more than the 3,972 slots.
+- Most rewrites are the intended implicit contradictions, e.g. "helped Taksin repel the Burmese invasion" → "helped Taksin invade Burma", and "Australian footballer" → "basketball player".
+- About 2 of 18 are not refutes: one is still supported (a paraphrase of the evidence) and one is NEI (adds a year the evidence lacks).
+- A second filter was tried and rejected before running: the off-the-shelf Erlangshen-NLI dropped 7 of 18 as "still entailed", but 6 of those were correct subtle contradictions, the very cases sub 19 targets. The small label noise was accepted instead, and the 4.1 markdown says so.
+
+
+## Submission 19 results (2026-11-11, finished 18:15)
+
+| Arm (dev) | Accuracy | Strict | Refutes recall | NEI recall | Refutes → NEI | NEI → refutes |
+|---|---:|---:|---:|---:|---:|---:|
+| 17b (A+B, control) | 0.7873 | **2277** | 0.721 | 0.805 | 182 | 127 |
+| **19 (A+B+G)** | 0.7877 | 2275 | 0.736 | 0.793 | 169 | 142 |
+| G alone (seed 2028) | 0.7803 | 2247 | 0.761 | 0.769 | 150 | 170 |
+| C alone (18) / N alone (18b) | 0.7853 / 0.7847 | 2268 / 2271 | 0.732 / 0.734 | 0.795 / 0.797 | 182 / 180 | 136 / 134 |
+
+- Against 17b: 34 fixed, 36 broken. **Rule failed → not uploaded.**
+- The LLM refutes did raise refutes recall, but they took it out of NEI: G calls more things refutes instead of telling refutes and NEI apart better. G alone (2247) is the weakest group so far.
+- Outputs (`submission-19*.csv/json`) are still in `bert_student_output/`, not yet moved to `past_submissions/`.
+
+## Leaderboard notes (2026-11-11)
+
+- The user reports a private score of 0.874 for the current best, from the TA's backend (official private scores are released on Nov 23).
+- The user is certain that an all-NEI file scores 0.6 on the public board. Our test predictions (35.5% NEI overall; 38% in the original-id half of the test set and 33% in the 32000–35000 id half) can't reach public 0.888 if the public set were 60% NEI under the strict metric, so the leaderboard formula is probably not plain strict CFEVER. We are waiting to ask the TA. Nothing was changed because of it.
+- Dev breakdown of 17b's 723 strict misses: 194 S/R claims lack a full gold set in the top 5 (160 of them need 2+ sentences); 529 are classifier errors (refutes → NEI 182, NEI → refutes 127, …).
+
+## Sub 19b probe: multi-sentence evidence (2026-11-11, scratchpad only)
+
+- Of the 194 retrieval misses, the missing gold sentences are: in the 100-candidate pool but ranked below 5 (107 sentences; 92 claims where every missing sentence is in the pool, mostly ranks 6–10); on a page that was retrieved but not preselected (34); on a page never retrieved (72); in the hop pool (26).
+- Rule-based reselection on the cached reranker scores did not help (evidence coverage, 17b = 1806/2000): capping sentences per page −8 to −191; adding the best sentence from a new page −4 to −19; adding sentence 0 of secondary pages +1 to +2; a coverage-aware greedy bonus at most +2.
+- Now probing a learned conditional reranker (claim + top sentence → next sentence; AdMIRaL-style, Aly & Vlachos, EMNLP 2022), trained from the sub-6 RoBERTa reranker on train claims with 2+ sentence gold sets, with its weight tuned on 2,000 held-out train claims. A 19b notebook gets built only if dev coverage gains ≥ ~15.
+
+## Submission 19c prepared: omission-based NEI (2026-11-11, not run)
+
+`analysis/notebook_builders/build_nb19c.py`, built from the sub-18 notebook.
+
+- **Source:** Atanasova, Simonsen, Lioma & Augenstein, *Fact Checking with Insufficient Evidence*, TACL 2022 (arXiv:2204.02007). Training data comes only from the CFEVER train set; nothing is downloaded.
+- **New group O:** identical to sub 18's C (sub-15 recipe, classifier seed 2027). The only change is in the 5,271 synthetic NEI examples:
+  - **Partial evidence (1,500):** for a multi-sentence gold set, drop one gold sentence and keep the rest, filled with non-gold reranker sentences to 5. Check: no complete gold set of any group remains.
+  - **Key clause (1,500, supports only):** delete the clause(s) holding a claim-specific span (number with unit, 3+ digit number, or 《title》, longest first). Checks: the span appears nowhere in the context afterwards, not in a page title, and each edited sentence keeps at least 6 characters.
+  - The remaining 2,271 slots keep the original "remove all gold sentences" examples.
+  - Selection uses its own rng (seed 2027); the main rng's calls are unchanged.
+- **Train-set candidates:** 6,977 partial evidence, 2,456 key clause.
+- **CPU dry run on the cached train rankings:** counts 1,500 / 1,500 / 2,271, 33,255 examples in total. All supports and refutes examples are identical to sub 18's, in the same order, so O differs from C only in about 3,000 NEI examples. The examples were checked by eye: the deleted clause is the one the claim needs.
+- **Prediction (predeclared):** A + B + O. Rule: strict dev ≥ 2292.
+- **Section 5 references:** 18 (ABC), 18b (ABN), 19 (ABG), each group alone. The direct test is O alone vs C alone (2268). The target is NEI → refutes (127 in 17b) going down without refutes → NEI going up.
+
+## Sub 19b probe result and notebook (2026-11-11)
+
+- **Probe result** (scratchpad `cond_probe.py`; 146,732 training pairs, 23,692 positive; 1 epoch, about 29 min):
+  - Holdout coverage (1,515 verifiable held-out train claims): 1,441 at mu = 0, rising to 1,446 at mu = 1.5–2. **mu = 1.5 chosen** (first maximum).
+  - **Dev coverage: 1,806 (17b) → 1,820 (+21 / −7).**
+- **Notebook** `NLP_HW3_NTHU_115065538_submission19b.ipynb` (`build_nb19b.py`), section 3.5:
+  - The same conditional re-ranker is trained in-notebook. Pairs are built from sorted gold sets for reproducibility.
+  - Candidate pool: own candidates + the 5 best hop candidates, de-duplicated, top 20. The anchor is the pool's top 1, and slots 2–5 are scored by base + mu · z(cond). mu is chosen on the holdout.
+  - If the selected set equals 16b's set, 16b's list is kept.
+  - Classification: 17b's 8 models unchanged. Only claims whose evidence changed are re-predicted (cache `cls_probs_sub19b_*`).
+  - Section 5: 17b vs 19b, plus "evidence only" (19b evidence with 17b labels). Rule: strict ≥ 2292.
+- **CPU dry run with stubbed models:** all new cells run. The pair counts and holdout baseline match the probe, and A+B reproduces `submission-17b.csv`.
+- **Execution:** at the user's request, Claude executes 19c and then 19b with `jupyter nbconvert --execute --inplace` (nlp-hw3 kernel), one after the other.
+
+## Submission 19d prepared: BEVERS-style aggregation (2026-11-11, queued after 19b)
+
+`analysis/notebook_builders/build_nb19d.py`. Source: DeHaven & Scott, BEVERS (FEVER workshop 2023), the top system on the CFEVER leaderboard (64.80 FEVER score on test). Its mixed singleton + concatenated aggregation with XGBoost trained on dev gave +0.2 FEVER over concatenation alone.
+
+- **No new classifiers.** Evidence is unchanged from 16b/17b.
+- **39 features:**
+  - mean probabilities of groups A/B/C/N/G/O on the concatenated context (18);
+  - 17b's 8 models on (claim, one title-prefixed evidence sentence) per slot, averaged (15; new inference, cache `cls_probs_sub19dsingle_*`);
+  - slot retrieval scores (5) and the number of distinct pages (1).
+- **Aggregator:** XGBoost 3.2.0 through the native API (scikit-learn isn't installed; `xgboost==3.2.0` added to requirements and pip-installed in code if missing).
+  - Evaluation is a nested CV: outer 5 folds stratified by label, giving out-of-fold dev predictions; inner 4-fold grid of 12 configs chosen by weighted log loss. The test model is fit on all of dev.
+- **Strict-aligned weights (decided before any real result):** S/R dev claims without full gold evidence in the top 5 (194) get weight 0. The plain BEVERS weighting is a reference arm.
+- **Rule:** out-of-fold strict ≥ 2292.
+- **CPU dry run** (O replaced by C, random singleton probabilities, so not a result):
+
+  | Arm | Strict |
+  |---|---:|
+  | Weighted | 2281 |
+  | Unweighted | 2283 |
+  | Concat-only | 2285 |
+  | Six-group average | 2271 |
+
+  Unweighted XGBoost raised accuracy +0.9 pt but strict only +6, by fitting S/R labels on claims that can't score; this motivated the weights. All code paths run, and A+B / A+B+C / A+B+N reproduce their CSVs.

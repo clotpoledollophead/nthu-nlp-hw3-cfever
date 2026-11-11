@@ -16,6 +16,7 @@ submission-14: 0.88700
 submission-15: 0.89000
 submission-16b: 0.88800
 submission-17b: 0.88800
+submission-18b: 0.88200
 # Public scores above are user-reported; dev scores are tracked in EXPERIMENT_LOG.md.
 # No separately reported public score: submission-10-blend, submission-10-training,
 # submission-10b, submission-11, submission-12-bounded-bridge,
@@ -25,5 +26,7 @@ submission-17b: 0.88800
 # submission-13-deberta, submission-15-eight-model: comparison CSVs only, not uploaded.
 # submission-16: not uploaded (strict dev 0.7527, below its 0.7580 rule).
 # submission-17: not uploaded (strict dev 0.7503, below its 0.7640 rule).
-# submission-18b: not uploaded (strict dev 0.7610, below its 0.7640 rule).
+# submission-18: not uploaded (strict dev 0.7590 = 17b, below its 0.7640 rule).
+# submission-19: not uploaded (strict dev 0.7583 = 2275 < 17b, below its 0.7640 rule).
+# submission-18b: uploaded for reference although it missed its rule (strict dev 0.7610 < 0.7640).
 # Current final pick: submission-17b (best strict dev 0.7590; public 0.88800).
