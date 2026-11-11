@@ -757,7 +757,7 @@ Notebook `NLP_HW3_NTHU_115065538_submission17b.ipynb` (run manually, about 30 mi
 - Members on hop evidence, A / B: RoBERTa-L 0.7567 / 0.7643, MacBERT-L 0.7647 / 0.7613, Erlangshen-NLI 0.7713 / 0.7713, DeBERTa-710M 0.7780 / 0.7873 (best single model so far). Dev agreement between the two copies of each model: 0.918 / 0.900 / 0.933 / 0.929.
 - Vs sub 16b: 32 strict fixed / 22 broken (net +10; sign test p ≈ 0.2). The gain is in supports recall (+8 claims); refutes +2, NEI −3, multi-page −1. Neither group is better on its own (2267 vs 2265): the gain comes from averaging two training runs, not from a better set of weights.
 - Predeclared rule (strict ≥ 16b + 9 = 2276): passed by 1 claim → upload `submission-17b.csv`. Test: 53 labels differ from sub 16b (about 9 in the public split), evidence identical; label counts NEI 2130 / S 1991 / R 1879.
-- Public LB: not yet reported. Files in `past_submissions/submission-17b/`.
+- Public LB: **0.888** (user-reported 2026-11-11), same as sub 16b. The 53 test labels that differ from 16b (about 9 in the public split) moved the public score by less than one claim, net. Sub 15 (0.890) is still the best public score; 17b remains the best on strict dev. Files in `past_submissions/submission-17b/`.
 
 
 ## Upload threshold raised (2026-11-10)
@@ -785,7 +785,7 @@ Run note: the first pass of the training cell stopped silently after the third m
 - Conclusion: the train-time hop is a dead end. Most training inputs are unchanged, and where slot 5 was replaced the extra (usually non-gold) sentence seems to act as noise rather than as useful context. Sub 17b remains the candidate. Files in `past_submissions/submission-17/`.
 
 
-## Error analysis of 17b and submissions 18 / 18b prepared (2026-11-11, not run)
+## Error analysis of 17b and submissions 18 / 18b prepared (2026-11-11)
 
 **Error analysis** (`analysis/error_analysis_17b/`; CPU only, from saved caches; reproduces 17b dev accuracy 0.7873 and strict 2277 exactly). Of the 723 lost strict points:
 
@@ -823,3 +823,15 @@ Run note: the first pass of the training cell stopped silently after the third m
 **Shared rule for 18 and 18b:**
 - Upload only if strict dev ≥ 2292 (17b + 0.005).
 - Section 5 also reports the new group alone against A (2267) and B (2265).
+
+
+## Submissions 17 / 17b tidied up (2026-11-11)
+
+- Notebooks 17 and 17b moved to `past_notebooks/submission17/`. The root now holds only 18 and 18b, both running since 07:20.
+- Outputs were already in `past_submissions/submission-17/` (not uploaded) and `submission-17b/` (uploaded).
+- Public LB for 17b recorded: 0.888, same as 16b. **17b is the current final pick:** best strict dev at 2277, and its public score is within noise of sub 15's 0.890.
+- Nothing deleted:
+  - 18/18b read the sub-15, `sub15r` and sub-17b caches plus the 16b/17b CSVs.
+  - `cls_model_sub17_*` (6.6 GB) and the sub-17 train-hop rerank caches are read by nothing now but were kept; disk has 867 GB free.
+- The builder scripts keep their build-time source paths, as a record.
+

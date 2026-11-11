@@ -5,18 +5,19 @@ Chinese fact verification with document retrieval, sentence evidence ranking, an
 ## Repository layout
 
 ```text
-NLP_HW3_NTHU_115065538_submission*.ipynb   notebooks 17, 17b (done), 18, 18b (not run); run from this folder
+NLP_HW3_NTHU_115065538_submission*.ipynb   notebooks 18, 18b (running); run from this folder
 train.jsonl dev.jsonl test.jsonl           course data (not in git)
 wiki_pages.jsonl sample_submission.csv
 README.md EXPERIMENT_LOG.md requirements.txt
 docs/                                      course handout (PDF)
 past_notebooks/                            finished notebooks, grouped by phase
   submission04-09/ submission10-12/        subs 4–9; subs 10, 10b, 11, 11b, 12, 12_blend
-  submission13-14/ submission15-16/        subs 13–14; subs 15, 16, 16b (16b = current final pick)
+  submission13-14/ submission15-16/        subs 13–14; subs 15, 16, 16b
+  submission17/                            subs 17 (not uploaded), 17b (current final pick)
   backup/ llm_diagnostics/                 drafts (incl. sub 2); LLM diagnostic notebooks
-analysis/                                  review scripts and reports; notebook_builders/ generated subs 13–17b
+analysis/                                  review scripts and reports; notebook_builders/ generated subs 13–18b
 bert_student_output/                       models/, cache/ and past_submissions/ (see "Run" below)
-  past_submissions/submission-N/           one folder per submission 1–16b (10b, 11b, 16b separate);
+  past_submissions/submission-N/           one folder per submission 1–17b (10b, 11b, 16b, 17b separate);
                                            record = public scores
 bert-base-chinese/                         tokenizer files used by the earliest notebooks
 nlp-hw3/                                   local Python environment (not in git)
@@ -29,11 +30,11 @@ with the project root as the working directory, wherever the file is (they read 
 
 | File | Status |
 |---|---|
-| `NLP_HW3_NTHU_115065538_submission17.ipynb` | Completed. Sub 16b evidence; four classifiers retrained on hop contexts (deterministic gold order). Strict dev 0.7503 (2251), below 16b and 17b; fails its rule (≥ 0.7640, 2292) → not uploaded. |
-| `NLP_HW3_NTHU_115065538_submission17b.ipynb` | Completed. Sub 16b evidence; 8-model seed ensemble (sub-15 classifiers + the `sub15r` copies). Strict dev 0.7590 (best); passed its rule (≥ 2276) → upload. Public LB pending. |
-| `NLP_HW3_NTHU_115065538_submission18.ipynb` | Not run. 17b + a third classifier group (sub-15 recipe, seed 2027) → 12-model average. Upload only if strict dev ≥ 0.7640 (2292). |
-| `NLP_HW3_NTHU_115065538_submission18b.ipynb` | Not run. Like 18, but RoBERTa-L, MacBERT-L and DeBERTa-710M are first warmed up on OCNLI (public Chinese NLI, downloaded in code from github.com/CLUEbenchmark/OCNLI). Same rule (≥ 2292). |
-| `past_notebooks/submission15-16/NLP_HW3_NTHU_115065538_submission16b.ipynb` | Completed. Sub 15 + hyperlink second hop for evidence slot 5. Strict dev 0.7557 (best); public LB 0.88800. |
+| `past_notebooks/submission17/NLP_HW3_NTHU_115065538_submission17.ipynb` | Completed. Sub 16b evidence; four classifiers retrained on hop contexts (deterministic gold order). Strict dev 0.7503 (2251), below 16b and 17b; fails its rule (≥ 0.7640, 2292) → not uploaded. |
+| `past_notebooks/submission17/NLP_HW3_NTHU_115065538_submission17b.ipynb` | Completed. Sub 16b evidence; 8-model seed ensemble (sub-15 classifiers + the `sub15r` copies). Strict dev 0.7590 (best); passed its rule (≥ 2276) → uploaded. Public LB 0.88800 (same as 16b). Current final pick. |
+| `NLP_HW3_NTHU_115065538_submission18.ipynb` | Running (started 2026-11-11). 17b + a third classifier group (sub-15 recipe, seed 2027) → 12-model average. Upload only if strict dev ≥ 0.7640 (2292). |
+| `NLP_HW3_NTHU_115065538_submission18b.ipynb` | Running (started 2026-11-11). Like 18, but RoBERTa-L, MacBERT-L and DeBERTa-710M are first warmed up on OCNLI (public Chinese NLI, downloaded in code from github.com/CLUEbenchmark/OCNLI). Same rule (≥ 2292). |
+| `past_notebooks/submission15-16/NLP_HW3_NTHU_115065538_submission16b.ipynb` | Completed. Sub 15 + hyperlink second hop for evidence slot 5. Strict dev 0.7557; public LB 0.88800. |
 | `past_notebooks/submission15-16/NLP_HW3_NTHU_115065538_submission15.ipynb` | Completed. Classifiers retrained on sub-14 reranker contexts. Strict dev 0.7530; public LB 0.89000 (ties best). |
 | `past_notebooks/submission15-16/NLP_HW3_NTHU_115065538_submission16.ipynb` | Completed, not uploaded. Sub 15 + `microsoft/mdeberta-v3-base`. Strict dev 0.7527, below its 0.7580 rule. |
 | `past_notebooks/submission13-14/NLP_HW3_NTHU_115065538_submission14.ipynb` | Completed. DeBERTa-710M reranker averaged with RoBERTa. Strict dev 0.7490; public LB 0.88700. |
@@ -55,7 +56,7 @@ with the project root as the working directory, wherever the file is (they read 
 `EXPERIMENT_LOG.md` records what changed in each submission, the scores, and which changes helped.
 Public leaderboard scores are also listed in `bert_student_output/past_submissions/record`.
 
-## Pipeline (current best on dev: submission 16b)
+## Pipeline (current best on dev: submission 17b)
 
 1. **Document retrieval:** match Wikipedia titles in the claim (30 pages) and retrieve pages with a
    fine-tuned `BAAI/bge-m3` dense retriever (20 pages). Merge both lists, then re-rank pages by their
@@ -66,13 +67,14 @@ Public leaderboard scores are also listed in `bert_student_output/past_submissio
    (input converted to simplified Chinese with OpenCC). Top 5 sentences are the evidence.
    Hyperlink second hop (sub 16b): pages linked from the top-3 sentences are searched, and their best
    sentence replaces slot 5 if it scores higher.
-3. **Classification:** equal average of four fine-tuned classifiers: `hfl/chinese-roberta-wwm-ext-large`,
+3. **Classification:** equal average of four classifier types, each trained twice with different seeds (sub 17b: 8 models): `hfl/chinese-roberta-wwm-ext-large`,
    `hfl/chinese-macbert-large`, `IDEA-CCNL/Erlangshen-Roberta-330M-NLI` (NLI head reused, evidence-first
    input) and `IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese` (simplified input, loaded in fp32).
    Training data: gold-evidence-first contexts plus synthetic NEI (evidence removed) and refutes
    (number/antonym/negation edits), three classes balanced at 11,085 each; contexts come from the same
    averaged reranker used at test time (sub 15 weights; sub 16b re-runs them only on claims whose
-   evidence the hop changed). No class offsets.
+   evidence the hop changed). No class offsets. The second copy of each (`sub15r`) uses the same recipe;
+   only the training randomness differs.
 
 All models are encoders under 1B parameters; no LLM is used for predictions.
 
@@ -83,7 +85,7 @@ Use Python 3.11 and a CUDA GPU; the runs so far used an RTX 3090 with 24 GB VRAM
 ```bash
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu130
 python -m pip install -r requirements.txt ipykernel
-python -m jupyter notebook NLP_HW3_NTHU_115065538_submission17b.ipynb
+python -m jupyter notebook past_notebooks/submission17/NLP_HW3_NTHU_115065538_submission17b.ipynb
 ```
 
 `requirements.txt` includes `opencc` (DeBERTa models, sub 13+) and `protobuf` (mDeBERTa tokenizer, sub 16).
@@ -95,7 +97,7 @@ The environment for this checkout is `nlp-hw3` (Python 3.11):
 ```bash
 cd /workspace/S115065538/nthu-nlp-hw3-cfever
 source nlp-hw3/bin/activate
-python -m jupyter notebook NLP_HW3_NTHU_115065538_submission17b.ipynb
+python -m jupyter notebook past_notebooks/submission17/NLP_HW3_NTHU_115065538_submission17b.ipynb
 ```
 
 In VS Code, choose **Python 3.11 (nlp-hw3)** as the notebook kernel, or select
@@ -125,16 +127,18 @@ results. A first full run takes several hours; later runs reuse the saved retrie
 classifiers where nothing changed. Datasets (`*.jsonl`), `*.safetensors` weights and page embeddings are
 excluded from Git; submission CSVs, diagnostics and prediction caches are tracked.
 
-Layout of `bert_student_output/` (submissions 15–17b):
+Layout of `bert_student_output/` (submissions 15–18b):
 
 ```text
 models/retriever/      dense_finetuned/, page_embeddings_bge_m3_finetuned.pt
 models/rerankers/      rerank_round1_* (RoBERTa a57270abb0a7 from sub 6, DeBERTa 23dd55c67189 from sub 14)
 models/classifiers/    cls_model_sub15_* = uploaded sub-15 classifiers;
                        cls_model_sub15r_* = the copies the sub-16 run retrained (used by 17b);
-                       cls_model_sub17_* = sub 17 (hop-context training, not uploaded)
-cache/rerank_scores/   reranker score caches (sub 14 dev/test, sub 15 train, sub 16b hop)
+                       cls_model_sub17_* = sub 17 (hop-context training, not uploaded; read by nothing);
+                       cls_model_sub18_* / sub18b_* = sub 18 / 18b; nli_warm_* = 18b OCNLI warm-up
+cache/rerank_scores/   reranker score caches (sub 14 dev/test, sub 15 train, sub 16b hop, sub 17 train hop)
 cache/cls_probs/       classifier probability caches
+data/                  external data downloaded by notebooks (OCNLI, sub 18b)
 past_submissions/      submission-N/ per submission (CSV, variants, evidence, diagnostics); record = public scores
 submission-*.csv …     a new run writes its CSV, evidence and diagnostics here; move them to past_submissions/
 ```
@@ -159,11 +163,11 @@ Checkpoints and caches of submissions 1–14 and 16, and the LLM diagnostic outp
 | 12 (qualified titles) | — | 0.7450 | 0.8850 | 0.88200 |
 | 13 (+ DeBERTa classifier) | 0.7760 | 0.7450 | 0.8850 | 0.88700 |
 | 14 (+ DeBERTa reranker) | 0.7807 | 0.7490 | **0.8955** | 0.88700 |
-| 15 (retrained on sub-14 contexts) | **0.7850** | 0.7530 | 0.8955 | **0.89000** |
-| 16 (+ mDeBERTa, not uploaded) | **0.7863** | 0.7527 | 0.8955 | — |
+| 15 (retrained on sub-14 contexts) | 0.7850 | 0.7530 | 0.8955 | **0.89000** |
+| 16 (+ mDeBERTa, not uploaded) | 0.7863 | 0.7527 | 0.8955 | — |
 | 16b (+ hyperlink hop) | 0.7850 | 0.7557 | **0.9030** | 0.88800 |
 | 17 (retrained on hop contexts, not uploaded) | 0.7803 | 0.7503 | **0.9030** | — |
-| 17b (8-model seed ensemble) | **0.7873** | **0.7590** | **0.9030** | pending |
+| 17b (8-model seed ensemble) | **0.7873** | **0.7590** | **0.9030** | 0.88800 |
 
 The public leaderboard uses only about 17% of the test set (about 1,000 claims), so differences of
 about ±0.01 are within noise. Final submissions are chosen by dev score.
