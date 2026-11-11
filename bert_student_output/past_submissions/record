@@ -23,3 +23,5 @@ submission-16b: 0.88800
 # Equality to an older CSV is not a new leaderboard submission/result.
 # submission-13-deberta, submission-15-eight-model: comparison CSVs only, not uploaded.
 # submission-16: not uploaded (strict dev 0.7527, below its 0.7580 rule).
+# submission-17b: strict dev 0.7590, passed its rule; public score pending.
+# submission-17: not uploaded (strict dev 0.7503, below its 0.7640 rule).

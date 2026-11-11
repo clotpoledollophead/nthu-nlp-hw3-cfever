@@ -5,7 +5,7 @@ Chinese fact verification with document retrieval, sentence evidence ranking, an
 ## Repository layout
 
 ```text
-NLP_HW3_NTHU_115065538_submission*.ipynb   notebooks still to run (17, 17b); run from this folder
+NLP_HW3_NTHU_115065538_submission*.ipynb   notebooks 17, 17b (done), 18, 18b (not run); run from this folder
 train.jsonl dev.jsonl test.jsonl           course data (not in git)
 wiki_pages.jsonl sample_submission.csv
 README.md EXPERIMENT_LOG.md requirements.txt
@@ -29,8 +29,10 @@ with the project root as the working directory, wherever the file is (they read 
 
 | File | Status |
 |---|---|
-| `NLP_HW3_NTHU_115065538_submission17.ipynb` | Ready, not run. Sub 16b evidence; four classifiers retrained on hop contexts (deterministic gold order). Upload only if strict dev ≥ 16b + 9 (2276). |
-| `NLP_HW3_NTHU_115065538_submission17b.ipynb` | Ready, not run. Sub 16b evidence; 8-model seed ensemble (sub-15 classifiers + the sub-16 retrained copies), no training. Upload only if strict dev ≥ 2276. |
+| `NLP_HW3_NTHU_115065538_submission17.ipynb` | Completed. Sub 16b evidence; four classifiers retrained on hop contexts (deterministic gold order). Strict dev 0.7503 (2251), below 16b and 17b; fails its rule (≥ 0.7640, 2292) → not uploaded. |
+| `NLP_HW3_NTHU_115065538_submission17b.ipynb` | Completed. Sub 16b evidence; 8-model seed ensemble (sub-15 classifiers + the `sub15r` copies). Strict dev 0.7590 (best); passed its rule (≥ 2276) → upload. Public LB pending. |
+| `NLP_HW3_NTHU_115065538_submission18.ipynb` | Not run. 17b + a third classifier group (sub-15 recipe, seed 2027) → 12-model average. Upload only if strict dev ≥ 0.7640 (2292). |
+| `NLP_HW3_NTHU_115065538_submission18b.ipynb` | Not run. Like 18, but RoBERTa-L, MacBERT-L and DeBERTa-710M are first warmed up on OCNLI (public Chinese NLI, downloaded in code from github.com/CLUEbenchmark/OCNLI). Same rule (≥ 2292). |
 | `past_notebooks/submission15-16/NLP_HW3_NTHU_115065538_submission16b.ipynb` | Completed. Sub 15 + hyperlink second hop for evidence slot 5. Strict dev 0.7557 (best); public LB 0.88800. |
 | `past_notebooks/submission15-16/NLP_HW3_NTHU_115065538_submission15.ipynb` | Completed. Classifiers retrained on sub-14 reranker contexts. Strict dev 0.7530; public LB 0.89000 (ties best). |
 | `past_notebooks/submission15-16/NLP_HW3_NTHU_115065538_submission16.ipynb` | Completed, not uploaded. Sub 15 + `microsoft/mdeberta-v3-base`. Strict dev 0.7527, below its 0.7580 rule. |
@@ -130,7 +132,7 @@ models/retriever/      dense_finetuned/, page_embeddings_bge_m3_finetuned.pt
 models/rerankers/      rerank_round1_* (RoBERTa a57270abb0a7 from sub 6, DeBERTa 23dd55c67189 from sub 14)
 models/classifiers/    cls_model_sub15_* = uploaded sub-15 classifiers;
                        cls_model_sub15r_* = the copies the sub-16 run retrained (used by 17b);
-                       cls_model_sub17_* will appear here
+                       cls_model_sub17_* = sub 17 (hop-context training, not uploaded)
 cache/rerank_scores/   reranker score caches (sub 14 dev/test, sub 15 train, sub 16b hop)
 cache/cls_probs/       classifier probability caches
 past_submissions/      submission-N/ per submission (CSV, variants, evidence, diagnostics); record = public scores
@@ -159,7 +161,9 @@ Checkpoints and caches of submissions 1–14 and 16, and the LLM diagnostic outp
 | 14 (+ DeBERTa reranker) | 0.7807 | 0.7490 | **0.8955** | 0.88700 |
 | 15 (retrained on sub-14 contexts) | **0.7850** | 0.7530 | 0.8955 | **0.89000** |
 | 16 (+ mDeBERTa, not uploaded) | **0.7863** | 0.7527 | 0.8955 | — |
-| 16b (+ hyperlink hop) | **0.7850** | **0.7557** | **0.9030** | 0.88800 |
+| 16b (+ hyperlink hop) | 0.7850 | 0.7557 | **0.9030** | 0.88800 |
+| 17 (retrained on hop contexts, not uploaded) | 0.7803 | 0.7503 | **0.9030** | — |
+| 17b (8-model seed ensemble) | **0.7873** | **0.7590** | **0.9030** | pending |
 
 The public leaderboard uses only about 17% of the test set (about 1,000 claims), so differences of
 about ±0.01 are within noise. Final submissions are chosen by dev score.

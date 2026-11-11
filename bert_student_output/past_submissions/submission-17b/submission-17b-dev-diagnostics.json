@@ -1,0 +1,65 @@
+{
+  "members_dev_accuracy": {
+    "[A] hfl/chinese-roberta-wwm-ext-large": 0.7566666666666667,
+    "[A] hfl/chinese-macbert-large": 0.7646666666666667,
+    "[A] IDEA-CCNL/Erlangshen-Roberta-330M-NLI": 0.7713333333333333,
+    "[A] IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese": 0.778,
+    "[B] hfl/chinese-roberta-wwm-ext-large": 0.7643333333333333,
+    "[B] hfl/chinese-macbert-large": 0.7613333333333333,
+    "[B] IDEA-CCNL/Erlangshen-Roberta-330M-NLI": 0.7713333333333333,
+    "[B] IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese": 0.7873333333333333
+  },
+  "submission 16b（對照）": {
+    "accuracy": 0.7850000262260437,
+    "strict_hits": 2267,
+    "cfever": 0.7556666731834412,
+    "multi_page_strict": 86,
+    "recall_by_class": {
+      "supports": 0.828,
+      "refutes": 0.719,
+      "NOT ENOUGH INFO": 0.808
+    }
+  },
+  "submission 17b（本次）": {
+    "accuracy": 0.7873333096504211,
+    "strict_hits": 2277,
+    "cfever": 0.7590000033378601,
+    "multi_page_strict": 85,
+    "recall_by_class": {
+      "supports": 0.836,
+      "refutes": 0.721,
+      "NOT ENOUGH INFO": 0.805
+    }
+  },
+  "第二組四模型（參考）": {
+    "accuracy": 0.7850000262260437,
+    "strict_hits": 2265,
+    "cfever": 0.7549999952316284,
+    "multi_page_strict": 85,
+    "recall_by_class": {
+      "supports": 0.84,
+      "refutes": 0.707,
+      "NOT ENOUGH INFO": 0.808
+    }
+  },
+  "strict_fixed_vs_sub16b": 32,
+  "strict_broken_vs_sub16b": 22,
+  "upload": true,
+  "confusion": {
+    "supports": {
+      "supports": 836,
+      "refutes": 97,
+      "NOT ENOUGH INFO": 68
+    },
+    "refutes": {
+      "supports": 69,
+      "refutes": 721,
+      "NOT ENOUGH INFO": 127
+    },
+    "NOT ENOUGH INFO": {
+      "supports": 95,
+      "refutes": 182,
+      "NOT ENOUGH INFO": 805
+    }
+  }
+}

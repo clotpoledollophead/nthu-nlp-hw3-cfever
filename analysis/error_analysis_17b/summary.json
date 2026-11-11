@@ -1,0 +1,249 @@
+{
+  "totals": {
+    "claims": 3000,
+    "label_correct": 2362,
+    "strict": 2277,
+    "label_wrong": 638,
+    "label_right_evidence_wrong": 85
+  },
+  "confusion_gold_pred": {
+    "NOT ENOUGH INFO|NOT ENOUGH INFO": 805,
+    "NOT ENOUGH INFO|refutes": 127,
+    "NOT ENOUGH INFO|supports": 68,
+    "refutes|NOT ENOUGH INFO": 182,
+    "refutes|refutes": 721,
+    "refutes|supports": 97,
+    "supports|NOT ENOUGH INFO": 95,
+    "supports|refutes": 69,
+    "supports|supports": 836
+  },
+  "verifiable_gold_stage": {
+    "sentence_not_preselected": 24,
+    "top5": 1806,
+    "rank11+": 52,
+    "rank6-10": 63,
+    "page_not_retrieved": 55
+  },
+  "outcome_by_stage": {
+    "supports|top5": {
+      "n": 898,
+      "supports": 789,
+      "NOT ENOUGH INFO": 56,
+      "refutes": 53
+    },
+    "supports|rank6-10": {
+      "n": 31,
+      "supports": 18,
+      "refutes": 4,
+      "NOT ENOUGH INFO": 9
+    },
+    "supports|rank11+": {
+      "n": 26,
+      "supports": 12,
+      "refutes": 3,
+      "NOT ENOUGH INFO": 11
+    },
+    "supports|sentence_not_preselected": {
+      "n": 11,
+      "supports": 7,
+      "NOT ENOUGH INFO": 4
+    },
+    "supports|page_not_retrieved": {
+      "n": 34,
+      "NOT ENOUGH INFO": 15,
+      "supports": 10,
+      "refutes": 9
+    },
+    "refutes|top5": {
+      "n": 908,
+      "NOT ENOUGH INFO": 140,
+      "refutes": 683,
+      "supports": 85
+    },
+    "refutes|rank6-10": {
+      "n": 32,
+      "NOT ENOUGH INFO": 16,
+      "refutes": 14,
+      "supports": 2
+    },
+    "refutes|rank11+": {
+      "n": 26,
+      "refutes": 11,
+      "supports": 3,
+      "NOT ENOUGH INFO": 12
+    },
+    "refutes|sentence_not_preselected": {
+      "n": 13,
+      "supports": 3,
+      "refutes": 6,
+      "NOT ENOUGH INFO": 4
+    },
+    "refutes|page_not_retrieved": {
+      "n": 21,
+      "NOT ENOUGH INFO": 10,
+      "refutes": 7,
+      "supports": 4
+    }
+  },
+  "refutes_to_nei": {
+    "top5": 140,
+    "rank6-10": 16,
+    "rank11+": 12,
+    "sentence_not_preselected": 4,
+    "page_not_retrieved": 10
+  },
+  "supports_to_nei": {
+    "top5": 56,
+    "rank6-10": 9,
+    "rank11+": 11,
+    "sentence_not_preselected": 4,
+    "page_not_retrieved": 15
+  },
+  "label_right_evidence_wrong_by_stage": {
+    "sentence_not_preselected": 13,
+    "rank11+": 23,
+    "rank6-10": 32,
+    "page_not_retrieved": 17
+  },
+  "partial_gold_when_not_top5": {
+    "sentence_not_preselected|partial=False": 10,
+    "sentence_not_preselected|partial=True": 14,
+    "rank11+|partial=True": 46,
+    "rank6-10|partial=True": 48,
+    "page_not_retrieved|partial=True": 46,
+    "page_not_retrieved|partial=False": 9,
+    "rank6-10|partial=False": 15,
+    "rank11+|partial=False": 6
+  },
+  "ceilings": {
+    "strict_if_all_top5_gold_claims_labelled_right": 2806,
+    "strict_gain_if_rank6-10_moved_into_top5_and_label_kept": 32,
+    "wrong_label_with_gold_in_top5": 334,
+    "wrong_label_nei_gold": 195
+  },
+  "accuracy_by_confidence": {
+    "0.0-0.5": {
+      "n": 122,
+      "label_acc": 0.475
+    },
+    "0.5-0.6": {
+      "n": 246,
+      "label_acc": 0.528
+    },
+    "0.6-0.7": {
+      "n": 235,
+      "label_acc": 0.574
+    },
+    "0.7-0.8": {
+      "n": 263,
+      "label_acc": 0.65
+    },
+    "0.8-0.9": {
+      "n": 361,
+      "label_acc": 0.762
+    },
+    "0.9-1.0": {
+      "n": 1773,
+      "label_acc": 0.898
+    }
+  },
+  "accuracy_by_member_agreement": {
+    "2/8": {
+      "n": 4,
+      "label_acc": 0.5
+    },
+    "3/8": {
+      "n": 26,
+      "label_acc": 0.538
+    },
+    "4/8": {
+      "n": 140,
+      "label_acc": 0.507
+    },
+    "5/8": {
+      "n": 182,
+      "label_acc": 0.522
+    },
+    "6/8": {
+      "n": 248,
+      "label_acc": 0.581
+    },
+    "7/8": {
+      "n": 254,
+      "label_acc": 0.642
+    },
+    "8/8": {
+      "n": 2146,
+      "label_acc": 0.873
+    }
+  },
+  "multi_page": {
+    "n": 244,
+    "strict": 85,
+    "stage": {
+      "sentence_not_preselected": 10,
+      "top5": 119,
+      "rank11+": 34,
+      "rank6-10": 32,
+      "page_not_retrieved": 49
+    }
+  },
+  "errors_by_domain": {
+    "世界地理": {
+      "n": 278,
+      "strict": 0.763
+    },
+    "人文與社會科學": {
+      "n": 418,
+      "strict": 0.77
+    },
+    "人物": {
+      "n": 821,
+      "strict": 0.769
+    },
+    "其他": {
+      "n": 354,
+      "strict": 0.771
+    },
+    "宗教": {
+      "n": 115,
+      "strict": 0.791
+    },
+    "工程與科技": {
+      "n": 98,
+      "strict": 0.806
+    },
+    "影視": {
+      "n": 115,
+      "strict": 0.783
+    },
+    "政治": {
+      "n": 61,
+      "strict": 0.754
+    },
+    "文化": {
+      "n": 93,
+      "strict": 0.796
+    },
+    "生活": {
+      "n": 247,
+      "strict": 0.7
+    },
+    "自然科學": {
+      "n": 334,
+      "strict": 0.707
+    },
+    "運動": {
+      "n": 66,
+      "strict": 0.758
+    }
+  },
+  "nei_errors": {
+    "n": 195,
+    "pred": {
+      "supports": 68,
+      "refutes": 127
+    },
+    "high_conf_>=0.8": 80
+  }
+}

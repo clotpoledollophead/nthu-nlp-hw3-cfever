@@ -742,3 +742,84 @@ Deleted `bert_student_output/archive/` (21 GB: checkpoints and probability cache
 - `bert_student_output/` now has `models/{retriever,rerankers,classifiers}/`, `cache/{rerank_scores,cls_probs}/` and `past_submissions/`. Notebooks 15, 16b, 17 and 17b were updated by `analysis/notebook_builders/relayout_outputs.py` (code only). Cache keys that hashed a model path still use the old top-level path, so every existing reranker-score and classifier-probability cache is reused; verified by running each notebook's parameter cell (all pinned files found) and comparing the key paths.
 - `past_submissions/` holds one folder per submission (`submission-1/` … `submission-16b/`; variants such as 10-preselect200, 12-blend and 13-deberta sit in their parent's folder; 10b, 11b and 16b have their own). All references in notebooks, analysis scripts, builders and README were rewritten.
 - `past_notebooks/` grouped by phase: `submission04-09/`, `submission10-12/`, `submission13-14/`, `submission15-16/`, plus `backup/` and `llm_diagnostics/`.
+
+
+## Submission 17b results: 8-model seed ensemble (2026-11-10)
+
+Notebook `NLP_HW3_NTHU_115065538_submission17b.ipynb` (run manually, about 30 min). Sub-16b evidence (asserted identical), classifiers = the four uploaded sub-15 models (group A) + the four sub-15 copies retrained during the sub-16 run (group B, `cls_model_sub15r_*`), equal average. Group A reproduces `submission-15.csv` and `submission-16b.csv` exactly. Only the 960 dev / 1,880 test claims whose evidence the hop changed were re-classified.
+
+| Dev (same evidence) | Accuracy | Strict | Multi-page strict | Recall S/R/N |
+|---|---:|---:|---:|---:|
+| Sub 16b (group A) | 0.7850 | 0.7557 (2267) | 86/244 | 0.828/0.719/0.808 |
+| Group B alone (reference) | 0.7850 | 0.7550 (2265) | 85/244 | 0.840/0.707/0.808 |
+| **Sub 17b (A + B)** | **0.7873** | **0.7590 (2277)** | 85/244 | 0.836/0.721/0.805 |
+
+- Members on hop evidence, A / B: RoBERTa-L 0.7567 / 0.7643, MacBERT-L 0.7647 / 0.7613, Erlangshen-NLI 0.7713 / 0.7713, DeBERTa-710M 0.7780 / 0.7873 (best single model so far). Dev agreement between the two copies of each model: 0.918 / 0.900 / 0.933 / 0.929.
+- Vs sub 16b: 32 strict fixed / 22 broken (net +10; sign test p ≈ 0.2). The gain is in supports recall (+8 claims); refutes +2, NEI −3, multi-page −1. Neither group is better on its own (2267 vs 2265): the gain comes from averaging two training runs, not from a better set of weights.
+- Predeclared rule (strict ≥ 16b + 9 = 2276): passed by 1 claim → upload `submission-17b.csv`. Test: 53 labels differ from sub 16b (about 9 in the public split), evidence identical; label counts NEI 2130 / S 1991 / R 1879.
+- Public LB: not yet reported. Files in `past_submissions/submission-17b/`.
+
+
+## Upload threshold raised (2026-11-10)
+
+Set by the user after sub 17b (strict 0.7590, 2277/3000) passed its rule: from now on an experiment is uploaded only if strict dev ≥ the current best + 0.005 (15 claims). For sub 17 (still running when this was set) and later: **strict ≥ 0.7640 (2292/3000)**. The sub-17 notebook's printed rule still says 2276 (it was built earlier); apply 2292 instead (edit `need = 2292` in section 5, or compare by hand). Run-to-run noise from retraining the same setup is 2–8 claims, so the old +9 bar was barely above noise; +15 makes a pass more meaningful.
+
+
+## Submission 17 results: classifiers retrained on hop contexts (2026-11-11)
+
+Notebook `NLP_HW3_NTHU_115065538_submission17.ipynb` (run manually, 2026-11-10 → 11-11 00:18). The training-set hop ran with the same rule as dev/test: 3.1 hop pages per claim, candidates for 15,924/24,012 claims, slot 5 replaced for 7,709/24,012 (32%, the same share as dev 960/3,000). Train Evidence R@5 0.9534 → 0.9606 (reference only; the rerankers were trained on these claims). Training data rebuilt with the sub-6 recipe: 33,255 examples, 11,085 per class, same augmentation counts as sub 15. Dev/test evidence verified identical to sub 16b (per claim), so only the classifiers differ.
+
+Run note: the first pass of the training cell stopped silently after the third model (Erlangshen-NLI, 21:55); its output was lost because the cell's type was switched to markdown and back while it was running, so the cause is unknown. Rerunning the cell loaded the three cached models and trained only DeBERTa-710M, which finished normally (epoch-2 loss 0.313).
+
+| Dev (same evidence) | Accuracy | Strict | Multi-page strict | Recall S/R/N |
+|---|---:|---:|---:|---:|
+| Sub 17b (current best) | 0.7873 | 0.7590 (2277) | 85/244 | 0.836/0.721/0.805 |
+| Sub 16b | 0.7850 | 0.7557 (2267) | 86/244 | 0.828/0.719/0.808 |
+| **Sub 17** | 0.7803 | **0.7503 (2251)** | 86/244 | 0.824/0.721/0.796 |
+| Sub 16b + 17, 8-model average (reference) | 0.7827 | 0.7537 (2261) | 84/244 | 0.823/0.723/0.802 |
+
+- Members, sub 16b → 17 (single-model dev accuracy): RoBERTa-L 0.7567 → 0.7543, MacBERT-L 0.7647 → 0.7643, Erlangshen-NLI 0.7713 → 0.7700, DeBERTa-710M 0.7780 → 0.7747. All four slightly lower; the 17b retrained copies (0.7643 / 0.7613 / 0.7713 / 0.7873) bracket or beat them.
+- Vs sub 16b: 48 strict fixed / 64 broken (net −16); vs sub 17b −26. Multi-page strict unchanged (86/244), so matching the training contexts to the hop did not help the claims the hop was meant for. Losses are mostly NEI recall (0.808 → 0.796).
+- Unlike the sub-15r copies (17b), adding the sub-17 models to the sub-16b ensemble lowers the score (2261 < 2267): these models are not just another seed of the same quality.
+- Upload rule (strict ≥ 0.7640, 2292; the notebook printed the old 2276 rule): **fails by 41 claims → not uploaded.** Test: 119 labels differ from sub 16b (`submission-17.csv`), 56 for the 8-model variant (`submission-17-eight-model.csv`, reference only).
+- Conclusion: the train-time hop is a dead end. Most training inputs are unchanged, and where slot 5 was replaced the extra (usually non-gold) sentence seems to act as noise rather than as useful context. Sub 17b remains the candidate. Files in `past_submissions/submission-17/`.
+
+
+## Error analysis of 17b and submissions 18 / 18b prepared (2026-11-11, not run)
+
+**Error analysis** (`analysis/error_analysis_17b/`; CPU only, from saved caches; reproduces 17b dev accuracy 0.7873 and strict 2277 exactly). Of the 723 lost strict points:
+
+| Cause | Claims | Share |
+|---|---:|---:|
+| Wrong label, gold already in top 5 | 334 | 46% |
+| Wrong label on gold-NEI claims | 195 | 27% |
+| Wrong label, gold not in top 5 | 109 | 15% |
+| Right label, gold not in top 5 | 85 | 12% |
+
+- Of the 334, refutes → NEI is the largest group (140), mostly implicit contradictions, e.g. "taught at" vs "graduated from".
+- Some supports → refutes cases look like label noise.
+- Retrieval upper bound: about +32, if every gold group at rank 6–10 moved into the top 5.
+- The 8 members all agree on 2,146 claims (accuracy 0.873). On the other 854 claims accuracy is about 0.57.
+
+**User rule (2026-11-11):** public external datasets, pretrained checkpoints and synthetic training data are allowed. Each must name its source, and any download must happen in the notebook code.
+
+**Submission 18** (`build_nb18.py`):
+- Retrieval, reranking and hop evidence are identical to 16b/17b.
+- Adds a third group of the four classifiers (group C), trained with the exact sub-15 recipe (no training-set hop). The classifier seed is 2027 (shuffling and initialisation); augmentation still uses seed 2026.
+- Prediction: 12-model average of A + B (reconstructed from caches; asserted to reproduce `submission-16b.csv` and `submission-17b.csv`) + C.
+- `gold_first_evidence` uses the deterministic tie order from sub 17, so cache fingerprints stay stable across kernel restarts.
+- Target: the 854 claims where the 8 members disagree.
+
+**Submission 18b:**
+- Same as 18, but RoBERTa-L, MacBERT-L and DeBERTa-710M first get 1 epoch of OCNLI warm-up:
+  - Data: OCNLI, Hu et al. 2020, from the official CLUEbenchmark GitHub. The notebook downloads it with `requests` (urllib fails SSL verification on this machine): 50,437 training pairs after dropping the 49 marked "-".
+  - Labels: entailment → supports, contradiction → refutes, neutral → NEI; the classification head is kept for the CFEVER step.
+  - Text converted to Traditional Chinese with s2t.
+  - Max length 128, batch 32, lr 2e-5 (1e-5 for DeBERTa).
+  - OCNLI dev accuracy is printed as a check.
+- The group-N Erlangshen-NLI shares its fingerprint and files with 18's group C.
+- Target: the 334 errors where the gold evidence is in the top 5 but the label is wrong.
+
+**Shared rule for 18 and 18b:**
+- Upload only if strict dev ≥ 2292 (17b + 0.005).
+- Section 5 also reports the new group alone against A (2267) and B (2265).
