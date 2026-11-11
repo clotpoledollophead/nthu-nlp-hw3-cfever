@@ -25,4 +25,5 @@ submission-17b: 0.88800
 # submission-13-deberta, submission-15-eight-model: comparison CSVs only, not uploaded.
 # submission-16: not uploaded (strict dev 0.7527, below its 0.7580 rule).
 # submission-17: not uploaded (strict dev 0.7503, below its 0.7640 rule).
+# submission-18b: not uploaded (strict dev 0.7610, below its 0.7640 rule).
 # Current final pick: submission-17b (best strict dev 0.7590; public 0.88800).

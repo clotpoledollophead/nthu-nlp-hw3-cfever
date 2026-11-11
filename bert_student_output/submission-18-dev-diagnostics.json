@@ -1,0 +1,99 @@
+{
+  "members_dev_accuracy": {
+    "hfl/chinese-roberta-wwm-ext-large": {
+      "A": 0.7566666666666667,
+      "B": 0.7643333333333333,
+      "C": 0.7583333333333333
+    },
+    "hfl/chinese-macbert-large": {
+      "A": 0.7646666666666667,
+      "B": 0.7613333333333333,
+      "C": 0.762
+    },
+    "IDEA-CCNL/Erlangshen-Roberta-330M-NLI": {
+      "A": 0.7713333333333333,
+      "B": 0.7713333333333333,
+      "C": 0.7726666666666666
+    },
+    "IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese": {
+      "A": 0.778,
+      "B": 0.7873333333333333,
+      "C": 0.775
+    }
+  },
+  "submission 17b（對照，A＋B）": {
+    "accuracy": 0.7873333096504211,
+    "strict_hits": 2277,
+    "cfever": 0.7590000033378601,
+    "multi_page_strict": 85,
+    "recall_by_class": {
+      "supports": 0.836,
+      "refutes": 0.721,
+      "NOT ENOUGH INFO": 0.805
+    }
+  },
+  "submission 18（本次，A＋B＋C）": {
+    "accuracy": 0.7870000004768372,
+    "strict_hits": 2277,
+    "cfever": 0.7590000033378601,
+    "multi_page_strict": 86,
+    "recall_by_class": {
+      "supports": 0.834,
+      "refutes": 0.723,
+      "NOT ENOUGH INFO": 0.804
+    }
+  },
+  "第三組四模型（參考，C）": {
+    "accuracy": 0.7853333353996277,
+    "strict_hits": 2268,
+    "cfever": 0.7559999823570251,
+    "multi_page_strict": 84,
+    "recall_by_class": {
+      "supports": 0.829,
+      "refutes": 0.732,
+      "NOT ENOUGH INFO": 0.795
+    }
+  },
+  "submission 16b（參考，A）": {
+    "accuracy": 0.7850000262260437,
+    "strict_hits": 2267,
+    "cfever": 0.7556666731834412,
+    "multi_page_strict": 86,
+    "recall_by_class": {
+      "supports": 0.828,
+      "refutes": 0.719,
+      "NOT ENOUGH INFO": 0.808
+    }
+  },
+  "第二組四模型（參考，B）": {
+    "accuracy": 0.7850000262260437,
+    "strict_hits": 2265,
+    "cfever": 0.7549999952316284,
+    "multi_page_strict": 85,
+    "recall_by_class": {
+      "supports": 0.84,
+      "refutes": 0.707,
+      "NOT ENOUGH INFO": 0.808
+    }
+  },
+  "strict_fixed_vs_sub17b": 22,
+  "strict_broken_vs_sub17b": 22,
+  "upload": false,
+  "confusion": {
+    "supports": {
+      "supports": 834,
+      "refutes": 93,
+      "NOT ENOUGH INFO": 67
+    },
+    "refutes": {
+      "supports": 75,
+      "refutes": 723,
+      "NOT ENOUGH INFO": 129
+    },
+    "NOT ENOUGH INFO": {
+      "supports": 91,
+      "refutes": 184,
+      "NOT ENOUGH INFO": 804
+    }
+  }
+}

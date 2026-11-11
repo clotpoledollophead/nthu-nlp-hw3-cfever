@@ -835,3 +835,47 @@ Run note: the first pass of the training cell stopped silently after the third m
   - `cls_model_sub17_*` (6.6 GB) and the sub-17 train-hop rerank caches are read by nothing now but were kept; disk has 867 GB free.
 - The builder scripts keep their build-time source paths, as a record.
 
+
+## Submission 18b results: OCNLI warm-up (2026-11-11)
+
+| Arm | Accuracy | Strict | Refutes recall |
+|---|---:|---:|---:|
+| 17b (A+B, control, reproduced) | 0.7873 | 2277 | 0.721 |
+| **18b (A+B+N, 12 models)** | 0.7883 | **2283** | 0.728 |
+| N alone (warm-up group) | 0.7847 | 2271 | 0.734 |
+| A alone (16b) | 0.7850 | 2267 | 0.719 |
+| B alone | 0.7850 | 2265 | 0.707 |
+
+- Member accuracy A / B / N: RoBERTa-L 0.7567 / 0.7643 / 0.7673; MacBERT-L 0.7647 / 0.7613 / 0.7720; Erlangshen-NLI (no warm-up) 0.7713 / 0.7713 / 0.7727; DeBERTa-710M 0.7780 / 0.7873 / 0.7860.
+- OCNLI dev accuracy after the 1-epoch warm-up: RoBERTa 0.7715, MacBERT 0.7922.
+- Against 17b: 28 claims fixed, 22 broken (net +6). Test: 47 labels differ from 17b.
+- **Rule (≥ 2292) failed by 9 → not uploaded.** 17b stays the final pick.
+- Reading:
+  - The warm-up helped as targeted, but only a little. N is the best 4-model group (+4 to +6 over A and B), and refutes recall rises to 0.734 against 0.707–0.719.
+  - The two BERT-style members gained about +0.007–0.011 accuracy; DeBERTa did not gain (0.7860 vs 0.7780 / 0.7873).
+  - In the 12-model average the gain shrinks to +6, which is within seed noise.
+- Run notes:
+  - 18 and 18b first ran at the same time. 18b ran out of GPU memory at DeBERTa-710M and was rerun alone.
+  - The Erlangshen-NLI file is shared and was written by both runs, so group N's copy may be either run's (they differ by 0.001 in accuracy).
+  - Sub 18 has not finished: its RoBERTa, MacBERT and NLI members are saved, its DeBERTa member is not.
+- Files: `past_submissions/submission-18b/`.
+
+
+## Submission 19 prepared: larger NLI warm-up (2026-11-11, not run)
+
+`analysis/notebook_builders/build_nb19.py`, built from the 18b notebook.
+
+- **Idea:** 18b showed the warm-up direction works (best 4-model group, higher refutes recall) but the effect was too small. Sub 19 uses about 9× more NLI data.
+- **New group W:**
+  - RoBERTa-L, MacBERT-L and DeBERTa-710M warm up for 1 epoch on OCNLI + CMNLI: 50,437 + 391,783 = 442,220 pairs, merged and shuffled.
+  - Same mapping and hyperparameters as 18b: max length 128, batch 32, lr 2e-5 (1e-5 for DeBERTa), s2t conversion.
+  - Then the sub-15 CFEVER fine-tune.
+  - Erlangshen-NLI: no warm-up, retrained with the new seed so it is not a duplicate of 18/18b's copy.
+  - Classifier seed 2028.
+- **CMNLI source:** CLUE benchmark (Xu et al., COLING 2020), `https://storage.googleapis.com/cluebenchmark/tasks/cmnli_public.zip`, downloaded in code with `requests`. It is a Chinese translation of MNLI + XNLI. Cited in the intro, the parameter cell, section 4 and the References.
+- **Prediction (predeclared):** 16-model average A + B + N + W, where N is 18b's group read from its probability caches. The notebook asserts that A, A+B and A+B+N reproduce the 16b, 17b and 18b CSVs; a CPU dry run confirmed all three.
+- **Reference arms:** A+B+W (OCNLI+CMNLI vs 18b's OCNLI-only group) and W alone against N (2271), A (2267) and B (2265).
+- **Rule:** upload only if A+B+N+W strict dev ≥ 2292.
+- **Fixes over 18b:** the stray `2303` output in section 5 is suppressed, and the confusion matrix in the diagnostics JSON is stored with gold labels as rows.
+- **Estimate:** warm-up about 3.5–4 h plus fine-tuning about 4 h. Must not run alongside another training notebook (two DeBERTa-710M runs don't fit in GPU memory).
+
