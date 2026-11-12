@@ -24,3 +24,6 @@ venv/
 /bert_student_output/models/**/*_ckpt_*/
 /_smoke_*.ipynb
 /bert_student_output/models/**/*smoke*/
+/analysis/queue_*.log
+/analysis/queue_21c_smoke_result.ipynb
+/analysis/.queue_21b_gpu

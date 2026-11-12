@@ -1,0 +1,305 @@
+{
+  "members_dev_accuracy": {
+    "A:hfl/chinese-roberta-wwm-ext-large": 0.7566666603088379,
+    "A:hfl/chinese-macbert-large": 0.7646666765213013,
+    "A:IDEA-CCNL/Erlangshen-Roberta-330M-NLI": 0.7713333368301392,
+    "A:IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese": 0.777999997138977,
+    "B:hfl/chinese-roberta-wwm-ext-large": 0.7643333077430725,
+    "B:hfl/chinese-macbert-large": 0.7613333463668823,
+    "B:IDEA-CCNL/Erlangshen-Roberta-330M-NLI": 0.7713333368301392,
+    "B:IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese": 0.7873333096504211,
+    "L:Qwen/Qwen3.5-0.8B": 0.7799999713897705,
+    "L:Qwen/Qwen3-0.6B": 0.7663333415985107,
+    "M:Qwen/Qwen3.5-0.8B": 0.781333327293396,
+    "M:Qwen/Qwen3-0.6B": 0.7760000228881836,
+    "N:Qwen/Qwen3.5-0.8B": 0.7826666831970215,
+    "N(16b):Qwen/Qwen3.5-0.8B": 0.784333348274231,
+    "N:Qwen/Qwen3-0.6B": 0.778333306312561,
+    "N(16b):Qwen/Qwen3-0.6B": 0.7730000019073486
+  },
+  "submission 20c（對照，A＋B＋L，20c 證據）": {
+    "accuracy": 0.7933333516120911,
+    "strict_hits": 2314,
+    "cfever": 0.7713333368301392,
+    "predicted_counts": [
+      999,
+      915,
+      1086
+    ],
+    "recall_by_class": {
+      "supports": 0.84,
+      "refutes": 0.729,
+      "NOT ENOUGH INFO": 0.811
+    },
+    "verifiable_complete_to_nei": 212,
+    "verifiable_incomplete_to_nei": 63,
+    "nei_to_refutes": 119,
+    "nei_to_supports": 70,
+    "newly_complete_label_right": 20
+  },
+  "submission 20e（本次，A＋B＋L＋M＋N，20c 證據）": {
+    "accuracy": 0.800000011920929,
+    "strict_hits": 2330,
+    "cfever": 0.7766666412353516,
+    "predicted_counts": [
+      995,
+      923,
+      1082
+    ],
+    "recall_by_class": {
+      "supports": 0.843,
+      "refutes": 0.741,
+      "NOT ENOUGH INFO": 0.816
+    },
+    "verifiable_complete_to_nei": 204,
+    "verifiable_incomplete_to_nei": 62,
+    "nei_to_refutes": 118,
+    "nei_to_supports": 66,
+    "strict_fixed_vs_control": 45,
+    "strict_broken_vs_control": 29,
+    "newly_complete_label_right": 23
+  },
+  "A＋B＋L＋N（第一版設計），20c 證據": {
+    "accuracy": 0.7950000166893005,
+    "strict_hits": 2318,
+    "cfever": 0.7726666927337646,
+    "predicted_counts": [
+      999,
+      915,
+      1086
+    ],
+    "recall_by_class": {
+      "supports": 0.84,
+      "refutes": 0.73,
+      "NOT ENOUGH INFO": 0.815
+    },
+    "verifiable_complete_to_nei": 209,
+    "verifiable_incomplete_to_nei": 62,
+    "nei_to_refutes": 117,
+    "nei_to_supports": 68,
+    "strict_fixed_vs_control": 25,
+    "strict_broken_vs_control": 21,
+    "newly_complete_label_right": 22
+  },
+  "A＋B＋L＋M（20d 的 adapter 在 20c 證據上），20c 證據": {
+    "accuracy": 0.7986666560173035,
+    "strict_hits": 2324,
+    "cfever": 0.7746666669845581,
+    "predicted_counts": [
+      1003,
+      921,
+      1076
+    ],
+    "recall_by_class": {
+      "supports": 0.845,
+      "refutes": 0.736,
+      "NOT ENOUGH INFO": 0.815
+    },
+    "verifiable_complete_to_nei": 203,
+    "verifiable_incomplete_to_nei": 58,
+    "nei_to_refutes": 117,
+    "nei_to_supports": 68,
+    "strict_fixed_vs_control": 26,
+    "strict_broken_vs_control": 16,
+    "newly_complete_label_right": 24
+  },
+  "A＋B＋N（以 N 取代 L），20c 證據": {
+    "accuracy": 0.7916666865348816,
+    "strict_hits": 2309,
+    "cfever": 0.7696666717529297,
+    "predicted_counts": [
+      996,
+      921,
+      1083
+    ],
+    "recall_by_class": {
+      "supports": 0.837,
+      "refutes": 0.728,
+      "NOT ENOUGH INFO": 0.81
+    },
+    "verifiable_complete_to_nei": 211,
+    "verifiable_incomplete_to_nei": 62,
+    "nei_to_refutes": 123,
+    "nei_to_supports": 67,
+    "strict_fixed_vs_control": 21,
+    "strict_broken_vs_control": 26,
+    "newly_complete_label_right": 25
+  },
+  "M＋N（只有看過 20c 證據的成員），20c 證據": {
+    "accuracy": 0.7923333048820496,
+    "strict_hits": 2308,
+    "cfever": 0.7693333625793457,
+    "predicted_counts": [
+      1009,
+      911,
+      1080
+    ],
+    "recall_by_class": {
+      "supports": 0.844,
+      "refutes": 0.726,
+      "NOT ENOUGH INFO": 0.807
+    },
+    "verifiable_complete_to_nei": 210,
+    "verifiable_incomplete_to_nei": 63,
+    "nei_to_refutes": 121,
+    "nei_to_supports": 72,
+    "strict_fixed_vs_control": 118,
+    "strict_broken_vs_control": 124,
+    "newly_complete_label_right": 33
+  },
+  "N 組單獨，20c 證據": {
+    "accuracy": 0.7900000214576721,
+    "strict_hits": 2305,
+    "cfever": 0.7683333158493042,
+    "predicted_counts": [
+      997,
+      913,
+      1090
+    ],
+    "recall_by_class": {
+      "supports": 0.837,
+      "refutes": 0.729,
+      "NOT ENOUGH INFO": 0.804
+    },
+    "verifiable_complete_to_nei": 219,
+    "verifiable_incomplete_to_nei": 67,
+    "nei_to_refutes": 120,
+    "nei_to_supports": 76,
+    "strict_fixed_vs_control": 130,
+    "strict_broken_vs_control": 139,
+    "newly_complete_label_right": 32
+  },
+  "A＋B＋L＋M＋N:Qwen3.5-0.8B，20c 證據": {
+    "accuracy": 0.796999990940094,
+    "strict_hits": 2319,
+    "cfever": 0.7730000019073486,
+    "predicted_counts": [
+      999,
+      922,
+      1079
+    ],
+    "recall_by_class": {
+      "supports": 0.843,
+      "refutes": 0.734,
+      "NOT ENOUGH INFO": 0.814
+    },
+    "verifiable_complete_to_nei": 208,
+    "verifiable_incomplete_to_nei": 57,
+    "nei_to_refutes": 119,
+    "nei_to_supports": 67,
+    "strict_fixed_vs_control": 33,
+    "strict_broken_vs_control": 28,
+    "newly_complete_label_right": 24
+  },
+  "A＋B＋L＋M＋N:Qwen3-0.6B，20c 證據": {
+    "accuracy": 0.7993333339691162,
+    "strict_hits": 2326,
+    "cfever": 0.7753333449363708,
+    "predicted_counts": [
+      997,
+      922,
+      1081
+    ],
+    "recall_by_class": {
+      "supports": 0.844,
+      "refutes": 0.738,
+      "NOT ENOUGH INFO": 0.816
+    },
+    "verifiable_complete_to_nei": 204,
+    "verifiable_incomplete_to_nei": 61,
+    "nei_to_refutes": 118,
+    "nei_to_supports": 66,
+    "strict_fixed_vs_control": 33,
+    "strict_broken_vs_control": 21,
+    "newly_complete_label_right": 25
+  },
+  "submission 20（A＋B＋L，16b 證據）": {
+    "accuracy": 0.7933333516120911,
+    "strict_hits": 2296,
+    "cfever": 0.765333354473114,
+    "predicted_counts": [
+      999,
+      915,
+      1086
+    ],
+    "recall_by_class": {
+      "supports": 0.84,
+      "refutes": 0.729,
+      "NOT ENOUGH INFO": 0.811
+    },
+    "verifiable_complete_to_nei": 193,
+    "verifiable_incomplete_to_nei": 82,
+    "nei_to_refutes": 119,
+    "nei_to_supports": 70
+  },
+  "A＋B＋N（以 N 取代 L），16b 證據": {
+    "accuracy": 0.7910000085830688,
+    "strict_hits": 2287,
+    "cfever": 0.762333333492279,
+    "predicted_counts": [
+      989,
+      920,
+      1091
+    ],
+    "recall_by_class": {
+      "supports": 0.833,
+      "refutes": 0.729,
+      "NOT ENOUGH INFO": 0.811
+    },
+    "verifiable_complete_to_nei": 200,
+    "verifiable_incomplete_to_nei": 80,
+    "nei_to_refutes": 123,
+    "nei_to_supports": 66,
+    "strict_fixed_vs_control": 11,
+    "strict_broken_vs_control": 20
+  },
+  "A＋B＋L＋N，16b 證據": {
+    "accuracy": 0.7950000166893005,
+    "strict_hits": 2300,
+    "cfever": 0.7666666507720947,
+    "predicted_counts": [
+      997,
+      910,
+      1093
+    ],
+    "recall_by_class": {
+      "supports": 0.839,
+      "refutes": 0.728,
+      "NOT ENOUGH INFO": 0.818
+    },
+    "verifiable_complete_to_nei": 194,
+    "verifiable_incomplete_to_nei": 81,
+    "nei_to_refutes": 115,
+    "nei_to_supports": 67,
+    "strict_fixed_vs_control": 23,
+    "strict_broken_vs_control": 19
+  },
+  "upload": true,
+  "confusion_gold_rows": {
+    "supports": {
+      "supports": 843,
+      "refutes": 64,
+      "NOT ENOUGH INFO": 93
+    },
+    "refutes": {
+      "supports": 86,
+      "refutes": 741,
+      "NOT ENOUGH INFO": 173
+    },
+    "NOT ENOUGH INFO": {
+      "supports": 66,
+      "refutes": 118,
+      "NOT ENOUGH INFO": 816
+    }
+  },
+  "test": {
+    "file": "submission-20e.csv",
+    "labels_changed_vs_sub20c_real": 88,
+    "labels_changed_vs_sub20c_synthetic": 0,
+    "real_half_predicted": {
+      "NOT ENOUGH INFO": 1125,
+      "supports": 995,
+      "refutes": 883
+    }
+  }
+}

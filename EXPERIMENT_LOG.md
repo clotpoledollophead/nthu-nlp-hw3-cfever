@@ -3,9 +3,9 @@
 What was run, what changed between runs, and which changes helped or hurt.
 
 **Current status (2026-11-12):**
-- **Final pick:** submission 20 (eight encoders + two LoRA mini LLMs under 1B). Dev strict 2296/3000 (0.7653), public **0.891**.
-- **Upload next:** sub 20c (sub 20's labels + second-pass conditional reranker evidence). Dev strict **2314**, which passes its rule (≥ 2311). Expected public ≈ 0.894.
+- **Final pick:** submission 20c (sub 20's labels + second-pass conditional reranker evidence). Dev strict **2314**/3000 (0.7713), public **0.891**: tied with sub 20 (dev 2296), ahead on dev.
 - **Not uploaded:** sub 20d (entity-swap augmentation + two more LoRA LLMs): strict 2300 < 2311.
+- **Upload next:** sub 20e (A+B+L+M+N on 20c's evidence): dev strict **2330**, which passes its rule (≥ 2329) by one point.
 - **Ready, not yet run:** sub 20e (partial-evidence NEI augmentation, on 20c's evidence, GPU 1). Upload rule: strict ≥ 2329 (20c's 2314 + 15).
 - **Why public is above dev:** about half the test set is synthetic (see "Test-set structure").
 
@@ -1314,4 +1314,76 @@ Dropping one member at a time from A+B+L lowers dev strict in every case:
   - The parameter, data, recipe, partial-NEI, LLM (L cached, smoke N trained) and M cells passed. The first encoder finished epoch 1 and wrote its checkpoint.
   - In epoch 2 it failed with `CUDA error: unspecified launch failure`, and GPU 0 then dropped out of `nvidia-smi` ("Unable to determine the device handle for GPU0: Unknown Error"). This is a hardware/driver fault that needs a reboot or driver reset; it was not retried. The user's 20e run on GPU 1 was unaffected.
   - Still untested: encoder inference, the summary and the CSV cells. Smoke files deleted; the 20f notebook is not built yet.
+
+## Submission 20c public result; ensemble pruning; 20f made lighter (2026-11-12)
+
+- **20c public: 0.89100**, the same as sub 20. The expected gain was about +0.003 (18 dev strict / 3000, halved by the synthetic half), within the public ±0.009 noise, so the tie is neither a confirmation nor a contradiction. 20c is the final pick: tied on public, +18 on dev, and only the evidence changed.
+- **Member weights (leave-one-out on 20c evidence, CPU):**
+  - In 20c's 10 members, Qwen3-0.6B (L) and Erlangshen-NLI-330M (B) matter most (−8 each); A-MacBERT is redundant (+1).
+  - Strength alone does not predict weight: B-DeBERTa is the best single model (0.787) but costs only −3.
+  - With M (on 20c evidence) added, B-NLI matters most (−11), then the four LLMs (−5/−6 each); dropping A-DeBERTa gains +7.
+- **Pruning (CPU, 20c evidence):**
+
+| Ensemble | Members | Strict | vs A+B+L+M on 40 random dev halves |
+|---|---|---|---|
+| A+B+L+M | 12 | 2324 | — |
+| A+L+M | 8 | 2331 | better 30 / worse 7 / tied 3 |
+| B+L+M | 8 | 2334 | better 35 / worse 4 / tied 1 |
+| A+B+L (20c) | 10 | 2314 | worse 38 |
+| L+M only | 4 | 2301 | worse 38 |
+| A+B only | 8 | 2297 | worse 40 |
+
+  - Greedy member-by-member pruning, chosen on one half and scored on the other, averages −1.3: it fits noise. Pruning by structure (one encoder seed group) is robust.
+  - Both seed groups work, so the second seed group mainly lets the encoders outvote the LLMs.
+- **20f changed accordingly (before running):** one encoder group (seed 2026, 4 encoders, about 4 h, about 7 GB of weights). The predeclared final is new A + L + M + N (ten members). Reference arms: old A + L + M + N (isolates "encoders read 20c's evidence"), new A + L + M, A + L + M, new A + M + N, and new A + L on 16b vs A + L (retraining noise). The upload rule is unchanged.
+- **Git:** the two unpushed commits contained 120–130 MB checkpoint files (over GitHub's 100 MB limit). They were re-committed as `a214ed1` without the checkpoints and pushed; `.gitignore` now excludes `*_ckpt_*` folders, smoke-test folders and `_smoke_*.ipynb`.
+- **GPU 0 after the reboot:** the 20f smoke test was rerun on GPU 0, first with two encoder groups (stopped by the user's request), then with the light design.
+
+## Calibration test (2026-11-12, CPU, no submission)
+
+Per-member temperature scaling (fit on one dev half, scored on the other, 20 splits × 2 halves) does not help: −1.0 on 12 members, −0.4 / −0.3 on the 8-member ensembles. Encoders and LLMs are about equally overconfident (fitted T 1.8 vs 1.6). An LLM-group weight helps 12 members (+2.0; chosen weight about 2–2.5) but hurts 8 members (−2 to −3, best weight 1). So the imbalance is about head count, and the single-seed-group ensemble already fixes it. 20f keeps a plain average.
+
+## Submission 21 prepared: pairwise (RankNet) first-pass LLM reranker (2026-11-12, queued)
+
+`analysis/notebook_builders/build_nb21.py` → `NLP_HW3_NTHU_115065538_submission21.ipynb` (GPU 1). It is built from the 20c builder's output (`build_nb20c.py` gained `--out`).
+
+- **Why:** Seetharaman et al., *Scaling Laws for Cross-Encoder Reranking* (arXiv:2603.04816) find pairwise > listwise > pointwise training (about 4–5 NDCG@10 at 1B), and pointwise saturates earliest. All our rerankers are pointwise.
+- **Change:** 20b's LoRA Qwen3-Reranker-0.6B is retrained with a RankNet loss. Pairs are identical to 20b's (asserted row for row: 173,908 pairs), grouped by claim (≤ 8 positives + 8 hard negatives, about 9.6 sentences per claim), with the same seed, LoRA, learning rate and epoch, and an update every 2 claims.
+  - The adapter is saved (`models/sub21_pairwise_lora_*`); checkpoints every 2,000 claims.
+  - The rest is 20c's pipeline. 20c's saved second-pass adapter re-scores only claims whose first-pass top sentence changed.
+  - Labels are sub 20's, so 20c is the exact control; the notebook asserts that the pointwise path reproduces 20c's evidence (0.9225, 2314).
+- **Predeclared:** adopt if dev recall@5 ≥ 20c + 0.005; upload if strict ≥ 2329. Also reports the paper's direct comparison: LLM reranker alone, pointwise vs pairwise (recall@1, recall@5, MRR on own-page candidates).
+- **Smoke test** (`SUB21_SMOKE=1`, GPU 0, 60 claims): passed end to end; 20c reproduced exactly; peak 11.0 GB. Files deleted.
+
+## Queue (2026-11-12 23:13)
+
+`analysis/run_queue_20f_21.sh`, started detached with `setsid nohup` (log `analysis/queue_20f_21.log`):
+
+1. Wait until 20e writes `submission-20e-dev-diagnostics.json`.
+2. Stop the finished 20e Jupyter kernel on GPU 1 (it holds about 11 GB; the user cannot shut it down).
+3. Run 20f on GPU 0 and 21 on GPU 1 in parallel, headless with `nbconvert --execute --inplace`, each once its GPU is free.
+
+## Submission 20e results (2026-11-12 23:44; user run on GPU 1, resumed from the Qwen3-0.6B checkpoint)
+
+| 20c evidence | Accuracy | Strict | Fixed / broken vs 20c |
+|---|---|---|---|
+| A+B+L (20c, control) | 0.7933 | 2314 | — |
+| **A+B+L+M+N (predeclared)** | **0.8000** | **2330** | 45 / 29 |
+| A+B+L+M | 0.7987 | 2324 | 26 / 16 |
+| A+B+L+N (first design) | 0.7950 | 2318 | 25 / 21 |
+| A+B+N (N replaces L) | 0.7917 | 2309 | 21 / 26 |
+| N alone | 0.7900 | 2305 | — |
+
+- **2330 ≥ 2329 → upload `submission-20e.csv`.** It passes by one point. 88 real-half test labels differ from 20c; 0 synthetic. Expected public ≈ +0.003 over 20c, within noise.
+- **N's single models** (on 16b evidence): 0.7843 / 0.7730, vs L's 0.7800 / 0.7663. But in the ensemble on 16b evidence, A+B+N is 2287 vs A+B+L 2296, and A+B+L+N is 2300. So the partial-evidence NEI data gives slightly better single models but no clear ensemble gain. Most of 20e's gain comes from members reading 20c's evidence (M: +10).
+- **Thresholds:** 20e counts as uploaded, so 20f, 21b and 21c (and 21) must reach **2345** (2330 + 15); each reads 20e's diagnostics.
+
+## Submissions 21b (R-Drop) and 21c (trainable head) prepared; second queue (2026-11-12 23:50)
+
+- **21b** (`build_nb21b.py`): group R = N's data, seed and settings + R-Drop (α = 1.0, batch 2 × accumulation 8, so the two dropout passes keep an effective batch of 16). Qwen has no dropout of its own, so the two passes differ through LoRA dropout (0.05). Predeclared final: A+B+L+M+R (20e's final with N → R). Smoke test passed on GPU 0. About 5 h.
+- **21c** (`build_nb21c.py`): group H = N plus a trainable 3-way head on the last token, initialised from the A/B/C output-layer rows (equal to N at step 0) and trained in full via PEFT `modules_to_save` (excluded from LoRA). It uses the text-only causal model, because `Qwen3_5ForSequenceClassification` wraps the multimodal model. Source: arXiv:2512.12677 (classification head beats label tokens). Predeclared final: A+B+L+M+H. About 2.5–3 h.
+- **Queue** `analysis/run_queue_21b_21c.sh` (log `analysis/queue_21b_21c.log`): once 20f and 21 are running, 21b takes the first GPU that frees up and 21c the other one, in parallel. 21c could not be smoke-tested beforehand (both GPUs busy), so the queue smoke-tests it first on its GPU, then deletes the smoke files and runs the real notebook only if the smoke test passes.
+- **First queue:** 20e finished 23:45; its kernel was stopped at 23:46; 20f (GPU 0) and 21 (GPU 1) started 23:47.
+- **Upload rule now matches 20e (user, 2026-11-12 23:55):** every new run must reach **2345** = 20e's 2330 + 15. 20f, 21b and 21c already compute this from 20e's diagnostics. Sub 21 was already running with its fixed 2329, so 2345 is applied when reading its result; `build_nb21.py` now says 2345.
+- **Predeclared follow-up for sub 21 (user-approved 2026-11-12, before any sub-21 result):** if 21's evidence passes its own gate (dev recall@5 ≥ 20c + 0.005 = 0.9275), score **20e's labels (A+B+L+M+N, unchanged) + 21's dev/test evidence** on CPU, with no other change and no re-prediction. Upload that CSV if strict ≥ 2345. If 21's evidence fails the gate, nothing further is done with it.
 
