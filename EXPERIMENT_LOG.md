@@ -2,7 +2,14 @@
 
 What was run, what changed between runs, and which changes helped or hurt.
 
-**Current status (2026-11-09):** All 12 user-reported public scores are recorded; best public is sub 4 **0.89000**, followed by sub 8 **0.88800**. Latest sub 12 qualified-title experiment is complete: strict dev **0.7450**, tying its sub-6 control; public LB **0.88200** (user-reported). Control test labels/evidence exactly reproduce sub 6. See the complete summary below; historical prepared/pending entries describe their original dates.
+**Current status (2026-11-12):**
+- **Final pick:** submission 20 (eight encoders + two LoRA mini LLMs under 1B). Dev strict 2296/3000 (0.7653), public **0.891**.
+- **Upload next:** sub 20c (sub 20's labels + second-pass conditional reranker evidence). Dev strict **2314**, which passes its rule (≥ 2311). Expected public ≈ 0.894.
+- **Not uploaded:** sub 20d (entity-swap augmentation + two more LoRA LLMs): strict 2300 < 2311.
+- **Ready, not yet run:** sub 20e (partial-evidence NEI augmentation, on 20c's evidence, GPU 1). Upload rule: strict ≥ 2329 (20c's 2314 + 15).
+- **Why public is above dev:** about half the test set is synthetic (see "Test-set structure").
+
+**Earlier status (2026-11-09):** All 12 user-reported public scores are recorded; best public is sub 4 **0.89000**, followed by sub 8 **0.88800**. Latest sub 12 qualified-title experiment is complete: strict dev **0.7450**, tying its sub-6 control; public LB **0.88200** (user-reported). Control test labels/evidence exactly reproduce sub 6. See the complete summary below; historical prepared/pending entries describe their original dates.
 
 **Review update (2026-11-07):** See [the diagnostic review](analysis/REVIEW.md) for measured submission-6 weaknesses and corrections to the causal and statistical interpretations below. Earlier explanations of leaderboard changes remain hypotheses.
 
@@ -22,7 +29,7 @@ and the analysis in the notebook's report cells. "Dev CFEVER" is the notebook's 
 > between submissions are therefore within noise. Dev (3,000 claims) is the larger sample, so
 > pick final submissions by dev, not by public LB.
 >
-> **Why LB (~0.89) is above dev accuracy (~0.78) is still unexplained.** Checked 2026-11-07:
+> **Why LB (~0.89) is above dev accuracy (~0.78) — resolved 2026-11-12:** test ids ≥ 32000 are synthetic and solved ≈100%, so LB ≈ 0.5 + 0.5 × real-half strict (see "Test-set structure" below). The original note follows. **Was unexplained:** Checked 2026-11-07:
 > test claims are not near-copies of train claims (median best bigram Jaccard 0.10, the same as
 > dev; none ≥ 0.5), so leakage is ruled out. A class-imbalanced public subset can't explain it on
 > its own either: the best per-class dev recall is ~0.83 (supports), so even an all-supports
@@ -1092,7 +1099,7 @@ Sources: Saerens et al. 2002 (EM prior correction); Lipton et al. 2018 (BBSE); A
 - Finished and cached: fold 0 of RoBERTa-L, MacBERT-L and Erlangshen-NLI (`cls_probs_sub20_f0_*`). The other 17 jobs did not finish; no dev score exists for this design.
 - The notebook resumes from the caches if it is run again (about 9 hours on two GPUs: about 36 min per BERT-size job, about 1 h 55 min per DeBERTa job).
 
-## Submission 20 prepared: mini LLMs under 1B as extra classifiers (2026-11-12, not run)
+## Submission 20: mini LLMs under 1B as extra classifiers (2026-11-12, run; public 0.891, new best)
 
 `analysis/notebook_builders/build_nb20.py` → `NLP_HW3_NTHU_115065538_submission20.ipynb`. The user runs this notebook.
 
@@ -1107,6 +1114,21 @@ Sources: Saerens et al. 2002 (EM prior correction); Lipton et al. 2018 (BBSE); A
 - **Evidence** is unchanged from 16b/17b. The notebook reads caches only and checks that the rebuilt training set gives the sub-18 fingerprints and that A, A+B, A+B+C reproduce the 16b, 17b and 18 CSVs.
 - **Prediction (predeclared):** A + B + L, ten members averaged, no offsets. Rule: strict dev ≥ 2292.
 - **Reference arms:** L alone, each LLM alone, each LLM added to 17b on its own, A+B+C, and the label-error overlap (Jaccard) between each LLM and 17b.
+- **Result (user run, GPU 0):** Qwen3.5-0.8B took 76.6 min and Qwen3-0.6B 87.1 min. Single-model dev accuracy: 0.7800 and 0.7663.
+
+  | Arm | dev accuracy | strict |
+  |---|---|---|
+  | 17b (A+B) | 0.7873 | 2277 |
+  | **20 (A+B+L)** | **0.7933** | **2296** |
+  | L alone | 0.7823 | 2256 |
+  | A+B+Qwen3.5-0.8B | 0.7917 | 2286 |
+  | A+B+Qwen3-0.6B | 0.7923 | 2293 |
+  | A+B+C (18) | 0.7870 | 2277 |
+
+  - Versus 17b: 34 claims fixed, 15 broken.
+  - The LLMs' errors overlap less with 17b's (Jaccard 0.585 / 0.572) than the encoder groups' do.
+  - It passed the 2292 rule, so it was uploaded: **public 0.891** (17b 0.888). 48 test labels differ from 17b (47 real, 1 synthetic).
+  - **Submission 20 is the new final pick.**
 
 ## Submission 20b: Qwen3-Reranker-0.6B (LoRA) as a third evidence reranker (2026-11-12, run, not adopted)
 
@@ -1125,8 +1147,23 @@ Sources: Saerens et al. 2002 (EM prior correction); Lipton et al. 2018 (BBSE); A
 
 - **Result:** R@5 +0.0045 misses the +0.005 gate; strict 2284 misses 2292. The notebook fell back to 16b evidence, so `submission-20b.csv` is byte-identical to `submission-17b.csv`. Not uploaded. 17b stays the final pick.
 - The LLM reranker is about as good as the encoders on its own but makes different mistakes (37 gained, 30 lost); in the ensemble the net gain is small. Cache kept: `rerank_scores_sub20b_llm_5b09f5898473.json`.
+- **Post-hoc weight check (CPU, from the caches):** raising the LLM reranker's weight in the z-score sum gives R@5 0.9100 at 1.5–2× and 0.9115 at 3×. All of the gain is on one random half of dev (fold 0 stays 854–857 complete), so it is noise. Not used.
+- **Rerankers under 1B with Chinese support considered (Hub, 2026-11):**
 
-## Submission 20c prepared: second-pass conditional LLM reranker (2026-11-12, not run)
+  | Model | Parameters | License | Notes |
+  |---|---|---|---|
+  | Qwen/Qwen3-Reranker-0.6B | 596M | Apache-2.0 | chosen |
+  | Yuanbao-Search/Yuanbao-Reranker-0.6B | 596M | Apache-2.0 | Qwen3-based |
+  | jinaai/jina-reranker-v3 | 597M | CC-BY-NC-4.0 | |
+  | mixedbread-ai/mxbai-rerank-base-v2 | 494M | | |
+  | BAAI/bge-reranker-v2-m3 | 568M | | |
+  | Alibaba-NLP/gte-multilingual-reranker-base | 306M | | |
+  | jinaai/jina-reranker-v2-base-multilingual | 278M | | |
+  | Yuki131/KaLM-Reranker-V1-Nano | 786M | | |
+
+  Over the 1B limit: zerank-1-small (1.72B), Nemotron rerankers.
+
+## Submission 20c: second-pass conditional LLM reranker (2026-11-12, run; adopted, upload)
 
 `analysis/notebook_builders/build_nb20c.py` → `NLP_HW3_NTHU_115065538_submission20c.ipynb`. The user runs it (GPU 1 by default).
 
@@ -1135,8 +1172,146 @@ Sources: Saerens et al. 2002 (EM prior correction); Lipton et al. 2018 (BBSE); A
   - The anchor is the train encoder top-1. Positives are all other gold sentences; there are 4 hard negatives.
   - For each multi-sentence gold group not containing that anchor, a random group member is the anchor and the other members are positives, plus 2 negatives.
   - Same LoRA settings as 20b; batch 16 peaks at 19.9 GB.
+- **Labels:** switched to submission 20's (A+B+L, reconstructed from caches and asserted equal to `submission-20.csv`) after sub 20 scored 0.891. Upload rule (raised by the user on 2026-11-12, during the run): strict ≥ 2311, which is sub 20's 2296 + 15, the same margin as 2292 = 2277 + 15. The running notebook still prints its old 2297 check; apply 2311 when reading the results.
+- **Training batch:** 8 × accumulation 2 (effective 16). The user's first run at batch 16 stalled at the start of training holding 23.5 GB of 24 GB.
 - **Selection (predeclared):** first-pass own top 3, then 2 from the remaining own + hop candidates by first-pass sum / 3 + z-scored second-pass score.
-- **Structure control found on CPU before building:** the same top-3 + 2 layout using first-pass scores alone already reaches R@5 0.9080 (strict 2283). So the adopt rule requires both R@5 ≥ 0.9080 and more complete-evidence claims than that control. Upload if strict ≥ 2292.
+- **Structure control found on CPU before building:** the same top-3 + 2 layout using first-pass scores alone already reaches R@5 0.9080 (strict 2283). So the adopt rule requires both R@5 ≥ 0.9080 and more complete-evidence claims than that control. Upload rule: see the labels line above.
 - The adapter is saved to `bert_student_output/models/sub20c_conditional_lora_<fingerprint>/`. When that folder exists, the notebook loads it instead of retraining.
 - The smoke test (`SUB20C_SMOKE=1`: 800 pairs, 50 claims scored) passed end to end; its outputs were deleted.
+- **Result (user run, second attempt):** 86,316 training pairs; one epoch took 58 min at 14.0 GB peak; scoring 253,450 pairs took about 38 min.
+
+| Evidence | R@5 | Multi-page complete | Strict (sub 20 labels) |
+|---|---|---|---|
+| 16b (control) | 0.9030 | 119/244 | 2296 |
+| 20b (reference) | 0.9075 | 124/244 | 2302 |
+| Top 3 + 2, first pass only (structure control) | 0.9080 | 127/244 | 2301 |
+| **Top 3 + 2, first/3 + second pass (predeclared)** | **0.9225** | **142/244** | **2314** |
+| Top 3 + 2, second pass only (reference) | 0.9230 | 141/244 | 2313 |
+| Top 4 + 1, first/3 + second pass (reference) | 0.9185 | 135/244 | 2308 |
+
+- Against the structure control: 33 claims fixed (23 with multi-sentence evidence), 4 lost. Both adopt conditions hold, and 2314 ≥ 2311 → **upload `submission-20c.csv`**. The notebook printed its old "≥ 2297" check; the decision is the same under 2311.
+- The neighbouring variants (second-pass only 2313, top 4 + 1 2308) land close by, so the predeclared choice is not a lucky outlier.
+- Test: evidence fields differ from sub 20 for 1,728 real and 1,855 synthetic claims. All 1,999 synthetic claims predicted supports/refutes keep 17b's top-1 sentence. Expected public ≈ 0.891 + 0.5 × 18/3000 ≈ 0.894.
+- Saved: `submission-20c-evidence.json` (dev/test evidence lists, used by 20e) and `submission-20c-dev-diagnostics.json`.
+
+## Redundancy check of submission 20's ten members (2026-11-12, CPU)
+
+Dropping one member at a time from A+B+L lowers dev strict in every case:
+
+| Dropped member | Strict change |
+|---|---|
+| A-RoBERTa | −4 |
+| A-MacBERT | −1 |
+| A-NLI330M | −7 |
+| A-DeBERTa | −5 |
+| B-RoBERTa | −8 |
+| B-MacBERT | −6 |
+| B-NLI330M | −9 |
+| B-DeBERTa | −3 |
+| Qwen3-0.6B | −10 |
+| Qwen3.5-0.8B | −3 |
+
+- Each A model agrees 0.92–0.93 with its B twin (same architecture, different seed), but every twin still adds something.
+- **No member is pruned.** Dropping A-MacBERT is kept only as a reference arm in 20d.
+- Giving the LLMs more weight was also tested: best +7 strict at 4×, not consistent across random halves of dev. Rejected.
+
+## Error profile of submission 20 on dev (2026-11-12, CPU)
+
+- **704 strict losses:**
+  - 321: wrong label with complete evidence in the top 5.
+  - 189: NEI claims mislabeled.
+  - 110: wrong label with incomplete evidence.
+  - 84: right label, incomplete evidence. This is the most that better evidence can fix.
+- **Ensemble ceiling:** for 283 of the 620 wrong labels, all 10 members are wrong.
+- **Largest bucket:** refutes → NEI with complete evidence, 138 claims, typically an entity swapped for one the evidence never mentions.
+- **Upside needed for public 0.90:** about +54 dev strict. The public leaderboard noise is about ±0.009 (≈500 real claims).
+
+## Submission 20d: entity-swap refutes augmentation + group M LLMs (2026-11-12, run; not uploaded)
+
+`analysis/notebook_builders/build_nb20d.py` → `NLP_HW3_NTHU_115065538_submission20d.ipynb` (GPU 0 by default).
+
+- **New refutes rule:** in a supports claim, an anchor text from the gold page's hyperlinks is replaced with another anchor from the same page. Train only; class counts are unchanged (11,085 each).
+  - **Constraints:** both the original and the replacement must be entity links (anchor text equals the target page name) and must end in the same character (…國→…國, …天皇→…天皇). The replacement must not appear in the gold sentences or overlap the page title.
+  - **Why the constraints:** the first version produced type-mismatched, ungrammatical claims ("擔任過田納西州", "留學於筆名倫敦政經學院").
+  - **Counts:** the tightened rule yields 756 entity swaps (cap 2,000); numbers (3,156) and antonyms (60) fill the rest.
+- **Group M:** Qwen3.5-0.8B and Qwen3-0.6B with the same LoRA settings as sub 20, seed 2033, trained on the augmented data. LoRA adapters are saved to `models/classifiers/sub20d_*_lora_*`. Group L loads sub 20's caches; the notebook asserts that A+B+L reproduces `submission-20.csv` and strict 2296.
+- **Checkpoints:** saved every 1,000 batches and at each epoch end (`models/classifiers/sub20d_*_ckpt_*/trainer_state.pt`: adapter, optimizer, scheduler, scaler, position).
+  - Rerunning resumes from the last checkpoint. The shuffle order replays; dropout RNG is not restored.
+  - A finished adapter is loaded instead of retraining.
+  - The checkpoint folder is deleted once that model's probabilities are cached.
+  - A kill-and-rerun smoke test confirmed both resume paths.
+- **Prediction (predeclared):** A+B+L+M, twelve members averaged. Upload if strict ≥ 2311.
+- **Reference arms:** M alone; A+B+M; each M member; dropping A-MacBERT. The NEI→refutes count is tracked as the risk.
+- **Result (user run, GPU 0):** M Qwen3.5-0.8B took 77 min (dev acc 0.7800, the same as its L twin); M Qwen3-0.6B took 85 min (0.7703 vs L 0.7663).
+
+| Members (16b evidence) | Accuracy | Strict | Refutes→NEI (complete evidence) | NEI→refutes |
+|---|---|---|---|---|
+| A+B+L (sub 20, control) | 0.7933 | 2296 | 138 | 119 |
+| **A+B+L+M (predeclared)** | 0.7967 | **2300** | 136 | 116 |
+| M alone | 0.7817 | 2262 | 149 | 129 |
+| A+B+M (M replaces L) | 0.7930 | 2291 | 138 | 119 |
+| A+B+L + M-Qwen3.5-0.8B only | 0.7940 | 2294 | 139 | 120 |
+| A+B+L + M-Qwen3-0.6B only | 0.7940 | 2296 | 136 | 116 |
+| A+B+L+M without A-MacBERT (reference) | 0.7957 | 2298 | 139 | 121 |
+
+- 2300 < 2311 → **not uploaded**. Against sub 20: 20 fixed, 16 broken. On test, 48 real labels differ, 0 synthetic.
+- **The entity swap did not reach its target:** refutes→NEI with complete evidence moved only 138 → 136. A+B+M (2291) is below A+B+L (2296), so M is no better a substitute for L. The +4 of A+B+L+M is about what two extra seeds would give.
+- M's errors overlap sub 20's (Jaccard 0.62–0.63) and their L twins' (0.65–0.67) heavily. Each M model gets right about 120 claims that sub 20 gets wrong, but averaging into twelve members recovers few of them.
+- Not tried: 20d's labels on 20c's evidence. It would be a post-hoc combination of a run that failed its gate.
+- Adapters are kept in `models/classifiers/sub20d_*_lora_*`; the probabilities are cached as `cls_probs_sub20d_*`.
+
+## Submission 20e prepared: partial-evidence NEI augmentation on 20c's evidence (2026-11-12, ready, not run)
+
+`analysis/notebook_builders/build_nb20e.py` → `NLP_HW3_NTHU_115065538_submission20e.ipynb` (GPU 1 by default).
+
+- **Why:** the existing NEI augmentation only removes *all* gold sentences ("evidence absent"). The model never sees related-but-incomplete evidence. Two papers motivate the change:
+  - Qiu et al., *Evidence Absence Is Not Evidence Insufficiency* (Findings of EMNLP 2026, arXiv:2605.26663): verifiers trained only on absent-evidence NEI fail on incomplete evidence.
+  - MiniCheck (arXiv:2404.10774): partial-evidence hard negatives.
+  - With 20c putting more complete multi-sentence sets in the top 5 (multi-page 119 → 142 of 244), the classifier should be able to tell complete evidence from incomplete.
+- **New NEI rule:**
+  - **Source claims:** train supports claims whose gold group spans two or more pages.
+  - **Construction:** remove one random page's gold sentences, keep the rest, and fill to 5 with retrieved non-gold sentences that are not from the dropped page. Label it NEI.
+  - **Skip rule:** skip the claim if any gold group stays complete (2 skipped).
+  - **Counts:** 1,523 partial-NEI examples plus 3,748 full-removal examples. Class counts are unchanged (11,085 each).
+  - **Kept identical:** the rng use is unchanged, so supports/refutes examples are row-for-row identical to L's; an assert checks this.
+- **Group N:** both LLMs retrained with L's seed (2030), so N vs L isolates the data change. N predicts on 20c's evidence (`dev`/`test`) and on 16b's (`dev_16b`/`test_16b`).
+- **Prediction (predeclared):** A+B+L+N (twelve members) with 20c's evidence. Upload if strict ≥ **2329** (20c's 2314 + 15).
+- **Notebook asserts:**
+  - A+B+L reproduces the sub 20 and 20c labels.
+  - With 20c's evidence it reproduces `submission-20c.csv` exactly.
+  - The controls are 2314 (20c evidence) and 2296 (16b).
+- **Tracked risk:** verifiable claims with complete evidence predicted NEI. Verifiable claims with incomplete evidence are strict misses anyway, so NEI on them costs nothing.
+- **Checkpoints:** same as 20d.
+- **Smoke test:** `SUB20E_SMOKE=1` on GPU 1 (240 training rows, full inference) passed end to end; its outputs were deleted.
+
+### 20e revised: M re-predicts on 20c's evidence (2026-11-12, written before any M-on-20c result)
+
+- **Gap found on CPU:** 20c made the evidence complete for 46 dev claims, but 26 of those still have wrong labels: 15 refutes→NEI, 9 supports→NEI, 2 supports→refutes. All of 20c's labels were predicted on 16b's (incomplete) evidence, so for 20e to beat 20c, more members must predict on 20c's evidence.
+- **Who can re-predict:**
+  - The encoders can't: only ~444 KB of each `cls_model_*` folder remains (weights deleted in an earlier disk cleanup).
+  - L can't: sub 20 never saved its adapters.
+  - **20d's M adapters were saved**, so they re-predict on 20c's evidence with no training. A check asserts that the reloaded adapter matches 20d's cached 16b predictions (> 99%). The cache is `cls_probs_sub20dx20c_*`.
+- **New predeclared final:** A+B+L+M+N (fourteen members; M and N on 20c's evidence) with 20c's evidence. The upload rule stays at strict ≥ 2329.
+- **Reference arms:** A+B+L+N (the first 20e design), A+B+L+M, A+B+N, M+N, N alone, plus the count of the 46 newly-complete claims each arm labels correctly.
+- The user's 20e run (first design, started 19:34 on GPU 1) is not touched. N's caches and adapters have the same fingerprints in the revised notebook, so after that run finishes, the rebuilt notebook only reads caches. M's inference was run on GPU 0 by Claude (inference only).
+- **M inference done (GPU 0, about 7 min):** the reloaded adapters reproduce 20d's 16b predictions 100%. Dev accuracy on 20c's evidence is 0.7813 (Qwen3.5-0.8B, vs 0.7800 on 16b) and 0.7760 (Qwen3-0.6B, vs 0.7703).
+- **Reference arm A+B+L+M on 20c's evidence (CPU):** strict **2324** (20c 2314), accuracy 0.7987; 24/46 newly-complete claims are labelled right (20c: 20/46). The same arm with M's 16b predictions scores 2319 (21/46), so reading 20c's evidence is worth +5 by itself. The primary (A+B+L+M+N) waits for N; its rule stays ≥ 2329.
+
+## Submission 20f prepared: every encoder reads 20c's evidence (2026-11-12, written before any 20e or 20f result)
+
+`analysis/notebook_builders/build_nb20f.py` → `NLP_HW3_NTHU_115065538_submission20f.ipynb` (GPU 0 by default). **Run only after 20e has finished**: 20f reads N's caches and asserts that it never trains an LLM.
+
+- **Why:** re-predicting on 20c's evidence gave +5 strict from just 2 of 12 members (20e's M arm). The 8 encoders are the bulk of the ensemble and still read 16b's evidence, but their weights were deleted, so they must be retrained.
+- **Encoders:** the four sub-15 models and settings with the same training data (`cls_*`, sub-18 fingerprint checked), group A seed 2026 and group B seed 2027.
+  - Weights are saved (`models/classifiers/cls_model_sub20f{A,B}_*`, about 13 GB in total).
+  - **Checkpoints:** every 2,000 batches and at each epoch end (`cls_ckpt_sub20f*`, up to ~8 GB for DeBERTa, deleted after the weights are saved).
+  - Each encoder predicts on 20c's evidence and on 16b's (to measure retraining noise against the old A/B).
+  - About 8 h on one GPU. `SUB20F_GROUPS=A` / `=B` splits the groups across the two GPUs; the final summary needs both.
+- **Predeclared final:** fresh A + fresh B + L + M + N (fourteen members) with 20c's evidence. This is the same composition as 20e's final, so 20f − 20e measures "encoders read 20c's evidence".
+- **Upload rule:** strict ≥ 2329, or 20e's strict + 15 if 20e passed its own rule (read from `submission-20e-dev-diagnostics.json`).
+- **Reference arms:** fresh-only (fresh A+B+M+N), fresh A+B+L, fresh A+B alone, and fresh A+B+L on 16b vs A+B+L on 16b (retraining noise).
+- **Smoke test (2026-11-12 20:30–20:47, GPU 0) — interrupted by a GPU failure:**
+  - The parameter, data, recipe, partial-NEI, LLM (L cached, smoke N trained) and M cells passed. The first encoder finished epoch 1 and wrote its checkpoint.
+  - In epoch 2 it failed with `CUDA error: unspecified launch failure`, and GPU 0 then dropped out of `nvidia-smi` ("Unable to determine the device handle for GPU0: Unknown Error"). This is a hardware/driver fault that needs a reboot or driver reset; it was not retried. The user's 20e run on GPU 1 was unaffected.
+  - Still untested: encoder inference, the summary and the CSV cells. Smoke files deleted; the 20f notebook is not built yet.
 

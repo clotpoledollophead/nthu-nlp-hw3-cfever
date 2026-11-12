@@ -30,3 +30,6 @@ at the organised `bert_student_output/` layout (`models/…`, `cache/…`); rebu
 | `build_nb20.py` | submission 20 (mini LLMs under 1B as extra classifiers) | data and training-data cells from the cross-fit notebook; the rest new |
 | `build_nb20b.py` | submission 20b (LoRA Qwen3-Reranker-0.6B as a third evidence reranker) | new; reads 14/15/16b rerank caches and 17b label caches |
 | `build_nb20c.py` | submission 20c (second-pass conditional Qwen3-Reranker-0.6B; LoRA adapter saved) | data and first-pass cells copied verbatim from the 20b notebook; the rest new |
+| `build_nb20d.py` | submission 20d (entity-swap refutes augmentation + second group of LoRA mini LLMs) | parameter/data/recipe/LLM cells derived from the sub 20 notebook by checked string edits; the rest new |
+| `build_nb20e.py` | submission 20e (partial-evidence NEI augmentation; LoRA mini LLMs retrained with sub 20's seed, run on 20c's evidence) | parameter/data/recipe/LLM cells derived from the sub 20 notebook by checked string edits; `train_llm` with checkpoints taken from `build_nb20d.py`; the rest new |
+| `build_nb20f.py` | submission 20f (eight encoders retrained with weights saved, predicting on 20c's evidence; L/M/N from 20e's caches) | code cells 0–5 from the 20e builder's output (built to a temp file) by checked string edits; encoder loop from sub 18 with checkpoints; the rest new |

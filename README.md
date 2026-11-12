@@ -8,15 +8,17 @@ Chinese fact verification with document retrieval, sentence evidence ranking, an
 train.jsonl dev.jsonl test.jsonl           course data (not in git)
 wiki_pages.jsonl sample_submission.csv
 README.md EXPERIMENT_LOG.md requirements.txt
+NLP_HW3_NTHU_115065538_submission20*.ipynb current notebooks: 20 (final pick), 20b, 20c (upload next), 20d, 20e (ready)
 docs/                                      course handout (PDF)
 past_notebooks/                            finished notebooks, grouped by phase
   submission04-09/ submission10-12/        subs 4–9; subs 10, 10b, 11, 11b, 12, 12_blend
   submission13-14/ submission15-16/        subs 13–14; subs 15, 16, 16b
-  submission17/                            subs 17 (not uploaded), 17b (current final pick)
+  submission17/                            subs 17 (not uploaded), 17b (final pick before sub 20)
   submission18/                            subs 18 (not uploaded), 18b
   submission19/                            subs 19, 19b, 19c (not uploaded), 19d
+  submission20_crossfit/                   first sub-20 design (train + dev cross-fitting), stopped
   backup/ llm_diagnostics/                 drafts (incl. sub 2); LLM diagnostic notebooks
-analysis/                                  review scripts and reports; notebook_builders/ generated subs 13–19d
+analysis/                                  review scripts and reports; notebook_builders/ generated subs 13–20e
 bert_student_output/                       models/, cache/ and past_submissions/ (see "Run" below)
   past_submissions/submission-N/           one folder per submission 1–19d (10b, 11b, 16b, 17b, 18, 18b, 19b–19d separate);
                                            record = public scores
@@ -26,17 +28,23 @@ nlp-hw3/                                   local Python environment (not in git)
 
 ## Notebooks
 
-All notebooks are finished and in `past_notebooks/`. Run every notebook
+The submission 20 notebooks are in the project root; finished earlier notebooks are in `past_notebooks/`. Run every notebook
 with the project root as the working directory, wherever the file is (they read `train.jsonl`, `wiki_pages.jsonl` and `bert_student_output/` by relative path).
 
 | File | Status |
 |---|---|
+| `NLP_HW3_NTHU_115065538_submission20.ipynb` | Completed. **Current final pick.** 17b's eight encoders + two LoRA mini LLM classifiers under 1B (`Qwen/Qwen3.5-0.8B`, `Qwen/Qwen3-0.6B`; A/B/C answer-letter logits), ten members averaged. Strict dev 0.7653 (2296), +19 over 17b; passed its rule (≥ 2292) → uploaded. Public LB **0.89100** (best). |
+| `NLP_HW3_NTHU_115065538_submission20b.ipynb` | Completed. LoRA-tuned `Qwen/Qwen3-Reranker-0.6B` added as a third evidence reranker. Evidence Recall@5 0.9030 → 0.9075 (+0.0045, gate +0.005); strict dev 2284 with 17b labels. Failed its rules → fell back to 16b evidence; CSV identical to 17b; not uploaded. |
+| `NLP_HW3_NTHU_115065538_submission20c.ipynb` | Run; adopted, dev strict 2314 → upload next. Second-pass conditional reranker (claim + first-pass top sentence → slots 4–5), new LoRA adapter on Qwen3-Reranker-0.6B (saved); labels from sub 20. Must beat the same slot layout without the second pass; upload if strict ≥ 2311. |
+| `NLP_HW3_NTHU_115065538_submission20d.ipynb` | Run, not uploaded (strict 2300 < 2311). New "entity swap" refutes augmentation (hyperlinked entity of the same kind) + two more LoRA mini LLMs (new seed); sub 20's ten members + two = twelve. Resumable checkpoints. Upload if strict ≥ 2311. |
+| `NLP_HW3_NTHU_115065538_submission20e.ipynb` | Ready, not run. New "partial evidence → NEI" augmentation (multi-page gold set with one page removed); the two LoRA mini LLMs retrained with sub 20's seed and run on 20c's evidence; twelve members + 20c's evidence. Resumable checkpoints. Upload if strict ≥ 2329. |
+| `past_notebooks/submission20_crossfit/NLP_HW3_NTHU_115065538_submission20_crossfit.ipynb` | Stopped, not finished. First sub-20 design: train + dev 5-fold cross-fitting of the encoders; replaced by the LLM classifiers. |
 | `past_notebooks/submission19/NLP_HW3_NTHU_115065538_submission19d.ipynb` | Completed (formerly sub 20; executed by Claude at the user's request). BEVERS-style aggregation (DeHaven & Scott 2023): XGBoost on dev over 39 features (six groups' concatenated-input probabilities, 17b's 8 models on each evidence sentence alone, retrieval scores, page count); strict-aligned weights; dev scored out-of-fold. Out-of-fold strict dev 0.7617 (2285), 69 fixed / 61 broken vs 17b; failed its rule (≥ 2292) but was uploaded for reference: public LB 0.88200. |
 | `past_notebooks/submission19/NLP_HW3_NTHU_115065538_submission19b.ipynb` | Completed (executed by Claude at the user's request). Sub 16b candidates re-ordered by a conditional re-ranker (claim + top sentence → next sentence; mu = 1 chosen on 2,000 held-out training claims). Evidence Recall@5 0.9030 → 0.9075; strict dev 0.7603 (2281), all from evidence. Fails its rule (≥ 2292) → not uploaded. |
 | `past_notebooks/submission19/NLP_HW3_NTHU_115065538_submission19c.ipynb` | Completed (executed by Claude at the user's request). A new classifier group (O) like sub 18's C but with 3,000 on-topic omission NEI examples, after Atanasova et al. (TACL 2022); A + B + O. Strict dev 0.7583 (2275); O alone 2272. Fails its rule (≥ 2292) → not uploaded. |
 | `past_notebooks/submission19/NLP_HW3_NTHU_115065538_submission19.ipynb` | Completed. A new classifier group (G, seed 2028) whose synthetic refutes are implicit contradictions written by `Qwen/Qwen2.5-7B-Instruct` (training data only). Strict dev 0.7583 (2275), 34 fixed / 36 broken vs 17b; refutes recall up, NEI recall down. Fails its rule (≥ 2292) → not uploaded. |
 | `past_notebooks/submission17/NLP_HW3_NTHU_115065538_submission17.ipynb` | Completed. Sub 16b evidence; four classifiers retrained on hop contexts (deterministic gold order). Strict dev 0.7503 (2251), below 16b and 17b; fails its rule (≥ 0.7640, 2292) → not uploaded. |
-| `past_notebooks/submission17/NLP_HW3_NTHU_115065538_submission17b.ipynb` | Completed. Sub 16b evidence; 8-model seed ensemble (sub-15 classifiers + the `sub15r` copies). Strict dev 0.7590 (best); passed its rule (≥ 2276) → uploaded. Public LB 0.88800 (same as 16b). Current final pick. |
+| `past_notebooks/submission17/NLP_HW3_NTHU_115065538_submission17b.ipynb` | Completed. Sub 16b evidence; 8-model seed ensemble (sub-15 classifiers + the `sub15r` copies). Strict dev 0.7590 (best); passed its rule (≥ 2276) → uploaded. Public LB 0.88800 (same as 16b). Final pick until sub 20. |
 | `past_notebooks/submission18/NLP_HW3_NTHU_115065538_submission18.ipynb` | Completed. 17b + a third group trained with the sub-15 recipe and only a new seed (2027). Strict dev 0.7590 (2277), identical to 17b (22 fixed / 22 broken); fails its rule (≥ 2292) → not uploaded. |
 | `past_notebooks/submission18/NLP_HW3_NTHU_115065538_submission18b.ipynb` | Completed. 17b + a third group whose RoBERTa-L, MacBERT-L and DeBERTa-710M were first warmed up on OCNLI (downloaded in code from github.com/CLUEbenchmark/OCNLI). Strict dev 0.7610 (2283), +6 over 17b; failed its rule (≥ 2292) but was uploaded for reference: public LB 0.88200. |
 | `past_notebooks/submission15-16/NLP_HW3_NTHU_115065538_submission16b.ipynb` | Completed. Sub 15 + hyperlink second hop for evidence slot 5. Strict dev 0.7557; public LB 0.88800. |
@@ -61,7 +69,7 @@ with the project root as the working directory, wherever the file is (they read 
 `EXPERIMENT_LOG.md` records what changed in each submission, the scores, and which changes helped.
 Public leaderboard scores are also listed in `bert_student_output/past_submissions/record`.
 
-## Pipeline (current best on dev: submission 17b)
+## Pipeline (current best: submission 20)
 
 1. **Document retrieval:** match Wikipedia titles in the claim (30 pages) and retrieve pages with a
    fine-tuned `BAAI/bge-m3` dense retriever (20 pages). Merge both lists, then re-rank pages by their
@@ -72,7 +80,7 @@ Public leaderboard scores are also listed in `bert_student_output/past_submissio
    (input converted to simplified Chinese with OpenCC). Top 5 sentences are the evidence.
    Hyperlink second hop (sub 16b): pages linked from the top-3 sentences are searched, and their best
    sentence replaces slot 5 if it scores higher.
-3. **Classification:** equal average of four classifier types, each trained twice with different seeds (sub 17b: 8 models): `hfl/chinese-roberta-wwm-ext-large`,
+3. **Classification:** equal average of ten members. Eight are encoders: four classifier types, each trained twice with different seeds (sub 17b): `hfl/chinese-roberta-wwm-ext-large`,
    `hfl/chinese-macbert-large`, `IDEA-CCNL/Erlangshen-Roberta-330M-NLI` (NLI head reused, evidence-first
    input) and `IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese` (simplified input, loaded in fp32).
    Training data: gold-evidence-first contexts plus synthetic NEI (evidence removed) and refutes
@@ -80,8 +88,11 @@ Public leaderboard scores are also listed in `bert_student_output/past_submissio
    averaged reranker used at test time (sub 15 weights; sub 16b re-runs them only on claims whose
    evidence the hop changed). No class offsets. The second copy of each (`sub15r`) uses the same recipe;
    only the training randomness differs.
+   The other two (sub 20) are decoder LLMs under 1B, `Qwen/Qwen3.5-0.8B` (752M text model) and `Qwen/Qwen3-0.6B`,
+   fine-tuned with LoRA (rank 16, all linear layers) on the same training data. The prompt (Qwen chat format, thinking off)
+   gives the evidence and claim and asks for one letter; the logits of `A`/`B`/`C` at the answer position are the class scores.
 
-All models are encoders under 1B parameters; no LLM is used for predictions.
+Every model is under 1B parameters. The course rule (set 2026-11-12) allows LLMs only under 1B, and PEFT methods are allowed.
 
 ## Run
 
@@ -90,10 +101,10 @@ Use Python 3.11 and a CUDA GPU; the runs so far used an RTX 3090 with 24 GB VRAM
 ```bash
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu130
 python -m pip install -r requirements.txt ipykernel
-python -m jupyter notebook past_notebooks/submission17/NLP_HW3_NTHU_115065538_submission17b.ipynb
+python -m jupyter notebook NLP_HW3_NTHU_115065538_submission20.ipynb
 ```
 
-`requirements.txt` includes `opencc` (DeBERTa models, sub 13+) and `protobuf` (mDeBERTa tokenizer, sub 16).
+`requirements.txt` includes `peft` (LoRA, sub 20+) and `flash-linear-attention` (Qwen3.5 kernels; `causal_conv1d` is optional and needs `nvcc`), plus `opencc` (DeBERTa models, sub 13+) and `protobuf` (mDeBERTa tokenizer, sub 16).
 
 ### Local workspace environment
 
@@ -102,7 +113,7 @@ The environment for this checkout is `nlp-hw3` (Python 3.11):
 ```bash
 cd /workspace/S115065538/nthu-nlp-hw3-cfever
 source nlp-hw3/bin/activate
-python -m jupyter notebook past_notebooks/submission17/NLP_HW3_NTHU_115065538_submission17b.ipynb
+python -m jupyter notebook NLP_HW3_NTHU_115065538_submission20.ipynb
 ```
 
 In VS Code, choose **Python 3.11 (nlp-hw3)** as the notebook kernel, or select
@@ -132,7 +143,7 @@ results. A first full run takes several hours; later runs reuse the saved retrie
 classifiers where nothing changed. Datasets (`*.jsonl`), `*.safetensors` weights and page embeddings are
 excluded from Git; submission CSVs, diagnostics and prediction caches are tracked.
 
-Layout of `bert_student_output/` (submissions 15–18b):
+Layout of `bert_student_output/` (submissions 15–20e):
 
 ```text
 models/retriever/      dense_finetuned/, page_embeddings_bge_m3_finetuned.pt
@@ -140,9 +151,11 @@ models/rerankers/      rerank_round1_* (RoBERTa a57270abb0a7 from sub 6, DeBERTa
 models/classifiers/    cls_model_sub15_* = uploaded sub-15 classifiers;
                        cls_model_sub15r_* = the copies the sub-16 run retrained (used by 17b);
                        cls_model_sub17_* = sub 17 (hop-context training, not uploaded; read by nothing);
-                       cls_model_sub18_* / sub18b_* / sub19_* = sub 18 / 18b / 19; nli_warm_* = 18b OCNLI warm-up
-cache/rerank_scores/   reranker score caches (sub 14 dev/test, sub 15 train, sub 16b hop, sub 17 train hop)
-cache/cls_probs/       classifier probability caches
+                       cls_model_sub18_* / sub18b_* / sub19_* = sub 18 / 18b / 19; nli_warm_* = 18b OCNLI warm-up;
+                       sub20d_*_lora_* / sub20e_*_lora_* = sub 20d / 20e LoRA adapters (*_ckpt_* = resumable checkpoints while training)
+models/sub20c_conditional_lora_*   sub 20c second-pass reranker LoRA adapter
+cache/rerank_scores/   reranker score caches (sub 14 dev/test, sub 15 train, sub 16b hop, sub 17 train hop, sub 20b LLM reranker, sub 20c second pass)
+cache/cls_probs/       classifier probability caches (sub20llm_* = sub 20's LLMs, sub20d_* / sub20e_* = sub 20d's / 20e's)
 data/                  external data and generated data (OCNLI from sub 18b; llm_refutes_*.jsonl from sub 19)
 past_submissions/      submission-N/ per submission (CSV, variants, evidence, diagnostics); record = public scores
 submission-*.csv …     a new run writes its CSV, evidence and diagnostics here; move them to past_submissions/
@@ -157,7 +170,7 @@ Checkpoints and caches of submissions 1–14 and 16, and the LLM diagnostic outp
 
 | Submission | Dev accuracy | Dev strict CFEVER | Evidence R@5 | Public LB |
 |---|---:|---:|---:|---:|
-| 4 | 0.7657 | 0.7317 | 0.8900 | **0.89000** |
+| 4 | 0.7657 | 0.7317 | 0.8900 | 0.89000 |
 | 5 | 0.7777 | 0.7427 | 0.8860 | 0.88100 |
 | 6 | 0.7767 | 0.7450 | 0.8850 | 0.88300 |
 | 7 | 0.7750 | 0.7430 | 0.8870 | 0.87400 |
@@ -167,18 +180,28 @@ Checkpoints and caches of submissions 1–14 and 16, and the LLM diagnostic outp
 | 10 (preselect200) | 0.7750 | 0.7417 | 0.8865 | 0.88600 |
 | 12 (qualified titles) | — | 0.7450 | 0.8850 | 0.88200 |
 | 13 (+ DeBERTa classifier) | 0.7760 | 0.7450 | 0.8850 | 0.88700 |
-| 14 (+ DeBERTa reranker) | 0.7807 | 0.7490 | **0.8955** | 0.88700 |
-| 15 (retrained on sub-14 contexts) | 0.7850 | 0.7530 | 0.8955 | **0.89000** |
+| 14 (+ DeBERTa reranker) | 0.7807 | 0.7490 | 0.8955 | 0.88700 |
+| 15 (retrained on sub-14 contexts) | 0.7850 | 0.7530 | 0.8955 | 0.89000 |
 | 16 (+ mDeBERTa, not uploaded) | 0.7863 | 0.7527 | 0.8955 | — |
-| 16b (+ hyperlink hop) | 0.7850 | 0.7557 | **0.9030** | 0.88800 |
-| 17 (retrained on hop contexts, not uploaded) | 0.7803 | 0.7503 | **0.9030** | — |
-| 17b (8-model seed ensemble) | 0.7873 | 0.7590 | **0.9030** | 0.88800 |
-| 18 (+ third seed group, 12 models, not uploaded) | 0.7870 | 0.7590 | **0.9030** | — |
-| 18b (+ OCNLI-warmed group, 12 models, below its rule) | **0.7883** | **0.7610** | **0.9030** | 0.88200 |
-| 19 (+ LLM-refutes group, 12 models, not uploaded) | 0.7877 | 0.7583 | **0.9030** | — |
+| 16b (+ hyperlink hop) | 0.7850 | 0.7557 | 0.9030 | 0.88800 |
+| 17 (retrained on hop contexts, not uploaded) | 0.7803 | 0.7503 | 0.9030 | — |
+| 17b (8-model seed ensemble) | 0.7873 | 0.7590 | 0.9030 | 0.88800 |
+| 18 (+ third seed group, 12 models, not uploaded) | 0.7870 | 0.7590 | 0.9030 | — |
+| 18b (+ OCNLI-warmed group, 12 models, below its rule) | 0.7883 | 0.7610 | 0.9030 | 0.88200 |
+| 19 (+ LLM-refutes group, 12 models, not uploaded) | 0.7877 | 0.7583 | 0.9030 | — |
+| 19b (conditional encoder reranker, not uploaded) | — | 0.7603 | 0.9075 | — |
+| 19c (+ omission-NEI group, not uploaded) | — | 0.7583 | 0.9030 | — |
+| 19d (XGBoost aggregation, out-of-fold dev) | — | 0.7617 | 0.9030 | 0.88200 |
+| **20 (+ two LoRA mini LLMs, 10 members)** | 0.7933 | 0.7653 | 0.9030 | **0.89100** |
+| 20b (+ LLM evidence reranker, not adopted; 17b labels) | 0.7873 | 0.7613 | 0.9075 | — |
+| 20c (conditional LLM reranker, sub 20 labels) | 0.7933 | **0.7713** | **0.9225** | upload next |
+| 20d (+ entity-swap group, 12 members, not uploaded) | **0.7967** | 0.7667 | 0.9030 | — |
+| 20e (+ partial-evidence-NEI group, 20c evidence) | | | | not run |
 
 The public leaderboard uses only about 17% of the test set (about 1,000 claims), so differences of
 about ±0.01 are within noise. Final submissions are chosen by dev score.
+About half the test set (ids ≥ 32000) is template-generated and solved almost perfectly, so public ≈ 0.5 + 0.5 × strict on the
+real claims; that is why public (~0.89) is far above dev strict (~0.76). See `EXPERIMENT_LOG.md`, "Test-set structure".
 
 ## AI assistance
 

@@ -1,0 +1,17 @@
+{
+  "base_model": "Qwen/Qwen3-Reranker-0.6B",
+  "fingerprint": "46a8d9336f0a",
+  "pairs": 86316,
+  "positives": 12758,
+  "lora": [
+    16,
+    32,
+    0.05,
+    "all-linear"
+  ],
+  "lr": 0.0001,
+  "epochs": 1,
+  "batch": 8,
+  "prompt_prefix": "<|im_start|>system\nJudge whether the Document meets the requirements based on the Query and the Instruct provided. Note that the answer can only be \"yes\" or \"no\".<|im_end|>\n<|im_start|>user\n<Instruct>: Given a claim and one evidence sentence already found, retrieve another Wikipedia sentence that is also needed to support or refute the claim\n<Query>: ",
+  "found_marker": "\n<Found>: "
+}

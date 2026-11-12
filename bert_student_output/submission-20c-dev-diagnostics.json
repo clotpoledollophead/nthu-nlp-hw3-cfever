@@ -1,0 +1,92 @@
+{
+  "pool_upper_bound": 0.955,
+  "submission 16b（對照）": {
+    "evidence_recall_at5": 0.903,
+    "complete_evidence": 1806,
+    "gained_vs_16b": 0,
+    "lost_vs_16b": 0,
+    "multi_page_complete": 119,
+    "multi_page_total": 244,
+    "strict_hits": 2296,
+    "cfever": 0.7653333333333333,
+    "dev_evidence_sets_changed": 0,
+    "test_evidence_sets_changed": 0
+  },
+  "submission 20b（參考）": {
+    "evidence_recall_at5": 0.9075,
+    "complete_evidence": 1815,
+    "gained_vs_16b": 13,
+    "lost_vs_16b": 4,
+    "multi_page_complete": 124,
+    "multi_page_total": 244,
+    "strict_hits": 2302,
+    "cfever": 0.7673333333333333,
+    "dev_evidence_sets_changed": 1370,
+    "test_evidence_sets_changed": 3060
+  },
+  "前 3＋2，只用第一輪（結構對照）": {
+    "evidence_recall_at5": 0.908,
+    "complete_evidence": 1816,
+    "gained_vs_16b": 16,
+    "lost_vs_16b": 6,
+    "multi_page_complete": 127,
+    "multi_page_total": 244,
+    "strict_hits": 2301,
+    "cfever": 0.767,
+    "dev_evidence_sets_changed": 1568,
+    "test_evidence_sets_changed": 3452
+  },
+  "前 3＋2，第一輪／3＋第二輪（本次）": {
+    "evidence_recall_at5": 0.9225,
+    "complete_evidence": 1845,
+    "gained_vs_16b": 46,
+    "lost_vs_16b": 7,
+    "multi_page_complete": 142,
+    "multi_page_total": 244,
+    "strict_hits": 2314,
+    "cfever": 0.7713333333333333,
+    "dev_evidence_sets_changed": 2412,
+    "test_evidence_sets_changed": 5050
+  },
+  "前 3＋2，只用第二輪（參考）": {
+    "evidence_recall_at5": 0.923,
+    "complete_evidence": 1846,
+    "gained_vs_16b": 53,
+    "lost_vs_16b": 13,
+    "multi_page_complete": 141,
+    "multi_page_total": 244,
+    "strict_hits": 2313,
+    "cfever": 0.771,
+    "dev_evidence_sets_changed": 2728,
+    "test_evidence_sets_changed": 5583
+  },
+  "前 4＋1，第一輪／3＋第二輪（參考）": {
+    "evidence_recall_at5": 0.9185,
+    "complete_evidence": 1837,
+    "gained_vs_16b": 36,
+    "lost_vs_16b": 5,
+    "multi_page_complete": 135,
+    "multi_page_total": 244,
+    "strict_hits": 2308,
+    "cfever": 0.7693333333333333,
+    "dev_evidence_sets_changed": 2118,
+    "test_evidence_sets_changed": 4516
+  },
+  "recall_gain": 0.019499999999999962,
+  "beats_structure_control": true,
+  "adopt_new_evidence": true,
+  "upload": true,
+  "vs_structure": {
+    "fixed": 33,
+    "broken": 4,
+    "fixed_multi_sentence": 23
+  },
+  "test": {
+    "file": "submission-20c.csv",
+    "evidence_source": "前 3＋2，第一輪／3＋第二輪（本次）",
+    "evidence_fields_changed_vs_sub20_real": 1728,
+    "evidence_fields_changed_vs_sub20_synthetic": 1855,
+    "synthetic_sr_claims": 1999,
+    "synthetic_sr_claims_keeping_17b_top1": 1999
+  }
+}

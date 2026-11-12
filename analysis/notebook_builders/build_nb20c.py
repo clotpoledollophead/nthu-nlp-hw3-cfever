@@ -24,6 +24,34 @@ CSV_CODE = CSV_CELL.replace('"source": f"sub20b: {final_name}", "llm_reranker": 
                             '"source": f"sub20c: {final_name}", "llm_reranker": LLM_RERANKER, "conditional_adapter": str(ADAPTER_DIR)')
 assert CSV_CODE != CSV_CELL
 
+# Labels: submission 20 (A + B + the two LoRA LLM classifiers, ten members) instead of 17b.
+LABEL_SWAPS = [
+    ('# 17b 的標籤：從機率快取重建 A＋B 八個模型的平均（第二跳改變證據的 claim 用 16b／17b 重新推論的結果）。',
+     '# submission 20 的標籤：A＋B 八個 encoder（第二跳改變證據的 claim 用 16b／17b 重新推論的結果）加上兩個 LLM 分類器，共十個模型的平均。'),
+    ('members = reconstructed("sub15", "sub16b") + reconstructed("sub15r", "sub17b")',
+     'llm_label_files = sorted(glob.glob(str(PROBS_DIR / "cls_probs_sub20llm_Qwen*.pt")))\n'
+     'assert len(llm_label_files) == 2, llm_label_files\n'
+     'members = reconstructed("sub15", "sub16b") + reconstructed("sub15r", "sub17b") + '
+     '[torch.load(f, map_location="cpu", weights_only=True) for f in llm_label_files]'),
+    ('assert test_predictions == sub17b_csv["predicted_label"].tolist(), "無法重現 submission-17b.csv 的標籤"',
+     'assert test_predictions == label_csv["predicted_label"].tolist(), "無法重現 submission-20.csv 的標籤"'),
+    ('print("標籤與 submission-17b.csv 的 6,000 筆完全相同。")', 'print("標籤與 submission-20.csv 的 6,000 筆完全相同。")'),
+    ('metrics[CONTROL]["strict_hits_with_17b_labels"] == 2277', 'metrics[CONTROL]["strict_hits"] == 2296'),
+]
+for old, new in LABEL_SWAPS:
+    assert old in LABELS_AND_METRICS, old
+    LABELS_AND_METRICS = LABELS_AND_METRICS.replace(old, new)
+COMMON_SWAPS = [("sub17b_csv", "label_csv"), ("SUB17B_SUBMISSION", "LABEL_SUBMISSION"),
+                ("strict_hits_with_17b_labels", "strict_hits"), ("strict（17b 標籤）", "strict（sub 20 標籤）")]
+CSV_SWAPS = [("_vs_17b_", "_vs_sub20_"), ("與 17b 不同的證據欄", "與 submission 20 不同的證據欄")]
+for old, new in COMMON_SWAPS:
+    LABELS_AND_METRICS = LABELS_AND_METRICS.replace(old, new)
+    CSV_CODE = CSV_CODE.replace(old, new)
+for old, new in CSV_SWAPS:
+    assert old in CSV_CODE, old
+    CSV_CODE = CSV_CODE.replace(old, new)
+assert "17b_labels" not in LABELS_AND_METRICS + CSV_CODE and "sub17b_csv" not in LABELS_AND_METRICS + CSV_CODE
+
 cells = []
 
 
@@ -54,12 +82,12 @@ Submission 20b 把 `Qwen3-Reranker-0.6B` 加為第三個 re-ranker，dev Evidenc
 1. 候選句與第一輪分數沿用 submission 20b（兩個 encoder re-ranker＋20b 的 LLM re-ranker，讀取快取）。
 2. 第一輪排第 1 的句子當作「已找到的證據」；第二輪模型為其餘候選句（own＋hop）打分。
 3. **選句（事先固定）**：第一輪自己頁面的前 3 句，加上其餘候選句（own＋hop）中「第一輪分數／3＋第二輪標準化分數」最高的 2 句。
-4. 標籤沿用 submission 17b；本次只改變證據欄。
+4. 標籤沿用 submission 20（A＋B 八個 encoder＋兩個 LLM 分類器，public 0.891）；本次只改變證據欄。
 
 **事先固定的規則**：
 - 採用新證據需同時滿足：dev Evidence Recall@5 ≥ 16b＋0.005（0.9080），**而且**高於「同樣的前 3＋2 結構、只用第一輪分數」的對照組
   （該對照組本身已是 0.9080，所以第二輪必須帶來額外的提升，否則增益只來自選句結構）。
-- strict dev ≥ 2292 才上傳。
+- strict dev ≥ 2311（submission 20 的 2296＋15，與先前 2292＝2277＋15 相同的幅度）才上傳；標籤相同，差異只來自證據。
 
 第二輪的 LoRA adapter 會存在 `bert_student_output/models/`，之後可直接載入、不必重新訓練。
 """)
@@ -96,7 +124,7 @@ from peft import LoraConfig, PeftModel, get_peft_model
 SEED = 2026
 EVIDENCE_TOP_K = 5
 MIN_RECALL_GAIN = 0.005     # 事先固定：dev Evidence Recall@5 至少比 16b 高這麼多才採用新證據
-UPLOAD_MIN_STRICT = 2292    # 事先固定：strict dev ≥ 2292／3000 才上傳
+UPLOAD_MIN_STRICT = 2311    # 事先固定：strict dev ≥ submission 20 的 2296＋15（與 2292＝2277＋15 相同的幅度）才上傳
 FIRST_SLOTS = 3             # 事先固定：第一輪的前 3 句保留，第 4、5 句由第二輪決定
 EXPERIMENT_TAG = "submission-20c"
 
@@ -116,7 +144,7 @@ TRAIN_PAIR_LIMIT = None
 # ---- 第二輪（條件式 re-ranker，本次新訓練）----
 COND_PREFIX_TAG = "sub20c"
 COND_SEED = 2032
-COND_LR, COND_EPOCHS, COND_BATCH, COND_GRAD_ACCUM = 1e-4, 1, 16, 1
+COND_LR, COND_EPOCHS, COND_BATCH, COND_GRAD_ACCUM = 1e-4, 1, 8, 2   # 有效 batch 16；batch 16 在完整資料上會超過 24 GB
 COND_NEGATIVES = 4          # 每個 claim（以第一輪第 1 句為已找到的證據）抽 4 個 hard negatives
 COND_GROUP_NEGATIVES = 2    # 多句證據組的額外配對（以組內另一句為已找到的證據）抽 2 個 hard negatives
 COND_SCORE_BATCH = 32
@@ -128,14 +156,14 @@ if SMOKE:
     EXPERIMENT_TAG, COND_PREFIX_TAG = "submission-20c-smoke", "sub20csmoke"
 
 REF_MODELS = ["chinese-roberta-wwm-ext-large", "chinese-macbert-large", "Erlangshen-Roberta-330M-NLI",
-              "Erlangshen-DeBERTa-v2-710M-Chinese"]   # 17b 的分類器（只讀取機率快取）
+              "Erlangshen-DeBERTa-v2-710M-Chinese"]   # submission 20 的 encoder 分類器（只讀取機率快取）
 
 OUTPUT_DIR = Path("bert_student_output")
 SCORES_DIR, PROBS_DIR = OUTPUT_DIR / "cache/rerank_scores", OUTPUT_DIR / "cache/cls_probs"
 MODELS_DIR = OUTPUT_DIR / "models"
 SUB14_EVIDENCE = OUTPUT_DIR / "past_submissions/submission-14/submission-14-evidence.json"
 SUB16B_EVIDENCE = OUTPUT_DIR / "past_submissions/submission-16b/submission-16b-evidence.json"
-SUB17B_SUBMISSION = OUTPUT_DIR / "past_submissions/submission-17b/submission-17b.csv"
+LABEL_SUBMISSION = next(p for p in (OUTPUT_DIR / "past_submissions/submission-20/submission-20.csv", OUTPUT_DIR / "submission-20.csv") if p.exists())
 
 random.seed(SEED); np.random.seed(SEED); torch.manual_seed(SEED)
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -194,7 +222,7 @@ md("""
   正例 = 其他所有標準證據句；負例 = 前 20 句中 4 句非標準證據句。
 - 每個多句證據組（第 1 句不在組內時）：已找到的證據 = 組內隨機一句；正例 = 組內其他句；負例 = 2 句。這部分直接教「互補的第二句」。
 
-**訓練**：與 20b 相同（LoRA rank 16、alpha 32、lr 1e-4、1 epoch、batch 16、no／yes 的 cross-entropy），從原始模型重新開始訓練一個新的 adapter。
+**訓練**：與 20b 相同（LoRA rank 16、alpha 32、lr 1e-4、1 epoch、batch 8 × gradient accumulation 2、no／yes 的 cross-entropy），從原始模型重新開始訓練一個新的 adapter。
 訓練後 adapter 存到 `bert_student_output/models/sub20c_conditional_lora_<fingerprint>/`；資料夾已存在時直接載入、跳過訓練。
 """)
 
@@ -395,12 +423,12 @@ beats_structure = metrics[PRIMARY]["complete_evidence"] > metrics[STRUCTURE]["co
 ADOPT = gain >= MIN_RECALL_GAIN - 1e-9 and beats_structure
 final = arms[PRIMARY] if ADOPT else control_evidence
 final_name = PRIMARY if ADOPT else CONTROL
-upload = ADOPT and metrics[PRIMARY]["strict_hits_with_17b_labels"] >= UPLOAD_MIN_STRICT
+upload = ADOPT and metrics[PRIMARY]["strict_hits"] >= UPLOAD_MIN_STRICT
 metrics["recall_gain"], metrics["beats_structure_control"] = gain, bool(beats_structure)
 metrics["adopt_new_evidence"], metrics["upload"] = bool(ADOPT), bool(upload)
 print(f"規則一：Evidence Recall@5 {gain:+.4f}（門檻 +{MIN_RECALL_GAIN}），高於結構對照：{beats_structure} → "
       f"{'採用新證據' if ADOPT else '不採用，保留 submission 16b 的證據'}")
-print(f"規則二（strict ≥ {UPLOAD_MIN_STRICT}）：", f"上傳 {EXPERIMENT_TAG}.csv" if upload else "未達標，保留 submission 17b")
+print(f"規則二（strict ≥ {UPLOAD_MIN_STRICT}）：", f"上傳 {EXPERIMENT_TAG}.csv" if upload else "未達標，保留 submission 20")
 
 # 第二輪救回的題目：結構對照沒有完整、本次完整的 claim 中，多句證據的比例。
 primary_hits = evidence_hits(arms[PRIMARY]["dev"], dev_df)
@@ -415,7 +443,7 @@ print("相對結構對照：救回", len(fixed), "題（其中多句證據", met
 md("""
 ## 7. 產生 submission.csv
 
-標籤與 submission 17b 完全相同，只有證據欄可能不同；NEI 的證據欄為空。
+標籤與 submission 20 完全相同，只有證據欄可能不同；NEI 的證據欄為空。
 """)
 code(CSV_CODE)
 
@@ -428,7 +456,7 @@ Your public leaderboard score: **待填**
 
 **方法**：Document retrieval 與候選句沿用 submission 16b，第一輪分數沿用 submission 20b（兩個 encoder re-ranker＋LoRA fine-tune 的
 `Qwen/Qwen3-Reranker-0.6B`）。新增第二輪條件式 re-ranker：同一個基礎模型、新的 LoRA adapter，query 為 claim 加上第一輪排第 1 的句子，
-用來挑出與它互補的第 4、5 句（針對需要多句證據的 claim）。標籤沿用 submission 17b 的八個 encoder。
+用來挑出與它互補的第 4、5 句（針對需要多句證據的 claim）。標籤沿用 submission 20（八個 encoder＋兩個 LLM 分類器）。
 
 **結果**：見第 6 節的輸出與 `bert_student_output/submission-20c-dev-diagnostics.json`；摘要記錄在 `EXPERIMENT_LOG.md`。
 
