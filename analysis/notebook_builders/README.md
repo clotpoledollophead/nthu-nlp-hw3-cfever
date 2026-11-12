@@ -26,3 +26,7 @@ existing notebook.
 After building, `relayout_outputs.py` was applied to the 15, 16b, 17 and 17b notebooks to point them
 at the organised `bert_student_output/` layout (`models/…`, `cache/…`); rebuild 17/17b with
 `build_nb17*.py` and then run `relayout_outputs.py` on the result.
+| `build_nb20_crossfit.py` | first sub-20 design (train + dev 5-fold cross-fitting), stopped before finishing; notebook in `past_notebooks/submission20_crossfit/` | written from scratch (reads caches only) |
+| `build_nb20.py` | submission 20 (mini LLMs under 1B as extra classifiers) | data and training-data cells from the cross-fit notebook; the rest new |
+| `build_nb20b.py` | submission 20b (LoRA Qwen3-Reranker-0.6B as a third evidence reranker) | new; reads 14/15/16b rerank caches and 17b label caches |
+| `build_nb20c.py` | submission 20c (second-pass conditional Qwen3-Reranker-0.6B; LoRA adapter saved) | data and first-pass cells copied verbatim from the 20b notebook; the rest new |

@@ -1,0 +1,74 @@
+{
+  "pool_upper_bound": 0.955,
+  "submission 16b（對照）": {
+    "evidence_recall_at5": 0.903,
+    "complete_evidence": 1806,
+    "gained_vs_16b": 0,
+    "lost_vs_16b": 0,
+    "multi_page_complete": 119,
+    "multi_page_total": 244,
+    "strict_hits_with_17b_labels": 2277,
+    "cfever": 0.759,
+    "dev_evidence_sets_changed": 0,
+    "test_evidence_sets_changed": 0
+  },
+  "三個 re-ranker，16b 的規則（本次）": {
+    "evidence_recall_at5": 0.9075,
+    "complete_evidence": 1815,
+    "gained_vs_16b": 13,
+    "lost_vs_16b": 4,
+    "multi_page_complete": 124,
+    "multi_page_total": 244,
+    "strict_hits_with_17b_labels": 2284,
+    "cfever": 0.7613333333333333,
+    "dev_evidence_sets_changed": 1370,
+    "test_evidence_sets_changed": 3060
+  },
+  "三個 re-ranker，合併取前 5 句（參考）": {
+    "evidence_recall_at5": 0.9075,
+    "complete_evidence": 1815,
+    "gained_vs_16b": 16,
+    "lost_vs_16b": 7,
+    "multi_page_complete": 126,
+    "multi_page_total": 244,
+    "strict_hits_with_17b_labels": 2282,
+    "cfever": 0.7606666666666667,
+    "dev_evidence_sets_changed": 1568,
+    "test_evidence_sets_changed": 3452
+  },
+  "只用 LLM re-ranker（參考）": {
+    "evidence_recall_at5": 0.9065,
+    "complete_evidence": 1813,
+    "gained_vs_16b": 37,
+    "lost_vs_16b": 30,
+    "multi_page_complete": 120,
+    "multi_page_total": 244,
+    "strict_hits_with_17b_labels": 2278,
+    "cfever": 0.7593333333333333,
+    "dev_evidence_sets_changed": 2692,
+    "test_evidence_sets_changed": 5571
+  },
+  "兩個 encoder，候選句標準化（參考）": {
+    "evidence_recall_at5": 0.9035,
+    "complete_evidence": 1807,
+    "gained_vs_16b": 1,
+    "lost_vs_16b": 0,
+    "multi_page_complete": 120,
+    "multi_page_total": 244,
+    "strict_hits_with_17b_labels": 2277,
+    "cfever": 0.759,
+    "dev_evidence_sets_changed": 194,
+    "test_evidence_sets_changed": 380
+  },
+  "recall_gain": 0.0044999999999999485,
+  "adopt_new_evidence": false,
+  "upload": false,
+  "test": {
+    "file": "submission-20b.csv",
+    "evidence_source": "submission 16b（對照）",
+    "evidence_fields_changed_vs_17b_real": 0,
+    "evidence_fields_changed_vs_17b_synthetic": 0,
+    "synthetic_sr_claims": 1999,
+    "synthetic_sr_claims_keeping_17b_top1": 1999
+  }
+}

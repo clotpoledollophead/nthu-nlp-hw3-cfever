@@ -1047,3 +1047,96 @@ Sources: Saerens et al. 2002 (EM prior correction); Lipton et al. 2018 (BBSE); A
 - Estimated test prior S/R/N: EM 0.326/0.330/0.344, BBSE 0.330/0.346/0.324. By half: id<32000 has NEI 0.368 (EM) / 0.359 (BBSE); id≥32000 has 0.331 / 0.289. The models see only a mild NEI excess.
 - Dev resampled to a given NEI share (200 draws each), strict base vs EM-adjusted: 0.40 gives 0.7639 vs 0.7605; 0.45 gives 0.7663 vs 0.7655; 0.50 gives 0.7703 vs 0.7732; 0.55 gives 0.7738 vs 0.7824. EM recovers the true share within 0.005.
 - Conclusion: prior correction helps only if the test is ≥50% NEI. EM says it is about 34%, so it is not applied. 17b stays.
+
+## Test-set structure: half the test claims are synthetic (2026-11-12, CPU)
+
+- The official CFEVER test set is 3,000 claims, 1,000 per class (Lin et al., AAAI 2024, Table 3). Our `test.jsonl` has 6,000: 3,003 with ids below 32000 (the real claims) and 2,997 with ids 32000–34996.
+- The 2,997 added claims are template-generated:
+  - 998 are a Wikipedia title plus one of five fixed endings (e.g. 「X最喜歡在星期五晚上吃草莓布丁。」). 17b labels all 998 NEI.
+  - 1,999 are a light paraphrase of one sentence of the title's page, with a number or date changed for refutes. 17b has the source sentence at rank 1 for 1,982 and in the top 5 for 1,998, and its labels agree with a "do the numbers match the sentence" rule on 1,997 of 1,998 (the exception is id 34954).
+- So the synthetic half scores about 1.0 and **leaderboard ≈ 0.5 + 0.5 × (strict score on the real half)**. Public 0.888 gives about 0.776 on the real half and the 0.874 private figure about 0.748; dev strict is 0.759. This resolves the "why is LB above dev" question at the top of this log: dev does track the leaderboard, at half the slope.
+- The public board therefore rests on about 500 real claims. The 0.882 of 18b and 19d is about 6 claims below 17b: noise.
+- Every past CSV differs from 17b on at most 8 synthetic labels (19d: 3, 13-deberta: 4, sub 3: 8; sub 1: 219). New submissions report this count as a guard.
+- Not explained: the report that an all-NEI file scores 0.6 on the public board (this reading predicts about 0.33).
+
+## Balanced-prior decoding checked and rejected (2026-11-12, CPU, no new submission)
+
+- Dev and the real test half are balanced by design, but 17b predicts S/R/N 1001/917/1082 on dev and 993/878/1132 on the real test half.
+- A bias on the log-probabilities that makes the three predicted counts equal (fit without labels) was tried on the cached probabilities:
+
+  | Group | Strict before | Strict after | Accuracy before → after |
+  |---|---:|---:|---:|
+  | A+B (17b) | 2277 | 2278 | 0.7873 → 0.7910 |
+  | A+B+C | 2277 | 2265 | 0.7870 → 0.7887 |
+  | A / B / C alone | 2267 / 2265 / 2268 | 2269 / 2278 / 2267 | |
+
+- Accuracy rises a little, strict does not: the claims moved from NEI to refutes mostly lack complete evidence, as the sub-15 analysis already found. Not used. Sub 20 prints it as a reference arm only.
+
+## Cross-fit experiment (first sub-20 design): train + dev cross-fitting (2026-11-12, stopped, not finished)
+
+`analysis/notebook_builders/build_nb20_crossfit.py` (written from scratch) → `past_notebooks/submission20_crossfit/NLP_HW3_NTHU_115065538_submission20_crossfit.ipynb` (outputs would use the tag `submission-20-crossfit`).
+
+- **Idea:** the classifiers have only ever been trained on train. Dev adds 1,000 real refutes and 1,000 real NEI (train has 7,113 and 5,814). More seed groups on the same data are saturated (sub 18), so the data is changed instead.
+- **New group X:** the four sub-15 models, each trained 5 times on train + 4/5 of dev (sub-15 recipe applied to the combined data; classifier seed 2029). Dev is split by claim group (ids closer than 7 stay together; 452 groups; fold seed 2029).
+  - Dev probabilities are out-of-fold: every dev claim is predicted by the model that did not see it or its siblings.
+  - Test probabilities are the mean of the 5 fold models per model type.
+  - Dev claims used for training take the sub-14 averaged ranking (no hop), like the train claims.
+- **Evidence** is unchanged from 16b/17b.
+- **The notebook reads caches only** (re-ranker scores, evidence JSON, classifier probabilities), because this checkout has no retriever or re-ranker weights. Check: the training set rebuilt from the caches gives the four sub-18 classifier fingerprints exactly, and A, A+B, A+B+C reproduce the 16b, 17b and 18 CSVs.
+- **Prediction (predeclared):** A + B + X, 12 members averaged, no offsets. Rule: strict dev ≥ 2292. Reference arms: X alone against C alone (2268; same recipe, no dev data), A+B+C, and the prior-matched variant.
+- Dev slightly understates X: one model per type on dev, five averaged on test.
+- **Run:** 20 trainings, weights not kept (about 34 GB); probabilities cached per (fold, model). Two processes, one per GPU, share the jobs through lock files (`SUB20_WORKER=1` for the second). Environment `nlp-hw3` recreated on this machine with uv; smoke test (`SUB20_SMOKE=1`) passed. Started 2026-11-12 in tmux session `sub20`.
+
+**Stopped at the user's request (2026-11-12, 10:20)** so that submission 20 could be the mini-LLM experiment below. State when stopped:
+- The first run lost its GPU-1 process to an out-of-memory error in DeBERTa-710M (21 GB at batch 4). Fix: DeBERTa trains at batch 2 × accumulation 8 (same effective batch) and `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`; memory then held at 18.2 GB. Both processes were restarted at 08:29.
+- Finished and cached: fold 0 of RoBERTa-L, MacBERT-L and Erlangshen-NLI (`cls_probs_sub20_f0_*`). The other 17 jobs did not finish; no dev score exists for this design.
+- The notebook resumes from the caches if it is run again (about 9 hours on two GPUs: about 36 min per BERT-size job, about 1 h 55 min per DeBERTa job).
+
+## Submission 20 prepared: mini LLMs under 1B as extra classifiers (2026-11-12, not run)
+
+`analysis/notebook_builders/build_nb20.py` → `NLP_HW3_NTHU_115065538_submission20.ipynb`. The user runs this notebook.
+
+- **User rule (2026-11-12):** LLMs may be used for retrieval and prediction only if they are under 1B parameters; PEFT methods are allowed.
+- **Why:** 302 of 635 label errors are shared by all 12 encoders (sub 18b analysis), so more encoders of the same kind don't help. A decoder LLM is a different architecture and pre-training.
+- **New group L (two members, fixed, not selected on dev):**
+  - `Qwen/Qwen3.5-0.8B`: 873M parameters on the Hub including its vision encoder; the text model loaded by `AutoModelForCausalLM` has 752M.
+  - `Qwen/Qwen3-0.6B`: 596M loaded.
+  - `Llama-3.2-1B` was ruled out: about 1.24B parameters, and Chinese is not among its supported languages.
+- **Method:** the evidence and claim go into a Qwen chat prompt (thinking off) that asks for one letter, A supports / B refutes / C not enough information. The logits of the three letter tokens at the answer position are the class scores; cross-entropy; the LM head is reused, no new classification layer. LoRA (PEFT; r 16, alpha 32, dropout 0.05, all linear layers; replaces the planned full fine-tuning, which ran out of memory in the smoke test), lr 2e-4, bf16 autocast, 2 epochs, batch 4 × accumulation 4, warmup 10%, classifier seed 2030. Evidence is cut at 512 tokens and the claim at 128; the rest of the prompt is never truncated. Left padding.
+- **Training data:** identical to the encoders (sub-15 recipe, train only, 33,255 examples). Dev is not used for training (normal split).
+- **Evidence** is unchanged from 16b/17b. The notebook reads caches only and checks that the rebuilt training set gives the sub-18 fingerprints and that A, A+B, A+B+C reproduce the 16b, 17b and 18 CSVs.
+- **Prediction (predeclared):** A + B + L, ten members averaged, no offsets. Rule: strict dev ≥ 2292.
+- **Reference arms:** L alone, each LLM alone, each LLM added to 17b on its own, A+B+C, and the label-error overlap (Jaccard) between each LLM and 17b.
+
+## Submission 20b: Qwen3-Reranker-0.6B (LoRA) as a third evidence reranker (2026-11-12, run, not adopted)
+
+`analysis/notebook_builders/build_nb20b.py` → `NLP_HW3_NTHU_115065538_submission20b.ipynb`. The user ran it on GPU 1 (training 83.6 min + scoring 27 min).
+
+- **Method:** candidate pool = 16b's top-20 own sentences + hop candidates (dev 30.8 per claim; pool recall ceiling 0.9550). LoRA (r 16, 10.1M trainable of 596M) on `Qwen/Qwen3-Reranker-0.6B`, 1 epoch, lr 1e-4, train only: 173,908 pairs (28,328 gold, 145,580 hard negatives from the top 20). Score = logit(yes) − logit(no). The three rerankers are z-scored on the dev pool and summed with equal weights; 16b's selection rule. Labels are 17b's, unchanged.
+- **Predeclared rules:** adopt the new evidence if dev R@5 gains ≥ +0.005; upload if strict ≥ 2292.
+
+| Arm | R@5 | gained / lost vs 16b | strict (17b labels) |
+|---|---|---|---|
+| 16b (control) | 0.9030 | 0 / 0 | 2277 |
+| **three rerankers, 16b rule (primary)** | 0.9075 | 13 / 4 | 2284 |
+| three rerankers, pooled top 5 | 0.9075 | 16 / 7 | 2282 |
+| LLM reranker alone | 0.9065 | 37 / 30 | 2278 |
+| two encoders, pool z-score | 0.9035 | 1 / 0 | 2277 |
+
+- **Result:** R@5 +0.0045 misses the +0.005 gate; strict 2284 misses 2292. The notebook fell back to 16b evidence, so `submission-20b.csv` is byte-identical to `submission-17b.csv`. Not uploaded. 17b stays the final pick.
+- The LLM reranker is about as good as the encoders on its own but makes different mistakes (37 gained, 30 lost); in the ensemble the net gain is small. Cache kept: `rerank_scores_sub20b_llm_5b09f5898473.json`.
+
+## Submission 20c prepared: second-pass conditional LLM reranker (2026-11-12, not run)
+
+`analysis/notebook_builders/build_nb20c.py` → `NLP_HW3_NTHU_115065538_submission20c.ipynb`. The user runs it (GPU 1 by default).
+
+- **Why:** of the 95 dev claims whose gold evidence is in the 20b pool but not in its top 5, 77 need two or more sentences (52 across pages). Single-sentence scoring can't see a sentence that only matters together with another one.
+- **Method:** first pass = 20b's three rerankers (read from 20b's cache). The first-pass own top-1 is the "found" sentence; the dev anchor is gold for 1699/2000 claims. A new LoRA adapter on `Qwen/Qwen3-Reranker-0.6B` scores the remaining candidates with the query `claim + <Found>: anchor`. Training uses train only:
+  - The anchor is the train encoder top-1. Positives are all other gold sentences; there are 4 hard negatives.
+  - For each multi-sentence gold group not containing that anchor, a random group member is the anchor and the other members are positives, plus 2 negatives.
+  - Same LoRA settings as 20b; batch 16 peaks at 19.9 GB.
+- **Selection (predeclared):** first-pass own top 3, then 2 from the remaining own + hop candidates by first-pass sum / 3 + z-scored second-pass score.
+- **Structure control found on CPU before building:** the same top-3 + 2 layout using first-pass scores alone already reaches R@5 0.9080 (strict 2283). So the adopt rule requires both R@5 ≥ 0.9080 and more complete-evidence claims than that control. Upload if strict ≥ 2292.
+- The adapter is saved to `bert_student_output/models/sub20c_conditional_lora_<fingerprint>/`. When that folder exists, the notebook loads it instead of retraining.
+- The smoke test (`SUB20C_SMOKE=1`: 800 pairs, 50 claims scored) passed end to end; its outputs were deleted.
+

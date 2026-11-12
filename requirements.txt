@@ -10,3 +10,6 @@ opencc==1.4.2
 protobuf==7.36.2
 jupyter
 xgboost==3.2.0
+# LoRA fine-tuning of the mini LLM classifiers (submission 20); flash-linear-attention is the optimized kernel for Qwen3.5.
+peft==0.21.2
+flash-linear-attention==0.6.0

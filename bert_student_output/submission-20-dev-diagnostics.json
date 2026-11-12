@@ -1,0 +1,230 @@
+{
+  "members_dev_accuracy": {
+    "A:hfl/chinese-roberta-wwm-ext-large": 0.7566666603088379,
+    "A:hfl/chinese-macbert-large": 0.7646666765213013,
+    "A:IDEA-CCNL/Erlangshen-Roberta-330M-NLI": 0.7713333368301392,
+    "A:IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese": 0.777999997138977,
+    "B:hfl/chinese-roberta-wwm-ext-large": 0.7643333077430725,
+    "B:hfl/chinese-macbert-large": 0.7613333463668823,
+    "B:IDEA-CCNL/Erlangshen-Roberta-330M-NLI": 0.7713333368301392,
+    "B:IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese": 0.7873333096504211,
+    "C:hfl/chinese-roberta-wwm-ext-large": 0.7583333253860474,
+    "C:hfl/chinese-macbert-large": 0.7620000243186951,
+    "C:IDEA-CCNL/Erlangshen-Roberta-330M-NLI": 0.7726666927337646,
+    "C:IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese": 0.7749999761581421,
+    "L:Qwen/Qwen3.5-0.8B": 0.7799999713897705,
+    "L:Qwen/Qwen3-0.6B": 0.7663333415985107
+  },
+  "submission 17b（對照，A＋B）": {
+    "accuracy": 0.7873333096504211,
+    "strict_hits": 2277,
+    "cfever": 0.7590000033378601,
+    "predicted_counts": [
+      1001,
+      917,
+      1082
+    ],
+    "recall_by_class": {
+      "supports": 0.836,
+      "refutes": 0.721,
+      "NOT ENOUGH INFO": 0.805
+    },
+    "refutes_to_nei": 182,
+    "nei_to_refutes": 127
+  },
+  "submission 20（本次，A＋B＋L）": {
+    "accuracy": 0.7933333516120911,
+    "strict_hits": 2296,
+    "cfever": 0.765333354473114,
+    "predicted_counts": [
+      999,
+      915,
+      1086
+    ],
+    "recall_by_class": {
+      "supports": 0.84,
+      "refutes": 0.729,
+      "NOT ENOUGH INFO": 0.811
+    },
+    "refutes_to_nei": 182,
+    "nei_to_refutes": 119,
+    "strict_fixed_vs_sub17b": 34,
+    "strict_broken_vs_sub17b": 15
+  },
+  "兩個 LLM（L）": {
+    "accuracy": 0.7823333144187927,
+    "strict_hits": 2256,
+    "cfever": 0.7519999742507935,
+    "predicted_counts": [
+      1023,
+      875,
+      1102
+    ],
+    "recall_by_class": {
+      "supports": 0.847,
+      "refutes": 0.696,
+      "NOT ENOUGH INFO": 0.804
+    },
+    "refutes_to_nei": 206,
+    "nei_to_refutes": 118,
+    "strict_fixed_vs_sub17b": 130,
+    "strict_broken_vs_sub17b": 151
+  },
+  "submission 18（參考，A＋B＋C）": {
+    "accuracy": 0.7870000004768372,
+    "strict_hits": 2277,
+    "cfever": 0.7590000033378601,
+    "predicted_counts": [
+      994,
+      927,
+      1079
+    ],
+    "recall_by_class": {
+      "supports": 0.834,
+      "refutes": 0.723,
+      "NOT ENOUGH INFO": 0.804
+    },
+    "refutes_to_nei": 184,
+    "nei_to_refutes": 129,
+    "strict_fixed_vs_sub17b": 22,
+    "strict_broken_vs_sub17b": 22
+  },
+  "第三組 encoder（參考，C）": {
+    "accuracy": 0.7853333353996277,
+    "strict_hits": 2268,
+    "cfever": 0.7559999823570251,
+    "predicted_counts": [
+      984,
+      951,
+      1065
+    ],
+    "recall_by_class": {
+      "supports": 0.829,
+      "refutes": 0.732,
+      "NOT ENOUGH INFO": 0.795
+    },
+    "refutes_to_nei": 182,
+    "nei_to_refutes": 136,
+    "strict_fixed_vs_sub17b": 55,
+    "strict_broken_vs_sub17b": 64
+  },
+  "A＋B＋Qwen3.5-0.8B": {
+    "accuracy": 0.7916666865348816,
+    "strict_hits": 2286,
+    "cfever": 0.7620000243186951,
+    "predicted_counts": [
+      1001,
+      918,
+      1081
+    ],
+    "recall_by_class": {
+      "supports": 0.84,
+      "refutes": 0.726,
+      "NOT ENOUGH INFO": 0.809
+    },
+    "refutes_to_nei": 181,
+    "nei_to_refutes": 123,
+    "strict_fixed_vs_sub17b": 21,
+    "strict_broken_vs_sub17b": 12
+  },
+  "Qwen3.5-0.8B 單獨": {
+    "accuracy": 0.7799999713897705,
+    "strict_hits": 2247,
+    "cfever": 0.7490000128746033,
+    "predicted_counts": [
+      998,
+      920,
+      1082
+    ],
+    "recall_by_class": {
+      "supports": 0.835,
+      "refutes": 0.711,
+      "NOT ENOUGH INFO": 0.794
+    },
+    "refutes_to_nei": 198,
+    "nei_to_refutes": 134,
+    "strict_fixed_vs_sub17b": 137,
+    "strict_broken_vs_sub17b": 167
+  },
+  "A＋B＋Qwen3-0.6B": {
+    "accuracy": 0.7923333048820496,
+    "strict_hits": 2293,
+    "cfever": 0.7643333077430725,
+    "predicted_counts": [
+      1000,
+      914,
+      1086
+    ],
+    "recall_by_class": {
+      "supports": 0.838,
+      "refutes": 0.727,
+      "NOT ENOUGH INFO": 0.812
+    },
+    "refutes_to_nei": 181,
+    "nei_to_refutes": 118,
+    "strict_fixed_vs_sub17b": 23,
+    "strict_broken_vs_sub17b": 7
+  },
+  "Qwen3-0.6B 單獨": {
+    "accuracy": 0.7663333415985107,
+    "strict_hits": 2218,
+    "cfever": 0.7393333315849304,
+    "predicted_counts": [
+      1042,
+      815,
+      1143
+    ],
+    "recall_by_class": {
+      "supports": 0.832,
+      "refutes": 0.659,
+      "NOT ENOUGH INFO": 0.808
+    },
+    "refutes_to_nei": 230,
+    "nei_to_refutes": 93,
+    "strict_fixed_vs_sub17b": 137,
+    "strict_broken_vs_sub17b": 196
+  },
+  "error_overlap": {
+    "Qwen/Qwen3.5-0.8B": {
+      "jaccard_vs_17b": 0.5848595848595849,
+      "llm_errors": 660,
+      "17b_errors": 638,
+      "17b_wrong_llm_right": 159
+    },
+    "Qwen/Qwen3-0.6B": {
+      "jaccard_vs_17b": 0.5715962441314554,
+      "llm_errors": 701,
+      "17b_errors": 638,
+      "17b_wrong_llm_right": 151
+    }
+  },
+  "upload": true,
+  "confusion_gold_rows": {
+    "supports": {
+      "supports": 840,
+      "refutes": 67,
+      "NOT ENOUGH INFO": 93
+    },
+    "refutes": {
+      "supports": 89,
+      "refutes": 729,
+      "NOT ENOUGH INFO": 182
+    },
+    "NOT ENOUGH INFO": {
+      "supports": 70,
+      "refutes": 119,
+      "NOT ENOUGH INFO": 811
+    }
+  },
+  "test": {
+    "file": "submission-20.csv",
+    "labels_changed_vs_17b_real": 47,
+    "labels_changed_vs_17b_synthetic": 1,
+    "real_half_predicted": {
+      "NOT ENOUGH INFO": 1130,
+      "supports": 996,
+      "refutes": 877
+    },
+    "llm_only_changed_vs_17b_synthetic": 2
+  }
+}
