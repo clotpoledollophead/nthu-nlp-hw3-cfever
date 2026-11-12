@@ -6,7 +6,7 @@ cross-entropy) is retrained with a pairwise RankNet loss (Seetharaman et al., "S
 Reranking", arXiv:2603.04816: pairwise > listwise > pointwise). Same claims, same hard negatives (same seed),
 same LoRA settings and learning rate; only the loss (and grouping the batch by claim) changes. The rest is
 20c's pipeline: 20c's saved second-pass adapter re-scores the claims whose first-pass top sentence changes.
-Labels stay submission 20's (as in 20c), so 20c is the exact control.
+Labels are submission 20e's (A+B+L+M+N, predicted on 20c's evidence), so 20e is the exact control (strict 2330).
 Code cells come from the 20c builder's output (built to a temp file); the param cell is edited by checked swaps.
 Run from the project root:  python analysis/notebook_builders/build_nb21.py [--force] [--out PATH]
 """
@@ -26,6 +26,23 @@ PARAM_CELL, DATA_CELL, FIRST_PASS_CELL, COMBINE_CELL, COND_CELL, SELECT_CELL, CS
 assert "def encode_pairs" in FIRST_PASS_CELL and "anchor = " in COMBINE_CELL and "def encode_cond" in COND_CELL
 METRICS_CODE = SELECT_CELL[SELECT_CELL.index("# submission 20 的標籤"):SELECT_CELL.index("\ngain = metrics")]
 assert "for name, evidence in arms.items():" in METRICS_CODE
+# Labels: submission 20e (A + B + L + M + N; M and N predicted on 20c's evidence) instead of submission 20.
+for old, new in [
+    ("# submission 20 的標籤：A＋B 八個 encoder（第二跳改變證據的 claim 用 16b／17b 重新推論的結果）加上兩個 LLM 分類器，共十個模型的平均。",
+     "# submission 20e 的標籤：A＋B 八個 encoder、L 組兩個 LLM（submission 20）、M 組（20d 的 adapter）與 N 組（20e）各兩個 LLM（在 20c 證據上推論），共十四個模型的平均。"),
+    ("members = reconstructed(\"sub15\", \"sub16b\") + reconstructed(\"sub15r\", \"sub17b\") + [torch.load(f, map_location=\"cpu\", weights_only=True) for f in llm_label_files]",
+     "m_files = sorted(glob.glob(str(PROBS_DIR / \"cls_probs_sub20dx20c_Qwen*.pt\")))\n"
+     "n_files = sorted(glob.glob(str(PROBS_DIR / \"cls_probs_sub20e_Qwen*.pt\")))\n"
+     "assert len(m_files) == 2 and len(n_files) == 2, (m_files, n_files)\n"
+     "members = reconstructed(\"sub15\", \"sub16b\") + reconstructed(\"sub15r\", \"sub17b\") + "
+     "[torch.load(f, map_location=\"cpu\", weights_only=True) for f in llm_label_files + m_files + n_files]"),
+    ("無法重現 submission-20.csv 的標籤", "無法重現 submission-20e.csv 的標籤"),
+    ("print(\"標籤與 submission-20.csv 的 6,000 筆完全相同。\")", "print(\"標籤與 submission-20e.csv 的 6,000 筆完全相同。\")"),
+    ("strict（sub 20 標籤）", "strict（20e 標籤）"),
+    (" and metrics[CONTROL][\"strict_hits\"] == 2296", ""),
+]:
+    assert METRICS_CODE.count(old) == 1, old
+    METRICS_CODE = METRICS_CODE.replace(old, new)
 
 
 def swap(text, old, new):
@@ -56,6 +73,8 @@ PARAM_CELL = swap(PARAM_CELL, 'LABEL_SUBMISSION = next(',
                   'SUB20C_EVIDENCE = next(p for p in (OUTPUT_DIR / "past_submissions/submission-20c/submission-20c-evidence.json",\n'
                   '                                   OUTPUT_DIR / "submission-20c-evidence.json") if p.exists())\n'
                   'LABEL_SUBMISSION = next(')
+PARAM_CELL = swap(PARAM_CELL, 'LABEL_SUBMISSION = next(p for p in (OUTPUT_DIR / "past_submissions/submission-20/submission-20.csv", OUTPUT_DIR / "submission-20.csv") if p.exists())',
+                  'LABEL_SUBMISSION = next(p for p in (OUTPUT_DIR / "past_submissions/submission-20e/submission-20e.csv", OUTPUT_DIR / "submission-20e.csv") if p.exists())   # 標籤：submission 20e')
 
 PAIR_CELL = r'''
 # Written with help from Claude (Anthropic), a generative AI assistant.
@@ -286,7 +305,7 @@ def two_stage_with(first_, cond_, split, keep, first_weight, cond_weight):
 both = lambda fn: {split: fn(split) for split in ("dev", "test")}
 
 CONTROL = "submission 16b（對照）"   # 以下的統計程式（與 20c 相同）用它核對 2296
-REF20C = "submission 20c（pointwise 第一輪＋第二輪，對照）"
+REF20C = "submission 20e（pointwise 第一輪＋第二輪 = 20c 的證據，20e 的標籤；對照）"
 PRIMARY = "pairwise 第一輪＋第二輪，前 3＋2（本次，事先固定）"
 arms = {CONTROL: control_evidence,
         REF20C: both(lambda split: two_stage_with(first, cond, split, FIRST_SLOTS, 1, 1)),
@@ -300,11 +319,11 @@ arms = {CONTROL: control_evidence,
             {s: combined(s, ALL + ("llm_pair",)) for s in ("dev", "test")}, cond, split, FIRST_SLOTS, 3 / 4, 1))}
 
 ''' + METRICS_CODE + r'''
-# 核對：pointwise 版本逐筆重現 submission 20c 的證據與分數。
+# 核對：pointwise 版本逐筆重現 submission 20c 的證據；配上 20e 的標籤即為 submission 20e（strict 2330）。
 sub20c_evidence = json.loads(SUB20C_EVIDENCE.read_text(encoding="utf-8"))
 assert arms[REF20C]["dev"] == sub20c_evidence["dev_evidence"] and arms[REF20C]["test"] == sub20c_evidence["test_evidence"], "無法重現 20c 的證據"
-assert abs(metrics[REF20C]["evidence_recall_at5"] - 0.9225) < 1e-9 and metrics[REF20C]["strict_hits"] == 2314
-print("pointwise 版本逐筆重現 submission-20c 的 dev／test 證據（Recall@5 0.9225、strict 2314）。")
+assert abs(metrics[REF20C]["evidence_recall_at5"] - 0.9225) < 1e-9 and metrics[REF20C]["strict_hits"] == 2330
+print("pointwise 版本逐筆重現 submission-20c 的 dev／test 證據（Recall@5 0.9225）；配上 20e 的標籤 strict 2330（= submission 20e）。")
 
 # 論文的主張（pairwise 優於 pointwise）的直接比較：只用 LLM re-ranker，在自己頁面的候選句上，標準句排在第幾名。
 def gold_ranks(name):
@@ -331,12 +350,13 @@ final_name = PRIMARY if ADOPT else REF20C
 upload = ADOPT and metrics[PRIMARY]["strict_hits"] >= UPLOAD_MIN_STRICT
 metrics["recall_gain_vs_20c"], metrics["adopt_new_evidence"], metrics["upload"] = gain, bool(ADOPT), bool(upload)
 print(f"規則一：Evidence Recall@5 相對 20c {gain:+.4f}（門檻 +{MIN_RECALL_GAIN}）→ {'採用新證據' if ADOPT else '不採用，保留 submission 20c 的證據'}")
-print(f"規則二（strict ≥ {UPLOAD_MIN_STRICT}）：", f"上傳 {EXPERIMENT_TAG}.csv" if upload else "未達標，保留 submission 20c")
+print(f"規則二（strict ≥ {UPLOAD_MIN_STRICT}）：", f"上傳 {EXPERIMENT_TAG}.csv" if upload else "未達標，保留 submission 20e")
 primary_hits, ref_hits = evidence_hits(arms[PRIMARY]["dev"], dev_df), evidence_hits(arms[REF20C]["dev"], dev_df)
 metrics["vs_20c"] = {"fixed": sum(a and not b for a, b in zip(primary_hits, ref_hits)), "broken": sum(b and not a for a, b in zip(primary_hits, ref_hits))}
-print("相對 submission 20c：證據變完整", metrics["vs_20c"]["fixed"], "題、變不完整", metrics["vs_20c"]["broken"], "題")
+print("相對 submission 20e：證據變完整", metrics["vs_20c"]["fixed"], "題、變不完整", metrics["vs_20c"]["broken"], "題")
 '''
 
+CSV_CELL = CSV_CELL.replace("_vs_sub20_", "_vs_sub20e_").replace("與 submission 20 不同的證據欄", "與 submission 20e 不同的證據欄")
 CSV_CODE = swap(CSV_CELL, '"source": f"sub20c: {final_name}", "llm_reranker": LLM_RERANKER, "conditional_adapter": str(ADAPTER_DIR),',
                 '"source": f"sub21: {final_name}", "llm_reranker": LLM_RERANKER, "pairwise_adapter": str(PAIR_ADAPTER_DIR), '
                 '"conditional_adapter": str(ADAPTER_DIR),')
@@ -369,7 +389,8 @@ Submission 20b／20c 的 LLM re-ranker（LoRA fine-tune 的 `Qwen/Qwen3-Reranker
    LoRA、learning rate、epoch、seed 都與 20b 相同；每 2 個 claim 更新一次參數（約 20 句，20b 是 16 句）。
 2. 其餘沿用 **submission 20c 的流程**：兩個 encoder re-ranker＋LLM re-ranker 的第一輪、20c 存下的第二輪條件式 adapter、前 3＋2 的選句。
    第一輪第 1 句與 20c 相同的 claim 直接沿用 20c 的第二輪分數，不同的才重新打分。
-3. 標籤沿用 submission 20（與 20c 相同），所以 **20c 是逐筆的對照**；程式核對 pointwise 版本能重現 20c 的證據。
+3. 標籤用 **submission 20e**（A＋B＋L＋M＋N，十四個成員；M、N 在 20c 的證據上推論），所以 **20e 是逐筆的對照**（strict 2330）；
+   程式核對 pointwise 版本能重現 20c 的證據、標籤能重現 `submission-20e.csv`。標籤不在新證據上重新推論。
 
 **事先固定的規則**：dev Evidence Recall@5 至少比 20c（0.9225）高 0.005 才採用新證據；strict dev ≥ 2345（submission 20e 的 2330＋15）才上傳。
 另外列出論文主張的直接比較：只用 LLM re-ranker 時，pointwise 與 pairwise 的 Recall@1、Recall@5、MRR。
@@ -415,7 +436,7 @@ md("""
 
 | 選句方式 | 說明 |
 |---|---|
-| submission 20c（對照） | pointwise 第一輪＋第二輪，前 3＋2；Recall@5 0.9225、strict 2314 |
+| submission 20e（對照） | pointwise 第一輪＋第二輪，前 3＋2（= 20c 的證據）＋20e 的標籤；Recall@5 0.9225、strict 2330 |
 | **pairwise 第一輪＋第二輪，前 3＋2（本次，事先固定）** | 只換第一輪的 LLM re-ranker |
 | 只用 LLM re-ranker，pointwise／pairwise | 論文主張的直接比較 |
 | 三個 re-ranker，pointwise（= 20b）／pairwise | 16b 的選句規則 |
@@ -427,7 +448,7 @@ code(SELECT_CODE)
 md("""
 ## 8. 產生 submission.csv
 
-標籤與 submission 20／20c 相同；證據依規則一決定（未採用時與 20c 相同）。
+標籤與 submission 20e 相同；證據依規則一決定（未採用時與 20e 相同）。
 """)
 code(CSV_CODE)
 
@@ -439,7 +460,7 @@ Your Kaggle username: **kaiserskoolaid**
 Your public leaderboard score: **待填**
 
 **方法**：與 submission 20c 相同，只是第一輪的 LLM re-ranker（LoRA fine-tune 的 `Qwen/Qwen3-Reranker-0.6B`）改用 pairwise（RankNet）loss 訓練，
-訓練配對與 20b 相同。標籤沿用 submission 20。
+訓練配對與 20b 相同。標籤沿用 submission 20e。
 
 **結果**：見第 7 節的輸出與 `bert_student_output/submission-21-dev-diagnostics.json`；摘要記錄在 `EXPERIMENT_LOG.md`。
 

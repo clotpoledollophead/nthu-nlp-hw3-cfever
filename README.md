@@ -8,7 +8,7 @@ Chinese fact verification with document retrieval, sentence evidence ranking, an
 train.jsonl dev.jsonl test.jsonl           course data (not in git)
 wiki_pages.jsonl sample_submission.csv
 README.md EXPERIMENT_LOG.md requirements.txt
-NLP_HW3_NTHU_115065538_submission20*.ipynb current notebooks: 20 (final pick), 20b, 20c (upload next), 20d, 20e (ready)
+NLP_HW3_NTHU_115065538_submission2*.ipynb  current notebooks: 20f, 21 (running), 21b (queued; 21c built by the queue)
 docs/                                      course handout (PDF)
 past_notebooks/                            finished notebooks, grouped by phase
   submission04-09/ submission10-12/        subs 4–9; subs 10, 10b, 11, 11b, 12, 12_blend
@@ -33,11 +33,14 @@ with the project root as the working directory, wherever the file is (they read 
 
 | File | Status |
 |---|---|
-| `NLP_HW3_NTHU_115065538_submission20.ipynb` | Completed. **Current final pick.** 17b's eight encoders + two LoRA mini LLM classifiers under 1B (`Qwen/Qwen3.5-0.8B`, `Qwen/Qwen3-0.6B`; A/B/C answer-letter logits), ten members averaged. Strict dev 0.7653 (2296), +19 over 17b; passed its rule (≥ 2292) → uploaded. Public LB **0.89100** (best). |
-| `NLP_HW3_NTHU_115065538_submission20b.ipynb` | Completed. LoRA-tuned `Qwen/Qwen3-Reranker-0.6B` added as a third evidence reranker. Evidence Recall@5 0.9030 → 0.9075 (+0.0045, gate +0.005); strict dev 2284 with 17b labels. Failed its rules → fell back to 16b evidence; CSV identical to 17b; not uploaded. |
-| `NLP_HW3_NTHU_115065538_submission20c.ipynb` | Run; adopted, dev strict 2314 → upload next. Second-pass conditional reranker (claim + first-pass top sentence → slots 4–5), new LoRA adapter on Qwen3-Reranker-0.6B (saved); labels from sub 20. Must beat the same slot layout without the second pass; upload if strict ≥ 2311. |
-| `NLP_HW3_NTHU_115065538_submission20d.ipynb` | Run, not uploaded (strict 2300 < 2311). New "entity swap" refutes augmentation (hyperlinked entity of the same kind) + two more LoRA mini LLMs (new seed); sub 20's ten members + two = twelve. Resumable checkpoints. Upload if strict ≥ 2311. |
-| `NLP_HW3_NTHU_115065538_submission20e.ipynb` | Ready, not run. New "partial evidence → NEI" augmentation (multi-page gold set with one page removed); the two LoRA mini LLMs retrained with sub 20's seed and run on 20c's evidence; twelve members + 20c's evidence. Resumable checkpoints. Upload if strict ≥ 2329. |
+| `past_notebooks/submission20/NLP_HW3_NTHU_115065538_submission20.ipynb` | Completed. 17b's eight encoders + two LoRA mini LLM classifiers under 1B (`Qwen/Qwen3.5-0.8B`, `Qwen/Qwen3-0.6B`; A/B/C answer-letter logits), ten members averaged. Strict dev 0.7653 (2296), +19 over 17b; passed its rule (≥ 2292) → uploaded. Public LB 0.89100. |
+| `past_notebooks/submission20/NLP_HW3_NTHU_115065538_submission20b.ipynb` | Completed. LoRA-tuned `Qwen/Qwen3-Reranker-0.6B` added as a third evidence reranker. Evidence Recall@5 0.9030 → 0.9075 (+0.0045, gate +0.005); strict dev 2284 with 17b labels. Failed its rules → fell back to 16b evidence; CSV identical to 17b; not uploaded. |
+| `past_notebooks/submission20/NLP_HW3_NTHU_115065538_submission20c.ipynb` | Run; adopted, dev strict 2314; public 0.89100. Second-pass conditional reranker (claim + first-pass top sentence → slots 4–5), new LoRA adapter on Qwen3-Reranker-0.6B (saved); labels from sub 20. Must beat the same slot layout without the second pass; upload if strict ≥ 2311. |
+| `past_notebooks/submission20/NLP_HW3_NTHU_115065538_submission20d.ipynb` | Run, not uploaded (strict 2300 < 2311). New "entity swap" refutes augmentation (hyperlinked entity of the same kind) + two more LoRA mini LLMs (new seed); sub 20's ten members + two = twelve. Resumable checkpoints. Upload if strict ≥ 2311. |
+| `past_notebooks/submission20/NLP_HW3_NTHU_115065538_submission20e.ipynb` | Completed. **Current final pick.** 20d's M adapters re-run on 20c's evidence + new group N (partial-evidence NEI); A+B+L+M+N, fourteen members, 20c's evidence. Strict dev 0.7767 (2330); public LB **0.89500** (best). |
+| `NLP_HW3_NTHU_115065538_submission20f.ipynb` | Running. Four encoders retrained so they read 20c's evidence; new A + L + M + N. |
+| `NLP_HW3_NTHU_115065538_submission21.ipynb` | Running. Pairwise (RankNet) first-pass LLM reranker; 20e's labels. |
+| `NLP_HW3_NTHU_115065538_submission21b.ipynb` | Queued. N + R-Drop. (21c, N + trainable head, is built and smoke-tested by the queue.) |
 | `past_notebooks/submission20_crossfit/NLP_HW3_NTHU_115065538_submission20_crossfit.ipynb` | Stopped, not finished. First sub-20 design: train + dev 5-fold cross-fitting of the encoders; replaced by the LLM classifiers. |
 | `past_notebooks/submission19/NLP_HW3_NTHU_115065538_submission19d.ipynb` | Completed (formerly sub 20; executed by Claude at the user's request). BEVERS-style aggregation (DeHaven & Scott 2023): XGBoost on dev over 39 features (six groups' concatenated-input probabilities, 17b's 8 models on each evidence sentence alone, retrieval scores, page count); strict-aligned weights; dev scored out-of-fold. Out-of-fold strict dev 0.7617 (2285), 69 fixed / 61 broken vs 17b; failed its rule (≥ 2292) but was uploaded for reference: public LB 0.88200. |
 | `past_notebooks/submission19/NLP_HW3_NTHU_115065538_submission19b.ipynb` | Completed (executed by Claude at the user's request). Sub 16b candidates re-ordered by a conditional re-ranker (claim + top sentence → next sentence; mu = 1 chosen on 2,000 held-out training claims). Evidence Recall@5 0.9030 → 0.9075; strict dev 0.7603 (2281), all from evidence. Fails its rule (≥ 2292) → not uploaded. |
@@ -192,11 +195,15 @@ Checkpoints and caches of submissions 1–14 and 16, and the LLM diagnostic outp
 | 19b (conditional encoder reranker, not uploaded) | — | 0.7603 | 0.9075 | — |
 | 19c (+ omission-NEI group, not uploaded) | — | 0.7583 | 0.9030 | — |
 | 19d (XGBoost aggregation, out-of-fold dev) | — | 0.7617 | 0.9030 | 0.88200 |
-| **20 (+ two LoRA mini LLMs, 10 members)** | 0.7933 | 0.7653 | 0.9030 | **0.89100** |
+| 20 (+ two LoRA mini LLMs, 10 members) | 0.7933 | 0.7653 | 0.9030 | 0.89100 |
 | 20b (+ LLM evidence reranker, not adopted; 17b labels) | 0.7873 | 0.7613 | 0.9075 | — |
-| 20c (conditional LLM reranker, sub 20 labels) | 0.7933 | **0.7713** | **0.9225** | upload next |
-| 20d (+ entity-swap group, 12 members, not uploaded) | **0.7967** | 0.7667 | 0.9030 | — |
-| 20e (+ partial-evidence-NEI group, 20c evidence) | | | | not run |
+| 20c (conditional LLM reranker, sub 20 labels) | 0.7933 | 0.7713 | **0.9225** | 0.89100 |
+| 20d (+ entity-swap group, 12 members, not uploaded) | 0.7967 | 0.7667 | 0.9030 | — |
+| **20e (+ M on 20c evidence + partial-evidence-NEI group, 14 members; final pick)** | **0.8000** | **0.7767** | **0.9225** | **0.89500** |
+| 20f (4 encoders retrained on 20c evidence) | | | | running |
+| 21 (pairwise first-pass reranker, 20e labels) | | | | running |
+| 21b (N + R-Drop) | | | | queued |
+| 21c (N + trainable head) | | | | queued |
 
 The public leaderboard uses only about 17% of the test set (about 1,000 claims), so differences of
 about ±0.01 are within noise. Final submissions are chosen by dev score.

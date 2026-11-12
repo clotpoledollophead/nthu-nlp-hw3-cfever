@@ -27,3 +27,8 @@ venv/
 /analysis/queue_*.log
 /analysis/queue_21c_smoke_result.ipynb
 /analysis/.queue_21b_gpu
+# Temporary symlinks to archived sub-20 outputs (removed when the 20f/21 queue is done)
+/bert_student_output/submission-20.csv
+/bert_student_output/submission-20-*.json
+/bert_student_output/submission-20[bcde].csv
+/bert_student_output/submission-20[bcde]-*.json

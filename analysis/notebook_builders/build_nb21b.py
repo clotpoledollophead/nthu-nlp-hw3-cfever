@@ -34,7 +34,7 @@ def swap(text, old, new):
 PARAM_CELL = swap(PARAM_CELL, 'os.environ.setdefault("CUDA_VISIBLE_DEVICES", "1")   # 預設用第二張 GPU（submission 20d 用第一張）',
                   'os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")   # 預設用第一張 GPU；排程會依空出來的 GPU 設定')
 PARAM_CELL = swap(PARAM_CELL, 'UPLOAD_MIN_STRICT = 2329    # 事先固定：strict dev ≥ 2329／3000（submission 20c 的 2314＋15）才上傳',
-                  'UPLOAD_MIN_STRICT = 2329    # 事先固定：strict dev ≥ 2329（20c 的 2314＋15）；若 20e／20f／21 已有達標上傳的，改為其中最高的 strict＋15（第 5 節）')
+                  'UPLOAD_MARGIN = 15          # 事先固定：strict dev ≥ 目前最佳提交（current_best.json）＋15 才上傳（動態門檻）')
 PARAM_CELL = swap(PARAM_CELL, 'EXPERIMENT_TAG = "submission-20e"', 'EXPERIMENT_TAG = "submission-21b"')
 PARAM_CELL = swap(PARAM_CELL, 'PARTIAL_CACHE_PREFIX = "sub20e"   # N 組（本次）：與 L 組相同的 seed，只有 NEI 資料增強不同',
                   'PARTIAL_CACHE_PREFIX = "sub20e"   # N 組（submission 20e）：讀取快取\n'
@@ -45,7 +45,7 @@ PARAM_CELL = swap(PARAM_CELL, 'SMOKE = os.environ.get("SUB20E_SMOKE") == "1"', '
 PARAM_CELL = swap(PARAM_CELL, 'TRAIN_LIMIT, EXPERIMENT_TAG, PARTIAL_CACHE_PREFIX = 240, "submission-20e-smoke", "sub20esmoke"   # L 組仍讀取完整的快取',
                   'TRAIN_LIMIT, EXPERIMENT_TAG, PARTIAL_CACHE_PREFIX, RDROP_PREFIX = 240, "submission-21b-smoke", "sub21bsmokeN", "sub21bsmoke"   # L、M 組仍讀取完整的快取')
 PARAM_CELL = swap(PARAM_CELL, 'SUB20C_EVIDENCE = next(',
-                  'PRIOR_DIAGNOSTICS = [OUTPUT_DIR / f"submission-{tag}-dev-diagnostics.json" for tag in ("20e", "20f", "21")]   # 決定上傳門檻用\n'
+                  'CURRENT_BEST = OUTPUT_DIR / "current_best.json"   # 目前最佳提交與其 dev strict（動態上傳門檻）\n'
                   'SUB20C_EVIDENCE = next(')
 
 # ---- LLM cell: train_llm gets R-Drop; a third run R; L and N are never trained (except in the smoke test) ----
@@ -118,7 +118,7 @@ md("""
 3. **最終預測（事先固定）**：A＋B＋L＋M＋R（submission 20e 的最終預測，把 N 換成 R），證據用 submission 20c 的；
    因此 21b 與 20e 的差別就是 R-Drop。另外列出 N 與 R 的逐一比較，以及較輕的 A＋L＋M＋R。
 
-**事先固定的規則**：strict dev ≥ 2329；若 20e／20f／21 之中有達標上傳的，門檻改為其中最高的 strict＋15。
+**事先固定的規則（動態）**：strict dev ≥ 目前最佳提交的 dev strict＋15（`bert_student_output/current_best.json`；目前為 20e 的 2330，門檻 2345）。達標時本次成為新的目前最佳。
 """)
 
 md("""
@@ -222,17 +222,19 @@ for name in arms:
         metrics[name]["strict_broken_vs_20c"] = int((hits[CONTROL] & ~hits[name]).sum())
 print(f"{PRIMARY} 相對 submission 20e：strict {metrics[PRIMARY]['strict_hits'] - metrics[SUB20E]['strict_hits']:+d}")
 
-# 上傳門檻（事先固定）：2329；若 20e／20f／21 之中有達標上傳的，改為其中最高的 strict＋15。
-threshold = UPLOAD_MIN_STRICT
-for path in PRIOR_DIAGNOSTICS:
-    if path.exists():
-        diag = json.loads(path.read_text(encoding="utf-8"))
-        primary = next((k for k, v in diag.items() if "本次" in k and isinstance(v, dict) and "strict_hits" in v), None)
-        if diag.get("upload") and primary:
-            threshold = max(threshold, diag[primary]["strict_hits"] + 15)
-            print(f"{path.name} 已達標上傳（strict {diag[primary]['strict_hits']}）")
+# 上傳門檻（動態，事先固定）：目前最佳提交的 dev strict＋UPLOAD_MARGIN（讀取 current_best.json）。
+# 達標時本次成為新的目前最佳（寫回 current_best.json），之後的實驗門檻跟著提高。
+current_best = json.loads(CURRENT_BEST.read_text(encoding="utf-8"))
+threshold = current_best["dev_strict"] + UPLOAD_MARGIN
+print(f"目前最佳：{current_best['submission']}（dev strict {current_best['dev_strict']}）→ 門檻 {threshold}")
 upload = metrics[PRIMARY]["strict_hits"] >= threshold
-metrics["upload_threshold"], metrics["upload"] = threshold, bool(upload)
+metrics["current_best"], metrics["upload_threshold"], metrics["upload"] = current_best, threshold, bool(upload)
+if upload and not SMOKE:
+    CURRENT_BEST.write_text(json.dumps({"submission": EXPERIMENT_TAG, "dev_strict": metrics[PRIMARY]["strict_hits"], "public_lb": None,
+                                        "margin": UPLOAD_MARGIN, "note": current_best.get("note", ""),
+                                        "updated": f"{time.strftime('%Y-%m-%d %H:%M')} by {EXPERIMENT_TAG} (passed {threshold})"},
+                                       ensure_ascii=False, indent=2), encoding="utf-8")
+    print("本次成為新的目前最佳，已更新", CURRENT_BEST.name)
 print(f"提交規則（A＋B＋L＋M＋R strict ≥ {threshold}）：", f"上傳 {EXPERIMENT_TAG}.csv" if upload else "未達標")
 dev_probs, test_probs = group_mean("ABLMR", "dev"), group_mean("ABLMR", "test")
 dev_predictions, test_predictions = to_labels(dev_probs), to_labels(test_probs)

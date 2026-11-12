@@ -14,7 +14,7 @@ import json
 import sys
 from pathlib import Path
 
-SOURCE = Path("NLP_HW3_NTHU_115065538_submission20.ipynb")
+SOURCE = Path("past_notebooks/submission20/NLP_HW3_NTHU_115065538_submission20.ipynb")
 OUT = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else Path("NLP_HW3_NTHU_115065538_submission20e.ipynb")
 src = ["".join(c["source"]) for c in json.loads(SOURCE.read_text(encoding="utf-8"))["cells"] if c["cell_type"] == "code"]
 PARAM_CELL, DATA_CELL, RECIPE_CELL, LLM_CELL = src[0], src[1], src[2], src[3]

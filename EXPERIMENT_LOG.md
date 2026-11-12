@@ -3,9 +3,9 @@
 What was run, what changed between runs, and which changes helped or hurt.
 
 **Current status (2026-11-12):**
-- **Final pick:** submission 20c (sub 20's labels + second-pass conditional reranker evidence). Dev strict **2314**/3000 (0.7713), public **0.891**: tied with sub 20 (dev 2296), ahead on dev.
+- **Previous pick:** submission 20c (sub 20's labels + second-pass conditional reranker evidence). Dev strict 2314/3000, public 0.891.
 - **Not uploaded:** sub 20d (entity-swap augmentation + two more LoRA LLMs): strict 2300 < 2311.
-- **Upload next:** sub 20e (A+B+L+M+N on 20c's evidence): dev strict **2330**, which passes its rule (≥ 2329) by one point.
+- **Final pick:** sub 20e (A+B+L+M+N on 20c's evidence): dev strict **2330**, public **0.89500**, the new best (20c and sub 20: 0.891).
 - **Ready, not yet run:** sub 20e (partial-evidence NEI augmentation, on 20c's evidence, GPU 1). Upload rule: strict ≥ 2329 (20c's 2314 + 15).
 - **Why public is above dev:** about half the test set is synthetic (see "Test-set structure").
 
@@ -40,27 +40,50 @@ and the analysis in the notebook's report cells. "Dev CFEVER" is the notebook's 
 
 ## Submission summary
 
-| Sub | LB | Dev acc. | Dev CFEVER | Evidence R@5 | Classifier | Class balancing | Offsets (refutes, NEI) |
-|---|---:|---:|---:|---:|---|---|---|
-| 1 | 0.80000 | 0.6920* | 0.6450* | 0.8095* | `chinese-roberta-wwm-ext` (base)* | none* | none* |
-| 2 | 0.88100 | 0.7700 | 0.7370 | 0.8855 (round 2) | RoBERTa-L + MacBERT-L + bge-m3 | synthetic augmentation | (+0.4, +0.2) |
-| 3 | 0.87200 | 0.7690 | 0.7307 | 0.8800 (round 2) | RoBERTa-L + MacBERT-L + bge-m3, retrained | duplicate real examples only | (+0.7, +0.9) |
-| **4** | **0.89000** | 0.7657 | 0.7317 | 0.8900 (round 1) | RoBERTa-L + MacBERT-L (sub-2 cached probs) | synthetic augmentation | none |
-| 5 | 0.88100 | 0.7777 | 0.7427 | 0.8860 (round 1 + multi-hop) | RoBERTa-L + MacBERT-L, retrained | synthetic augmentation | none |
-| 6 | 0.88300 | 0.7767 | 0.7450 | 0.8850 (round 1, no multi-hop) | RoBERTa-L + MacBERT-L + Erlangshen-NLI | synthetic augmentation | none |
-| 7 | 0.87400 | 0.7750 | 0.7430 | 0.8870 (round 1, no multi-hop) | RoBERTa-L + MacBERT-L + Erlangshen-NLI | synthetic NEI weight 0.25 | none |
-| 8 | 0.88800 | 0.7700 | 0.7383 | 0.8875 (round 1, no multi-hop) | RoBERTa-L + MacBERT-L | synthetic NEI 1.0; original multi-page 2.0 | none |
-| 9 | 0.88200 | 0.7707 | 0.7393 | 0.8875 (frozen sub-8 reranker) | Frozen sub-8 RoBERTa-L + MacBERT-L | no training; dense depth 40 | none |
+Dev strict = strict CFEVER score on dev (2,000 verifiable + 1,000 NEI claims). Bold = current best.
 
-| 10 blend | not reported | see diagnostic | see diagnostic | sub-8 evidence | Sub-4/sub-8 probability blend; historical diagnostic | no training | none |
-| 10 training | not reported | 0.7660 | 0.7380 | 0.8875 | Hard-refutes continuation | completed historical variant | none |
-| 10 preselect200 | 0.88600 | 0.7750 | 0.7417 | 0.8865 | Frozen sub-8 ensemble | preselection 100→200 | none |
-| 10b | not reported | 0.7700 | 0.7383 | 0.8875 | Baseline fallback; CSV identical to sub 8 | guarded continuation | none |
-| 11 | not reported | 0.7700 | 0.7383 | 0.8875 | Baseline fallback; CSV identical to sub 8 | contrastive continuation | none |
-| 11b | 0.88100 | 0.7737 | 0.7407 | 0.8855 | Frozen sub-8 ensemble | unrestricted bridge retrieval | none |
-| 12 bounded bridge | not reported | 0.7720 | 0.7393 | 0.8870 | Frozen sub-8 ensemble; archived notebook | bounded bridge selection | none |
-| 12 title control | not reported | 0.7767 | 0.7450 | 0.8850 | Frozen sub-6 ensemble; exact historical test reproduction | simplified classifier titles | none |
-| 12 qualified titles | 0.88200 | 0.7763 | 0.7450 | 0.8850 | Frozen sub-6 ensemble | preserve classifier title qualifiers | none |
+| Sub | Public LB | Dev acc. | Dev strict | Evidence R@5 | What changed |
+|---|---:|---:|---:|---:|---|
+| 1 | 0.80000 | 0.6920* | 0.6450* | 0.8095* | `chinese-roberta-wwm-ext` (base)*; no balancing* |
+| 2 | 0.88100 | 0.7700 | 0.7370 | 0.8855 (round 2) | RoBERTa-L + MacBERT-L + bge-m3; synthetic augmentation; class offsets (+0.4, +0.2) |
+| 3 | 0.87200 | 0.7690 | 0.7307 | 0.8800 (round 2) | RoBERTa-L + MacBERT-L + bge-m3, retrained; duplicate real examples only; class offsets (+0.7, +0.9) |
+| 4 | 0.89000 | 0.7657 | 0.7317 | 0.8900 (round 1) | RoBERTa-L + MacBERT-L (sub-2 cached probs); synthetic augmentation |
+| 5 | 0.88100 | 0.7777 | 0.7427 | 0.8860 (round 1 + multi-hop) | RoBERTa-L + MacBERT-L, retrained; synthetic augmentation |
+| 6 | 0.88300 | 0.7767 | 0.7450 | 0.8850 (round 1, no multi-hop) | RoBERTa-L + MacBERT-L + Erlangshen-NLI; synthetic augmentation |
+| 7 | 0.87400 | 0.7750 | 0.7430 | 0.8870 (round 1, no multi-hop) | RoBERTa-L + MacBERT-L + Erlangshen-NLI; synthetic NEI weight 0.25 |
+| 8 | 0.88800 | 0.7700 | 0.7383 | 0.8875 (round 1, no multi-hop) | RoBERTa-L + MacBERT-L; synthetic NEI 1.0; original multi-page 2.0 |
+| 9 | 0.88200 | 0.7707 | 0.7393 | 0.8875 (frozen sub-8 reranker) | Frozen sub-8 RoBERTa-L + MacBERT-L; no training; dense depth 40 |
+| 10 blend | — | see diagnostic | see diagnostic | sub-8 evidence | Sub-4/sub-8 probability blend; historical diagnostic; no training |
+| 10 training | — | 0.7660 | 0.7380 | 0.8875 | Hard-refutes continuation; completed historical variant |
+| 10 preselect200 | 0.88600 | 0.7750 | 0.7417 | 0.8865 | Frozen sub-8 ensemble; preselection 100→200 |
+| 10b | — | 0.7700 | 0.7383 | 0.8875 | Baseline fallback; CSV identical to sub 8; guarded continuation |
+| 11 | — | 0.7700 | 0.7383 | 0.8875 | Baseline fallback; CSV identical to sub 8; contrastive continuation |
+| 11b | 0.88100 | 0.7737 | 0.7407 | 0.8855 | Frozen sub-8 ensemble; unrestricted bridge retrieval |
+| 12 bounded bridge | — | 0.7720 | 0.7393 | 0.8870 | Frozen sub-8 ensemble; archived notebook; bounded bridge selection |
+| 12 title control | — | 0.7767 | 0.7450 | 0.8850 | Frozen sub-6 ensemble; exact historical test reproduction; simplified classifier titles |
+| 12 qualified titles | 0.88200 | 0.7763 | 0.7450 | 0.8850 | Frozen sub-6 ensemble; preserve classifier title qualifiers |
+| 13 | 0.88700 | 0.7760 | 0.7450 | 0.8850 | + Erlangshen-DeBERTa-710M classifier |
+| 14 | 0.88700 | 0.7807 | 0.7490 | 0.8955 | + DeBERTa-710M reranker, averaged with the sub-6 reranker |
+| 15 | 0.89000 | 0.7850 | 0.7530 | 0.8955 | classifiers retrained on sub-14 contexts |
+| 16 | — | 0.7863 | 0.7527 | 0.8955 | + mDeBERTa (not uploaded) |
+| 16b | 0.88800 | 0.7850 | 0.7557 | 0.9030 | + hyperlink second hop |
+| 17 | — | 0.7803 | 0.7503 | 0.9030 | classifiers retrained on hop contexts (not uploaded) |
+| 17b | 0.88800 | 0.7873 | 0.7590 | 0.9030 | 8-model seed ensemble (A + B) |
+| 18 | — | 0.7870 | 0.7590 | 0.9030 | + third seed group, 12 models (not uploaded) |
+| 18b | 0.88200 | 0.7883 | 0.7610 | 0.9030 | + OCNLI-warmed group (below its rule) |
+| 19 | — | 0.7877 | 0.7583 | 0.9030 | + LLM-written refutes group (not uploaded) |
+| 19b | — | — | 0.7603 | 0.9075 | conditional encoder reranker (not uploaded) |
+| 19c | — | — | 0.7583 | 0.9030 | + omission-NEI group (not uploaded) |
+| 19d | 0.88200 | — | 0.7617 | 0.9030 | XGBoost aggregation (out-of-fold dev) |
+| 20 | 0.89100 | 0.7933 | 0.7653 | 0.9030 | + two LoRA mini LLMs (L), 10 members |
+| 20b | — | 0.7873 | 0.7613 | 0.9075 | + LoRA Qwen3-Reranker as third reranker (not adopted) |
+| 20c | 0.89100 | 0.7933 | 0.7713 | 0.9225 | second-pass conditional LLM reranker; sub 20 labels |
+| 20d | — | 0.7967 | 0.7667 | 0.9030 | + entity-swap LLM group M (not uploaded) |
+| **20e** | **0.89500** | **0.8000** | **0.7767** | 0.9225 | + M re-predicted on 20c evidence + partial-evidence-NEI group N; **final pick** |
+| 20f | running |  |  | 0.9225 | 4 encoders retrained on 20c evidence; new A + L + M + N |
+| 21 | running |  |  |  | pairwise (RankNet) first-pass reranker; 20e labels |
+| 21b | queued |  |  | 0.9225 | N + R-Drop (group R) |
+| 21c | queued |  |  | 0.9225 | N + trainable classification head (group H) |
 
 \* Submission 1 is probably the "before improvements" baseline described in the sub-2 report
 (title matching only, `bert-base-chinese` re-ranker on 30 sentences, single base classifier, no
@@ -1386,4 +1409,28 @@ Per-member temperature scaling (fit on one dev half, scored on the other, 20 spl
 - **First queue:** 20e finished 23:45; its kernel was stopped at 23:46; 20f (GPU 0) and 21 (GPU 1) started 23:47.
 - **Upload rule now matches 20e (user, 2026-11-12 23:55):** every new run must reach **2345** = 20e's 2330 + 15. 20f, 21b and 21c already compute this from 20e's diagnostics. Sub 21 was already running with its fixed 2329, so 2345 is applied when reading its result; `build_nb21.py` now says 2345.
 - **Predeclared follow-up for sub 21 (user-approved 2026-11-12, before any sub-21 result):** if 21's evidence passes its own gate (dev recall@5 ≥ 20c + 0.005 = 0.9275), score **20e's labels (A+B+L+M+N, unchanged) + 21's dev/test evidence** on CPU, with no other change and no re-prediction. Upload that CSV if strict ≥ 2345. If 21's evidence fails the gate, nothing further is done with it.
+
+## Submission 20e public result; sub 21 rebased on 20e (2026-11-13 00:0x)
+
+- **20e public: 0.89500**, the new best (+0.004 over 20c and sub 20). That is consistent with its +16 dev strict (expected about +0.003), though still within the ±0.009 noise. Final pick: 20e.
+- **Sub 21 stopped and rebased (user request):** 21 was stopped at 23:59 after about 12 min. Its pairwise training checkpoint from 23:56 is kept; the training does not depend on the labels, so the fingerprint is unchanged and the run resumes.
+  - Labels are now **20e's** (A+B+L+M+N, asserted to reproduce `submission-20e.csv`), not sub 20's, so the control is 20e (20c evidence + 20e labels = 2330, asserted).
+  - Rules: adopt 21's evidence if recall@5 ≥ 0.9275; upload if strict ≥ 2345.
+  - Labels are not re-predicted on 21's evidence. This builds the predeclared follow-up into 21 itself.
+  - The 21b/21c queue was paused (SIGSTOP) while 21 was rebuilt, so it would not take GPU 1.
+
+## Dynamic upload rule (user, 2026-11-13)
+
+- **Rule:** a new run uploads only if its dev strict ≥ **current best's dev strict + 15**. The current best is stored in `bert_student_output/current_best.json`, which starts at 20e: dev 2330, public 0.895, so the threshold is 2345.
+- A run that passes writes itself into `current_best.json` (not in smoke tests), so later runs face a higher bar. If a run passes on dev but scores worse on public, `current_best.json` is set back by hand.
+- **21b and 21c** read the file at decision time (builders updated; 21b rebuilt before the queue started it; 21c is built by the queue).
+- **20f and 21** were already running with fixed rules. Both equal 2330 + 15 = 2345, the same as the dynamic rule today. If the current best changes before they report, the dynamic rule is applied when reading their results.
+- 21b and 21c run in parallel and could both read 2330 before either writes. If both pass, the higher one is the pick and the lower must still beat the winner + 15 to count.
+
+## Sub 20 – 20e archived (2026-11-13)
+
+- **Notebooks:** 20, 20b, 20c, 20d, 20e → `past_notebooks/submission20/`.
+- **Outputs:** CSV, diagnostics and evidence JSON → `bert_student_output/past_submissions/submission-20{,b,c,d,e}/`.
+- **Builders:** `build_nb20c.py`, `build_nb20d.py` and `build_nb20e.py` now read their source notebooks from `past_notebooks/submission20/`; 21, 21b and 21c rebuild identically.
+- **Temporary symlinks:** 20f and 21 resolved the old output paths when they started, so symlinks stay at the old locations (git-ignored). `analysis/cleanup_sub20_symlinks.sh` (detached) deletes them once both have finished. 21b and 21c look in `past_submissions/` first.
 
