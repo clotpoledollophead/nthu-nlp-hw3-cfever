@@ -1,0 +1,138 @@
+{
+  "pool_upper_bound": 0.955,
+  "submission 16b（對照）": {
+    "evidence_recall_at5": 0.903,
+    "complete_evidence": 1806,
+    "gained_vs_16b": 0,
+    "lost_vs_16b": 0,
+    "multi_page_complete": 119,
+    "multi_page_total": 244,
+    "strict_hits": 2309,
+    "cfever": 0.7696666666666667,
+    "dev_evidence_sets_changed": 0,
+    "test_evidence_sets_changed": 0
+  },
+  "submission 20e（pointwise 第一輪＋第二輪 = 20c 的證據，20e 的標籤；對照）": {
+    "evidence_recall_at5": 0.9225,
+    "complete_evidence": 1845,
+    "gained_vs_16b": 46,
+    "lost_vs_16b": 7,
+    "multi_page_complete": 142,
+    "multi_page_total": 244,
+    "strict_hits": 2330,
+    "cfever": 0.7766666666666666,
+    "dev_evidence_sets_changed": 2412,
+    "test_evidence_sets_changed": 5050
+  },
+  "pairwise 第一輪＋第二輪，前 3＋2（本次，事先固定）": {
+    "evidence_recall_at5": 0.9215,
+    "complete_evidence": 1843,
+    "gained_vs_16b": 47,
+    "lost_vs_16b": 10,
+    "multi_page_complete": 142,
+    "multi_page_total": 244,
+    "strict_hits": 2327,
+    "cfever": 0.7756666666666666,
+    "dev_evidence_sets_changed": 2395,
+    "test_evidence_sets_changed": 5031
+  },
+  "只用 LLM re-ranker，pointwise（20b；16b 規則）": {
+    "evidence_recall_at5": 0.9065,
+    "complete_evidence": 1813,
+    "gained_vs_16b": 37,
+    "lost_vs_16b": 30,
+    "multi_page_complete": 120,
+    "multi_page_total": 244,
+    "strict_hits": 2310,
+    "cfever": 0.77,
+    "dev_evidence_sets_changed": 2692,
+    "test_evidence_sets_changed": 5571
+  },
+  "只用 LLM re-ranker，pairwise（本次；16b 規則）": {
+    "evidence_recall_at5": 0.91,
+    "complete_evidence": 1820,
+    "gained_vs_16b": 38,
+    "lost_vs_16b": 24,
+    "multi_page_complete": 120,
+    "multi_page_total": 244,
+    "strict_hits": 2308,
+    "cfever": 0.7693333333333333,
+    "dev_evidence_sets_changed": 2662,
+    "test_evidence_sets_changed": 5510
+  },
+  "三個 re-ranker，pointwise（= 20b；16b 規則）": {
+    "evidence_recall_at5": 0.9075,
+    "complete_evidence": 1815,
+    "gained_vs_16b": 13,
+    "lost_vs_16b": 4,
+    "multi_page_complete": 124,
+    "multi_page_total": 244,
+    "strict_hits": 2314,
+    "cfever": 0.7713333333333333,
+    "dev_evidence_sets_changed": 1370,
+    "test_evidence_sets_changed": 3060
+  },
+  "三個 re-ranker，pairwise（16b 規則）": {
+    "evidence_recall_at5": 0.9085,
+    "complete_evidence": 1817,
+    "gained_vs_16b": 17,
+    "lost_vs_16b": 6,
+    "multi_page_complete": 125,
+    "multi_page_total": 244,
+    "strict_hits": 2311,
+    "cfever": 0.7703333333333333,
+    "dev_evidence_sets_changed": 1475,
+    "test_evidence_sets_changed": 3210
+  },
+  "pairwise，前 3＋2 只用第一輪（結構對照）": {
+    "evidence_recall_at5": 0.9095,
+    "complete_evidence": 1819,
+    "gained_vs_16b": 21,
+    "lost_vs_16b": 8,
+    "multi_page_complete": 128,
+    "multi_page_total": 244,
+    "strict_hits": 2313,
+    "cfever": 0.771,
+    "dev_evidence_sets_changed": 1625,
+    "test_evidence_sets_changed": 3608
+  },
+  "四個 re-ranker（兩個 LLM 都用）＋第二輪（參考）": {
+    "evidence_recall_at5": 0.9225,
+    "complete_evidence": 1845,
+    "gained_vs_16b": 47,
+    "lost_vs_16b": 8,
+    "multi_page_complete": 141,
+    "multi_page_total": 244,
+    "strict_hits": 2329,
+    "cfever": 0.7763333333333333,
+    "dev_evidence_sets_changed": 2459,
+    "test_evidence_sets_changed": 5199
+  },
+  "llm_alone_own_pool": {
+    "llm": {
+      "recall_at_1": 0.8485,
+      "recall_at_5": 0.982,
+      "mrr": 0.9078698023682541
+    },
+    "llm_pair": {
+      "recall_at_1": 0.869,
+      "recall_at_5": 0.9865,
+      "mrr": 0.9207722402597398
+    }
+  },
+  "recall_gain_vs_20c": -0.0010000000000000009,
+  "adopt_new_evidence": false,
+  "upload": false,
+  "vs_20c": {
+    "fixed": 4,
+    "broken": 6
+  },
+  "test": {
+    "file": "submission-21.csv",
+    "evidence_source": "submission 20e（pointwise 第一輪＋第二輪 = 20c 的證據，20e 的標籤；對照）",
+    "evidence_fields_changed_vs_sub20e_real": 0,
+    "evidence_fields_changed_vs_sub20e_synthetic": 0,
+    "synthetic_sr_claims": 1999,
+    "synthetic_sr_claims_keeping_17b_top1": 1999
+  }
+}

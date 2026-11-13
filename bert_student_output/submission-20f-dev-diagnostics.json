@@ -1,0 +1,258 @@
+{
+  "submission 20c（對照，A＋B＋L，20c 證據）": {
+    "accuracy": 0.7933333516120911,
+    "strict_hits": 2314,
+    "cfever": 0.7713333368301392,
+    "predicted_counts": [
+      999,
+      915,
+      1086
+    ],
+    "recall_by_class": {
+      "supports": 0.84,
+      "refutes": 0.729,
+      "NOT ENOUGH INFO": 0.811
+    },
+    "verifiable_complete_to_nei": 212,
+    "nei_to_refutes": 119,
+    "nei_to_supports": 70,
+    "newly_complete_label_right": 20
+  },
+  "submission 20e（A＋B＋L＋M＋N，20c 證據）": {
+    "accuracy": 0.800000011920929,
+    "strict_hits": 2330,
+    "cfever": 0.7766666412353516,
+    "predicted_counts": [
+      995,
+      923,
+      1082
+    ],
+    "recall_by_class": {
+      "supports": 0.843,
+      "refutes": 0.741,
+      "NOT ENOUGH INFO": 0.816
+    },
+    "verifiable_complete_to_nei": 204,
+    "nei_to_refutes": 118,
+    "nei_to_supports": 66,
+    "newly_complete_label_right": 23,
+    "strict_fixed_vs_control": 45,
+    "strict_broken_vs_control": 29
+  },
+  "submission 20f（本次，新A＋L＋M＋N，20c 證據）": {
+    "accuracy": 0.8029999732971191,
+    "strict_hits": 2334,
+    "cfever": 0.777999997138977,
+    "predicted_counts": [
+      1011,
+      926,
+      1063
+    ],
+    "recall_by_class": {
+      "supports": 0.856,
+      "refutes": 0.742,
+      "NOT ENOUGH INFO": 0.811
+    },
+    "verifiable_complete_to_nei": 197,
+    "nei_to_refutes": 123,
+    "nei_to_supports": 66,
+    "newly_complete_label_right": 30,
+    "strict_fixed_vs_control": 82,
+    "strict_broken_vs_control": 62
+  },
+  "A＋L＋M＋N（舊 A，16b 證據上的 encoder），20c 證據": {
+    "accuracy": 0.8013333082199097,
+    "strict_hits": 2333,
+    "cfever": 0.7776666879653931,
+    "predicted_counts": [
+      1001,
+      920,
+      1079
+    ],
+    "recall_by_class": {
+      "supports": 0.848,
+      "refutes": 0.739,
+      "NOT ENOUGH INFO": 0.817
+    },
+    "verifiable_complete_to_nei": 201,
+    "nei_to_refutes": 117,
+    "nei_to_supports": 66,
+    "newly_complete_label_right": 24,
+    "strict_fixed_vs_control": 65,
+    "strict_broken_vs_control": 46
+  },
+  "新A＋L＋M（不含 N），20c 證據": {
+    "accuracy": 0.8043333292007446,
+    "strict_hits": 2337,
+    "cfever": 0.7789999842643738,
+    "predicted_counts": [
+      1013,
+      936,
+      1051
+    ],
+    "recall_by_class": {
+      "supports": 0.859,
+      "refutes": 0.745,
+      "NOT ENOUGH INFO": 0.809
+    },
+    "verifiable_complete_to_nei": 189,
+    "nei_to_refutes": 126,
+    "nei_to_supports": 65,
+    "newly_complete_label_right": 30,
+    "strict_fixed_vs_control": 75,
+    "strict_broken_vs_control": 52
+  },
+  "A＋L＋M（舊 A），20c 證據": {
+    "accuracy": 0.8016666769981384,
+    "strict_hits": 2331,
+    "cfever": 0.7770000100135803,
+    "predicted_counts": [
+      1007,
+      918,
+      1075
+    ],
+    "recall_by_class": {
+      "supports": 0.852,
+      "refutes": 0.736,
+      "NOT ENOUGH INFO": 0.817
+    },
+    "verifiable_complete_to_nei": 203,
+    "nei_to_refutes": 117,
+    "nei_to_supports": 66,
+    "newly_complete_label_right": 24,
+    "strict_fixed_vs_control": 53,
+    "strict_broken_vs_control": 36
+  },
+  "新A＋M＋N（只用看過 20c 證據的成員），20c 證據": {
+    "accuracy": 0.8026666641235352,
+    "strict_hits": 2337,
+    "cfever": 0.7789999842643738,
+    "predicted_counts": [
+      1009,
+      939,
+      1052
+    ],
+    "recall_by_class": {
+      "supports": 0.851,
+      "refutes": 0.749,
+      "NOT ENOUGH INFO": 0.808
+    },
+    "verifiable_complete_to_nei": 185,
+    "nei_to_refutes": 125,
+    "nei_to_supports": 67,
+    "newly_complete_label_right": 32,
+    "strict_fixed_vs_control": 83,
+    "strict_broken_vs_control": 60
+  },
+  "新A＋L，20c 證據": {
+    "accuracy": 0.8023333549499512,
+    "strict_hits": 2335,
+    "cfever": 0.778333306312561,
+    "predicted_counts": [
+      1029,
+      912,
+      1059
+    ],
+    "recall_by_class": {
+      "supports": 0.862,
+      "refutes": 0.734,
+      "NOT ENOUGH INFO": 0.811
+    },
+    "verifiable_complete_to_nei": 190,
+    "nei_to_refutes": 117,
+    "nei_to_supports": 72,
+    "newly_complete_label_right": 31,
+    "strict_fixed_vs_control": 72,
+    "strict_broken_vs_control": 51
+  },
+  "submission 20（A＋B＋L，16b 證據）": {
+    "accuracy": 0.7933333516120911,
+    "strict_hits": 2296,
+    "cfever": 0.765333354473114,
+    "predicted_counts": [
+      999,
+      915,
+      1086
+    ],
+    "recall_by_class": {
+      "supports": 0.84,
+      "refutes": 0.729,
+      "NOT ENOUGH INFO": 0.811
+    },
+    "verifiable_complete_to_nei": 193,
+    "nei_to_refutes": 119,
+    "nei_to_supports": 70,
+    "newly_complete_label_right": 20
+  },
+  "A＋L，16b 證據": {
+    "accuracy": 0.7946666479110718,
+    "strict_hits": 2293,
+    "cfever": 0.7643333077430725,
+    "predicted_counts": [
+      1008,
+      911,
+      1081
+    ],
+    "recall_by_class": {
+      "supports": 0.841,
+      "refutes": 0.729,
+      "NOT ENOUGH INFO": 0.814
+    },
+    "verifiable_complete_to_nei": 190,
+    "nei_to_refutes": 115,
+    "nei_to_supports": 71,
+    "newly_complete_label_right": 20,
+    "strict_fixed_vs_control": 24,
+    "strict_broken_vs_control": 27
+  },
+  "新A＋L，16b 證據（只有重新訓練）": {
+    "accuracy": 0.7943333387374878,
+    "strict_hits": 2295,
+    "cfever": 0.7649999856948853,
+    "predicted_counts": [
+      1006,
+      908,
+      1086
+    ],
+    "recall_by_class": {
+      "supports": 0.843,
+      "refutes": 0.726,
+      "NOT ENOUGH INFO": 0.814
+    },
+    "verifiable_complete_to_nei": 193,
+    "nei_to_refutes": 118,
+    "nei_to_supports": 68,
+    "newly_complete_label_right": 19,
+    "strict_fixed_vs_control": 43,
+    "strict_broken_vs_control": 44
+  },
+  "upload_threshold": 2345,
+  "upload": false,
+  "confusion_gold_rows": {
+    "supports": {
+      "supports": 856,
+      "refutes": 61,
+      "NOT ENOUGH INFO": 83
+    },
+    "refutes": {
+      "supports": 89,
+      "refutes": 742,
+      "NOT ENOUGH INFO": 169
+    },
+    "NOT ENOUGH INFO": {
+      "supports": 66,
+      "refutes": 123,
+      "NOT ENOUGH INFO": 811
+    }
+  },
+  "test": {
+    "file": "submission-20f.csv",
+    "labels_changed_vs_sub20c_real": 212,
+    "labels_changed_vs_sub20c_synthetic": 0,
+    "real_half_predicted": {
+      "NOT ENOUGH INFO": 1092,
+      "supports": 1004,
+      "refutes": 907
+    }
+  }
+}

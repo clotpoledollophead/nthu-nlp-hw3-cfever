@@ -1434,3 +1434,19 @@ Per-member temperature scaling (fit on one dev half, scored on the other, 20 spl
 - **Builders:** `build_nb20c.py`, `build_nb20d.py` and `build_nb20e.py` now read their source notebooks from `past_notebooks/submission20/`; 21, 21b and 21c rebuild identically.
 - **Temporary symlinks:** 20f and 21 resolved the old output paths when they started, so symlinks stay at the old locations (git-ignored). `analysis/cleanup_sub20_symlinks.sh` (detached) deletes them once both have finished. 21b and 21c look in `past_submissions/` first.
 
+## Overnight results: 20f, 21, 21b, 21c (2026-11-13; all exit 0; none reached 2345)
+
+| Run | Change | Dev strict (predeclared) | vs 20e 2330 |
+|---|---|---|---|
+| 20f (23:47–03:30, GPU 0) | 4 encoders retrained on 20c evidence; new A + L + M + N | 2334 | +4 |
+| 21 (00:01–01:51, GPU 1) | pairwise RankNet first-pass reranker; 20e labels | 2327 (R@5 0.9215) | −3, evidence not adopted |
+| 21b (01:53–06:45, GPU 1) | N + R-Drop: A+B+L+M+R | 2329 | −1 |
+| 21c (03:56–06:48, GPU 0, smoke first) | N + trainable head: A+B+L+M+H | 2333 | +3 |
+
+- **20f:** encoders reading 20c's evidence add nothing: new A + L + M + N 2334 vs old A + L + M + N 2333; new A + L 2295 vs A + L 2293 on 16b evidence (retraining noise). One encoder group beats two again (2333–2337 vs 2330). The +10 from re-prediction (20e) was all in the LLMs.
+- **21:** the paper's claim holds for the reranker alone. Own-pool R@1 0.849 → 0.869, MRR 0.908 → 0.921, R@5 0.982 → 0.9865; 16b-rule R@5 0.9065 → 0.9100. But in 20c's pipeline the second pass already recovers those claims: R@5 0.9215 vs 0.9225 (fixed 4 / broken 6). Not adopted, so the follow-up (20e labels + 21 evidence) does not apply.
+- **21b:** R members 0.7840 / 0.7730 (N 0.7827 / 0.7783); no effect.
+- **21c:** H members 0.7853 / 0.7767; +3 in the ensemble, within noise.
+- **Plateau:** every label-side change since 20e lands within ±5 of 2330 while fixing and breaking 20–30 claims each; the members reshuffle the same borderline claims.
+- **Sub 22** started on its queue at 07:25. Predeclared choices from these results: recipe **H** (2333 > N 2330 > R 2329) and encoders = 20f's retrained group (2334 ≥ 2333). Final new A + L + M + H + P (P = H recipe, seed 2034). Rule ≥ 2345.
+

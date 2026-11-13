@@ -1,0 +1,15 @@
+{
+  "base_model": "Qwen/Qwen3-Reranker-0.6B",
+  "loss": "RankNet (pairwise logistic)",
+  "fingerprint": "f5bc43d89d09",
+  "claims": 18198,
+  "lora": [
+    16,
+    32,
+    0.05,
+    "all-linear"
+  ],
+  "lr": 0.0001,
+  "epochs": 1,
+  "grad_accum_claims": 2
+}

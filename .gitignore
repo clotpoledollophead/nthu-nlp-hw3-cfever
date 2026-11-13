@@ -32,3 +32,6 @@ venv/
 /bert_student_output/submission-20-*.json
 /bert_student_output/submission-20[bcde].csv
 /bert_student_output/submission-20[bcde]-*.json
+/analysis/queue_22_smoke_result.ipynb
+/bert_student_output/cache/**/*smoke*
+/bert_student_output/submission-*-smoke*
