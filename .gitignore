@@ -36,3 +36,4 @@ venv/
 /bert_student_output/cache/**/*smoke*
 /bert_student_output/submission-*-smoke*
 analysis/.gpu*.lock
+/analysis/queue_*_smoke_result.ipynb

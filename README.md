@@ -1,78 +1,239 @@
 # NTHU NLP Homework 3 — CFEVER
 
-The task: for each Chinese claim, decide whether Wikipedia **supports** it, **refutes** it, or gives
-**not enough info** (NEI), and list the Wikipedia sentences that prove the answer.
+## The task in one paragraph
 
-A claim only counts as correct ("strict" score) when the label is right **and** the listed sentences
-include all the proof needed. NEI claims need no sentences.
+Each example is a Chinese sentence (a **claim**), for example 「日本海次要的海盆爲日本海盆。」.
+The system must answer one of three labels:
+
+| Label | Meaning |
+|---|---|
+| **supports** | Wikipedia shows the claim is true |
+| **refutes** | Wikipedia shows the claim is false |
+| **NOT ENOUGH INFO** (NEI) | Wikipedia does not say either way |
+
+For supports and refutes it must also list **up to 5 Wikipedia sentences** as proof (the *evidence*).
+
+**How it is scored ("strict" score).** A claim counts as correct only if
+
+1. the label is right, **and**
+2. for supports/refutes, the 5 listed sentences contain **all** the sentences needed to prove it
+   (some claims need two or more sentences, sometimes from different pages).
+
+NEI claims only need the right label.
 
 ## Current best: submission 22
 
-| | Score |
+| Measure | Score |
 |---|---|
-| Public leaderboard | **0.90100** |
-| Dev, strict | **0.7790** (2337 of 3000 claims) |
-| Dev, label accuracy | 0.8037 |
+| Public leaderboard (Kaggle) | **0.90100** |
+| Dev, strict score | **0.7790** (2337 of 3000 claims fully correct) |
+| Dev, label only | 0.8037 |
+| Dev, evidence complete (claims that need proof) | 0.9225 |
 
-Notebook: `past_notebooks/submission22/NLP_HW3_NTHU_115065538_submission22.ipynb`
-Submission file: `bert_student_output/past_submissions/submission-22/submission-22.csv`
+- Notebook: `past_notebooks/submission22/NLP_HW3_NTHU_115065538_submission22.ipynb`
+- Submitted file: `bert_student_output/past_submissions/submission-22/submission-22.csv`
 
-Why the public score is higher than dev: about half the test claims (ids ≥ 32000) are made from
-templates and are easy, so public ≈ 0.5 + 0.5 × (score on the real claims).
+**Why the public score is higher than dev.** About half of the test claims (ids ≥ 32000) are made
+from templates and are almost always answered correctly. So public ≈ 0.5 + 0.5 × (score on the real
+claims). The dev set has only real claims.
 
-## How it works, in three steps
+---
 
-Think of it as a student answering an open-book question: first find the right pages, then find
-the right lines, then decide.
+## The whole system at a glance
 
-### Step 1 — Find the pages
+```text
+ claim
+   │
+   ▼
+ Step 1  FIND PAGES        title match (≤30 pages) + meaning search (20 pages)
+   │
+   ▼
+ Step 2  FIND SENTENCES    quick filter (100 sentences)
+   │                       → first pass: 3 scoring models + hyperlink hop → keep top 3
+   │                       → second pass: "what else is needed?" → add 2 more
+   ▼                       = 5 evidence sentences
+ Step 3  DECIDE LABEL      12 models read claim + 5 sentences → average their votes
+   │
+   ▼
+ label + 5 sentences  (NEI → no sentences)
+```
 
-- **Title match:** if a Wikipedia page title appears in the claim, take that page (up to 30 pages).
-- **Meaning match:** a search model (`BAAI/bge-m3`, fine-tuned on the training claims) turns the
-  claim and every page into vectors and takes the 20 closest pages, even when no title word appears.
+Think of it as a student answering an open-book question: first find the right pages,
+then the right lines, then decide. Each step is explained below.
 
-### Step 2 — Find the sentences (the evidence)
+---
 
-1. **Quick filter:** keep the 100 sentences that share the most character pairs with the claim.
-2. **First pass — three judges score every sentence:** two Chinese BERT-style models
-   (`hfl/chinese-roberta-wwm-ext-large`, `IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese`) and one small LLM
-   reranker (`Qwen/Qwen3-Reranker-0.6B`, LoRA-tuned). Their scores are added together.
-   Pages linked from the best sentences are also searched (the "hyperlink hop").
-3. **Second pass — "given what we found, what else is needed?":** the best sentence from the first
-   pass is shown to the LLM reranker together with the claim, and it picks the sentences that
-   complete the proof (helps claims that need two sentences, often from two pages).
-4. **Final evidence = top 3 from the first pass + 2 from the second pass.**
+## Step 1 — Find the pages
 
-On dev, the full proof is in these 5 sentences for 92.25% of the claims that need proof.
+Chinese Wikipedia has about 1.19 million pages. We keep a short list of candidates:
 
-### Step 3 — Decide the label (a team vote)
+1. **Title match.** If the name of a Wikipedia page appears in the claim (e.g. 「日本海」), that page is
+   a candidate. Up to 30 pages.
+2. **Meaning search.** A search model (`BAAI/bge-m3`) turns the claim and every page into a list of
+   numbers (a *vector*) so that texts with similar meaning get similar vectors. We take the 20 pages
+   closest to the claim. This finds pages even when no title word appears in the claim.
+   The model was fine-tuned on the training claims: it learned to put each claim close to its correct
+   pages and away from similar-looking wrong pages ("hard negatives").
 
-Twelve models each read the claim plus the 5 sentences and give a probability for
-supports / refutes / NEI. The final answer is the **average** of the twelve. Averaging works because
-the models make different mistakes, so the mistakes partly cancel.
+## Step 2 — Find the sentences (the evidence)
 
-| Team | Models | What makes it different |
+1. **Quick filter.** From the candidate pages, keep the 100 sentences that share the most
+   two-character pieces with the claim. This is fast and removes obviously unrelated sentences.
+
+2. **First pass — three models score each sentence.** Each model reads (claim, sentence) together and
+   outputs a score for "is this sentence useful proof?":
+
+   | Model | Type |
+   |---|---|
+   | `hfl/chinese-roberta-wwm-ext-large` | BERT-style, fine-tuned for this |
+   | `IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese` | BERT-style, fine-tuned (reads simplified Chinese) |
+   | `Qwen/Qwen3-Reranker-0.6B` + LoRA | small LLM made for ranking, fine-tuned |
+
+   Each model's scores are put on the same scale (subtract the average, divide by the spread), then
+   added. **Hyperlink hop:** pages linked from the best sentences are searched too, because the second
+   half of a proof is often on a linked page.
+
+3. **Second pass — "given what we found, what else is needed?"** The best first-pass sentence is
+   shown to the LLM reranker together with the claim, and it re-scores the remaining candidates.
+   This finds sentences that are only useful *together with* the first one (for example, the claim
+   mentions a person and a city, and each fact is on a different page).
+
+4. **Final 5 sentences** = the top 3 from the first pass + 2 more chosen by
+   (first-pass score ÷ 3 + second-pass score).
+
+**What the second pass bought:** evidence complete 0.9030 → **0.9225**; claims needing several pages
+119 → 142 of 244 complete; +18 strict claims on dev.
+
+## Step 3 — Decide the label (a team vote of 12 models)
+
+Each model reads the claim and the 5 sentences and outputs three probabilities
+(supports / refutes / NEI). The final answer is the **simple average of the 12 models**; the label with
+the highest average wins. Averaging helps because different models make different mistakes, so the
+mistakes partly cancel out.
+
+### The 12 voters, in 5 teams
+
+| Team | Models | Seed | What makes this team different |
+|---|---|---|---|
+| **a** | 4 BERT-style classifiers: `hfl/chinese-roberta-wwm-ext-large`, `hfl/chinese-macbert-large`, `IDEA-CCNL/Erlangshen-Roberta-330M-NLI`, `IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese` | 2026 | Read the claim and evidence directly and output 3 classes; retrained in submission 20f and run on the final Step 2 evidence |
+| **L** | 2 small LLMs: `Qwen/Qwen3.5-0.8B`, `Qwen/Qwen3-0.6B` | 2030 | Answer a multiple-choice question with one letter (A / B / C) |
+| **M** | The same 2 LLMs, trained again | 2033 | Extra fake refutes made by swapping an entity for a linked one of the same kind |
+| **H** | The same 2 LLMs, trained again | 2030 | A small trainable 3-way output layer instead of reading the letters; extra fake NEI with half of the proof removed |
+| **P** | The same 2 LLMs, trained like H | 2034 | Only the random seed differs: a cheap way to get one more independent voter |
+
+### How the LLMs are asked
+
+Each LLM sees this prompt (Qwen chat format, "thinking" turned off):
+
+```text
+請根據證據判斷敘述。
+證據：<page title>：<sentence> <sentence> … <page title>：<sentence> …
+敘述：<claim>
+選項：A 證據支持敘述　B 證據反駁敘述　C 證據不足以判斷
+只回答一個字母。
+```
+
+- Teams L and M read the model's scores for the letters **A**, **B**, **C** at the answer position.
+- Teams H and P add a small new output layer with 3 outputs, started from the A/B/C letter weights
+  and trained together with the rest.
+
+### LoRA: training a big model cheaply
+
+Instead of changing all ~0.8B numbers inside the LLM, **LoRA** freezes the original model and trains
+small add-on matrices next to each layer (about 1–2% of the size). It is faster, uses less memory, and
+lets us keep many trained versions (one small file each). Every model in the system has
+**fewer than 1B parameters** (course rule).
+
+---
+
+## Training data
+
+The training set has 24,012 claims. Before training, each claim is paired with a context:
+
+- **supports / refutes:** the gold proof sentences first, then the best other sentences from Step 2
+  (5 sentences in total).
+- **NEI:** the top 5 sentences from Step 2 (there is no gold proof).
+
+**Balancing with fake examples.** The real training data is unbalanced (11,085 supports,
+7,113 refutes, 5,814 NEI usable examples). Fake examples are added until every label has
+**11,085** examples:
+
+| Fake example | How it is made | Example | Count |
+|---|---|---|---|
+| NEI | Take a real claim and **hide its proof**: use only non-proof sentences | — | 5,271 (teams a, L, M) |
+| NEI, half proof (H, P) | For a claim that needs two pages, **drop one page** of the proof | — | 1,523 + 3,748 hidden-proof |
+| refutes | Take a supports claim and **change a number** | 1989年 → 1995年 | 3,365 |
+| refutes | Flip a word to its **opposite** | 增加 → 減少 | 607 |
+
+Team M also adds refutes made by replacing an entity with a different linked entity of the same kind.
+
+## Settings
+
+| | BERT-style classifiers (team a) | LLMs with LoRA (teams L, M, H, P) |
 |---|---|---|
-| a | 4 BERT-style classifiers: RoBERTa-large, MacBERT-large, Erlangshen-RoBERTa-330M-NLI, Erlangshen-DeBERTa-710M | Trained on contexts from the final evidence pipeline |
-| L | 2 small LLMs: `Qwen/Qwen3.5-0.8B`, `Qwen/Qwen3-0.6B` | Answers "A / B / C" to a multiple-choice question |
-| M | The same 2 LLMs, new training run | Extra fake "refutes" examples made by swapping an entity |
-| H | The same 2 LLMs, new training run | A small trainable 3-way output layer instead of reading the letters |
-| P | The same 2 LLMs, like H | Only the random seed differs (a cheap way to get another independent voter) |
+| Epochs | 2 | 2 |
+| Batch size | 4 × 4 accumulation = 16 | 4 × 4 accumulation = 16 |
+| Learning rate | 2e-5 (DeBERTa 1e-5) | 2e-4 |
+| Input length | 512 tokens | evidence ≤ 512 tokens, claim ≤ 128 tokens |
+| LoRA | — | rank 16, alpha 32, dropout 0.05, all linear layers |
 
-The LLMs are fine-tuned with **LoRA**: the original model is frozen and only small add-on matrices
-are trained. Every model has fewer than 1B parameters (course rule).
+---
 
-**Training data.** The training set has more "supports" claims than the other two labels, so fake
-examples fill the gaps until all three labels have 11,085 examples each:
+## A worked example (dev claim #14)
 
-- **Fake NEI:** take a real claim and hide its proof sentences (for H and P: sometimes hide only one
-  of the two pages it needs, so the model learns that half a proof is not enough).
-- **Fake refutes:** take a "supports" claim and change a number in it (e.g. 1989 → 1995) or flip a
-  word to its opposite (e.g. 增加 → 減少).
+**Claim:** 日本海次要的海盆爲日本海盆。 ("The *secondary* basin of the Sea of Japan is the Japan Basin.")
+**Correct answer:** refutes, proof = 日本海 sentence 1.
+
+**Steps 1–2** find these 5 sentences (the proof is first):
+
+1. 日本海 (1): 位於日本海的北部和西北部有日本海盆，是**最主要的海盆**…
+2. 海盆 (1): 以下所稱的海盆，皆指地質學上的海盆。
+3. 日本海 (0): 日本海，古稱鯨海…是西北太平洋最大的邊緣海…
+4. 海盆 (0): 海盆在海洋學上可以指被海水覆蓋的所有地方…
+5. 日本海 (9): 而自從東亞經濟發展起飛，日本海的重要性就日益顯著。
+
+The models read these grouped by page, in Wikipedia order inside each page:
+「日本海：(0) (1) (9) 海盆：(0) (1)」.
+
+**Step 3** — each team's average probability:
+
+| Team | supports | refutes | NEI |
+|---|---|---|---|
+| a | 0.007 | **0.989** | 0.004 |
+| L | 0.013 | **0.977** | 0.009 |
+| M | 0.234 | **0.733** | 0.033 |
+| H | 0.018 | **0.976** | 0.006 |
+| P | 0.020 | **0.968** | 0.013 |
+| **Average of all 12** | 0.050 | **0.939** | 0.011 |
+
+The evidence says the Japan Basin is the **main** basin, so the claim ("secondary") is refuted.
+Team M is less sure (0.73), but the vote is clear. Output: `refutes` with the 5 sentences →
+strict-correct, because the proof sentence is among them.
+
+---
+
+## How we got here (dev strict, out of 3000)
+
+| Version | Change | Dev strict | Public |
+|---|---|---|---|
+| 17b | 8 BERT-style classifiers, first evidence pipeline | 2277 | 0.888 |
+| 20 | + 2 small LLMs (team L) | 2296 | 0.891 |
+| 20c | + second-pass evidence search ("what else is needed?") | 2314 | 0.891 |
+| 20e | + LLM teams on the new evidence, half-proof NEI examples | 2330 | 0.895 |
+| **22** | BERT-style team retrained on the new evidence, trainable output layer (H), extra seed (P) | **2337** | **0.901** |
+
+The full history, including the many ideas that did **not** help, is in `EXPERIMENT_LOG.md`.
+All public scores are in `bert_student_output/past_submissions/record`.
+
+**How we decide what to submit.** Before seeing a new run's result, we fix its rule: it is uploaded
+only if its dev strict score beats the current best by at least 15 claims
+(`bert_student_output/current_best.json`). This avoids picking a version that only looks better by luck.
+
+---
 
 ## Run
 
-Python 3.11 with a CUDA GPU (24 GB was used). From the project root:
+Python 3.11 with a CUDA GPU (an RTX 3090, 24 GB, was used). From the project root:
 
 ```bash
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu130
@@ -80,28 +241,30 @@ python -m pip install -r requirements.txt ipykernel
 python -m jupyter notebook past_notebooks/submission22/NLP_HW3_NTHU_115065538_submission22.ipynb
 ```
 
-Run the notebook with the **project root as the working directory**. Put the course files
-(`train.jsonl`, `dev.jsonl`, `test.jsonl`, `wiki_pages.jsonl`, `sample_submission.csv`) in the root.
+- Run the notebook with the **project root as the working directory**.
+- Put the course files (`train.jsonl`, `dev.jsonl`, `test.jsonl`, `wiki_pages.jsonl`,
+  `sample_submission.csv`) in the project root.
+- Models are downloaded from Hugging Face on first use.
 
-The notebook re-uses saved results from earlier steps in `bert_student_output/`
-(evidence lists, model predictions, LoRA adapters). Each saved file is named after a fingerprint of
-everything that produced it, so a changed setting never re-uses a stale file. The notebook checks
-that it reproduces the earlier results exactly, then writes `submission-22.csv`.
-The notebooks that built each piece are in `past_notebooks/` (see `EXPERIMENT_LOG.md`).
+The notebook re-uses saved results from earlier steps in `bert_student_output/` (evidence lists,
+model predictions, LoRA adapters). Each saved file is named after a **fingerprint** of everything that
+produced it (data, settings, model), so a changed setting never re-uses an old file. The notebook
+checks that it reproduces the earlier results exactly, then writes `submission-22.csv`.
+The notebooks that built each piece are in `past_notebooks/`.
 
 ## Files
 
 ```text
 train.jsonl dev.jsonl test.jsonl wiki_pages.jsonl   course data (not in git)
-README.md                  this file: the current best method only
-EXPERIMENT_LOG.md          every experiment, what changed, scores, what helped and what did not
-past_notebooks/            all finished notebooks, grouped by submission number
+README.md                    this file: the current best method
+EXPERIMENT_LOG.md            every experiment: what changed, scores, what helped and what did not
+past_notebooks/              all finished notebooks, grouped by submission number
 analysis/notebook_builders/  scripts that generate the notebooks
 bert_student_output/
-  models/                  retriever, rerankers, classifiers, LoRA adapters
-  cache/                   saved scores and predictions
-  past_submissions/        one folder per submission; record = all public scores
-  current_best.json        the run new experiments must beat (dev strict + 15 to upload)
+  models/                    search model, rerankers, classifiers, LoRA adapters
+  cache/                     saved scores and predictions
+  past_submissions/          one folder per submission; record = all public scores
+  current_best.json          the run new experiments must beat
 ```
 
 ## AI assistance

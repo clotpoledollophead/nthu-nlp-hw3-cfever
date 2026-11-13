@@ -1517,3 +1517,64 @@ Per-member temperature scaling (fit on one dev half, scored on the other, 20 spl
 - **23c** (`build_nb23c.py`) — "Lost in the Middle" (Liu et al., TACL 2024) follow-up to 23: group Y = P's recipe/data/seed 2034 with shuffled page order. Final (predeclared): encoder + L + M + O + Y (H → O, P → Y). Trains Y first, then waits for 23 and reads O's cache (asserting 23's score is reproduced).
 - **23d** (`build_nb23d.py`) — provided data only: group K = H recipe, seed 2030, trained on the original train claims only (no synthetic NEI or REFUTES); classes balanced by repeating real examples. K vs H isolates the synthetic data. Final (predeclared): 22 with H → K. Only one group is retrained; redoing all 12 members without synthetic data would take about 15 GPU hours.
 - All three use the dynamic upload rule (≥ 2345). GPUs are claimed with lock directories (`analysis/.gpuN.lock`); GPU 0's lock is held for sub 23 until its queue is done.
+
+## Wider hyperlink hops and link-text aliases: ceiling check (2026-11-13, CPU, not built)
+
+- `wiki_pages.jsonl` lines carry hyperlinks as (link text, target page) pairs after the sentence. Of 62 dev claims whose gold page is never retrieved: 17 have it linked from a top-5 evidence page (any sentence, not only the top 3 the 16b hop follows), 22 from any candidate page, and 9 more are reachable through link-text aliases (e.g. 蔣介石 → 蔣中正); 28 in total.
+- But completing a proof needs the right *sentence* in slots 4–5. With the new pages' sentences pre-filtered by character overlap, the dev ceiling (perfect selection) is only 9 / 10 / 13 claims at 10 / 30 / 100 candidates per claim. Many reachable claims miss two or more sentences. Realistic gain ≈ +2 to +5 strict, so this was not built.
+- Error split of sub 22's 663 dev misses: ~589 have a wrong label, ~74 have the right label with incomplete evidence. Evidence is complete for 92.25% of verifiable claims (pool ceiling 95.5%), so the remaining headroom is mainly in reading the evidence.
+
+## Submission 24 prepared: OCNLI warm-up for an LLM group (2026-11-13; queue `run_queue_24.sh`)
+
+- Intermediate-task training: NLI (entailment / contradiction / neutral) maps onto supports / refutes / NEI. In 18b an OCNLI warm-up of the encoders gave +6 strict; never tried for the LLM members.
+- **Group W** (`build_nb24.py`): H recipe, N's data, seed 2030 (same as H). Before the usual CFEVER training, the LoRA adapter and 3-way head train 1 epoch on OCNLI (≈50k pairs, downloaded in code from github.com/CLUEbenchmark/OCNLI as in 18b, converted to traditional Chinese), with the same prompt: premise = 證據, hypothesis = 敘述. The notebook prints OCNLI dev accuracy after the warm-up. W vs H isolates the warm-up.
+- **Predeclared final:** 22 + W; references W replacing H, W alone, H alone. Upload rule ≥ 2345. Queued to take the next free GPU after 23d.
+
+## Submission 24b prepared: hard distractors before the gold evidence (2026-11-13; queue `run_queue_24b.sh`)
+
+- Motivation: training contexts always put the gold first and distractors after (22f: models rely on "answer first"); EMNLP 2024 (2024.emnlp-main.507): more distracting context in fine-tuning (up to 50%) → better at ignoring it.
+- **Group Z** (`build_nb24b.py`): H recipe, N's data (claims/labels identical, asserted), seed 2030. For half of the supports/refutes examples (fixed seed), 1–2 of the reranker's top-5 non-gold sentences (excluding near-duplicates of a gold sentence, character Jaccard > 0.8) are placed before the gold; remaining slots from ranks 5–20 at random. Other half unchanged. Test evidence unchanged.
+- **Predeclared final:** 22 + Z. Upload rule ≥ 2345. Queued after 24.
+
+## REFUTES-vs-NEI decision rule using evidence relevance (2026-11-13, CPU, rejected)
+
+- Idea: when sub 22 predicts NEI, the REFUTES probability is close, and the rerankers rate the evidence highly relevant (max z-scored RoBERTa+DeBERTa score over the top 5), switch to REFUTES.
+- The signal does not separate the classes: among claims predicted NEI, median relevance is 10.83 for gold REFUTES (n=166) and 10.75 for gold NEI (n=810). CFEVER's NEI claims are written about the same pages, so their evidence is just as on-topic.
+- Best rule fitted on all of dev gains 0; split-half (fit on 1,500, test on 1,500, 40 splits): mean −1.4 per half, 0/40 positive. Rejected.
+
+## Submissions 24b, 24c prepared; hard distractors renamed 24d (2026-11-13 evening; queue `run_queue_24bcd.sh`)
+
+- **Early 23/23c finding (Qwen3.5 members):** shuffled-order training did not make better readers. O 0.7707 vs H 0.7853 (REFUTES→NEI 205 vs 172); Y 0.7813 vs P 0.7817 (183 vs 176). Proof-first order is a useful habit because the reranker really does put the best sentence first.
+- **24b — point, then answer** (`build_nb24b.py`), group **Q**: sub 24's recipe (H + 1 epoch OCNLI warm-up), N's data, seed 2030; evidence sentences numbered [1]…; a second head (ptr_head, none / sentence 1–5) on the same final hidden state learns the first gold sentence (none for NEI); loss = label CE + 0.5 × pointer CE. Test time reads only the label head (numbered evidence). Final 22 + Q.
+- **24c — contrast triplets** (`build_nb24c.py`), group **U**: for up to 3,000 SUPPORTS training claims, three examples differing only in what decides the label: SUPPORTS (claim + gold), REFUTES (one detail changed, same gold evidence), NEI (claim, gold removed). Edits tried in order: linked-entity swap (a hyperlink text of the gold sentence that appears in the claim → another link text from the same page, not in any gold sentence, same last character, similar length), number change, antonym. N's data + triplets (balanced), H recipe, seed 2030. Final 22 + U.
+- **24d** = the hard-distractor run formerly named 24b (unchanged otherwise).
+- Queue order: 24 → 24b → 24c → 24d, each taking the next free GPU; upload rule ≥ 2345 for all.
+
+## 23d early result and submission 25 prepared: half the synthetic NEI (2026-11-13 night)
+
+- **23d's Qwen3.5 member (K, provided data only) vs H (same recipe, seed, with synthetic data):** accuracy 0.7793 vs 0.7853; recall S/R/N 0.864/0.767/0.707 vs 0.821/0.729/0.806; REFUTES→NEI 123 vs 172; NEI→REFUTES 170 vs 122. The synthetic NEI drives much of the REFUTES→NEI error but also supports NEI recall: a trade, not a free gain.
+- **Group J** (`build_nb25.py`): H recipe, seed 2030, N's data with a random half (fixed seed) of the synthetic NEI (removed-evidence and partial-evidence) replaced by repeats of original NEI examples; class counts unchanged. H / J / K = 100% / 50% / 0% synthetic NEI.
+- **Predeclared final:** 22 with H → J (same design as 23d). Upload rule ≥ 2345.
+- **Queue restarted** as 24b → 24c → 25 → 24d (hard distractors moved last after the shuffled-order results).
+
+## Submissions 25b and 24e prepared; queue re-ordered (2026-11-13 night; queue `run_queue_25.sh`)
+
+- **23d final:** 2333 (22 + K 2332; K alone 2280 vs H alone 2302) → not uploaded. **24's Qwen3.5 member W (OCNLI warm-up):** 0.7810 vs H 0.7853; REFUTES→NEI 204 vs 172 (worse).
+- **25b** (`build_nb25b.py`): as 25 but no synthetic NEI at all (all replaced by repeats of original NEI); synthetic REFUTES kept. Separates the synthetic-NEI effect from 23d, which removed both. Final 22 with H → J.
+- **24e** (`build_nb24e.py`): as 24 but the OCNLI warm-up uses only entailment and contradiction pairs (no neutral), in case neutral reinforced "related but different → NEI". Final 22 + W.
+- **Queue:** 24b (GPU 0, running) → 24c → 24e → 25b → 25 → 24d, each on the next free GPU (24e moved ahead of 25 by the user).
+
+## Overnight results: 24, 24b, 24c, 25b (2026-11-14 morning; none beat 22)
+
+| Run | Idea | Final (predeclared) | Dev strict | New group replacing H | New group alone (H alone 2302) |
+|---|---|---|---|---|---|
+| 24 | OCNLI warm-up (W) | 22 + W | 2330 | 2333 | 2290 |
+| 24b | point at the proof, then answer, on 24's warm-up (Q) | 22 + Q | 2336 | 2337 | 2296 |
+| 24c | contrast triplets (U) | 22 + U | 2333 | 2337 | 2287 |
+| 25b | no synthetic NEI, synthetic REFUTES kept (J) | H → J | 2330 | — (22 + J: 2336) | 2258 |
+
+- None reaches 2345; nothing uploaded by rule. Final pick stays **sub 22** (public 0.90100). The user must use one more upload before 08:00; recommended **24b** (dev 2336, 40 real test labels differ from 22) as a probe, keeping 22 as the final selection.
+- **Synthetic-NEI dose (Qwen3.5 member, same recipe/seed):** 100% (H) acc 0.7853, NEI recall 0.806, REFUTES→NEI 172; 50% (25) 0.7807, 0.781, 168; 0% (25b) 0.7727, 0.697, 127; none at all incl. REFUTES (23d's K) 0.7793, 0.707, 123. Removing synthetic NEI trades REFUTES→NEI errors for NEI recall and loses accuracy at every step: the full dose is best.
+- **24e incident:** the 24e builder was copied from 24's with only the first notebook-name mention renamed, so it overwrote sub 24's executed notebook and the queue found no 24e notebook (exit 255, nothing trained). Fixed (all mentions renamed); sub 24's notebook was rebuilt and re-run on CPU from caches (strict results and test summary identical to the original diagnostics); 24e re-queued after 25.
+- **Still running at commit time:** 25 (GPU 1), 24d (GPU 0); 24e queued.
+- **Archived:** notebooks 23, 23b, 23c, 23d → `past_notebooks/submission23/`; 24, 24b, 24c → `past_notebooks/submission24/`; 25b → `past_notebooks/submission25/`; their CSVs and diagnostics → `bert_student_output/past_submissions/submission-<name>/`.
