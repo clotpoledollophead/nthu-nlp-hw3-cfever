@@ -1450,3 +1450,13 @@ Per-member temperature scaling (fit on one dev half, scored on the other, 20 spl
 - **Plateau:** every label-side change since 20e lands within ±5 of 2330 while fixing and breaking 20–30 claims each; the members reshuffle the same borderline claims.
 - **Sub 22** started on its queue at 07:25. Predeclared choices from these results: recipe **H** (2333 > N 2330 > R 2329) and encoders = 20f's retrained group (2334 ≥ 2333). Final new A + L + M + H + P (P = H recipe, seed 2034). Rule ≥ 2345.
 
+## Submissions 22 and 22b (2026-11-13)
+
+- **22** (`build_nb22.py`, queue `run_queue_22.sh`): LoRA-ensemble follow-up (Wang, Aitchison & Rudolph, arXiv:2310.00035). Predeclared choices, computed from the diagnostics: recipe H (21c 2333 > 20e 2330 > 21b 2329) and encoders = 20f's retrained group (2334 ≥ 2333). New group P = H recipe, N's data, seed 2034, on 20c evidence. Final: new A + L + M + H + P. Smoke passed 07:49; full run on GPU 0 since 07:49.
+- **22b** (`build_nb22b.py`, `run_22b.sh`): a non-Qwen family, because all six LLM members are Qwen and the last big jump (sub 20) came from a new family. Group F = `baidu/ERNIE-4.5-0.3B-PT` (361M) + `tencent/Hunyuan-0.5B-Instruct` (539M).
+  - Both load natively (no remote code); A/B/C are single tokens. `openbmb/MiniCPM4-0.5B` was skipped because it needs `trust_remote_code`; `Qwen/Qwen2.5-0.5B` was skipped as the same family.
+  - Same Chinese A/B/C question inside each model's own chat template (thinking off for Hunyuan), built from the tokenizer.
+  - H recipe, N's data, seed 2030, 20c evidence. Final: 22's final + F. 22b trains F first, then waits for 22 and reads P's cache (asserting it reproduces 22's score).
+  - Smoke (GPU 1) passed: both families trained and predicted. Full run on GPU 1 since 10:12.
+- Both use the dynamic upload rule (current best 20e: 2330 → threshold 2345).
+
