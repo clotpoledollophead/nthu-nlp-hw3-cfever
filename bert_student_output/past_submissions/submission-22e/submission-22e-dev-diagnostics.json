@@ -1,0 +1,40 @@
+{
+  "sub22_strict": 2337,
+  "sub22d_final": "aLMHP",
+  "selected": "",
+  "final_groups": "aLMHP",
+  "reference_subsets": {
+    "aLMHP": 2337,
+    "aLMHPT": 2314,
+    "aLMHPS": 2329,
+    "aLMHPST": 2292,
+    "T": 1688,
+    "S": 1694,
+    "M": 2295
+  },
+  "final": {
+    "accuracy": 0.8036666512489319,
+    "strict_hits": 2337,
+    "cfever": 0.7789999842643738,
+    "strict_fixed_vs_22": 0,
+    "strict_broken_vs_22": 0,
+    "verifiable_complete_to_nei": 193,
+    "refutes_to_nei": 166,
+    "nei_to_refutes": 118
+  },
+  "current_best": {
+    "submission": "submission-20e",
+    "dev_strict": 2330,
+    "public_lb": 0.895,
+    "margin": 15,
+    "note": "Upload rule: a new run uploads only if its dev strict >= dev_strict + margin. A run that passes overwrites this file and becomes the current best.",
+    "updated": "2026-11-13 by Claude (20e: final pick, public 0.895)"
+  },
+  "upload_threshold": 2345,
+  "upload": false,
+  "test": {
+    "file": "submission-22e.csv",
+    "labels_changed_vs_sub22_real": 0,
+    "labels_changed_vs_sub22_synthetic": 0
+  }
+}

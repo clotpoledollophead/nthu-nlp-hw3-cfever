@@ -2,7 +2,11 @@
 
 What was run, what changed between runs, and which changes helped or hurt.
 
-**Current status (2026-11-12):**
+**Current status (2026-11-13):**
+- **Final pick: sub 22** (a+L+M+H+P on 20c's evidence): dev strict **2337**, public **0.90100**, the best so far and above the 0.9 goal. Dev (+7 over 20e) and public (+0.006) agree, so the switch does not go against dev. 22 did not pass the +15 upload rule; it was uploaded as a probe. `current_best.json` stays at 20e (bar 2345) because 22 did not pass.
+- **Running:** 22b (+ ERNIE/Hunyuan group F, GPU 1) and 22c (+ per-sentence group S + evidence-side-REFUTES group X, GPU 0). **Queued:** 22d (CPU; 22 + whichever of F/X/S beat 22 in its own run), after both finish.
+
+**Status (2026-11-12):**
 - **Previous pick:** submission 20c (sub 20's labels + second-pass conditional reranker evidence). Dev strict 2314/3000, public 0.891.
 - **Not uploaded:** sub 20d (entity-swap augmentation + two more LoRA LLMs): strict 2300 < 2311.
 - **Final pick:** sub 20e (A+B+L+M+N on 20c's evidence): dev strict **2330**, public **0.89500**, the new best (20c and sub 20: 0.891).
@@ -79,11 +83,12 @@ Dev strict = strict CFEVER score on dev (2,000 verifiable + 1,000 NEI claims). B
 | 20b | — | 0.7873 | 0.7613 | 0.9075 | + LoRA Qwen3-Reranker as third reranker (not adopted) |
 | 20c | 0.89100 | 0.7933 | 0.7713 | 0.9225 | second-pass conditional LLM reranker; sub 20 labels |
 | 20d | — | 0.7967 | 0.7667 | 0.9030 | + entity-swap LLM group M (not uploaded) |
-| **20e** | **0.89500** | **0.8000** | **0.7767** | 0.9225 | + M re-predicted on 20c evidence + partial-evidence-NEI group N; **final pick** |
-| 20f | running |  |  | 0.9225 | 4 encoders retrained on 20c evidence; new A + L + M + N |
-| 21 | running |  |  |  | pairwise (RankNet) first-pass reranker; 20e labels |
-| 21b | queued |  |  | 0.9225 | N + R-Drop (group R) |
-| 21c | queued |  |  | 0.9225 | N + trainable classification head (group H) |
+| 20e | 0.89500 | 0.8000 | 0.7767 | 0.9225 | + M re-predicted on 20c evidence + partial-evidence-NEI group N |
+| 20f | — | 0.8030 | 0.7780 | 0.9225 | 4 encoders retrained on 20c evidence; new A + L + M + N (not uploaded) |
+| 21 | — | — | 0.7757 | 0.9215 | pairwise (RankNet) first-pass reranker; evidence not adopted |
+| 21b | — | 0.7997 | 0.7763 | 0.9225 | N + R-Drop (group R) (not uploaded) |
+| 21c | — | 0.8017 | 0.7777 | 0.9225 | N + trainable classification head (group H) (not uploaded) |
+| **22** | **0.90100** | — | **0.7790** | 0.9225 | a + L + M + H + new seed group P; uploaded as a probe; **final pick** |
 
 \* Submission 1 is probably the "before improvements" baseline described in the sub-2 report
 (title matching only, `bert-base-chinese` re-ranker on 30 sentences, single base classifier, no
@@ -1459,4 +1464,56 @@ Per-member temperature scaling (fit on one dev half, scored on the other, 20 spl
   - H recipe, N's data, seed 2030, 20c evidence. Final: 22's final + F. 22b trains F first, then waits for 22 and reads P's cache (asserting it reproduces 22's score).
   - Smoke (GPU 1) passed: both families trained and predicted. Full run on GPU 1 since 10:12.
 - Both use the dynamic upload rule (current best 20e: 2330 → threshold 2345).
+- **22 result:** dev strict **2337** (a+L+M+H without P: 2334; A+B+L+M+H+P: 2336; P alone 2298). Below 2345 → not uploaded by the rule, but uploaded by the user as a probe: **public 0.90100** (+0.006 over 20e, within the ±0.009 noise but in the same direction as dev). New final pick.
+- **22c** (`build_nb22c.py`, `run_queue_22c.sh`): targets the largest failure buckets (197 verifiable claims with complete evidence predicted NEI; 292 REFUTES↔NEI confusions). 22's final + S (M's adapters judge each top-5 sentence alone; max sup / max ref / min NEI; KGAT, HESM) + X (CrossAug-style evidence-side REFUTES replace half the claim-side synthetic REFUTES; H recipe, seed 2035). Smoke passed; full run on GPU 0 since 11:08.
 
+
+## Sub 22 public result, error analysis, 22c and 22d, archive (2026-11-13)
+
+- **Sub 22 public: 0.90100**, the best so far and above the 0.9 goal. Dev 2337 (+7 over 20e). It missed the 2345 rule and was uploaded as a probe. Dev and public both favour it over 20e, so it is the new **final pick**. `current_best.json` stays at 20e (bar 2345) because 22 did not pass the +15 rule.
+- **Error analysis of 20f on dev** (666 strict misses; same picture for 22):
+
+  | Failure | Claims |
+  |---|---|
+  | Gold SUPPORTS/REFUTES, complete gold evidence in the top 5, predicted NEI | 197 |
+  | Gold NEI predicted REFUTES (123) or SUPPORTS (66) | 189 |
+  | SUPPORTS ↔ REFUTES swaps (61 + 89) | 150 |
+  | Label right, evidence incomplete | 75 |
+  | Predicted NEI, evidence incomplete | 55 |
+
+  REFUTES is the weakest class (recall 0.742); REFUTES↔NEI confusion costs 292 claims. Multi-page claims are complete only 142/244 times; the candidate pool caps R@5 at 0.955 (we reach 0.9225).
+- **Existing synthetic REFUTES:** every LLM group's training data already has 3,972 claim-side synthetic REFUTES (3,365 number changes, 607 antonyms), so more claim-side edits were not tried.
+- **22c** (`build_nb22c.py`, `run_queue_22c.sh`; GPU 0, full run since 11:08): 22's final + two groups aimed at the two largest buckets.
+  - **S** (inference only): per-sentence verification then aggregation (KGAT, Liu et al. ACL 2020; HESM, Subramanian & Lee EMNLP 2020). M's adapters (20d; no partial-evidence NEI in their data) judge each top-5 sentence of 20c's evidence alone; per claim normalise(max P(sup), max P(ref), min P(NEI)); claims with no evidence fall back to M.
+  - **X** (trained): CrossAug-style evidence-side REFUTES (Lee et al. 2021). 3,035 SUPPORTS claims share a number with their gold evidence; the number is changed in every top-5 sentence (claim unchanged) → REFUTES. Half of the claim-side synthetic REFUTES are replaced, so class counts are unchanged. H recipe, seed 2035.
+  - Predeclared final: 22 + X + S; diagnostics also report 22 + X, 22 + S and the failure buckets per arm. Smoke passed.
+- **22d** (`build_nb22d.py`, `run_22d.sh`; CPU, no training, runs after 22b and 22c): combines cached probabilities. Rule written before 22b/22c reported: F, X, S are each added only if "22 + that group" scored strictly above 22 (2337) in its own run; if none qualifies, 22d equals 22. It first reproduces 22's dev strict, all 6,000 test labels and the whole CSV (checked on CPU before queuing). Upload rule: dynamic (≥ 2345).
+- **Archived:** notebooks 20f → `past_notebooks/submission20/`; 21, 21b, 21c → `past_notebooks/submission21/`; 22 → `past_notebooks/submission22/`. Outputs (CSV, diagnostics, 21's evidence) → `bert_student_output/past_submissions/submission-<name>/`; running notebooks find them through `find_output`. `past_submissions/record` updated with the public scores of 19d, 20, 20c, 20e and 22.
+
+## Results: 22b, 22c, 22d, 22e, 22f (2026-11-13 afternoon; none beat 22)
+
+| Run | What it adds to 22 (a+L+M+H+P, 2337) | Dev strict | Notes |
+|---|---|---|---|
+| 22b | F = ERNIE-4.5-0.3B + Hunyuan-0.5B (H recipe) | 2332 | F members weak alone (73.9%, 74.6% vs 77–78.5% for Qwen); F replacing P: 2336 |
+| 22c | X (evidence-side REFUTES) + S (per-sentence, M adapters) | 2324 | 22+X 2332, 22+S 2329. S alone 1694: single sentences → NEI (967 complete-evidence claims called NEI), so S pushed the ensemble toward NEI (218 vs 193). X members 77.4%, more NEI→REFUTES |
+| 22d | each of F/X/S that beat 22 in its own run | 2337 (= 22) | none qualified; CSV identical to 22 |
+| 22e | T = per-sentence H and P adapters, only if 22d chose S | 2337 (= 22) | S not chosen → T not added (22+T would be 2314; T alone 1688) |
+| 22f | M, H, P averaged over 3 evidence page orders (original, reversed, seeded shuffle) | **2305** | reversing the page order changed ~1,000 of the ~2,600 changeable dev predictions per model; order-averaged M alone 2007 vs 2295 |
+
+- **Finding from 22f: the LLM members depend heavily on the evidence order.** When the proof is not first, they answer NEI (complete-evidence → NEI rose 193 → 279). Cause: the training recipe (`gold_first_evidence`) always puts the gold sentences first, so the models learned "the proof is at the start". At test time the reranker usually puts the best sentence first, so this mostly works; permuting the order breaks it. Reload checks passed (≥ 0.993 agreement), so this is not a bug.
+- **Lesson from 22b–22f:** members weaker than the current ones (other families, per-sentence reading, order-permuted reading) dilute the ensemble; none of the failure-targeted ideas moved its target bucket in the right direction.
+- **Final pick unchanged: sub 22** (public 0.90100, dev 2337).
+
+## Submission 23 prepared: train on shuffled evidence order (2026-11-13)
+
+- **Check first (CPU):** putting training evidence in reranker order instead of gold-first would change only 870 of 18,198 verifiable training contexts (4.8%), because the train rerankers already rank a gold sentence first for 87% of claims. Too small to matter, so the idea was changed to shuffling.
+- **Group O** (`build_nb23.py`, queue `run_queue_23.sh`): N's data with each training context's pages in a seeded random order (sentences within a page keep their order); claims, sentences and labels identical to N (asserted). Recipe H, seed 2030 (same as H), so O vs H isolates the training order. Test-time evidence unchanged.
+- **Predeclared final:** 22 + O. Reference arms: O replacing H, O alone, H alone. Upload rule ≥ 2345.
+- **Cleanup:** 22b–22f notebooks → `past_notebooks/submission22/`; their CSVs and diagnostics → `bert_student_output/past_submissions/submission-22x/`; an empty unexecuted rebuild of 20f in the root (written 12:48) was deleted.
+
+## Submissions 23b, 23c, 23d prepared (2026-11-13; queue `run_queue_23bcd.sh`)
+
+- **23b** (`build_nb23b.py`) — claim-only bias test + debiasing (Schuster et al. 2019; Clark et al. 2019; Utama et al. ACL 2020). A claim-only Qwen3-0.6B (empty evidence) is trained 2-fold within the train set (folds by claim text) for out-of-fold probabilities. **Gate (predeclared): claim-only dev accuracy ≥ 0.50.** If it passes, group D = H recipe, N's data, seed 2030, each example weighted by 1 − p_bias(gold) (mean 1); final 22 + D. If not, 23b = 22.
+- **23c** (`build_nb23c.py`) — "Lost in the Middle" (Liu et al., TACL 2024) follow-up to 23: group Y = P's recipe/data/seed 2034 with shuffled page order. Final (predeclared): encoder + L + M + O + Y (H → O, P → Y). Trains Y first, then waits for 23 and reads O's cache (asserting 23's score is reproduced).
+- **23d** (`build_nb23d.py`) — provided data only: group K = H recipe, seed 2030, trained on the original train claims only (no synthetic NEI or REFUTES); classes balanced by repeating real examples. K vs H isolates the synthetic data. Final (predeclared): 22 with H → K. Only one group is retrained; redoing all 12 members without synthetic data would take about 15 GPU hours.
+- All three use the dynamic upload rule (≥ 2345). GPUs are claimed with lock directories (`analysis/.gpuN.lock`); GPU 0's lock is held for sub 23 until its queue is done.

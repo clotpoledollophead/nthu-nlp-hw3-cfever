@@ -17,6 +17,11 @@ submission-15: 0.89000
 submission-16b: 0.88800
 submission-17b: 0.88800
 submission-18b: 0.88200
+submission-19d: 0.88200
+submission-20: 0.89100
+submission-20c: 0.89100
+submission-20e: 0.89500
+submission-22: 0.90100
 # Public scores above are user-reported; dev scores are tracked in EXPERIMENT_LOG.md.
 # No separately reported public score: submission-10-blend, submission-10-training,
 # submission-10b, submission-11, submission-12-bounded-bridge,
@@ -28,6 +33,11 @@ submission-18b: 0.88200
 # submission-17: not uploaded (strict dev 0.7503, below its 0.7640 rule).
 # submission-18: not uploaded (strict dev 0.7590 = 17b, below its 0.7640 rule).
 # submission-19: not uploaded (strict dev 0.7583 = 2275 < 17b, below its 0.7640 rule).
+# submission-19b, submission-19c: not uploaded (strict dev 2281, 2275; below their 2292 rule).
 # submission-18b: uploaded for reference although it missed its rule (strict dev 0.7610 < 0.7640).
 # submission-19d (formerly 20, BEVERS XGBoost aggregation): uploaded for reference although it missed its rule (OOF strict dev 0.7617 = 2285 < 0.7640); public 0.88200.
-# Current final pick: submission-17b (best strict dev 0.7590; public 0.88800).
+# submission-20b: not adopted (evidence gate failed); CSV identical to 17b.
+# submission-20d: not uploaded (strict dev 2300 < 2311).
+# submission-20f, 21, 21b, 21c: not uploaded (strict dev 2334, 2327, 2329, 2333; below the dynamic 2345 rule = 20e's 2330 + 15).
+# submission-22: strict dev 2337, below the 2345 rule; uploaded as a probe. Dev and public both above 20e.
+# Current final pick: submission-22 (strict dev 0.7790 = 2337; public 0.90100).

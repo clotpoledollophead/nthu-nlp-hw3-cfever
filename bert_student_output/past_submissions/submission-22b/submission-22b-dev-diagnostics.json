@@ -1,0 +1,102 @@
+{
+  "chosen_variant": "H",
+  "variant_strict": {
+    "N": 2330,
+    "R": 2329,
+    "H": 2333
+  },
+  "encoder_group": "a",
+  "members_dev_accuracy": {
+    "F:baidu/ERNIE-4.5-0.3B-PT": 0.7393333315849304,
+    "F:tencent/Hunyuan-0.5B-Instruct": 0.7456666827201843,
+    "P:Qwen/Qwen3.5-0.8B": 0.7816666960716248,
+    "P:Qwen/Qwen3-0.6B": 0.7726666927337646,
+    "H:Qwen/Qwen3.5-0.8B": 0.7853333353996277,
+    "H:Qwen/Qwen3-0.6B": 0.7766666412353516
+  },
+  "submission 20e（A＋B＋L＋M＋N）": {
+    "accuracy": 0.800000011920929,
+    "strict_hits": 2330,
+    "cfever": 0.7766666412353516,
+    "recall_by_class": {
+      "supports": 0.843,
+      "refutes": 0.741,
+      "NOT ENOUGH INFO": 0.816
+    }
+  },
+  "submission 22（a＋L＋M＋H＋P）": {
+    "accuracy": 0.8036666512489319,
+    "strict_hits": 2337,
+    "cfever": 0.7789999842643738,
+    "recall_by_class": {
+      "supports": 0.856,
+      "refutes": 0.745,
+      "NOT ENOUGH INFO": 0.81
+    },
+    "strict_fixed_vs_20e": 53,
+    "strict_broken_vs_20e": 46
+  },
+  "submission 22b（本次，a＋L＋M＋H＋P＋F）": {
+    "accuracy": 0.8016666769981384,
+    "strict_hits": 2332,
+    "cfever": 0.7773333191871643,
+    "recall_by_class": {
+      "supports": 0.848,
+      "refutes": 0.745,
+      "NOT ENOUGH INFO": 0.812
+    },
+    "strict_fixed_vs_20e": 51,
+    "strict_broken_vs_20e": 49
+  },
+  "a＋L＋M＋H＋F（不含 P）": {
+    "accuracy": 0.8026666641235352,
+    "strict_hits": 2336,
+    "cfever": 0.7786666750907898,
+    "recall_by_class": {
+      "supports": 0.851,
+      "refutes": 0.743,
+      "NOT ENOUGH INFO": 0.814
+    },
+    "strict_fixed_vs_20e": 48,
+    "strict_broken_vs_20e": 42
+  },
+  "F 單獨": {
+    "accuracy": 0.7570000290870667,
+    "strict_hits": 2204,
+    "cfever": 0.734666645526886,
+    "recall_by_class": {
+      "supports": 0.798,
+      "refutes": 0.689,
+      "NOT ENOUGH INFO": 0.784
+    },
+    "strict_fixed_vs_20e": 93,
+    "strict_broken_vs_20e": 219
+  },
+  "P 單獨": {
+    "accuracy": 0.7903333306312561,
+    "strict_hits": 2298,
+    "cfever": 0.765999972820282,
+    "recall_by_class": {
+      "supports": 0.848,
+      "refutes": 0.728,
+      "NOT ENOUGH INFO": 0.795
+    },
+    "strict_fixed_vs_20e": 91,
+    "strict_broken_vs_20e": 123
+  },
+  "current_best": {
+    "submission": "submission-20e",
+    "dev_strict": 2330,
+    "public_lb": 0.895,
+    "margin": 15,
+    "note": "Upload rule: a new run uploads only if its dev strict >= dev_strict + margin. A run that passes overwrites this file and becomes the current best.",
+    "updated": "2026-11-13 by Claude (20e: final pick, public 0.895)"
+  },
+  "upload_threshold": 2345,
+  "upload": false,
+  "test": {
+    "file": "submission-22b.csv",
+    "labels_changed_vs_sub20e_real": 154,
+    "labels_changed_vs_sub20e_synthetic": 0
+  }
+}
