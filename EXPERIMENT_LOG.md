@@ -1578,3 +1578,25 @@ Per-member temperature scaling (fit on one dev half, scored on the other, 20 spl
 - **24e incident:** the 24e builder was copied from 24's with only the first notebook-name mention renamed, so it overwrote sub 24's executed notebook and the queue found no 24e notebook (exit 255, nothing trained). Fixed (all mentions renamed); sub 24's notebook was rebuilt and re-run on CPU from caches (strict results and test summary identical to the original diagnostics); 24e re-queued after 25.
 - **Still running at commit time:** 25 (GPU 1), 24d (GPU 0); 24e queued.
 - **Archived:** notebooks 23, 23b, 23c, 23d → `past_notebooks/submission23/`; 24, 24b, 24c → `past_notebooks/submission24/`; 25b → `past_notebooks/submission25/`; their CSVs and diagnostics → `bert_student_output/past_submissions/submission-<name>/`.
+- **24b public: 0.89900** (−0.002 vs 22's 0.90100), consistent with its dev 2336 vs 2337 and within the ±0.009 noise. Final pick stays **sub 22**.
+- **24b vs NEI errors (dev):** Q alone made 223 "NEI despite full proof" errors vs H 222 and W (24's warm-up only) 241; in the ensemble 24b 200 vs 22's 193. The pointer loss cancelled the warm-up's damage but gave no net gain.
+- **25c prepared** (`build_nb25c.py`, queue `run_queue_25c.sh`, after 24d): pointer only. 24b's group without the OCNLI warm-up (recipe "HP" = H + numbered evidence + pointer head, loss + 0.5 × pointer CE), seed 2030; final 22 + Q. Isolates the pointer's own effect.
+
+## Submissions 26, 26b, 26c prepared: aimed at REFUTES → NEI (2026-11-14; `build_nb26.py --variant`, queue `run_queue_26.sh`)
+
+Each adds one group trained like H (recipe H, N's data, seed 2030), so each is compared with H.
+- **26 (group E):** claim characters not covered by any evidence bigram are wrapped in 【】 (training and test), e.g. 「SEVENTEEN【總共有3名】成員」, 「格切尼克【是亞洲人】」. Final 22 + E.
+- **26b (group G):** real REFUTES weighted 2× synthetic REFUTES in the loss, REFUTES class total weight unchanged (real 1.218, synthetic 0.609). Final 22 + G.
+- **26c (group X):** REFUTES-vs-NEI specialist trained only on N's REFUTES and NEI examples; where 22's top two classes are REFUTES and NEI, the specialist orders them. Final 22 with that override.
+- Upload rule ≥ 2345. Queued after 25c.
+- **24d / 24e Qwen3.5 members (early):** 24d Z (hard distractors) 0.7803, REFUTES→NEI 211 (worse than H's 172); 24e W (warm-up without neutral) 0.7837, 192 (better than 24's W 0.7810 / 204, still below H 0.7853 / 172).
+- **26d prepared** (`build_nb26d.py`, queue `run_queue_26.sh`; order 26 → 26d → 26c → 26b after the user swapped 26b and 26d): combines the two parts that each helped: 24e's OCNLI warm-up without neutral + 24b's numbered evidence and pointer head (recipe "HNP" on 24e's base), seed 2030. Final 22 + Q.
+
+## 24e beats 22 on dev; 26b replaced; 26c dropped (2026-11-14)
+
+- **24e (22 + W, warm-up without neutral): 2341** dev strict (+4 over 22; below 2345). W replacing H 2340; W alone 2305 vs H alone 2302, the first new group to beat H alone. Gain mostly NEI recall (0.810 → 0.815).
+- **24d (hard distractors): 2335** (Z replacing H 2333; Z alone 2287). **25c first member (pointer only, Qwen3.5):** 0.7770 vs H 0.7853.
+- **Dropped before running:** 26c (REFUTES-vs-NEI specialist) and the old 26b (real REFUTES ×2): both re-decide or re-weight the same boundary where calibration, the relevance rule and the synthetic-NEI doses only traded errors.
+- **New 26b** (`build_nb26b.py`, queue `run_queue_26b.sh`, after 26d): a second seed of 24e's recipe. Group K = W's recipe and data, seed 2034; W read from 24e's cache. Final 22 + W + K; references 24e, H→W & P→K, K alone. Upload rule ≥ 2345.
+- **25 (half synthetic NEI): 2336** (22 + J 2330; J alone 2294). **24e upload advice:** upload as a probe if a slot is spare (switch the final pick to 24e only if its public ≥ 0.901); with a single slot, wait for 26b and upload whichever scores higher on dev.
+- **Archived:** 24d, 24e → `past_notebooks/submission24/`; 25 → `past_notebooks/submission25/`; their CSVs and diagnostics → `bert_student_output/past_submissions/submission-<name>/` (24e's CSV is now at `past_submissions/submission-24e/submission-24e.csv`).

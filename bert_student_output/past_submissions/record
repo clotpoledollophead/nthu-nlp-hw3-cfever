@@ -22,6 +22,7 @@ submission-20: 0.89100
 submission-20c: 0.89100
 submission-20e: 0.89500
 submission-22: 0.90100
+submission-24b: 0.89900
 # Public scores above are user-reported; dev scores are tracked in EXPERIMENT_LOG.md.
 # No separately reported public score: submission-10-blend, submission-10-training,
 # submission-10b, submission-11, submission-12-bounded-bridge,
@@ -40,4 +41,6 @@ submission-22: 0.90100
 # submission-20d: not uploaded (strict dev 2300 < 2311).
 # submission-20f, 21, 21b, 21c: not uploaded (strict dev 2334, 2327, 2329, 2333; below the dynamic 2345 rule = 20e's 2330 + 15).
 # submission-22: strict dev 2337, below the 2345 rule; uploaded as a probe. Dev and public both above 20e.
+# submission-23, 23b, 23c, 23d, 24, 24c, 25b: not uploaded (strict dev 2329, 2337, 2335, 2333, 2330, 2333, 2330; below the 2345 rule).
+# submission-24b: strict dev 2336, below the 2345 rule; uploaded as the last probe before the deadline.
 # Current final pick: submission-22 (strict dev 0.7790 = 2337; public 0.90100).
