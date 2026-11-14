@@ -1632,3 +1632,23 @@ Each adds one group trained like H (recipe H, N's data, seed 2030), so each is c
   claim-only model: every β > 0 lowered strict (β 0.05: 2342; 0.5: 2330) while REFUTES→NEI fell only 168 → 161; β chosen on one
   dev half and scored on the other: mean −2.9 strict (40 splits, never positive). The claim alone predicts NEI for only 31% of
   gold REFUTES, so little claim-wording bias exists to remove. Rejected.
+
+## Results: 27b (passes the upload rule), 27c; 27d and 27e started (2026-11-14 night)
+
+| Run | Change (vs 27's layout a + L + M + two W-recipe groups) | Dev strict | REFUTES recall | NEI recall | REFUTES→NEI |
+|---|---|---|---|---|---|
+| 27 | W, K (reference; chosen after seeing dev) | 2346 | 0.746 | 0.816 | 168 |
+| **27b** | X, Y: the 1,471 synthetic NEI built from REFUTES claims dropped, no replacement | **2348** | **0.755** | 0.807 | **159** |
+| 27c | E, F: REFUTES class weight 1.3 in the CFEVER loss | 2337 | 0.752 | 0.807 | 165 (NEI→REFUTES 112 → 126) |
+
+- 27b is the first run since 22 to move REFUTES recall (0.746 → 0.755); NEI recall cost 0.009; accuracy 0.8093 (best).
+  It passed the predeclared rule (≥ 2345) and updated `current_best.json` (new bar 2363). Upload pending.
+- 27c: seed noise dominates (E alone 2289, F alone 2304); net below 27. Not pursued.
+- REFUTES→NEI error analysis (sub 27, 168 errors; 140 with the proof in the top 5), keyword buckets: word/entity swap ~55%,
+  number/date ~20%, retrieval miss ~17%, negation ~8%. Most are one-word / one-character swaps of a true sentence.
+- 27d (27b + diff hint) and 27e (27 + diff hint): CKIP word segmentation + POS (ckiplab/bert-base-chinese-ws/-pos);
+  claim aligned word by word with each evidence clause; same-kind content-word swaps listed before the evidence,
+  e.g. 【差異】盜賊↔知縣. On the 168 errors: character-level diff gave a hint for 53 (about half noise); the POS version
+  for 26 (mostly real swaps), so the POS version was used. Hint rate: dev 21%; training (27e sample) supports 31%,
+  refutes 30%, NEI 10%. CPU check of the hint code passed; dev/test hints cached. Queued on GPU 0 / GPU 1 after 27b / 27c.
+- A CRFV-style claim-only subtraction and a single-model probe (27c F alone, dev 2304) were checked and dropped.

@@ -1,8 +1,8 @@
 {
-  "submission": "submission-20e",
-  "dev_strict": 2330,
-  "public_lb": 0.895,
+  "submission": "submission-27b",
+  "dev_strict": 2348,
+  "public_lb": null,
   "margin": 15,
   "note": "Upload rule: a new run uploads only if its dev strict >= dev_strict + margin. A run that passes overwrites this file and becomes the current best.",
-  "updated": "2026-11-13 by Claude (20e: final pick, public 0.895)"
+  "updated": "2026-11-14 23:31 by submission-27b (passed 2345)"
 }

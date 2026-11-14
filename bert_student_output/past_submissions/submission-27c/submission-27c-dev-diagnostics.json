@@ -1,0 +1,148 @@
+{
+  "chosen_variant": "H",
+  "variant_strict": {
+    "N": 2330,
+    "R": 2329,
+    "H": 2333
+  },
+  "encoder_group": "a",
+  "members_dev_accuracy": {
+    "E:Qwen/Qwen3.5-0.8B": 0.7703333497047424,
+    "E:Qwen/Qwen3-0.6B": 0.7716666460037231,
+    "F:Qwen/Qwen3.5-0.8B": 0.7923333048820496,
+    "F:Qwen/Qwen3-0.6B": 0.7720000147819519,
+    "W:Qwen/Qwen3.5-0.8B": 0.7836666703224182,
+    "W:Qwen/Qwen3-0.6B": 0.7739999890327454,
+    "K:Qwen/Qwen3.5-0.8B": 0.7753333449363708,
+    "K:Qwen/Qwen3-0.6B": 0.778333306312561
+  },
+  "submission 20e（A＋B＋L＋M＋N）": {
+    "accuracy": 0.800000011920929,
+    "strict_hits": 2330,
+    "cfever": 0.7766666412353516,
+    "recall_by_class": {
+      "supports": 0.843,
+      "refutes": 0.741,
+      "NOT ENOUGH INFO": 0.816
+    }
+  },
+  "submission 22（a＋L＋M＋H＋P）": {
+    "accuracy": 0.8036666512489319,
+    "strict_hits": 2337,
+    "cfever": 0.7789999842643738,
+    "recall_by_class": {
+      "supports": 0.856,
+      "refutes": 0.745,
+      "NOT ENOUGH INFO": 0.81
+    },
+    "strict_fixed_vs_20e": 53,
+    "strict_broken_vs_20e": 46
+  },
+  "submission 24e（a＋L＋M＋H＋P＋W）": {
+    "accuracy": 0.8053333163261414,
+    "strict_hits": 2341,
+    "cfever": 0.7803333401679993,
+    "recall_by_class": {
+      "supports": 0.855,
+      "refutes": 0.746,
+      "NOT ENOUGH INFO": 0.815
+    },
+    "strict_fixed_vs_20e": 56,
+    "strict_broken_vs_20e": 45
+  },
+  "submission 27（a＋L＋M＋W＋K）": {
+    "accuracy": 0.8073333501815796,
+    "strict_hits": 2346,
+    "cfever": 0.7820000052452087,
+    "recall_by_class": {
+      "supports": 0.86,
+      "refutes": 0.746,
+      "NOT ENOUGH INFO": 0.816
+    },
+    "refutes_to_nei": 168,
+    "nei_to_refutes": 112,
+    "strict_fixed_vs_20e": 59,
+    "strict_broken_vs_20e": 43
+  },
+  "submission 27c（本次，a＋L＋M＋E＋F）": {
+    "accuracy": 0.8040000200271606,
+    "strict_hits": 2337,
+    "cfever": 0.7789999842643738,
+    "recall_by_class": {
+      "supports": 0.853,
+      "refutes": 0.752,
+      "NOT ENOUGH INFO": 0.807
+    },
+    "refutes_to_nei": 165,
+    "nei_to_refutes": 126,
+    "strict_fixed_vs_20e": 51,
+    "strict_broken_vs_20e": 44
+  },
+  "E 單獨": {
+    "accuracy": 0.7870000004768372,
+    "strict_hits": 2289,
+    "cfever": 0.7630000114440918,
+    "recall_by_class": {
+      "supports": 0.824,
+      "refutes": 0.738,
+      "NOT ENOUGH INFO": 0.799
+    },
+    "refutes_to_nei": 180,
+    "nei_to_refutes": 130,
+    "strict_fixed_vs_20e": 90,
+    "strict_broken_vs_20e": 131
+  },
+  "F 單獨": {
+    "accuracy": 0.7929999828338623,
+    "strict_hits": 2304,
+    "cfever": 0.7680000066757202,
+    "recall_by_class": {
+      "supports": 0.835,
+      "refutes": 0.758,
+      "NOT ENOUGH INFO": 0.786
+    },
+    "strict_fixed_vs_20e": 97,
+    "strict_broken_vs_20e": 123
+  },
+  "W 單獨": {
+    "accuracy": 0.7913333177566528,
+    "strict_hits": 2305,
+    "cfever": 0.7683333158493042,
+    "recall_by_class": {
+      "supports": 0.841,
+      "refutes": 0.723,
+      "NOT ENOUGH INFO": 0.81
+    },
+    "refutes_to_nei": 187,
+    "nei_to_refutes": 114,
+    "strict_fixed_vs_20e": 98,
+    "strict_broken_vs_20e": 123
+  },
+  "K 單獨": {
+    "accuracy": 0.7903333306312561,
+    "strict_hits": 2296,
+    "cfever": 0.765333354473114,
+    "recall_by_class": {
+      "supports": 0.85,
+      "refutes": 0.729,
+      "NOT ENOUGH INFO": 0.792
+    },
+    "strict_fixed_vs_20e": 87,
+    "strict_broken_vs_20e": 121
+  },
+  "current_best": {
+    "submission": "submission-20e",
+    "dev_strict": 2330,
+    "public_lb": 0.895,
+    "margin": 15,
+    "note": "Upload rule: a new run uploads only if its dev strict >= dev_strict + margin. A run that passes overwrites this file and becomes the current best.",
+    "updated": "2026-11-13 by Claude (20e: final pick, public 0.895)"
+  },
+  "upload_threshold": 2345,
+  "upload": false,
+  "test": {
+    "file": "submission-27c.csv",
+    "labels_changed_vs_sub20e_real": 158,
+    "labels_changed_vs_sub20e_synthetic": 0
+  }
+}
