@@ -2,9 +2,13 @@
 
 What was run, what changed between runs, and which changes helped or hurt.
 
-**Current status (2026-11-13):**
-- **Final pick: sub 22** (a+L+M+H+P on 20c's evidence): dev strict **2337**, public **0.90100**, the best so far and above the 0.9 goal. Dev (+7 over 20e) and public (+0.006) agree, so the switch does not go against dev. 22 did not pass the +15 upload rule; it was uploaded as a probe. `current_best.json` stays at 20e (bar 2345) because 22 did not pass.
-- **Running:** 22b (+ ERNIE/Hunyuan group F, GPU 1) and 22c (+ per-sentence group S + evidence-side-REFUTES group X, GPU 0). **Queued:** 22d (CPU; 22 + whichever of F/X/S beat 22 in its own run), after both finish.
+**Current status (2026-11-14):**
+- **Final pick: sub 24e** (sub 22's a+L+M+H+P + team W = H recipe with a 1-epoch OCNLI warm-up on entailment/contradiction only): dev strict **2341**, public **0.90200**, the best so far. Dev (+4 over 22) and public (+0.001) agree. Below the 2345 upload rule; uploaded as a probe. `current_best.json` stays at 20e (bar 2345).
+- **Since 22:** 23–25b and 24d/25 tested order shuffling, claim-only debiasing, synthetic-data removal/dosing, OCNLI warm-up, point-then-answer, contrast triplets and hard distractors; only 24e beat 22 (details in the sections below).
+- **Running / queued:** 25c (pointer only), 26 (marked unmatched claim details), 26d (24e's warm-up + pointer), 26b (second seed of 24e's recipe: 22 + W + K).
+
+**Status (2026-11-13):**
+- Final pick: sub 22 (dev 2337, public 0.90100), uploaded as a probe below the 2345 rule.
 
 **Status (2026-11-12):**
 - **Previous pick:** submission 20c (sub 20's labels + second-pass conditional reranker evidence). Dev strict 2314/3000, public 0.891.
@@ -1600,3 +1604,25 @@ Each adds one group trained like H (recipe H, N's data, seed 2030), so each is c
 - **New 26b** (`build_nb26b.py`, queue `run_queue_26b.sh`, after 26d): a second seed of 24e's recipe. Group K = W's recipe and data, seed 2034; W read from 24e's cache. Final 22 + W + K; references 24e, H→W & P→K, K alone. Upload rule ≥ 2345.
 - **25 (half synthetic NEI): 2336** (22 + J 2330; J alone 2294). **24e upload advice:** upload as a probe if a slot is spare (switch the final pick to 24e only if its public ≥ 0.901); with a single slot, wait for 26b and upload whichever scores higher on dev.
 - **Archived:** 24d, 24e → `past_notebooks/submission24/`; 25 → `past_notebooks/submission25/`; their CSVs and diagnostics → `bert_student_output/past_submissions/submission-<name>/` (24e's CSV is now at `past_submissions/submission-24e/submission-24e.csv`).
+- **24e public: 0.90200** (+0.001 over 22). Dev (2341 vs 2337) and public both favour 24e → **new final pick: sub 24e**. `current_best.json` stays at 20e (24e did not pass +15), so the upload bar stays 2345.
+
+## Results: 25c, 26, 26b, 26d; 26e skipped; submission 27 (2026-11-14 afternoon)
+
+| Run | Change | Dev strict |
+|---|---|---|
+| 25c | pointer head only (no warm-up) | 2333 |
+| 26 | 【】 marks claim spans not covered by evidence | 2326 |
+| 26d | 24e's no-neutral warm-up + pointer (group Q) on top of 22 | 2332 (Q alone 2302 = H alone) |
+| 26b | 24e + K (W recipe, seed 2034) | 2341 (tie with 24e); reference H→W, P→K = 2346; K alone 2296 |
+
+- 26d's first member reduced REFUTES→NEI (192 → 176), but the ensemble did not gain. 26e (a second seed of 26d, `build_nb26e.py`,
+  `run_queue_26e.sh`) was conditional on 26d > 2341 and did not run.
+- **Submission 27** (`build_nb27.py`) = a + L + M + W + K: 22 with both H-recipe groups replaced by W-recipe seeds; no training,
+  all from caches. Dev 2346, reproducing 26b's reference arm. Because this combination was chosen after seeing its dev score, it is
+  a public-only probe: it does not update `current_best.json`, and it becomes the final pick only if public > 0.902.
+- Per-class recall (supports / refutes / NEI): 22 0.856 / 0.745 / 0.810; 24e 0.855 / 0.746 / 0.815; 27 0.860 / 0.746 / 0.816.
+  REFUTES recall has not moved since 22; the gains come from SUPPORTS and NEI.
+- Literature for REFUTES→NEI (for 27b): Qiu, Han & Huang, *Evidence Absence Is Not Evidence Insufficiency* (arXiv:2605.26663,
+  Findings of EMNLP 2026): NEI built by deleting evidence teaches a construction shortcut; harder NEI (BM25 near-miss, cited
+  non-rationale sentences) transfers better. Also CrossAug (CIKM 2021, negative-claim generation), CLEVER (ACL 2023, counterfactual
+  debiasing at inference), Schuster et al. 2019 (FEVER-Symmetric, re-weighting).

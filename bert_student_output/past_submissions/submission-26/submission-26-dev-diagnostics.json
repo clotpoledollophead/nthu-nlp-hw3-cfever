@@ -1,0 +1,100 @@
+{
+  "chosen_variant": "H",
+  "variant_strict": {
+    "N": 2330,
+    "R": 2329,
+    "H": 2333
+  },
+  "encoder_group": "a",
+  "members_dev_accuracy": {
+    "E:Qwen/Qwen3.5-0.8B": 0.7646666765213013,
+    "E:Qwen/Qwen3-0.6B": 0.7609999775886536,
+    "H:Qwen/Qwen3.5-0.8B": 0.7853333353996277,
+    "H:Qwen/Qwen3-0.6B": 0.7766666412353516
+  },
+  "submission 20e（A＋B＋L＋M＋N）": {
+    "accuracy": 0.800000011920929,
+    "strict_hits": 2330,
+    "cfever": 0.7766666412353516,
+    "recall_by_class": {
+      "supports": 0.843,
+      "refutes": 0.741,
+      "NOT ENOUGH INFO": 0.816
+    }
+  },
+  "submission 22（a＋L＋M＋H＋P）": {
+    "accuracy": 0.8036666512489319,
+    "strict_hits": 2337,
+    "cfever": 0.7789999842643738,
+    "recall_by_class": {
+      "supports": 0.856,
+      "refutes": 0.745,
+      "NOT ENOUGH INFO": 0.81
+    },
+    "strict_fixed_vs_20e": 53,
+    "strict_broken_vs_20e": 46
+  },
+  "submission 26（本次）": {
+    "accuracy": 0.7996666431427002,
+    "strict_hits": 2326,
+    "cfever": 0.7753333449363708,
+    "recall_by_class": {
+      "supports": 0.852,
+      "refutes": 0.741,
+      "NOT ENOUGH INFO": 0.806
+    },
+    "strict_fixed_vs_20e": 50,
+    "strict_broken_vs_20e": 54
+  },
+  "E 取代 H（參考）": {
+    "accuracy": 0.800000011920929,
+    "strict_hits": 2325,
+    "cfever": 0.7749999761581421,
+    "recall_by_class": {
+      "supports": 0.856,
+      "refutes": 0.739,
+      "NOT ENOUGH INFO": 0.805
+    },
+    "strict_fixed_vs_20e": 45,
+    "strict_broken_vs_20e": 50
+  },
+  "E 單獨": {
+    "accuracy": 0.7756666541099548,
+    "strict_hits": 2260,
+    "cfever": 0.753333330154419,
+    "recall_by_class": {
+      "supports": 0.822,
+      "refutes": 0.708,
+      "NOT ENOUGH INFO": 0.797
+    },
+    "strict_fixed_vs_20e": 91,
+    "strict_broken_vs_20e": 161
+  },
+  "H 單獨": {
+    "accuracy": 0.7910000085830688,
+    "strict_hits": 2302,
+    "cfever": 0.7673333287239075,
+    "recall_by_class": {
+      "supports": 0.835,
+      "refutes": 0.726,
+      "NOT ENOUGH INFO": 0.812
+    },
+    "strict_fixed_vs_20e": 87,
+    "strict_broken_vs_20e": 115
+  },
+  "current_best": {
+    "submission": "submission-20e",
+    "dev_strict": 2330,
+    "public_lb": 0.895,
+    "margin": 15,
+    "note": "Upload rule: a new run uploads only if its dev strict >= dev_strict + margin. A run that passes overwrites this file and becomes the current best.",
+    "updated": "2026-11-13 by Claude (20e: final pick, public 0.895)"
+  },
+  "upload_threshold": 2345,
+  "upload": false,
+  "test": {
+    "file": "submission-26.csv",
+    "labels_changed_vs_sub20e_real": 155,
+    "labels_changed_vs_sub20e_synthetic": 0
+  }
+}

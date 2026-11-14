@@ -21,17 +21,17 @@ For supports and refutes it must also list **up to 5 Wikipedia sentences** as pr
 
 NEI claims only need the right label.
 
-## Current best: submission 22
+## Current best: submission 24e
 
 | Measure | Score |
 |---|---|
-| Public leaderboard (Kaggle) | **0.90100** |
-| Dev, strict score | **0.7790** (2337 of 3000 claims fully correct) |
-| Dev, label only | 0.8037 |
+| Public leaderboard (Kaggle) | **0.90200** |
+| Dev, strict score | **0.7803** (2341 of 3000 claims fully correct) |
+| Dev, label only | 0.8053 |
 | Dev, evidence complete (claims that need proof) | 0.9225 |
 
-- Notebook: `past_notebooks/submission22/NLP_HW3_NTHU_115065538_submission22.ipynb`
-- Submitted file: `bert_student_output/past_submissions/submission-22/submission-22.csv`
+- Notebook: `past_notebooks/submission24/NLP_HW3_NTHU_115065538_submission24e.ipynb`
+- Submitted file: `bert_student_output/past_submissions/submission-24e/submission-24e.csv`
 
 **Why the public score is higher than dev.** About half of the test claims (ids ≥ 32000) are made
 from templates and are almost always answered correctly. So public ≈ 0.5 + 0.5 × (score on the real
@@ -52,7 +52,7 @@ claims). The dev set has only real claims.
    │                       → first pass: 3 scoring models + hyperlink hop → keep top 3
    │                       → second pass: "what else is needed?" → add 2 more
    ▼                       = 5 evidence sentences
- Step 3  DECIDE LABEL      12 models read claim + 5 sentences → average their votes
+ Step 3  DECIDE LABEL      14 models read claim + 5 sentences → average their votes
    │
    ▼
  label + 5 sentences  (NEI → no sentences)
@@ -104,14 +104,14 @@ Chinese Wikipedia has about 1.19 million pages. We keep a short list of candidat
 **What the second pass bought:** evidence complete 0.9030 → **0.9225**; claims needing several pages
 119 → 142 of 244 complete; +18 strict claims on dev.
 
-## Step 3 — Decide the label (a team vote of 12 models)
+## Step 3 — Decide the label (a team vote of 14 models)
 
 Each model reads the claim and the 5 sentences and outputs three probabilities
-(supports / refutes / NEI). The final answer is the **simple average of the 12 models**; the label with
+(supports / refutes / NEI). The final answer is the **simple average of the 14 models**; the label with
 the highest average wins. Averaging helps because different models make different mistakes, so the
 mistakes partly cancel out.
 
-### The 12 voters, in 5 teams
+### The 14 voters, in 6 teams
 
 | Team | Models | Seed | What makes this team different |
 |---|---|---|---|
@@ -120,6 +120,7 @@ mistakes partly cancel out.
 | **M** | The same 2 LLMs, trained again | 2033 | Extra fake refutes made by swapping an entity for a linked one of the same kind |
 | **H** | The same 2 LLMs, trained again | 2030 | A small trainable 3-way output layer instead of reading the letters; extra fake NEI with half of the proof removed |
 | **P** | The same 2 LLMs, trained like H | 2034 | Only the random seed differs: a cheap way to get one more independent voter |
+| **W** | The same 2 LLMs, trained like H | 2030 | First a **reading warm-up** on Chinese NLI (see below), then the usual training |
 
 ### How the LLMs are asked
 
@@ -134,8 +135,19 @@ Each LLM sees this prompt (Qwen chat format, "thinking" turned off):
 ```
 
 - Teams L and M read the model's scores for the letters **A**, **B**, **C** at the answer position.
-- Teams H and P add a small new output layer with 3 outputs, started from the A/B/C letter weights
+- Teams H, P and W add a small new output layer with 3 outputs, started from the A/B/C letter weights
   and trained together with the rest.
+
+### Team W's reading warm-up (NLI)
+
+**NLI** (natural language inference) asks: does sentence A **entail** sentence B, **contradict** it, or neither?
+That is the core skill of reading evidence. Before its usual CFEVER training, team W first trains for one pass
+on **OCNLI** (Hu et al., 2020), a set of hand-written Chinese NLI pairs downloaded in the notebook code,
+using the same prompt: sentence A as 證據, sentence B as 敘述, entailment → A, contradiction → B.
+
+Only the **entailment and contradiction** pairs are used. With the "neutral" pairs included too (sub 24),
+the models started calling more false claims "not enough info"; without them (sub 24e), team W became the
+first new team to beat team H on its own (2305 vs 2302 dev strict).
 
 ### LoRA: training a big model cheaply
 
@@ -169,13 +181,14 @@ Team M also adds refutes made by replacing an entity with a different linked ent
 
 ## Settings
 
-| | BERT-style classifiers (team a) | LLMs with LoRA (teams L, M, H, P) |
+| | BERT-style classifiers (team a) | LLMs with LoRA (teams L, M, H, P, W) |
 |---|---|---|
 | Epochs | 2 | 2 |
 | Batch size | 4 × 4 accumulation = 16 | 4 × 4 accumulation = 16 |
 | Learning rate | 2e-5 (DeBERTa 1e-5) | 2e-4 |
 | Input length | 512 tokens | evidence ≤ 512 tokens, claim ≤ 128 tokens |
 | LoRA | — | rank 16, alpha 32, dropout 0.05, all linear layers |
+| Warm-up | — | team W only: 1 pass over OCNLI entailment/contradiction pairs |
 
 ---
 
@@ -204,7 +217,8 @@ The models read these grouped by page, in Wikipedia order inside each page:
 | M | 0.234 | **0.733** | 0.033 |
 | H | 0.018 | **0.976** | 0.006 |
 | P | 0.020 | **0.968** | 0.013 |
-| **Average of all 12** | 0.050 | **0.939** | 0.011 |
+| W | 0.010 | **0.983** | 0.007 |
+| **Average of all 14** | 0.044 | **0.945** | 0.011 |
 
 The evidence says the Japan Basin is the **main** basin, so the claim ("secondary") is refuted.
 Team M is less sure (0.73), but the vote is clear. Output: `refutes` with the 5 sentences →
@@ -220,7 +234,8 @@ strict-correct, because the proof sentence is among them.
 | 20 | + 2 small LLMs (team L) | 2296 | 0.891 |
 | 20c | + second-pass evidence search ("what else is needed?") | 2314 | 0.891 |
 | 20e | + LLM teams on the new evidence, half-proof NEI examples | 2330 | 0.895 |
-| **22** | BERT-style team retrained on the new evidence, trainable output layer (H), extra seed (P) | **2337** | **0.901** |
+| 22 | BERT-style team retrained on the new evidence, trainable output layer (H), extra seed (P) | 2337 | 0.901 |
+| **24e** | + team W with the NLI reading warm-up | **2341** | **0.902** |
 
 The full history, including the many ideas that did **not** help, is in `EXPERIMENT_LOG.md`.
 All public scores are in `bert_student_output/past_submissions/record`.
@@ -228,6 +243,8 @@ All public scores are in `bert_student_output/past_submissions/record`.
 **How we decide what to submit.** Before seeing a new run's result, we fix its rule: it is uploaded
 only if its dev strict score beats the current best by at least 15 claims
 (`bert_student_output/current_best.json`). This avoids picking a version that only looks better by luck.
+A run below that bar can still be uploaded as a probe; it becomes the final pick only if **both** dev and
+public agree it is better (as 22 over 20e, and 24e over 22).
 
 ---
 
@@ -238,7 +255,7 @@ Python 3.11 with a CUDA GPU (an RTX 3090, 24 GB, was used). From the project roo
 ```bash
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu130
 python -m pip install -r requirements.txt ipykernel
-python -m jupyter notebook past_notebooks/submission22/NLP_HW3_NTHU_115065538_submission22.ipynb
+python -m jupyter notebook past_notebooks/submission24/NLP_HW3_NTHU_115065538_submission24e.ipynb
 ```
 
 - Run the notebook with the **project root as the working directory**.
@@ -249,7 +266,7 @@ python -m jupyter notebook past_notebooks/submission22/NLP_HW3_NTHU_115065538_su
 The notebook re-uses saved results from earlier steps in `bert_student_output/` (evidence lists,
 model predictions, LoRA adapters). Each saved file is named after a **fingerprint** of everything that
 produced it (data, settings, model), so a changed setting never re-uses an old file. The notebook
-checks that it reproduces the earlier results exactly, then writes `submission-22.csv`.
+checks that it reproduces the earlier results exactly, then writes `submission-24e.csv`.
 The notebooks that built each piece are in `past_notebooks/`.
 
 ## Files
