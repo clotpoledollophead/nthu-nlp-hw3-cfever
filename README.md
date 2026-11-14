@@ -1,216 +1,199 @@
-# NTHU NLP Homework 3 — CFEVER
+# 清大 NLP 作業三 — CFEVER
 
-## The task in one paragraph
+## 一段話說明任務
 
-Each example is a Chinese sentence (a **claim**), for example 「日本海次要的海盆爲日本海盆。」.
-The system must answer one of three labels:
+每一筆資料是一句中文敘述（**claim**），例如「日本海次要的海盆爲日本海盆。」。
+系統必須回答三個標籤之一：
 
-| Label | Meaning |
+| 標籤 | 意思 |
 |---|---|
-| **supports** | Wikipedia shows the claim is true |
-| **refutes** | Wikipedia shows the claim is false |
-| **NOT ENOUGH INFO** (NEI) | Wikipedia does not say either way |
+| **supports** | 維基百科顯示這句話是對的 |
+| **refutes** | 維基百科顯示這句話是錯的 |
+| **NOT ENOUGH INFO**（NEI） | 維基百科沒有足夠資訊判斷 |
 
-For supports and refutes it must also list **up to 5 Wikipedia sentences** as proof (the *evidence*).
+若答 supports 或 refutes，還必須列出**最多 5 句維基百科句子**作為證明（**證據**）。
 
-**How it is scored ("strict" score).** A claim counts as correct only if
+**怎麼計分（strict 分數）。** 一題只有在以下兩點都成立時才算對：
 
-1. the label is right, **and**
-2. for supports/refutes, the 5 listed sentences contain **all** the sentences needed to prove it
-   (some claims need two or more sentences, sometimes from different pages).
+1. 標籤正確，**而且**
+2. 若是 supports／refutes，列出的 5 句中包含證明所需的**全部**句子
+   （有些 claim 需要兩句以上，有時來自不同頁面）。
 
-NEI claims only need the right label.
+NEI 的 claim 只需要標籤正確。
 
-## Current best: submission 24e
+## 目前最佳：submission 24e
 
-| Measure | Score |
+| 指標 | 分數 |
 |---|---|
-| Public leaderboard (Kaggle) | **0.90200** |
-| Dev, strict score | **0.7803** (2341 of 3000 claims fully correct) |
-| Dev, label only | 0.8053 |
-| Dev, evidence complete (claims that need proof) | 0.9225 |
+| Kaggle public leaderboard | **0.90200** |
+| Dev，strict 分數 | **0.7803**（3000 題中 2341 題完全正確） |
+| Dev，只看標籤 | 0.8053 |
+| Dev，證據完整（需要證明的題目） | 0.9225 |
 
-- Notebook: `past_notebooks/submission24/NLP_HW3_NTHU_115065538_submission24e.ipynb`
-- Submitted file: `bert_student_output/past_submissions/submission-24e/submission-24e.csv`
+- Notebook：`past_notebooks/submission24/NLP_HW3_NTHU_115065538_submission24e.ipynb`
+- 上傳的檔案：`bert_student_output/past_submissions/submission-24e/submission-24e.csv`
 
-**Why the public score is higher than dev.** About half of the test claims (ids ≥ 32000) are made
-from templates and are almost always answered correctly. So public ≈ 0.5 + 0.5 × (score on the real
-claims). The dev set has only real claims.
+**為什麼 public 分數比 dev 高。** test 中大約一半的 claim（id ≥ 32000）是用樣板產生的，幾乎都會答對。
+所以 public ≈ 0.5 + 0.5 ×（真實 claim 上的分數）。dev 只有真實的 claim。
 
 ---
 
-## The whole system at a glance
+## 整個系統一覽
 
 ```text
  claim
    │
    ▼
- Step 1  FIND PAGES        title match (≤30 pages) + meaning search (20 pages)
+ 步驟 1  找頁面          標題比對（≤30 頁）＋語意搜尋（20 頁）
    │
    ▼
- Step 2  FIND SENTENCES    quick filter (100 sentences)
-   │                       → first pass: 3 scoring models + hyperlink hop → keep top 3
-   │                       → second pass: "what else is needed?" → add 2 more
-   ▼                       = 5 evidence sentences
- Step 3  DECIDE LABEL      14 models read claim + 5 sentences → average their votes
+ 步驟 2  找句子          快速篩選（100 句）
+   │                     → 第一輪：3 個評分模型＋超連結跳轉 → 留下前 3 句
+   │                     → 第二輪：「還缺什麼？」→ 再加 2 句
+   ▼                     ＝ 5 句證據
+ 步驟 3  決定標籤        14 個模型讀 claim＋5 句 → 平均它們的投票
    │
    ▼
- label + 5 sentences  (NEI → no sentences)
+ 標籤＋5 句證據（NEI → 不附句子）
 ```
 
-Think of it as a student answering an open-book question: first find the right pages,
-then the right lines, then decide. Each step is explained below.
+可以把它想成學生寫開書考：先翻到對的頁面，再找到對的那幾行，最後下判斷。以下逐步說明。
 
 ---
 
-## Step 1 — Find the pages
+## 步驟 1 — 找頁面
 
-Chinese Wikipedia has about 1.19 million pages. We keep a short list of candidates:
+中文維基百科約有 119 萬頁。我們先留下一份候選清單：
 
-1. **Title match.** If the name of a Wikipedia page appears in the claim (e.g. 「日本海」), that page is
-   a candidate. Up to 30 pages.
-2. **Meaning search.** A search model (`BAAI/bge-m3`) turns the claim and every page into a list of
-   numbers (a *vector*) so that texts with similar meaning get similar vectors. We take the 20 pages
-   closest to the claim. This finds pages even when no title word appears in the claim.
-   The model was fine-tuned on the training claims: it learned to put each claim close to its correct
-   pages and away from similar-looking wrong pages ("hard negatives").
+1. **標題比對。** 若某個維基頁面的名稱出現在 claim 中（例如「日本海」），該頁就是候選。最多 30 頁。
+2. **語意搜尋。** 搜尋模型（`BAAI/bge-m3`）把 claim 和每一頁都轉成一串數字（**向量**），意思相近的文字向量也相近。
+   取與 claim 最接近的 20 頁。即使 claim 中沒有出現標題文字也能找到頁面。
+   這個模型用訓練資料微調過：學會把 claim 放在正確頁面附近，並遠離看起來相似但錯誤的頁面（hard negatives）。
 
-## Step 2 — Find the sentences (the evidence)
+## 步驟 2 — 找句子（證據）
 
-1. **Quick filter.** From the candidate pages, keep the 100 sentences that share the most
-   two-character pieces with the claim. This is fast and removes obviously unrelated sentences.
+1. **快速篩選。** 從候選頁面中，留下與 claim 共用最多「兩字片段」的 100 句。速度快，可去掉明顯無關的句子。
 
-2. **First pass — three models score each sentence.** Each model reads (claim, sentence) together and
-   outputs a score for "is this sentence useful proof?":
+2. **第一輪 — 三個模型為每一句評分。** 每個模型同時讀（claim, 句子），輸出「這句是不是有用的證明？」的分數：
 
-   | Model | Type |
+   | 模型 | 類型 |
    |---|---|
-   | `hfl/chinese-roberta-wwm-ext-large` | BERT-style, fine-tuned for this |
-   | `IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese` | BERT-style, fine-tuned (reads simplified Chinese) |
-   | `Qwen/Qwen3-Reranker-0.6B` + LoRA | small LLM made for ranking, fine-tuned |
+   | `hfl/chinese-roberta-wwm-ext-large` | BERT 類，為此任務微調 |
+   | `IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese` | BERT 類，微調（讀簡體中文） |
+   | `Qwen/Qwen3-Reranker-0.6B` ＋ LoRA | 專門做排序的小型 LLM，微調 |
 
-   Each model's scores are put on the same scale (subtract the average, divide by the spread), then
-   added. **Hyperlink hop:** pages linked from the best sentences are searched too, because the second
-   half of a proof is often on a linked page.
+   各模型的分數先換成相同尺度（減平均、除以標準差）再相加。
+   **超連結跳轉：** 最好的句子所連到的頁面也會一起搜尋，因為證明的後半段常常在被連結的頁面上。
 
-3. **Second pass — "given what we found, what else is needed?"** The best first-pass sentence is
-   shown to the LLM reranker together with the claim, and it re-scores the remaining candidates.
-   This finds sentences that are only useful *together with* the first one (for example, the claim
-   mentions a person and a city, and each fact is on a different page).
+3. **第二輪 — 「根據已找到的，還缺什麼？」** 把第一輪最好的句子和 claim 一起給 LLM reranker 看，
+   讓它重新為其餘候選句評分。這能找到只有「搭配第一句」才有用的句子
+   （例如 claim 同時提到一個人和一座城市，兩件事分別在不同頁面上）。
 
-4. **Final 5 sentences** = the top 3 from the first pass + 2 more chosen by
-   (first-pass score ÷ 3 + second-pass score).
+4. **最終 5 句** ＝ 第一輪前 3 句 ＋ 依（第一輪分數 ÷ 3 ＋ 第二輪分數）再選 2 句。
 
-**What the second pass bought:** evidence complete 0.9030 → **0.9225**; claims needing several pages
-119 → 142 of 244 complete; +18 strict claims on dev.
+**第二輪帶來的效果：** 證據完整率 0.9030 → **0.9225**；需要多個頁面的 claim 中，證據完整的由 244 題中的 119 題增加到 142 題；
+dev strict 多對 18 題。
 
-## Step 3 — Decide the label (a team vote of 14 models)
+## 步驟 3 — 決定標籤（14 個模型投票）
 
-Each model reads the claim and the 5 sentences and outputs three probabilities
-(supports / refutes / NEI). The final answer is the **simple average of the 14 models**; the label with
-the highest average wins. Averaging helps because different models make different mistakes, so the
-mistakes partly cancel out.
+每個模型讀 claim 與 5 句證據，輸出三個機率（supports／refutes／NEI）。
+最終答案是 **14 個模型的簡單平均**，平均最高的標籤勝出。
+平均有幫助，因為不同模型犯不同的錯，錯誤會部分互相抵消。
 
-### The 14 voters, in 6 teams
+### 14 位投票者，分成 6 組
 
-| Team | Models | Seed | What makes this team different |
+| 組 | 模型 | Seed | 這一組的特別之處 |
 |---|---|---|---|
-| **a** | 4 BERT-style classifiers: `hfl/chinese-roberta-wwm-ext-large`, `hfl/chinese-macbert-large`, `IDEA-CCNL/Erlangshen-Roberta-330M-NLI`, `IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese` | 2026 | Read the claim and evidence directly and output 3 classes; retrained in submission 20f and run on the final Step 2 evidence |
-| **L** | 2 small LLMs: `Qwen/Qwen3.5-0.8B`, `Qwen/Qwen3-0.6B` | 2030 | Answer a multiple-choice question with one letter (A / B / C) |
-| **M** | The same 2 LLMs, trained again | 2033 | Extra fake refutes made by swapping an entity for a linked one of the same kind |
-| **H** | The same 2 LLMs, trained again | 2030 | A small trainable 3-way output layer instead of reading the letters; extra fake NEI with half of the proof removed |
-| **P** | The same 2 LLMs, trained like H | 2034 | Only the random seed differs: a cheap way to get one more independent voter |
-| **W** | The same 2 LLMs, trained like H | 2030 | First a **reading warm-up** on Chinese NLI (see below), then the usual training |
+| **a** | 4 個 BERT 類分類器：`hfl/chinese-roberta-wwm-ext-large`、`hfl/chinese-macbert-large`、`IDEA-CCNL/Erlangshen-Roberta-330M-NLI`、`IDEA-CCNL/Erlangshen-DeBERTa-v2-710M-Chinese` | 2026 | 直接讀 claim 與證據並輸出三類；在 submission 20f 重新訓練，並在步驟 2 的最終證據上推論 |
+| **L** | 2 個小型 LLM：`Qwen/Qwen3.5-0.8B`、`Qwen/Qwen3-0.6B` | 2030 | 以一個字母（A／B／C）回答選擇題 |
+| **M** | 同樣 2 個 LLM，重新訓練 | 2033 | 額外加入把實體換成同類連結實體所做的假 refutes |
+| **H** | 同樣 2 個 LLM，重新訓練 | 2030 | 用一個可訓練的三類輸出層取代讀字母；額外加入移除一半證明的假 NEI |
+| **P** | 同樣 2 個 LLM，訓練方式同 H | 2034 | 只有隨機 seed 不同：便宜地多一位獨立投票者 |
+| **W** | 同樣 2 個 LLM，訓練方式同 H | 2030 | 先在中文 NLI 上做**閱讀暖身**（見下文），再做一般訓練 |
 
-### How the LLMs are asked
+### 怎麼問 LLM
 
-Each LLM sees this prompt (Qwen chat format, "thinking" turned off):
+每個 LLM 看到以下 prompt（Qwen 對話格式，關閉「思考」）：
 
 ```text
 請根據證據判斷敘述。
-證據：<page title>：<sentence> <sentence> … <page title>：<sentence> …
+證據：<頁面標題>：<句子> <句子> … <頁面標題>：<句子> …
 敘述：<claim>
 選項：A 證據支持敘述　B 證據反駁敘述　C 證據不足以判斷
 只回答一個字母。
 ```
 
-- Teams L and M read the model's scores for the letters **A**, **B**, **C** at the answer position.
-- Teams H, P and W add a small new output layer with 3 outputs, started from the A/B/C letter weights
-  and trained together with the rest.
+- L、M 組讀模型在回答位置上對字母 **A**、**B**、**C** 的分數。
+- H、P、W 組加上一個三輸出的小型新輸出層，以 A／B／C 字母的權重初始化，並與其餘部分一起訓練。
 
-### Team W's reading warm-up (NLI)
+### W 組的閱讀暖身（NLI）
 
-**NLI** (natural language inference) asks: does sentence A **entail** sentence B, **contradict** it, or neither?
-That is the core skill of reading evidence. Before its usual CFEVER training, team W first trains for one pass
-on **OCNLI** (Hu et al., 2020), a set of hand-written Chinese NLI pairs downloaded in the notebook code,
-using the same prompt: sentence A as 證據, sentence B as 敘述, entailment → A, contradiction → B.
+**NLI**（自然語言推論）問的是：句子 A **蘊含**句子 B、與它**矛盾**，還是兩者皆非？
+這正是閱讀證據的核心能力。W 組在一般的 CFEVER 訓練之前，先在 **OCNLI**（Hu et al., 2020）上訓練一輪。
+OCNLI 是人工撰寫的中文 NLI 句對，在 notebook 程式中下載；使用相同的 prompt：句子 A 當證據、句子 B 當敘述，
+蘊含 → A，矛盾 → B。
 
-Only the **entailment and contradiction** pairs are used. With the "neutral" pairs included too (sub 24),
-the models started calling more false claims "not enough info"; without them (sub 24e), team W became the
-first new team to beat team H on its own (2305 vs 2302 dev strict).
+只使用**蘊含與矛盾**的句對。若連「中立」（neutral）句對也一起用（sub 24），模型會把更多錯誤的 claim 判成「證據不足」；
+不用中立句對（sub 24e）後，W 組成為第一個單獨表現就勝過 H 組的新組別（dev strict 2305 對 2302）。
 
-### LoRA: training a big model cheaply
+### LoRA：便宜地訓練大模型
 
-Instead of changing all ~0.8B numbers inside the LLM, **LoRA** freezes the original model and trains
-small add-on matrices next to each layer (about 1–2% of the size). It is faster, uses less memory, and
-lets us keep many trained versions (one small file each). Every model in the system has
-**fewer than 1B parameters** (course rule).
+LoRA 不改動 LLM 內約 0.8B 個參數，而是凍結原模型，在每一層旁邊訓練小型附加矩陣（約原大小的 1–2%）。
+速度較快、記憶體較少，也能保留許多訓練好的版本（每個只是一個小檔案）。系統中每個模型的參數都**少於 1B**（課程規定）。
 
 ---
 
-## Training data
+## 訓練資料
 
-The training set has 24,012 claims. Before training, each claim is paired with a context:
+訓練集有 24,012 個 claim。訓練前，每個 claim 都配上一段上下文：
 
-- **supports / refutes:** the gold proof sentences first, then the best other sentences from Step 2
-  (5 sentences in total).
-- **NEI:** the top 5 sentences from Step 2 (there is no gold proof).
+- **supports／refutes：** 先放標準證明句，再放步驟 2 中其他最好的句子（共 5 句）。
+- **NEI：** 步驟 2 的前 5 句（沒有標準證明）。
 
-**Balancing with fake examples.** The real training data is unbalanced (11,085 supports,
-7,113 refutes, 5,814 NEI usable examples). Fake examples are added until every label has
-**11,085** examples:
+**用假資料平衡類別。** 真實訓練資料不平衡（可用的有 11,085 筆 supports、7,113 筆 refutes、5,814 筆 NEI）。
+加入假資料，直到每個標籤都有 **11,085** 筆：
 
-| Fake example | How it is made | Example | Count |
+| 假資料 | 製作方式 | 例子 | 數量 |
 |---|---|---|---|
-| NEI | Take a real claim and **hide its proof**: use only non-proof sentences | — | 5,271 (teams a, L, M) |
-| NEI, half proof (H, P) | For a claim that needs two pages, **drop one page** of the proof | — | 1,523 + 3,748 hidden-proof |
-| refutes | Take a supports claim and **change a number** | 1989年 → 1995年 | 3,365 |
-| refutes | Flip a word to its **opposite** | 增加 → 減少 | 607 |
+| NEI | 拿一個真實 claim，**藏起它的證明**：只用非證明句 | — | 5,271（a、L、M 組） |
+| NEI，一半證明（H、P） | 對需要兩個頁面的 claim，**拿掉證明的其中一頁** | — | 1,523 ＋ 3,748 筆藏起證明 |
+| refutes | 拿一個 supports claim，**改一個數字** | 1989年 → 1995年 | 3,365 |
+| refutes | 把一個詞換成**反義詞** | 增加 → 減少 | 607 |
 
-Team M also adds refutes made by replacing an entity with a different linked entity of the same kind.
+M 組另外加入把實體換成另一個同類連結實體所做的 refutes。
 
-## Settings
+## 設定
 
-| | BERT-style classifiers (team a) | LLMs with LoRA (teams L, M, H, P, W) |
+| | BERT 類分類器（a 組） | 使用 LoRA 的 LLM（L、M、H、P、W 組） |
 |---|---|---|
 | Epochs | 2 | 2 |
-| Batch size | 4 × 4 accumulation = 16 | 4 × 4 accumulation = 16 |
-| Learning rate | 2e-5 (DeBERTa 1e-5) | 2e-4 |
-| Input length | 512 tokens | evidence ≤ 512 tokens, claim ≤ 128 tokens |
-| LoRA | — | rank 16, alpha 32, dropout 0.05, all linear layers |
-| Warm-up | — | team W only: 1 pass over OCNLI entailment/contradiction pairs |
+| Batch size | 4 × 4 累積 ＝ 16 | 4 × 4 累積 ＝ 16 |
+| Learning rate | 2e-5（DeBERTa 1e-5） | 2e-4 |
+| 輸入長度 | 512 tokens | 證據 ≤ 512 tokens，claim ≤ 128 tokens |
+| LoRA | — | rank 16、alpha 32、dropout 0.05、所有線性層 |
+| 暖身 | — | 只有 W 組：在 OCNLI 的蘊含／矛盾句對上訓練一輪 |
 
 ---
 
-## A worked example (dev claim #14)
+## 實際例子（dev claim #14）
 
-**Claim:** 日本海次要的海盆爲日本海盆。 ("The *secondary* basin of the Sea of Japan is the Japan Basin.")
-**Correct answer:** refutes, proof = 日本海 sentence 1.
+**Claim：** 日本海次要的海盆爲日本海盆。
+**正確答案：** refutes，證明 ＝ 日本海第 1 句。
 
-**Steps 1–2** find these 5 sentences (the proof is first):
+**步驟 1–2** 找到以下 5 句（證明句排第一）：
 
-1. 日本海 (1): 位於日本海的北部和西北部有日本海盆，是**最主要的海盆**…
-2. 海盆 (1): 以下所稱的海盆，皆指地質學上的海盆。
-3. 日本海 (0): 日本海，古稱鯨海…是西北太平洋最大的邊緣海…
-4. 海盆 (0): 海盆在海洋學上可以指被海水覆蓋的所有地方…
-5. 日本海 (9): 而自從東亞經濟發展起飛，日本海的重要性就日益顯著。
+1. 日本海 (1)：位於日本海的北部和西北部有日本海盆，是**最主要的海盆**…
+2. 海盆 (1)：以下所稱的海盆，皆指地質學上的海盆。
+3. 日本海 (0)：日本海，古稱鯨海…是西北太平洋最大的邊緣海…
+4. 海盆 (0)：海盆在海洋學上可以指被海水覆蓋的所有地方…
+5. 日本海 (9)：而自從東亞經濟發展起飛，日本海的重要性就日益顯著。
 
-The models read these grouped by page, in Wikipedia order inside each page:
-「日本海：(0) (1) (9) 海盆：(0) (1)」.
+模型讀到的順序是依頁面分組、頁面內依維基百科原本的順序：
+「日本海：(0) (1) (9) 海盆：(0) (1)」。
 
-**Step 3** — each team's average probability:
+**步驟 3** — 各組的平均機率：
 
-| Team | supports | refutes | NEI |
+| 組 | supports | refutes | NEI |
 |---|---|---|---|
 | a | 0.007 | **0.989** | 0.004 |
 | L | 0.013 | **0.977** | 0.009 |
@@ -218,39 +201,36 @@ The models read these grouped by page, in Wikipedia order inside each page:
 | H | 0.018 | **0.976** | 0.006 |
 | P | 0.020 | **0.968** | 0.013 |
 | W | 0.010 | **0.983** | 0.007 |
-| **Average of all 14** | 0.044 | **0.945** | 0.011 |
+| **14 個模型平均** | 0.044 | **0.945** | 0.011 |
 
-The evidence says the Japan Basin is the **main** basin, so the claim ("secondary") is refuted.
-Team M is less sure (0.73), but the vote is clear. Output: `refutes` with the 5 sentences →
-strict-correct, because the proof sentence is among them.
+證據說日本海盆是**最主要**的海盆，所以 claim（「次要」）被反駁。
+M 組比較不確定（0.73），但投票結果很明確。輸出：`refutes` 加上 5 句證據 → strict 正確，因為證明句就在其中。
 
 ---
 
-## How we got here (dev strict, out of 3000)
+## 一路走來（dev strict，滿分 3000）
 
-| Version | Change | Dev strict | Public |
+| 版本 | 改變 | Dev strict | Public |
 |---|---|---|---|
-| 17b | 8 BERT-style classifiers, first evidence pipeline | 2277 | 0.888 |
-| 20 | + 2 small LLMs (team L) | 2296 | 0.891 |
-| 20c | + second-pass evidence search ("what else is needed?") | 2314 | 0.891 |
-| 20e | + LLM teams on the new evidence, half-proof NEI examples | 2330 | 0.895 |
-| 22 | BERT-style team retrained on the new evidence, trainable output layer (H), extra seed (P) | 2337 | 0.901 |
-| **24e** | + team W with the NLI reading warm-up | **2341** | **0.902** |
+| 17b | 8 個 BERT 類分類器，第一版證據流程 | 2277 | 0.888 |
+| 20 | ＋2 個小型 LLM（L 組） | 2296 | 0.891 |
+| 20c | ＋第二輪證據搜尋（「還缺什麼？」） | 2314 | 0.891 |
+| 20e | ＋在新證據上訓練的 LLM 組、一半證明的 NEI 假資料 | 2330 | 0.895 |
+| 22 | BERT 類組在新證據上重新訓練、可訓練輸出層（H）、多一個 seed（P） | 2337 | 0.901 |
+| **24e** | ＋做過 NLI 閱讀暖身的 W 組 | **2341** | **0.902** |
 
-The full history, including the many ideas that did **not** help, is in `EXPERIMENT_LOG.md`.
-All public scores are in `bert_student_output/past_submissions/record`.
+完整歷程（包括許多**沒有**幫助的想法）在 `EXPERIMENT_LOG.md`。
+所有 public 分數在 `bert_student_output/past_submissions/record`。
 
-**How we decide what to submit.** Before seeing a new run's result, we fix its rule: it is uploaded
-only if its dev strict score beats the current best by at least 15 claims
-(`bert_student_output/current_best.json`). This avoids picking a version that only looks better by luck.
-A run below that bar can still be uploaded as a probe; it becomes the final pick only if **both** dev and
-public agree it is better (as 22 over 20e, and 24e over 22).
+**我們怎麼決定要上傳什麼。** 在看到新實驗的結果之前，就先固定它的規則：只有當它的 dev strict 分數比目前最佳多至少 15 題時才上傳
+（`bert_student_output/current_best.json`）。這是為了避免選到只是運氣好、看起來比較好的版本。
+沒有達到門檻的實驗仍可作為測試上傳；只有在 dev 與 public **都**認為它比較好時，才會成為最終選擇（例如 22 勝過 20e、24e 勝過 22）。
 
 ---
 
-## Run
+## 執行
 
-Python 3.11 with a CUDA GPU (an RTX 3090, 24 GB, was used). From the project root:
+需要 Python 3.11 與 CUDA GPU（使用的是 RTX 3090，24 GB）。在專案根目錄執行：
 
 ```bash
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu130
@@ -258,35 +238,32 @@ python -m pip install -r requirements.txt ipykernel
 python -m jupyter notebook past_notebooks/submission24/NLP_HW3_NTHU_115065538_submission24e.ipynb
 ```
 
-- Run the notebook with the **project root as the working directory**.
-- Put the course files (`train.jsonl`, `dev.jsonl`, `test.jsonl`, `wiki_pages.jsonl`,
-  `sample_submission.csv`) in the project root.
-- Models are downloaded from Hugging Face on first use.
+- 執行 notebook 時，**工作目錄要是專案根目錄**。
+- 把課程檔案（`train.jsonl`、`dev.jsonl`、`test.jsonl`、`wiki_pages.jsonl`、`sample_submission.csv`）放在專案根目錄。
+- 模型在第一次使用時從 Hugging Face 下載。
 
-The notebook re-uses saved results from earlier steps in `bert_student_output/` (evidence lists,
-model predictions, LoRA adapters). Each saved file is named after a **fingerprint** of everything that
-produced it (data, settings, model), so a changed setting never re-uses an old file. The notebook
-checks that it reproduces the earlier results exactly, then writes `submission-24e.csv`.
-The notebooks that built each piece are in `past_notebooks/`.
+notebook 會重複使用 `bert_student_output/` 中先前步驟存下的結果（證據清單、模型預測、LoRA adapter）。
+每個存檔都以產生它的所有東西（資料、設定、模型）的 **fingerprint** 命名，所以設定一改就不會誤用舊檔。
+notebook 會檢查它能完全重現先前的結果，然後寫出 `submission-24e.csv`。
+建立各部分的 notebook 都在 `past_notebooks/`。
 
-## Files
+## 檔案
 
 ```text
-train.jsonl dev.jsonl test.jsonl wiki_pages.jsonl   course data (not in git)
-README.md                    this file: the current best method
-EXPERIMENT_LOG.md            every experiment: what changed, scores, what helped and what did not
-past_notebooks/              all finished notebooks, grouped by submission number
-analysis/notebook_builders/  scripts that generate the notebooks
+train.jsonl dev.jsonl test.jsonl wiki_pages.jsonl   課程資料（不在 git 中）
+README.md                    本檔案：目前最佳的方法
+EXPERIMENT_LOG.md            每一個實驗：改了什麼、分數、什麼有幫助、什麼沒有
+past_notebooks/              所有完成的 notebook，依 submission 編號分組
+analysis/notebook_builders/  產生 notebook 的程式
 bert_student_output/
-  models/                    search model, rerankers, classifiers, LoRA adapters
-  cache/                     saved scores and predictions
-  past_submissions/          one folder per submission; record = all public scores
-  current_best.json          the run new experiments must beat
+  models/                    搜尋模型、reranker、分類器、LoRA adapter
+  cache/                     存下的分數與預測
+  past_submissions/          每個 submission 一個資料夾；record ＝ 所有 public 分數
+  current_best.json          新實驗必須勝過的版本
 ```
 
-## AI assistance
+## AI 協助
 
-Claude (Anthropic, via Claude Code) helped write and revise the pipeline code, analyse the
-submissions, set up the environment, and write the reports and `EXPERIMENT_LOG.md`. Codex (OpenAI)
-helped review the code and prepare the submission 4 report. Code cells written or changed with AI
-help are marked at the top. See each notebook's Generative AI Usage Statement.
+Claude（Anthropic，透過 Claude Code）協助撰寫與修改流程程式、分析各次提交、設定環境，並撰寫報告與 `EXPERIMENT_LOG.md`。
+Codex（OpenAI）協助審查程式並準備 submission 4 的報告。以 AI 協助撰寫或修改的程式格，開頭都有標示。
+詳見各 notebook 的 Generative AI Usage Statement。
