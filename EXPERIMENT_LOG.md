@@ -1626,3 +1626,9 @@ Each adds one group trained like H (recipe H, N's data, seed 2030), so each is c
   Findings of EMNLP 2026): NEI built by deleting evidence teaches a construction shortcut; harder NEI (BM25 near-miss, cited
   non-rationale sentences) transfers better. Also CrossAug (CIKM 2021, negative-claim generation), CLEVER (ACL 2023, counterfactual
   debiasing at inference), Schuster et al. 2019 (FEVER-Symmetric, re-weighting).
+- **Submission 27 public: 0.90100** (24e 0.90200). Dev +5 did not carry to public: the post-hoc choice was dev overfitting, as
+  expected. 24e stays the final pick.
+- CRFV check (Zhao et al., *Knowledge-Based Systems* 2025: logits − β × claim-only logits) on 27's dev probabilities with 23b's
+  claim-only model: every β > 0 lowered strict (β 0.05: 2342; 0.5: 2330) while REFUTES→NEI fell only 168 → 161; β chosen on one
+  dev half and scored on the other: mean −2.9 strict (40 splits, never positive). The claim alone predicts NEI for only 31% of
+  gold REFUTES, so little claim-wording bias exists to remove. Rejected.
