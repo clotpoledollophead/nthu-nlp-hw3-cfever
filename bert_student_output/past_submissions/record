@@ -55,4 +55,5 @@ submission-27b: 0.90000
 # submission-28b-28g (REFUTES/NEI specialists: trained, zero-shot NLI, fine-tuned per-sentence, cascade): all failed the predeclared AUC gate (24e 0.913; best 28b 0.895) = 24e. Not uploaded.
 # submission-28o (24e, but 27b where 24e says NEI and 27b does not): strict dev 2348 (R->NEI 154); rule chosen after a manual read of test disagreements, so public-only probe; public 0.90100 (below 24e). Not adopted.
 # Current final pick: submission-24e (strict dev 0.7803 = 2341; public 0.90200). Dev and public both above 22.
+# submission-29, 29b, 29c, 29d, 29e (28o + swap detectors on NEI predictions; 29c+ with a 詞林 paraphrase filter): strict dev 2347, 2347, 2349, 2349, 2350. Not uploaded (bar 2363).
 # Final Kaggle selections (user choice): submission-24e (public 0.90200) and submission-28o (public 0.90100).

@@ -36,6 +36,61 @@ NEI 的 claim 只需要標籤正確。
 **為什麼 public 分數比 dev 高。** test 中大約一半的 claim（id ≥ 32000）是用樣板產生的，幾乎都會答對。
 所以 public ≈ 0.5 + 0.5 ×（真實 claim 上的分數）。dev 只有真實的 claim。
 
+## 第二個最終提交：submission 28o（與 24e 比較）
+
+兩個最終提交是 **24e** 與 **28o**。28o 不訓練任何新模型：它是 24e，只在一種情況下改用 submission 27b 的答案。
+
+### 想解決的問題：「refutes 被判成 NEI」
+
+24e 最常見的錯誤是把 **refutes 判成 NEI**（dev 上 169 題）。分析這些錯誤後發現，大多數題目的證明句**其實已經找到了**，
+只是 claim 和證明句只差一個詞（例如「藍領階層默許」對「美軍默許」），模型卻判「證據不足」而不是「被反駁」。
+
+submission 27b 的 LLM 組（X、Y）在訓練時，去掉了「由 refutes claim 產生的假 NEI」——這種假資料會教模型
+「claim 和頁面不一致 → NEI」。所以 27b 比較敢判 refutes（dev 上 refutes→NEI 只有 159 題），
+但它也會把一些 supports 誤判成 refutes，public 分數反而較低（0.900）。
+
+### 28o 的規則
+
+```text
+24e 的答案是 NEI，而 27b 的答案是 refutes 或 supports？
+   ├─ 是 → 改用 27b 的答案（與 27b 的 5 句證據）
+   └─ 否 → 維持 24e 的答案
+```
+
+只在 24e「放棄」（判 NEI）時才聽 27b 的，所以 27b 把 supports 誤判成 refutes 的錯誤不會帶進來。
+規則在 dev 上評估；全部由已存的預測組合，不需要 GPU。
+
+| | 24e | 28o |
+|---|---|---|
+| 組成 | 14 個模型平均（a＋L＋M＋H＋P＋W） | 24e；24e 判 NEI 而 27b（a＋L＋M＋X＋Y）不是時用 27b |
+| 改變的題目 | — | dev 39 題、test 29 題 |
+| Dev strict | 2341（0.7803） | **2348**（0.7827） |
+| Dev 標籤正確率 | 0.8053 | **0.8090** |
+| Dev refutes→NEI 錯誤 | 169 | **154**（所有版本中最少） |
+| Kaggle public | **0.90200** | 0.90100 |
+
+### 例子（test 中被 28o 改變的題目）
+
+| Claim | 證據中的關鍵句 | 24e | 28o |
+|---|---|---|---|
+| 宋皇臺位於香港，是港鐵屯馬線的**電話亭**。 | 宋皇臺站…是港鐵屯馬線的**鐵路車站** | NEI | refutes |
+| 新臺幣的**代表人物**爲NT$或NTD… | **符號**爲NT$或NTD | NEI | refutes |
+| 至今恐龍總目中屬名最短的是敏迷龍屬。 | 敏迷龍**曾**擁有恐龍中最短的屬名，**之後由**寐龍… | NEI | refutes |
+| 清代人李紹芬是殿試錄取出身的政治人物。 | 進士出身；通過殿試錄取的就是進士 | NEI | supports |
+
+人工閱讀 test 中全部 29 題被改變的題目：約 23 題 28o 看起來是對的、3 題錯（例如「民國93年」其實就是 2004 年，應為 supports）、3 題不確定。
+
+### 為什麼 public 沒有變好
+
+- **strict 分數要求證據。** 24e 判 NEI 時不需要證據；改成 refutes／supports 後，5 句證據必須涵蓋標準證明才算對，所以部分改對的標籤不一定得分。
+- **差距在雜訊範圍內。** public 只用部分 test，0.001 只相當於幾題。自 24e 以來的版本（27、27b、28o）都落在 0.901 ± 0.001。
+- **規則是看過 test 後才想出的。** 28o 的規則來自人工比較 24e 與 27b 在 test 上不同的題目，所以它的證據力比事先固定的實驗弱。
+
+因此 24e 仍是主要的最終提交；28o 是 dev 上最好、且 refutes→NEI 錯誤最少的版本，作為第二個提交。
+
+- Notebook：`past_notebooks/submission28/NLP_HW3_NTHU_115065538_submission28o.ipynb`
+- 上傳的檔案：`bert_student_output/past_submissions/submission-28o/submission-28o.csv`
+
 ---
 
 ## 整個系統一覽
@@ -218,6 +273,9 @@ M 組比較不確定（0.73），但投票結果很明確。輸出：`refutes` �
 | 20e | ＋在新證據上訓練的 LLM 組、一半證明的 NEI 假資料 | 2330 | 0.895 |
 | 22 | BERT 類組在新證據上重新訓練、可訓練輸出層（H）、多一個 seed（P） | 2337 | 0.901 |
 | **24e** | ＋做過 NLI 閱讀暖身的 W 組 | **2341** | **0.902** |
+| 27b | LLM 組不用「由 refutes claim 產生的假 NEI」（X、Y 組） | 2348 | 0.900 |
+| 28b–28k | 各種只分 refutes／NEI 的專家模型（都沒有通過事先固定的 gate） | ＝24e | — |
+| **28o** | 24e；24e 判 NEI 而 27b 不是時用 27b | **2348** | 0.901 |
 
 完整歷程（包括許多**沒有**幫助的想法）在 `EXPERIMENT_LOG.md`。
 所有 public 分數在 `bert_student_output/past_submissions/record`。
@@ -246,6 +304,10 @@ notebook 會重複使用 `bert_student_output/` 中先前步驟存下的結果�
 每個存檔都以產生它的所有東西（資料、設定、模型）的 **fingerprint** 命名，所以設定一改就不會誤用舊檔。
 notebook 會檢查它能完全重現先前的結果，然後寫出 `submission-24e.csv`。
 建立各部分的 notebook 都在 `past_notebooks/`。
+
+**在 Kaggle 上執行。** `NLP_HW3_NTHU_115065538_kaggle.ipynb`（24e）與 `NLP_HW3_NTHU_115065538_kaggle_28o.ipynb`（28o）
+共用同一個已存結果的 dataset（`kaggle_upload/cfever-saved-results.zip`）。加入競賽資料與該 dataset 作為 Input 即可，
+不需要 GPU；最後一格寫出 `/kaggle/working/submission.csv`。兩個 notebook 都已在模擬 Kaggle 的環境中確認能逐位元重現各自的 CSV。
 
 ## 檔案
 

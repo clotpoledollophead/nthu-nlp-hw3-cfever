@@ -1670,3 +1670,13 @@ Each adds one group trained like H (recipe H, N's data, seed 2030), so each is c
   on those claims: dev 2348 (R->NEI 154, best). Manual read of all 29 changed test claims: about 23 right, 3 wrong, 3 unclear.
 - **28o public: 0.90100** (24e 0.90200). Even a change that looked right on about 23 of 29 test claims did not move public;
   public differences of 0.001 are within noise. 24e stays the final pick.
+
+- Swap detector on 28o's NEI predictions (REFUTES are written by swapping a word, NEI by adding one):
+  29 character-level rule 2347 (1 dev flip, wrong); 29b + model doubt + CKIP word-level swap 2347 (1 flip: 是來自↔起源於,
+  a paraphrase); 29c looser + paraphrase filter (containment, numbers incl. 民國年, HIT 同義詞詞林 "=" codes via OpenCC t2s,
+  page aliases) 2349 (5 flips: 3 right); 29d function words stripped before the 詞林 lookup 2349; 29e paraphrase pairs
+  dropped one by one instead of vetoing the claim 2350 (4 flips: 3 right; R->NEI 151). Test: 2 flips (both look right),
+  臺南↔臺南市 blocked. Below the 2363 bar; tuned over four rounds after seeing dev, so not adopted.
+- Breakdown of 29e's 151 dev REFUTES->NEI errors (analysis/refutes_to_nei_29e.md): retrieval miss / partial 18%;
+  visible one-word swap with the proof found ~28%; needs inference or world knowledge ~21%; negation / quantifier 14%;
+  numbers / counting 13%; multi-sentence reasoning 5%. Test samples look similar, with visible swaps dominating.
