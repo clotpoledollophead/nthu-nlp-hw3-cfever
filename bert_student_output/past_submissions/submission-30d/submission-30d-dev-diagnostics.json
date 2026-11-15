@@ -1,0 +1,15 @@
+{
+ "dev_strict": {
+  "28o labels + 20c evidence": 2348,
+  "28o labels + 30c evidence": 2349,
+  "30d: re-read labels + 30c evidence": 2348
+ },
+ "refutes_to_nei": [
+  154,
+  156
+ ],
+ "changed_evidence": {
+  "dev": 1673,
+  "test": 3260
+ }
+}

@@ -2,7 +2,14 @@
 
 What was run, what changed between runs, and which changes helped or hurt.
 
-**Current status (2026-11-14):**
+**Current status (2026-11-15):**
+- **Final picks: sub 24e** (public 0.90200, dev 2341) **and sub 29e** (public 0.90100, dev 2350; 28o + swap detector; replaces 28o,
+  which has the same public score and dev 2348). Kaggle notebooks: `NLP_HW3_NTHU_115065538_kaggle_24e.ipynb`, `..._kaggle_29e.ipynb`;
+  both reproduce their CSVs byte for byte in a Kaggle-like layout without OpenCC or Hugging Face access (dataset repackaged with
+  29e's diff hints, 詞林 and a t2s word map).
+- Running: 33 (X/Y extra seeds), 34 (29e with seed-averaged groups), 35 (negation / number training data).
+
+**Status (2026-11-14):**
 - **Final pick: sub 24e** (sub 22's a+L+M+H+P + team W = H recipe with a 1-epoch OCNLI warm-up on entailment/contradiction only): dev strict **2341**, public **0.90200**, the best so far. Dev (+4 over 22) and public (+0.001) agree. Below the 2345 upload rule; uploaded as a probe. `current_best.json` stays at 20e (bar 2345).
 - **Since 22:** 23–25b and 24d/25 tested order shuffling, claim-only debiasing, synthetic-data removal/dosing, OCNLI warm-up, point-then-answer, contrast triplets and hard distractors; only 24e beat 22 (details in the sections below).
 - **Running / queued:** 25c (pointer only), 26 (marked unmatched claim details), 26d (24e's warm-up + pointer), 26b (second seed of 24e's recipe: 22 + W + K).
@@ -1695,3 +1702,15 @@ Each adds one group trained like H (recipe H, N's data, seed 2030), so each is c
   submission-30.csv = 28o labels + this evidence (test: evidence differs on 2,148 claims).
 - 30b: up to 8 candidates, keep the 5 whose removal most lowers the a-group RoBERTa's probability of the predicted label
   (ERASER-style erasure): dev 2335 (9 fixed, 24 broken). Model reliance is not the gold proof; not used.
+- **30 public: 0.89900** (28o 0.90100, same labels). The +6 dev evidence gain did not carry over; slot 5 also changed on
+  1,091 template test claims (ids >= 32000), which dev cannot measure. 24e + 28o stay the final picks.
+- **29e public: 0.90100** (28o 0.90100, 24e 0.90200). Dev 2350 vs 28o's 2348; only 2 test labels differ from 28o (both
+  judged correct by manual reading) and they did not move public. A tie does not beat 28o on public, so the final
+  picks stay **24e + 28o**.
+- 35 (queued on GPU 1 after 33): group E = W recipe and seed + ~8k rule-made negation / number examples from train
+  (analysis/notebook_builders/nb35_aug.py); primary = 29e's rule with E in place of W.
+- **35b (CPU): number and negation consistency checks on 29e's NEI predictions** (rules fixed before the dev run):
+  dev 0 changes (2350 = 29e); test 1 change, and it is wrong (北理工 近200個科學家 vs 近200個科研機構 → supports, the
+  number matched but the noun did not). Diagnostic: of 29e's 151 dev R->NEI, 77 contain a number but none differs from
+  its best sentence only in that number (best coverage 0.20-0.78, mostly a swapped word or a fact from another page);
+  the 23 negation claims (從未加入其他公司, 一生未離開亞洲) need inference: no sentence states the opposite. Not uploaded.

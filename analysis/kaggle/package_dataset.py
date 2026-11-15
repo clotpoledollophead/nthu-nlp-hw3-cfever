@@ -6,7 +6,8 @@
 Copies only the files listed in analysis/kaggle/manifest.txt (the ones the final notebook reads or checks: the
 needed prediction caches and reranker scores, evidence lists, a few earlier CSVs/diagnostics, OCNLI, small config files).
 Also writes data/ocnli_s2t.json: the OCNLI sentences converted to traditional Chinese with OpenCC, so the notebook can run
-on Kaggle without installing OpenCC (no internet needed).
+on Kaggle without installing OpenCC (no internet needed), and data/opencc_t2s.json: every word 29e converts with OpenCC
+t2s (the words of all cached diff hints, plus the function words of its paraphrase filter).
 The course data (train/dev/test.jsonl, wiki_pages.jsonl, sample_submission.csv) is NOT included: attach the competition data.
 """
 import json
@@ -40,5 +41,15 @@ for split in ("train", "dev"):
                 mapping.setdefault(row[key], convert(row[key]))
 (dest / "data" / "ocnli_s2t.json").write_text(json.dumps(mapping, ensure_ascii=False), encoding="utf-8")
 
+# 29e：詞林查詢前的 t2s。輸入是差異提示中的詞（「【差異】a↔b；c↔d　」）與 29d 的繫詞／虛詞。
+t2s = opencc.OpenCC("t2s").convert
+words = set("是 爲 為 乃 係 即 就是 都是 也是 被 由 在 於 于 的 了 之 者 著 着 過".split())
+for path in sorted((SRC / "cache" / "diff_hints").glob("hints_*.json")):
+    for hint in json.loads(path.read_text(encoding="utf-8")):
+        if hint.startswith("【差異】"):
+            for pair in hint[len("【差異】"):].rstrip("　").split("；"):
+                words.update(pair.split("↔"))
+(dest / "data" / "opencc_t2s.json").write_text(json.dumps({w: t2s(w) for w in sorted(words)}, ensure_ascii=False), encoding="utf-8")
+
 size = sum(p.stat().st_size for p in dest.rglob("*") if p.is_file())
-print(f"wrote {dest}  ({size / 2**20:.0f} MB; {len(listed)} files from the manifest; {len(mapping)} OCNLI conversions)")
+print(f"wrote {dest}  ({size / 2**20:.0f} MB; {len(listed)} files from the manifest; {len(mapping)} OCNLI conversions; {len(words)} t2s words)")

@@ -1,0 +1,134 @@
+{
+  "chosen_variant": "H",
+  "variant_strict": {
+    "N": 2330,
+    "R": 2329,
+    "H": 2333
+  },
+  "encoder_group": "a",
+  "members_dev_accuracy": {
+    "W:Qwen/Qwen3.5-0.8B": 0.7836666703224182,
+    "W:Qwen/Qwen3-0.6B": 0.7739999890327454,
+    "X:Qwen/Qwen3.5-0.8B": 0.7820000052452087,
+    "X:Qwen/Qwen3-0.6B": 0.7770000100135803
+  },
+  "specialist_gate": {
+    "hard_claims": 1471,
+    "ensemble_auc": 0.9131985902786255,
+    "alone": {
+      "28b": 0.8945701718330383,
+      "28c": 0.7092398405075073,
+      "28d": 0.8689520359039307,
+      "28e": 0.7238786816596985,
+      "28h": 0.8911678791046143,
+      "28i": 0.8543094396591187,
+      "28j": 0.8937004208564758,
+      "28k": 0.8937340974807739,
+      "28m": 0.8976947069168091
+    },
+    "combined": {
+      "28b": 0.9139589071273804,
+      "28c": 0.8961796760559082,
+      "28d": 0.915379524230957,
+      "28e": 0.9049369692802429,
+      "28h": 0.9128684997558594,
+      "28i": 0.9063192009925842,
+      "28j": 0.9113786816596985,
+      "28k": 0.9123943448066711,
+      "28m": 0.9150503277778625
+    },
+    "best": "28d",
+    "passed": true
+  },
+  "submission 20e（A＋B＋L＋M＋N）": {
+    "accuracy": 0.800000011920929,
+    "strict_hits": 2330,
+    "cfever": 0.7766666412353516,
+    "recall_by_class": {
+      "supports": 0.843,
+      "refutes": 0.741,
+      "NOT ENOUGH INFO": 0.816
+    }
+  },
+  "submission 22（a＋L＋M＋H＋P）": {
+    "accuracy": 0.8036666512489319,
+    "strict_hits": 2337,
+    "cfever": 0.7789999842643738,
+    "recall_by_class": {
+      "supports": 0.856,
+      "refutes": 0.745,
+      "NOT ENOUGH INFO": 0.81
+    },
+    "strict_fixed_vs_20e": 53,
+    "strict_broken_vs_20e": 46
+  },
+  "submission 24e（a＋L＋M＋H＋P＋W）": {
+    "accuracy": 0.8053333163261414,
+    "strict_hits": 2341,
+    "cfever": 0.7803333401679993,
+    "recall_by_class": {
+      "supports": 0.855,
+      "refutes": 0.746,
+      "NOT ENOUGH INFO": 0.815
+    },
+    "refutes_to_nei": 169,
+    "nei_to_refutes": 113,
+    "strict_fixed_vs_20e": 56,
+    "strict_broken_vs_20e": 45
+  },
+  "submission 27（a＋L＋M＋W＋K）": {
+    "accuracy": 0.8073333501815796,
+    "strict_hits": 2346,
+    "cfever": 0.7820000052452087,
+    "recall_by_class": {
+      "supports": 0.86,
+      "refutes": 0.746,
+      "NOT ENOUGH INFO": 0.816
+    },
+    "strict_fixed_vs_20e": 59,
+    "strict_broken_vs_20e": 43
+  },
+  "submission 27b（a＋L＋M＋X＋Y）": {
+    "accuracy": 0.809333324432373,
+    "strict_hits": 2348,
+    "cfever": 0.7826666831970215,
+    "recall_by_class": {
+      "supports": 0.866,
+      "refutes": 0.755,
+      "NOT ENOUGH INFO": 0.807
+    },
+    "refutes_to_nei": 159,
+    "nei_to_refutes": 124,
+    "strict_fixed_vs_20e": 58,
+    "strict_broken_vs_20e": 40
+  },
+  "submission 28l（本次，24e×0.7＋最佳專家×0.3）": {
+    "accuracy": 0.8009999990463257,
+    "strict_hits": 2333,
+    "cfever": 0.7776666879653931,
+    "recall_by_class": {
+      "supports": 0.855,
+      "refutes": 0.719,
+      "NOT ENOUGH INFO": 0.829
+    },
+    "refutes_to_nei": 196,
+    "nei_to_refutes": 99,
+    "strict_fixed_vs_20e": 62,
+    "strict_broken_vs_20e": 59
+  },
+  "current_best": {
+    "submission": "submission-27b",
+    "dev_strict": 2348,
+    "public_lb": 0.9,
+    "margin": 15,
+    "note": "Upload rule: a new run uploads only if its dev strict >= dev_strict + margin. A run that passes overwrites this file and becomes the current best. 27b passed on dev (2348) but scored public 0.900 < 24e's 0.902; the final pick stays submission-24e. This file still sets the dev bar (2363).",
+    "updated": "2026-11-14 23:31 by submission-27b (passed 2345)"
+  },
+  "upload_threshold": 2363,
+  "upload": false,
+  "test": {
+    "file": "submission-28l.csv",
+    "labels_changed_vs_sub20e_real": 174,
+    "labels_changed_vs_sub20e_synthetic": 0
+  }
+}

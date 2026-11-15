@@ -1,0 +1,47 @@
+{
+ "24e orig": {
+  "strict": 2341,
+  "refutes_to_nei": 169,
+  "nei_to_refutes": 113
+ },
+ "24e rev": {
+  "strict": 1743,
+  "refutes_to_nei": 623,
+  "nei_to_refutes": 39
+ },
+ "24e tta": {
+  "strict": 2243,
+  "refutes_to_nei": 321,
+  "nei_to_refutes": 59
+ },
+ "27b orig": {
+  "strict": 2348,
+  "refutes_to_nei": 159,
+  "nei_to_refutes": 124
+ },
+ "27b rev": {
+  "strict": 1811,
+  "refutes_to_nei": 572,
+  "nei_to_refutes": 43
+ },
+ "27b tta": {
+  "strict": 2276,
+  "refutes_to_nei": 285,
+  "nei_to_refutes": 64
+ },
+ "28o orig": {
+  "strict": 2348,
+  "refutes_to_nei": 154,
+  "nei_to_refutes": 126
+ },
+ "28o rev": {
+  "strict": 1817,
+  "refutes_to_nei": 565,
+  "nei_to_refutes": 44
+ },
+ "28o tta": {
+  "strict": 2280,
+  "refutes_to_nei": 281,
+  "nei_to_refutes": 66
+ }
+}

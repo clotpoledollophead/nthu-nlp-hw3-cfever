@@ -36,9 +36,31 @@ NEI 的 claim 只需要標籤正確。
 **為什麼 public 分數比 dev 高。** test 中大約一半的 claim（id ≥ 32000）是用樣板產生的，幾乎都會答對。
 所以 public ≈ 0.5 + 0.5 ×（真實 claim 上的分數）。dev 只有真實的 claim。
 
-## 第二個最終提交：submission 28o（與 24e 比較）
+## 第二個最終提交：submission 29e（28o＋替換偵測）
 
-兩個最終提交是 **24e** 與 **28o**。28o 不訓練任何新模型：它是 24e，只在一種情況下改用 submission 27b 的答案。
+兩個最終提交是 **24e** 與 **29e**。29e 不訓練任何新模型：它是 **28o**（下面說明），再加上一個「替換偵測」規則。
+
+| | 24e | 28o | **29e** |
+|---|---|---|---|
+| Dev strict | 2341 | 2348 | **2350**（所有最終候選中最高） |
+| Dev refutes→NEI 錯誤 | 169 | 154 | **151** |
+| 與 24e 不同的 test 標籤 | — | 29 | 31 |
+| Kaggle public | **0.90200** | 0.90100 | 0.90100 |
+
+**替換偵測（29e 加在 28o 上的部分）。** 28o 判 NEI、但第二名是 refutes 的題目，用 CKIP 斷詞把 claim 與證據句逐詞對齊。
+若只有 1–2 處同類實詞被換掉（例如「科學家↔科研機構」），把替換後的 claim 放回去幾乎被某一句證據完整涵蓋，
+而且這個替換不是同義改寫（包含關係、相同數字、哈工大同義詞詞林、頁面別名都會擋下），就改判 refutes。
+dev 改判 4 題（3 題對），test 改判 2 題（人工閱讀兩題都對）。public 與 28o 相同（0.901）。
+
+選 29e 而不是 28o：public 相同，dev 較高，多改的兩題看起來都對。
+選 29e 作為第二個、而不是取代 24e：public 上 24e 高 0.001（幾題的差距，在雜訊範圍內），兩者互補。
+
+- Notebook：`past_notebooks/submission29/NLP_HW3_NTHU_115065538_submission29e.ipynb`
+- 上傳的檔案：`bert_student_output/past_submissions/submission-29e/submission-29e.csv`
+
+## 29e 的基礎：submission 28o（與 24e 比較）
+
+28o 不訓練任何新模型：它是 24e，只在一種情況下改用 submission 27b 的答案。
 
 ### 想解決的問題：「refutes 被判成 NEI」
 
@@ -86,7 +108,7 @@ submission 27b 的 LLM 組（X、Y）在訓練時，去掉了「由 refutes clai
 - **差距在雜訊範圍內。** public 只用部分 test，0.001 只相當於幾題。自 24e 以來的版本（27、27b、28o）都落在 0.901 ± 0.001。
 - **規則是看過 test 後才想出的。** 28o 的規則來自人工比較 24e 與 27b 在 test 上不同的題目，所以它的證據力比事先固定的實驗弱。
 
-因此 24e 仍是主要的最終提交；28o 是 dev 上最好、且 refutes→NEI 錯誤最少的版本，作為第二個提交。
+因此 24e 仍是主要的最終提交；28o 曾是第二個提交，之後由在它之上加了替換偵測的 29e 取代。
 
 - Notebook：`past_notebooks/submission28/NLP_HW3_NTHU_115065538_submission28o.ipynb`
 - 上傳的檔案：`bert_student_output/past_submissions/submission-28o/submission-28o.csv`
@@ -275,7 +297,8 @@ M 組比較不確定（0.73），但投票結果很明確。輸出：`refutes` �
 | **24e** | ＋做過 NLI 閱讀暖身的 W 組 | **2341** | **0.902** |
 | 27b | LLM 組不用「由 refutes claim 產生的假 NEI」（X、Y 組） | 2348 | 0.900 |
 | 28b–28k | 各種只分 refutes／NEI 的專家模型（都沒有通過事先固定的 gate） | ＝24e | — |
-| **28o** | 24e；24e 判 NEI 而 27b 不是時用 27b | **2348** | 0.901 |
+| 28o | 24e；24e 判 NEI 而 27b 不是時用 27b | 2348 | 0.901 |
+| **29e** | 28o＋替換偵測（同義改寫過濾） | **2350** | 0.901 |
 
 完整歷程（包括許多**沒有**幫助的想法）在 `EXPERIMENT_LOG.md`。
 所有 public 分數在 `bert_student_output/past_submissions/record`。
@@ -305,9 +328,11 @@ notebook 會重複使用 `bert_student_output/` 中先前步驟存下的結果�
 notebook 會檢查它能完全重現先前的結果，然後寫出 `submission-24e.csv`。
 建立各部分的 notebook 都在 `past_notebooks/`。
 
-**在 Kaggle 上執行。** `NLP_HW3_NTHU_115065538_kaggle_24e.ipynb`（24e）與 `NLP_HW3_NTHU_115065538_kaggle_28o.ipynb`（28o）
+**在 Kaggle 上執行。** `NLP_HW3_NTHU_115065538_kaggle_24e.ipynb`（24e）與 `NLP_HW3_NTHU_115065538_kaggle_29e.ipynb`（29e）
 共用同一個已存結果的 dataset（`kaggle_upload/cfever-saved-results.zip`）。加入競賽資料與該 dataset 作為 Input 即可，
-不需要 GPU；最後一格寫出 `/kaggle/working/submission.csv`。兩個 notebook 都已在模擬 Kaggle 的環境中確認能逐位元重現各自的 CSV。
+不需要 GPU、不需要網路（29e 用到的 CKIP 斷詞結果、同義詞詞林與 OpenCC 轉換都已存在 dataset 中）；最後一格寫出
+`/kaggle/working/submission.csv`。兩個 notebook 都已在模擬 Kaggle 的環境中（不裝 OpenCC、不連 Hugging Face）確認能逐位元重現各自的 CSV。
+28o 的 Kaggle notebook 已移到 `past_notebooks/submission28/`。
 
 ## 檔案
 

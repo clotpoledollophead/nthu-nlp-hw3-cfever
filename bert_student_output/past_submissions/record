@@ -26,6 +26,9 @@ submission-24b: 0.89900
 submission-24e: 0.90200
 submission-27: 0.90100
 submission-27b: 0.90000
+submission-28o: 0.90100
+submission-29e: 0.90100
+submission-30: 0.89900
 # Public scores above are user-reported; dev scores are tracked in EXPERIMENT_LOG.md.
 # No separately reported public score: submission-10-blend, submission-10-training,
 # submission-10b, submission-11, submission-12-bounded-bridge,
@@ -57,6 +60,8 @@ submission-27b: 0.90000
 # Current final pick: submission-24e (strict dev 0.7803 = 2341; public 0.90200). Dev and public both above 22.
 # submission-29, 29b, 29c, 29d, 29e (28o + swap detectors on NEI predictions; 29c+ with a 詞林 paraphrase filter): strict dev 2347, 2347, 2349, 2349, 2350. Not uploaded (bar 2363).
 # submission-28h, 28i, 28j, 28k, 28m (specialists: POS hint, rerankers, LLM label words, LLM reason-then-label, contrast pairs): all failed the AUC gate (0.891, 0.854, 0.894, 0.894, 0.898 vs 24e 0.913) = 24e. Not uploaded.
-# submission-30 (28o labels + evidence slot 5 re-chosen from an expanded candidate pool scored by the 20c conditional reranker): dev strict 2356 with 29e labels (+6 vs 20c evidence: 14 fixed, 8 broken). Upload pending.
+# submission-30 (28o labels + evidence slot 5 re-chosen from an expanded candidate pool scored by the 20c conditional reranker): dev strict 2356 with 29e labels (+6 vs 20c evidence: 14 fixed, 8 broken); public 0.89900 (below 28o 0.90100 and 24e). Not adopted.
 # submission-30b (leave-one-out selection of 5 of up to 8 sentences by the a-group RoBERTa): dev 2335 (9 fixed, 24 broken). Not uploaded.
-# Final Kaggle selections (user choice): submission-24e (public 0.90200) and submission-28o (public 0.90100).
+# submission-29e: public 0.90100 (= 28o; dev 2350 vs 28o 2348; 2 test labels differ from 28o, both look right by manual reading).
+# submission-28l, 28n, 30c, 30d, 31 (stacking), 32 (reversed page order), 35b (number / negation checks on 29e): strict dev 2333, 2336, 2351, 2348, 2336, 2280, 2350. Not uploaded (bar 2363).
+# Final Kaggle selections (user choice): submission-24e (public 0.90200) and submission-29e (public 0.90100; replaces 28o).

@@ -1,15 +1,17 @@
 # Written with help from Claude (Anthropic), a generative AI assistant.
-"""Build the Kaggle notebooks: a final submission (24e by default; --base 28o for the second pick) as a
-notebook that runs on Kaggle (24e -> NLP_HW3_NTHU_115065538_kaggle_24e.ipynb, 28o -> NLP_HW3_NTHU_115065538_kaggle_28o.ipynb).
+"""Build the Kaggle notebooks: a final submission (24e by default; --base 29e for the second pick, 28o for the earlier
+second pick) as a notebook that runs on Kaggle (24e -> NLP_HW3_NTHU_115065538_kaggle_24e.ipynb, and so on).
 
 It is the submission notebook with:
   - a setup cell first: on Kaggle it finds the competition files and the saved-results dataset under /kaggle/input,
     links the competition files into /kaggle/working, copies the saved results there (the notebook writes outputs),
     and, if OpenCC is not installed, provides it from the pre-converted OCNLI sentences in the dataset;
-  - a last cell that copies the result to /kaggle/working/submission.csv.
+  - a last cell that copies the result to /kaggle/working/submission.csv;
+  - the public leaderboard score filled into the report.
+29e also uses OpenCC t2s (詞林 lookup): without OpenCC it reads the pre-converted words in data/opencc_t2s.json.
 Off Kaggle (no /kaggle/input) the setup cell does nothing, so the notebook also runs locally like 24e.
 KAGGLE_INPUT_DIR / KAGGLE_WORKING_DIR override the two folders (used for the local Kaggle-layout test).
-Run from the project root:  python analysis/notebook_builders/build_nb_kaggle.py [--base 24e|28o] [--force] [--out PATH]
+Run from the project root:  python analysis/notebook_builders/build_nb_kaggle.py [--base 24e|29e|28o] [--force] [--out PATH]
 """
 import json
 import subprocess
@@ -18,7 +20,8 @@ import tempfile
 from pathlib import Path
 
 BASE = sys.argv[sys.argv.index("--base") + 1] if "--base" in sys.argv else "24e"
-assert BASE in ("24e", "28o")
+PUBLIC = {"24e": "0.90200", "28o": "0.90100", "29e": "0.90100"}
+assert BASE in PUBLIC
 DEFAULT_OUT = f"NLP_HW3_NTHU_115065538_kaggle_{BASE}.ipynb"
 OUT = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else Path(DEFAULT_OUT)
 with tempfile.TemporaryDirectory() as tmp:
@@ -63,16 +66,22 @@ if ON_KAGGLE:
         Path("opencc_shim/opencc.py").write_text(
             "import json\n"
             "_MAP = json.load(open('bert_student_output/data/ocnli_s2t.json', encoding='utf-8'))\n"
+            "try:\n"
+            "    _T2S = json.load(open('bert_student_output/data/opencc_t2s.json', encoding='utf-8'))\n"
+            "except FileNotFoundError:\n"
+            "    _T2S = {}\n"
             "class OpenCC:\n"
             "    def __init__(self, config):\n"
             "        self.config = config\n"
             "    def convert(self, text):\n"
             "        if self.config.startswith('s2t') and text in _MAP:\n"
             "            return _MAP[text]\n"
+            "        if self.config.startswith('t2s') and text in _T2S:\n"
+            "            return _T2S[text]\n"
             "        raise KeyError(f'OpenCC 未安裝，且沒有預先轉換的句子（{self.config}）：{text[:30]}')\n", encoding="utf-8")
         sys.path.insert(0, str(Path("opencc_shim").resolve()))
         sys.modules.pop("opencc", None)
-        print("OpenCC 未安裝：改用 dataset 中預先轉換的 OCNLI 句子")
+        print("OpenCC 未安裝：改用 dataset 中預先轉換的句子")
     print("工作資料夾：", Path.cwd())
 '''
 
@@ -104,6 +113,10 @@ cells.insert(1, cell("markdown", """
 cells.insert(2, cell("code", SETUP_CELL))
 report = next(i for i, c in enumerate(cells) if c["cell_type"] == "markdown" and "".join(c["source"]).startswith("# Report"))
 cells.insert(report, cell("code", FINAL_CELL))
+report += 1
+text = "".join(cells[report]["source"])
+cells[report]["source"] = text.replace("Your public leaderboard score: **待填**", f"Your public leaderboard score: **{PUBLIC[BASE]}**", 1).splitlines(keepends=True)
+assert PUBLIC[BASE] in "".join(cells[report]["source"])
 if OUT.exists() and "--force" not in sys.argv:
     raise SystemExit(f"{OUT} already exists; pass --force to overwrite")
 OUT.write_text(json.dumps(notebook, ensure_ascii=False, indent=1), encoding="utf-8")
