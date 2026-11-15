@@ -1,8 +1,8 @@
 {
   "submission": "submission-27b",
   "dev_strict": 2348,
-  "public_lb": null,
+  "public_lb": 0.9,
   "margin": 15,
-  "note": "Upload rule: a new run uploads only if its dev strict >= dev_strict + margin. A run that passes overwrites this file and becomes the current best.",
+  "note": "Upload rule: a new run uploads only if its dev strict >= dev_strict + margin. A run that passes overwrites this file and becomes the current best. 27b passed on dev (2348) but scored public 0.900 < 24e's 0.902; the final pick stays submission-24e. This file still sets the dev bar (2363).",
   "updated": "2026-11-14 23:31 by submission-27b (passed 2345)"
 }

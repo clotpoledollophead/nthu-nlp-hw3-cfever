@@ -1652,3 +1652,7 @@ Each adds one group trained like H (recipe H, N's data, seed 2030), so each is c
   for 26 (mostly real swaps), so the POS version was used. Hint rate: dev 21%; training (27e sample) supports 31%,
   refutes 30%, NEI 10%. CPU check of the hint code passed; dev/test hints cached. Queued on GPU 0 / GPU 1 after 27b / 27c.
 - A CRFV-style claim-only subtraction and a single-model probe (27c F alone, dev 2304) were checked and dropped.
+- **27b public: 0.90000** (24e 0.90200, 27 0.90100). Dev +7 over 24e did not carry to public; 24e stays the final pick
+  (rule: final pick needs both dev and public better). README and the Kaggle package stay on 24e (a 27b package was built
+  and verified identical to submission-27b.csv in a Kaggle-like layout, then reverted). `current_best.json` keeps 27b's dev
+  2348 as the bar (2363) for new runs.
