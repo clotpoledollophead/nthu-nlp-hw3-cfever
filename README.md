@@ -305,7 +305,7 @@ notebook 會重複使用 `bert_student_output/` 中先前步驟存下的結果�
 notebook 會檢查它能完全重現先前的結果，然後寫出 `submission-24e.csv`。
 建立各部分的 notebook 都在 `past_notebooks/`。
 
-**在 Kaggle 上執行。** `NLP_HW3_NTHU_115065538_kaggle.ipynb`（24e）與 `NLP_HW3_NTHU_115065538_kaggle_28o.ipynb`（28o）
+**在 Kaggle 上執行。** `NLP_HW3_NTHU_115065538_kaggle_24e.ipynb`（24e）與 `NLP_HW3_NTHU_115065538_kaggle_28o.ipynb`（28o）
 共用同一個已存結果的 dataset（`kaggle_upload/cfever-saved-results.zip`）。加入競賽資料與該 dataset 作為 Input 即可，
 不需要 GPU；最後一格寫出 `/kaggle/working/submission.csv`。兩個 notebook 都已在模擬 Kaggle 的環境中確認能逐位元重現各自的 CSV。
 

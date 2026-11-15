@@ -1,6 +1,6 @@
 # Written with help from Claude (Anthropic), a generative AI assistant.
-"""Build NLP_HW3_NTHU_115065538_kaggle.ipynb: a final submission (24e by default; --base 28o for the second pick) as a
-notebook that runs on Kaggle (24e -> NLP_HW3_NTHU_115065538_kaggle.ipynb, 28o -> NLP_HW3_NTHU_115065538_kaggle_28o.ipynb).
+"""Build the Kaggle notebooks: a final submission (24e by default; --base 28o for the second pick) as a
+notebook that runs on Kaggle (24e -> NLP_HW3_NTHU_115065538_kaggle_24e.ipynb, 28o -> NLP_HW3_NTHU_115065538_kaggle_28o.ipynb).
 
 It is the submission notebook with:
   - a setup cell first: on Kaggle it finds the competition files and the saved-results dataset under /kaggle/input,
@@ -19,7 +19,7 @@ from pathlib import Path
 
 BASE = sys.argv[sys.argv.index("--base") + 1] if "--base" in sys.argv else "24e"
 assert BASE in ("24e", "28o")
-DEFAULT_OUT = "NLP_HW3_NTHU_115065538_kaggle.ipynb" if BASE == "24e" else f"NLP_HW3_NTHU_115065538_kaggle_{BASE}.ipynb"
+DEFAULT_OUT = f"NLP_HW3_NTHU_115065538_kaggle_{BASE}.ipynb"
 OUT = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else Path(DEFAULT_OUT)
 with tempfile.TemporaryDirectory() as tmp:
     path = Path(tmp) / f"nb{BASE}.ipynb"
