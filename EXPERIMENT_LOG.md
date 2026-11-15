@@ -1680,3 +1680,18 @@ Each adds one group trained like H (recipe H, N's data, seed 2030), so each is c
 - Breakdown of 29e's 151 dev REFUTES->NEI errors (analysis/refutes_to_nei_29e.md): retrieval miss / partial 18%;
   visible one-word swap with the proof found ~28%; needs inference or world knowledge ~21%; negation / quantifier 14%;
   numbers / counting 13%; multi-sentence reasoning 5%. Test samples look similar, with visible swaps dominating.
+
+- More specialists, all below 24e's AUC 0.913 (so all = 24e): 28h (28b + POS diff hint) 0.891; 28i (Qwen3-Reranker +
+  bge-reranker) 0.854; 28j (LoRA Qwen answering 反駁/不足) 0.894; 28k (LoRA Qwen, difference then label) 0.894;
+  28m (28b + 1,616 contrast pairs) 0.898 (best specialist).
+- Other error types of 29e on dev (besides 151 R->NEI): NEI->R 127 (much looks like annotation noise), R->S 87 (one
+  subtle wrong word), S->NEI 74 (multi-sentence / inference), NEI->S 72 (one unverified extra detail ignored), S->R 60
+  (paraphrase / arithmetic), and 79 right labels with incomplete evidence.
+- Evidence: of the 79, 68 miss exactly one proof sentence; 38 are absent from every cached candidate pool. Re-selecting
+  from cached pools by claim coverage: +2. Scorer counts only the first 5 sentences (FEVER convention).
+- 30: candidate pool expanded (first-pass ranks 21-60, +-2 lines around each output sentence, first 3 lines of each
+  output page; 364k new candidates, 82 min) and scored by 20c's conditional reranker; slot 5 = best conditional score.
+  Dev complete evidence 1845 -> 1859; strict with 29e labels 2350 -> 2356 (14 fixed, 8 broken). Labels unchanged.
+  submission-30.csv = 28o labels + this evidence (test: evidence differs on 2,148 claims).
+- 30b: up to 8 candidates, keep the 5 whose removal most lowers the a-group RoBERTa's probability of the predicted label
+  (ERASER-style erasure): dev 2335 (9 fixed, 24 broken). Model reliance is not the gold proof; not used.

@@ -56,4 +56,7 @@ submission-27b: 0.90000
 # submission-28o (24e, but 27b where 24e says NEI and 27b does not): strict dev 2348 (R->NEI 154); rule chosen after a manual read of test disagreements, so public-only probe; public 0.90100 (below 24e). Not adopted.
 # Current final pick: submission-24e (strict dev 0.7803 = 2341; public 0.90200). Dev and public both above 22.
 # submission-29, 29b, 29c, 29d, 29e (28o + swap detectors on NEI predictions; 29c+ with a 詞林 paraphrase filter): strict dev 2347, 2347, 2349, 2349, 2350. Not uploaded (bar 2363).
+# submission-28h, 28i, 28j, 28k, 28m (specialists: POS hint, rerankers, LLM label words, LLM reason-then-label, contrast pairs): all failed the AUC gate (0.891, 0.854, 0.894, 0.894, 0.898 vs 24e 0.913) = 24e. Not uploaded.
+# submission-30 (28o labels + evidence slot 5 re-chosen from an expanded candidate pool scored by the 20c conditional reranker): dev strict 2356 with 29e labels (+6 vs 20c evidence: 14 fixed, 8 broken). Upload pending.
+# submission-30b (leave-one-out selection of 5 of up to 8 sentences by the a-group RoBERTa): dev 2335 (9 fixed, 24 broken). Not uploaded.
 # Final Kaggle selections (user choice): submission-24e (public 0.90200) and submission-28o (public 0.90100).
