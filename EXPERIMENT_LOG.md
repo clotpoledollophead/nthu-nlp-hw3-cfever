@@ -1656,3 +1656,17 @@ Each adds one group trained like H (recipe H, N's data, seed 2030), so each is c
   (rule: final pick needs both dev and public better). README and the Kaggle package stay on 24e (a 27b package was built
   and verified identical to submission-27b.csv in a Kaggle-like layout, then reverted). `current_best.json` keeps 27b's dev
   2348 as the bar (2363) for new runs.
+
+- 27d 2339, 27e 2338, 27f 2335 (diff hints), 28 2342 (18-model ensemble): none beat 24e on dev.
+- REFUTES/NEI specialists with a predeclared AUC gate on the 1,471 hard dev claims (24e's REFUTES share AUC 0.913):
+  28b trained Erlangshen-NLI + RoBERTa-large 0.895; 28c Erlangshen zero-shot per sentence 0.709; 28d fine-tuned per
+  sentence 0.869; 28e mDeBERTa XNLI zero-shot 0.724; 28f average of 28c/28e 0.743; 28g (28b as a last-step re-check of
+  24e's NEI) would fix 53 and break 77. All failed, so all equal 24e. A 0.7/0.3 mix test (28l preview) raised AUC to 0.915
+  but dev fell to 2333 (R->NEI 196): the mix moved the boundary toward NEI.
+- Queued: 28h (28b + POS hint), 28i (reranker specialists), 28j/28k (LoRA LLM specialist: label words / reason then label),
+  28m/28n (MiniCheck-style contrast pairs: 1,616 train-only REFUTES/NEI pairs written by Claude, second-pass verified).
+- Manual read of test claims where 24e and 27b disagree: when 24e says NEI and 27b does not, 27b looked right in most cases
+  (evidence retrieved, one-word swaps); when 24e says SUPPORTS and 27b says REFUTES, 24e looked right. 28o = 24e with 27b
+  on those claims: dev 2348 (R->NEI 154, best). Manual read of all 29 changed test claims: about 23 right, 3 wrong, 3 unclear.
+- **28o public: 0.90100** (24e 0.90200). Even a change that looked right on about 23 of 29 test claims did not move public;
+  public differences of 0.001 are within noise. 24e stays the final pick.

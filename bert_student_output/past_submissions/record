@@ -51,4 +51,7 @@ submission-27b: 0.90000
 # submission-27 (a+L+M+W+K, 26b reference combination): dev 2346 but chosen after seeing dev, so public-only probe; public 0.90100 (below 24e). Not adopted.
 # submission-27b (a+L+M+X+Y: W recipe, REFUTES-derived synthetic NEI dropped): strict dev 2348, passed the 2345 rule (predeclared); public 0.90000 (below 24e). Not adopted; 24e stays the final pick.
 # submission-27c (a+L+M+E+F: REFUTES loss weight 1.3): not uploaded (strict dev 2337).
+# submission-27d, 27e, 27f, 28: not uploaded (strict dev 2339, 2338, 2335, 2342).
+# submission-28b-28g (REFUTES/NEI specialists: trained, zero-shot NLI, fine-tuned per-sentence, cascade): all failed the predeclared AUC gate (24e 0.913; best 28b 0.895) = 24e. Not uploaded.
+# submission-28o (24e, but 27b where 24e says NEI and 27b does not): strict dev 2348 (R->NEI 154); rule chosen after a manual read of test disagreements, so public-only probe; public 0.90100 (below 24e). Not adopted.
 # Current final pick: submission-24e (strict dev 0.7803 = 2341; public 0.90200). Dev and public both above 22.
