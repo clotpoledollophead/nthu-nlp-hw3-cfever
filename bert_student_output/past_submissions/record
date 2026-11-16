@@ -65,3 +65,5 @@ submission-30: 0.89900
 # submission-29e: public 0.90100 (= 28o; dev 2350 vs 28o 2348; 2 test labels differ from 28o, both look right by manual reading).
 # submission-28l, 28n, 30c, 30d, 31 (stacking), 32 (reversed page order), 35b (number / negation checks on 29e): strict dev 2333, 2336, 2351, 2348, 2336, 2280, 2350. Not uploaded (bar 2363).
 # Final Kaggle selections (user choice): submission-24e (public 0.90200) and submission-29e (public 0.90100; replaces 28o).
+# submission-33, 33o, 34, 35, 36 (more seeds; seed-averaged 29e rule; negation / number data; sub-claim verification): strict dev 2333, 2340, 2340, 2340, 2347. Not uploaded (bar 2363).
+# submission-30e (29e labels; 30's slot 5 with a junk filter, real claims only, template claims = 29e): strict dev 2357 (rule chosen after seeing dev; predeclared three-guard rule 2349). Probe only.

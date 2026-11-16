@@ -1714,3 +1714,33 @@ Each adds one group trained like H (recipe H, N's data, seed 2030), so each is c
   number matched but the noun did not). Diagnostic: of 29e's 151 dev R->NEI, 77 contain a number but none differs from
   its best sentence only in that number (best coverage 0.20-0.78, mostly a swapped word or a fact from another page);
   the 23 negation claims (從未加入其他公司, 一生未離開亞洲) need inference: no sentence states the opposite. Not uploaded.
+
+## 2026-11-16: 33, 34, 35, 36, evidence checks, 30e (none passes the 2363 bar); 37 / 37b running
+
+Final picks unchanged: **24e (public 0.902) + 29e (public 0.901)**. Dev strict, 29e = 2350:
+
+| Run | Idea | Dev strict | Notes |
+|---|---|---|---|
+| 33 | 27b + two more seeds of the X recipe (U, V; seeds 2031 / 2035) | 2333 | U 2286, V 2292 alone (X 2295, Y 2305); R->NEI 159 = 27b. 33o (24e, else 33) 2340 |
+| 34 | 29e's rule with every LLM group seed-averaged (S, T = W recipe seeds 2031 / 2035) | 2340 | 24e' 2338, 27b' 2337, 28o' 2339; R->NEI 155. 29e reproduced exactly |
+| 35 | group E = W + ~8k rule-made negation / number examples, in place of W | 2340 | E alone 2263 vs W 2305; no gain on negation or number claims |
+| 36 | sub-claims: 16 saved models re-read each clause; 29e NEI + a clause refuted at P >= 0.6 -> REFUTES | 2347 | 49 changed: 23 right, 26 wrong; R->NEI 151 -> 128, NEI->R 127 -> 152. Thresholds 0.4-0.9: 2337-2350 |
+
+- **Seeds (33, 34):** more seeds of existing recipes lower dev by 10-17; the original seeds were probably a little lucky.
+- **36:** splitting finds refuted claims but mislabels as many gold-NEI claims whose clause is not covered by the evidence;
+  the voters cannot tell "contradicted" from "not covered". The comma split also cuts numbers ("1,800").
+- **Evidence (CPU):** of 29e's 79 right-label / incomplete-evidence dev claims only 8 have the proof inside the top-20
+  pool; 69 need 2+ sentences. Complete evidence by gold size: 1 sentence 98.1%, 2 87.1%, 3+ 69.6%. 54 dev / 138 test
+  top-5 lists hold a duplicated sentence; filling the slot gains 0 on dev (83 of the 138 are template claims): not changed.
+- **30 vs 29e on test:** identical except slot 5 on 2,148 claims (and 29e's 2 swap flips). On template claims 30's slot 5
+  is junk (year / date pages, markup, disambiguation lines) for 310 (29e: 46) and a page's first line for 480 (29e: 583).
+- **Guards on 30's slot-5 swap (29e labels):** never drop a named page's first line 2354; junk filter 2357; swap only weak
+  slots 2349; all three (the predeclared rule) **2349**: the weak-slot guard removes the gains (30's fixes mostly replace a
+  same-page sentence). Not adopted.
+- **30e (probe, chosen after seeing dev):** 29e labels + 30's slot 5 with the junk filter on real claims only; template
+  claims keep 29e's evidence exactly. Dev 2357 (14 fixed, 7 broken), the highest dev so far; test evidence differs from
+  29e on 928 real claims, labels identical. `past_submissions/submission-30e/submission-30e.csv`. Below the bar.
+- **37 / 37b (running since 08:15):** W recipe and seed + VitaminC-style contrast sets from train
+  (`nb37_aug.py`, using the cached diff hints): REFUTES evidence rewritten to the claim's word -> SUPPORTS (472); the
+  clause holding that word deleted -> NEI (471, 37 only); SUPPORTS evidence with a shared word replaced -> REFUTES (500).
+  37 = group Z (all three), 37b = group Q (no NEI leg). Primary: 29e's rule with the new group in place of W.

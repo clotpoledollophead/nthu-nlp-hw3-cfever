@@ -1,0 +1,23 @@
+{
+ "29e（20c 的證據）": {
+  "strict_hits": 2350,
+  "fixed": 0,
+  "broken": 0
+ },
+ "30（第 5 句全部改）": {
+  "strict_hits": 2356,
+  "fixed": 14,
+  "broken": 8
+ },
+ "30e（本次：過濾雜訊）": {
+  "strict_hits": 2357,
+  "fixed": 14,
+  "broken": 7
+ },
+ "test": {
+  "file": "submission-30e.csv",
+  "labels_changed_vs_29e": 0,
+  "evidence_changed_real": 928,
+  "evidence_changed_template": 0
+ }
+}
