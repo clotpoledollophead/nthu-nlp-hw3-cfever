@@ -115,6 +115,9 @@ report = next(i for i, c in enumerate(cells) if c["cell_type"] == "markdown" and
 cells.insert(report, cell("code", FINAL_CELL))
 report += 1
 text = "".join(cells[report]["source"])
+REPORT_FILE = Path(f"analysis/kaggle/report_{BASE}.md")   # full homework report, if written
+if REPORT_FILE.exists():
+    text = REPORT_FILE.read_text(encoding="utf-8").strip("\n")
 cells[report]["source"] = text.replace("Your public leaderboard score: **待填**", f"Your public leaderboard score: **{PUBLIC[BASE]}**", 1).splitlines(keepends=True)
 assert PUBLIC[BASE] in "".join(cells[report]["source"])
 if OUT.exists() and "--force" not in sys.argv:

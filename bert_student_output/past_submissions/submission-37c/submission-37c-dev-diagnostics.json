@@ -1,0 +1,188 @@
+{
+  "chosen_variant": "H",
+  "variant_strict": {
+    "N": 2330,
+    "R": 2329,
+    "H": 2333
+  },
+  "encoder_group": "a",
+  "members_dev_accuracy": {
+    "W:Qwen/Qwen3.5-0.8B": 0.7836666703224182,
+    "W:Qwen/Qwen3-0.6B": 0.7739999890327454,
+    "X:Qwen/Qwen3.5-0.8B": 0.7820000052452087,
+    "X:Qwen/Qwen3-0.6B": 0.7770000100135803,
+    "Y:Qwen/Qwen3.5-0.8B": 0.7870000004768372,
+    "Y:Qwen/Qwen3-0.6B": 0.7799999713897705,
+    "h:Qwen/Qwen3.5-0.8B": 0.9183333516120911,
+    "h:Qwen/Qwen3-0.6B": 0.8999999761581421,
+    "p:Qwen/Qwen3.5-0.8B": 0.9210000038146973,
+    "p:Qwen/Qwen3-0.6B": 0.9046666622161865,
+    "w:Qwen/Qwen3.5-0.8B": 0.9223333597183228,
+    "w:Qwen/Qwen3-0.6B": 0.9053333401679993,
+    "x:Qwen/Qwen3.5-0.8B": 0.9309999942779541,
+    "x:Qwen/Qwen3-0.6B": 0.9136666655540466,
+    "y:Qwen/Qwen3.5-0.8B": 0.9313333630561829,
+    "y:Qwen/Qwen3-0.6B": 0.9126666784286499
+  },
+  "submission 20e（A＋B＋L＋M＋N）": {
+    "accuracy": 0.800000011920929,
+    "strict_hits": 2330,
+    "cfever": 0.7766666412353516,
+    "recall_by_class": {
+      "supports": 0.843,
+      "refutes": 0.741,
+      "NOT ENOUGH INFO": 0.816
+    }
+  },
+  "submission 22（a＋L＋M＋H＋P）": {
+    "accuracy": 0.8036666512489319,
+    "strict_hits": 2337,
+    "cfever": 0.7789999842643738,
+    "recall_by_class": {
+      "supports": 0.856,
+      "refutes": 0.745,
+      "NOT ENOUGH INFO": 0.81
+    },
+    "strict_fixed_vs_20e": 53,
+    "strict_broken_vs_20e": 46
+  },
+  "submission 24e（a＋L＋M＋H＋P＋W）": {
+    "accuracy": 0.8053333163261414,
+    "strict_hits": 2341,
+    "cfever": 0.7803333401679993,
+    "recall_by_class": {
+      "supports": 0.855,
+      "refutes": 0.746,
+      "NOT ENOUGH INFO": 0.815
+    },
+    "refutes_to_nei": 169,
+    "strict_fixed_vs_20e": 56,
+    "strict_broken_vs_20e": 45
+  },
+  "submission 27（a＋L＋M＋W＋K）": {
+    "accuracy": 0.8073333501815796,
+    "strict_hits": 2346,
+    "cfever": 0.7820000052452087,
+    "recall_by_class": {
+      "supports": 0.86,
+      "refutes": 0.746,
+      "NOT ENOUGH INFO": 0.816
+    },
+    "strict_fixed_vs_20e": 59,
+    "strict_broken_vs_20e": 43
+  },
+  "submission 27b（a＋L＋M＋X＋Y）": {
+    "accuracy": 0.809333324432373,
+    "strict_hits": 2348,
+    "cfever": 0.7826666831970215,
+    "recall_by_class": {
+      "supports": 0.866,
+      "refutes": 0.755,
+      "NOT ENOUGH INFO": 0.807
+    },
+    "refutes_to_nei": 159,
+    "strict_fixed_vs_20e": 58,
+    "strict_broken_vs_20e": 40
+  },
+  "submission 28o（24e；24e 判 NEI 而 27b 不是時改用 27b）": {
+    "accuracy": 0.8090000152587891,
+    "strict_hits": 2348,
+    "cfever": 0.7826666831970215,
+    "recall_by_class": {
+      "supports": 0.866,
+      "refutes": 0.759,
+      "NOT ENOUGH INFO": 0.802
+    },
+    "refutes_to_nei": 154,
+    "strict_fixed_vs_20e": 59,
+    "strict_broken_vs_20e": 41
+  },
+  "swap_detector": {
+    "flipped": 6,
+    "gold_refutes": 2,
+    "gold_nei": 4,
+    "gold_supports": 0,
+    "paraphrase_blocked": 5
+  },
+  "submission 29e（28o＋逐組替換偵測）": {
+    "accuracy": 0.8096666932106018,
+    "strict_hits": 2350,
+    "cfever": 0.7833333611488342,
+    "recall_by_class": {
+      "supports": 0.866,
+      "refutes": 0.762,
+      "NOT ENOUGH INFO": 0.801
+    },
+    "refutes_to_nei": 151,
+    "strict_fixed_vs_20e": 62,
+    "strict_broken_vs_20e": 42
+  },
+  "24e″（a＋L＋M＋h＋p＋w；dev 無效）": {
+    "accuracy": 0.8663333058357239,
+    "strict_hits": 2513,
+    "cfever": 0.8376666903495789,
+    "recall_by_class": {
+      "supports": 0.904,
+      "refutes": 0.828,
+      "NOT ENOUGH INFO": 0.867
+    },
+    "refutes_to_nei": 119,
+    "strict_fixed_vs_20e": 194,
+    "strict_broken_vs_20e": 11
+  },
+  "27b″（a＋L＋M＋x＋y；dev 無效）": {
+    "accuracy": 0.8536666631698608,
+    "strict_hits": 2476,
+    "cfever": 0.8253333568572998,
+    "recall_by_class": {
+      "supports": 0.893,
+      "refutes": 0.815,
+      "NOT ENOUGH INFO": 0.853
+    },
+    "refutes_to_nei": 123,
+    "strict_fixed_vs_20e": 157,
+    "strict_broken_vs_20e": 11
+  },
+  "28o″（24e″；24e″ 判 NEI 而 27b″ 不是時用 27b″；dev 無效）": {
+    "accuracy": 0.8633333444595337,
+    "strict_hits": 2502,
+    "cfever": 0.8339999914169312,
+    "recall_by_class": {
+      "supports": 0.907,
+      "refutes": 0.834,
+      "NOT ENOUGH INFO": 0.849
+    },
+    "refutes_to_nei": 111,
+    "strict_fixed_vs_20e": 184,
+    "strict_broken_vs_20e": 12
+  },
+  "submission 37c（本次，29e 的規則、LLM 組用 train＋dev 重新訓練；dev 無效）": {
+    "accuracy": 0.862666666507721,
+    "strict_hits": 2500,
+    "cfever": 0.8333333134651184,
+    "recall_by_class": {
+      "supports": 0.907,
+      "refutes": 0.836,
+      "NOT ENOUGH INFO": 0.845
+    },
+    "refutes_to_nei": 109,
+    "strict_fixed_vs_20e": 185,
+    "strict_broken_vs_20e": 15
+  },
+  "dev_scores_invalid": "h, p, w, x, y were trained on train + dev",
+  "current_best": {
+    "submission": "submission-27b",
+    "dev_strict": 2348,
+    "public_lb": 0.9,
+    "margin": 15,
+    "note": "Upload rule: a new run uploads only if its dev strict >= dev_strict + margin. A run that passes overwrites this file and becomes the current best. 27b passed on dev (2348) but scored public 0.900 < 24e's 0.902; the final pick stays submission-24e. This file still sets the dev bar (2363).",
+    "updated": "2026-11-14 23:31 by submission-27b (passed 2345)"
+  },
+  "upload_threshold": 2363,
+  "upload": false,
+  "test": {
+    "file": "submission-37c.csv",
+    "labels_changed_vs_sub20e_real": 166,
+    "labels_changed_vs_sub20e_synthetic": 0
+  }
+}

@@ -1744,3 +1744,84 @@ Final picks unchanged: **24e (public 0.902) + 29e (public 0.901)**. Dev strict, 
   (`nb37_aug.py`, using the cached diff hints): REFUTES evidence rewritten to the claim's word -> SUPPORTS (472); the
   clause holding that word deleted -> NEI (471, 37 only); SUPPORTS evidence with a shared word replaced -> REFUTES (500).
   37 = group Z (all three), 37b = group Q (no NEI leg). Primary: 29e's rule with the new group in place of W.
+- **30e public: 0.89800** (29e 0.90100; identical labels, identical template-claim evidence, slot 5 differs on 928 real
+  claims). So the slot-5 swap itself loses on real test claims, and 30's 0.899 was not caused by template claims as
+  assumed. Dev and real-test swaps look alike (first-line rate 0.43 -> 0.36, page overlap with train 4-5% in both), so no
+  structural cause was found. On dev only 22 of 900 swaps changed the score (14 fixed on 11 pages, 8 broken on 8 pages);
+  dev has 448 distinct top pages for 3,000 claims, so the +6 / +7 was a few pages' worth of evidence. Evidence stays 20c's.
+- **37d (CPU): 31's combiner + 15 text features** (coverage, diff-hint swap, numbers missing from the evidence, negation,
+  length) on 29e's groups. Out-of-fold dev strict (3 fold seeds): **2327** (2334 / 2321 / 2326); probabilities only 2329;
+  text features x (log p_R - log p_N) 2334. All below 29e (2350) and the bar. R->NEI 151 -> ~131 but NEI->R 127 -> ~164.
+  The features do separate the classes on their own (best-sentence coverage: refutes 0.54, NEI 0.41, supports 0.56;
+  numbers missing from the evidence: NEI 0.21 vs refutes 0.06), but their fitted weights are near zero: the models already
+  use that information. A combiner fitted on 2,400 claims also loses ~20 to the fixed average plus 29e's override and swap
+  rules. Test (not uploaded): 138 real labels would change vs 29e.
+- **37 / 37b (contrastive evidence):** dev strict **2350** (37, group Z) and **2347** (37b, group Q), vs 29e 2350; bar 2363.
+  Z alone 2276 and Q alone 2286 vs W alone 2305. 37's NEI leg made the group lean NEI (Z: R->NEI up); 37b without it
+  traded R->NEI down for NEI->R up (Q's Qwen3.5: 192 -> 170 and 124 -> 151 vs W). In 29e's rule both land on 29e:
+  R->NEI 152 / 150. Test: 21 / 23 real labels differ from 29e. Not uploaded.
+- **Number / date checker (CPU ceiling check, 2026-11-16, not built):** on 29e's 1,026 dev NEI predictions, a rule that
+  parses Arabic and Chinese numerals (萬／億), aligns claim and evidence numbers by surrounding characters, and flips
+  NEI -> REFUTES when the aligned evidence number differs would flip 5 gold REFUTES and 31 gold NEI (net **-26**; -25 if
+  limited to second choice REFUTES). Ceiling: of 151 REFUTES->NEI errors only 74 have a number, and 41 of those have
+  every claim number in the evidence (the refuted part is not the number); just 13 have complete evidence and a claim
+  number missing from it, against 204 gold-NEI claims in the same bucket. NEI claims sit on the same pages, whose
+  evidence mentions other years and counts, so a different number is no signal. Script: scratchpad `numcheck.py`.
+- **Antonym and negation rules (CPU check, 2026-11-16, not built):** on 29e's dev non-REFUTES predictions, flip to REFUTES
+  when the claim word's antonym sits in the same 2-character context in an evidence sentence: 2-character pairs fire 4
+  times (net -2), all pairs incl. single characters (東/西, 大/小, …) 29 times (+4 -18 = -14). Negation-count mismatch with
+  the best-covering sentence (coverage >= 0.6, >= 0.8 after removing negation): fires 2 times, net 0. The training data's
+  synthetic REFUTES are exactly antonym swaps and 是→不是, so the models already catch the clear cases; what is left is
+  mostly a different entity / clause in the same sentence. Script: scratchpad `rules2.py`.
+- **Sibling-claim rule (CPU check, 2026-11-16, not built):** dev has 5,358 similar claim pairs (bigram Jaccard >= 0.5);
+  one-short-replacement pairs are mostly refutes/supports (445 of 1,239) but also NEI/NEI (361) and NEI/supports (139).
+  Rule "sibling predicted supports at >= 0.9, one short replacement, this claim predicted NEI -> REFUTES" flips 13 gold
+  REFUTES and 26 gold NEI: negative. Script: scratchpad `sib.py`.
+- **Weighted group combination (CPU check, 2026-11-16):** 8 groups of 29e (aLMHPWXY), member-level group weights. Equal
+  weights over all 18 models: 2343. In-sample fits (optimistic): log-loss weights 2345, strict coordinate search
+  (weights 0–3) 2354. Split-half (fit on 1,500, score on the other 1,500, 40 splits x 2): log-loss weights −0.3 per half
+  (37 better / 40 worse of 80), strict search −3.7 per half (10 / 66). The in-sample 2354 is overfitting; equal weights
+  stay. Agrees with the 2026-11-12 calibration test and 31 / 37d. Script: scratchpad `weights.py`.
+- **Per-type combination choice (CPU check, 2026-11-16):** for each claim type pick the best of 12 combinations (28o,
+  24e, 27b, all 18 models, 24e / 27b minus one group) on one dev half, score the other half (40 splits x 2), vs 28o.
+  Types: has number, has negation, clause count, claim length, number x clauses, domain (dev only; test has no domain
+  field). In-sample gains +3 to +13, split-half −2.2 to −4.7 per half, worse in 56–74 of 80 splits for every type.
+  Per-type choices fit noise even more than global weights (fewer claims per type). Script: scratchpad `typew.py`.
+- **More splits and weight stability (CPU, 2026-11-16):** per-bucket choice among 14 combinations by 28o's predicted
+  label, confidence margin, encoder-vs-LLM agreement, evidence page count, number, clauses: split-half −3.8 to −5.4 per
+  half, never better in more than 14/80. The top two margin terciles always keep 28o (80/80); all the room is in the
+  lowest tercile (strict acc 0.578) and the 326 encoder/LLM disagreements (0.472), where no combination wins consistently.
+  Global log-loss weights across 80 half fits are stable: encoders a 1.69 ± 0.24 (never below 1.13), Y 1.52, L 1.31;
+  H 0.23 and P 0.16 (below 0.5 in 66 / 71 of 80); W 0.82. H and P (same recipe, two seeds; W is the same recipe plus
+  warm-up) are redundant and overconfident, so log-loss pushes them down, but the same weights move strict by only −0.3
+  per half: the reweighting fixes probabilities, not the argmax on the hard claims. Script: scratchpad `typew2.py`.
+- **Post-hoc verifier ceiling (CPU, 2026-11-16):** claims whose 28o top two are REFUTES/NEI: 1,519; a perfect binary
+  verifier would fix 217. In the hard part (margin < 0.2: 140 decidable claims) 29e is right on 59.3%, so a verifier must
+  beat 59% there; each existing group alone scores 45–61% (best Y 61.4%, about +3 claims; all others below 29e). Same for
+  supports/NEI (needs > 70% at margin < 0.2) and supports/refutes (> 56%). A verifier trained on the same data and inputs
+  (26c's design) would be one more correlated reader; not built. Script: scratchpad `verif.py`.
+
+## 2026-11-16 evening: 37f, 37c, Kaggle reports, 38 / 38b (zero-shot Qwen re-check)
+
+- **37f (group G, W recipe on 8 evidence sentences):** dev strict **2347** (29e 2350; bar 2363); G alone 2296 vs W 2305;
+  R->NEI 153. 21 real test labels differ from 29e. Longer evidence did not help. Not uploaded.
+- **37c (h, p, w, x, y retrained on train + dev, 29e's rule):** 29e reproduced from the caches; dev 2500 is invalid (dev is
+  training data). Test: 61 real / 0 template labels differ from 29e (NEI->R 12, NEI->S 8, R->NEI 11, R->S 15, S->NEI 7,
+  S->R 8); real label mix 1052 / 1011 / 940 (N / S / R) vs 29e 1050 / 1019 / 934. Recommended as the next public probe;
+  replaces 29e only if public >= 0.902. Files in `past_submissions/submission-37c/`.
+- **Kaggle report cells:** full homework report (retrieval Recall@N, evidence Recall@5, classifier accuracy, ablation
+  table, failed methods with reasons, AI statement) in `analysis/kaggle/report_{24e,29e}.md`; `build_nb_kaggle.py` puts
+  them in the last cell. Dev numbers: document R@1/2/3/5 0.8585 / 0.931 / 0.9505 / 0.958, evidence R@5 0.9225,
+  accuracy 0.8053 (24e) / 0.8097 (29e).
+- **Zero-shot Qwen3-0.6B without thinking (CPU, 425 dev claims):** answers supports for 298 of 300 random claims
+  (accuracy 0.357); 49.3% on the 140 hard R/N claims. Useless as a classifier.
+- **38 (`build_nb38.py`):** re-check 29e's likely-wrong labels (real claims with 28o margin < 0.2 or encoders vs LLMs
+  disagreeing: dev 416, 29e strict-right 49.5%; test 400) with zero-shot Qwen3-0.6B and Qwen3.5-0.8B in thinking mode
+  (up to 1,024 reasoning tokens, then A / B / C letter logits). Primary: replace where both agree on a different label.
+  First run: Qwen3-0.6B finished; Qwen3.5-0.8B ran out of memory in the scoring pass (full-vocabulary logits at every
+  position, 248k vocabulary x 16 sequences x ~2k tokens). Fixed with `logits_to_keep=1` and batches of 4 (1.9 GB);
+  restarted on GPU 1 reusing the Qwen3-0.6B cache.
+- **38b (`build_nb38b.py`), queued after 38:** same flagged claims; step-by-step fact-checking prompt, 4 sampled reasoning
+  paths per model (temperature 0.6, top-p 0.95), re-classification between the ensemble's top two labels. Primary:
+  29e's second choice when the retry's share for it is >= 0.65. Arms: each model alone, 3-way majority (>= 6 of 8),
+  equal blend with 28o, thresholds 0.55–0.8 (reference).

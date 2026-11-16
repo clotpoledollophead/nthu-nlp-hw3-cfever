@@ -1,0 +1,147 @@
+{
+ "baseline_29e": 2350,
+ "stacking": {
+  "37d（29e 的組＋文字特徵）": {
+   "runs": [
+    {
+     "strict": 2334,
+     "refutes_to_nei": 131,
+     "nei_to_refutes": 159,
+     "lams": [
+      0.1,
+      0.01,
+      0.1,
+      0.01,
+      0.1
+     ]
+    },
+    {
+     "strict": 2321,
+     "refutes_to_nei": 136,
+     "nei_to_refutes": 168,
+     "lams": [
+      0.01,
+      0.001,
+      0.1,
+      0.01,
+      0.01
+     ]
+    },
+    {
+     "strict": 2326,
+     "refutes_to_nei": 129,
+     "nei_to_refutes": 165,
+     "lams": [
+      0.01,
+      0.1,
+      0.01,
+      0.01,
+      0.001
+     ]
+    }
+   ],
+   "mean_strict": 2327.0
+  },
+  "只有機率（參考，31 的「28o 的組」）": {
+   "runs": [
+    {
+     "strict": 2331,
+     "refutes_to_nei": 133,
+     "nei_to_refutes": 162,
+     "lams": [
+      0.1,
+      0.01,
+      0.1,
+      0.01,
+      0.001
+     ]
+    },
+    {
+     "strict": 2320,
+     "refutes_to_nei": 135,
+     "nei_to_refutes": 171,
+     "lams": [
+      0.001,
+      0.0001,
+      0.1,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "strict": 2336,
+     "refutes_to_nei": 128,
+     "nei_to_refutes": 167,
+     "lams": [
+      0.1,
+      0.1,
+      0.01,
+      0.1,
+      0.1
+     ]
+    }
+   ],
+   "mean_strict": 2329.0
+  },
+  "文字特徵＋交互作用（參考）": {
+   "runs": [
+    {
+     "strict": 2336,
+     "refutes_to_nei": 127,
+     "nei_to_refutes": 160,
+     "lams": [
+      0.01,
+      0.01,
+      0.1,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "strict": 2331,
+     "refutes_to_nei": 134,
+     "nei_to_refutes": 161,
+     "lams": [
+      0.01,
+      0.01,
+      0.1,
+      0.01,
+      0.0001
+     ]
+    },
+    {
+     "strict": 2334,
+     "refutes_to_nei": 129,
+     "nei_to_refutes": 159,
+     "lams": [
+      0.01,
+      0.1,
+      0.01,
+      0.01,
+      0.001
+     ]
+    }
+   ],
+   "mean_strict": 2333.6666666666665
+  }
+ },
+ "final_lam": 0.01,
+ "features": [
+  "claim_len",
+  "n_clauses",
+  "cov_best",
+  "cov_bigram",
+  "n_hint_pairs",
+  "swap_ok",
+  "swap_synonym",
+  "num_claim",
+  "num_missing",
+  "num_missing_frac",
+  "neg_claim",
+  "neg_best",
+  "neg_mismatch",
+  "n_pages",
+  "title_in_claim"
+ ],
+ "passed": false
+}

@@ -29,6 +29,7 @@ submission-27b: 0.90000
 submission-28o: 0.90100
 submission-29e: 0.90100
 submission-30: 0.89900
+submission-30e: 0.89800
 # Public scores above are user-reported; dev scores are tracked in EXPERIMENT_LOG.md.
 # No separately reported public score: submission-10-blend, submission-10-training,
 # submission-10b, submission-11, submission-12-bounded-bridge,
@@ -67,3 +68,8 @@ submission-30: 0.89900
 # Final Kaggle selections (user choice): submission-24e (public 0.90200) and submission-29e (public 0.90100; replaces 28o).
 # submission-33, 33o, 34, 35, 36 (more seeds; seed-averaged 29e rule; negation / number data; sub-claim verification): strict dev 2333, 2340, 2340, 2340, 2347. Not uploaded (bar 2363).
 # submission-30e (29e labels; 30's slot 5 with a junk filter, real claims only, template claims = 29e): strict dev 2357 (rule chosen after seeing dev; predeclared three-guard rule 2349). Probe only.
+# submission-30e: public 0.89800 (below 29e 0.90100 with identical labels and identical template-claim evidence): the slot-5 swap loses on real test claims; dev +7 did not transfer. Not adopted.
+# submission-37d (stacking + 15 claim/evidence text features): out-of-fold dev 2327 (probabilities only 2329). Not uploaded (bar 2363).
+# submission-37, 37b (W recipe + contrastive evidence, with / without the NEI leg): strict dev 2350, 2347. Not uploaded (bar 2363).
+# submission-37f (W recipe reading 8 evidence sentences, group G, in 29e's rule): strict dev 2347 (G alone 2296 vs W 2305). Not uploaded (bar 2363).
+# submission-37c (29e's rule with every LLM group retrained on train + dev): dev invalid (2500, dev is training data); 29e reproduced; 61 real / 0 template test labels differ from 29e. Public-only probe: replaces 29e only if public >= 0.902.
