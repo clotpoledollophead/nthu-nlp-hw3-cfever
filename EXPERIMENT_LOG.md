@@ -1825,3 +1825,25 @@ Final picks unchanged: **24e (public 0.902) + 29e (public 0.901)**. Dev strict, 
   paths per model (temperature 0.6, top-p 0.95), re-classification between the ensemble's top two labels. Primary:
   29e's second choice when the retry's share for it is >= 0.65. Arms: each model alone, 3-way majority (>= 6 of 8),
   equal blend with 28o, thresholds 0.55–0.8 (reference).
+- **37c public: 0.89800** (29e 0.90100). About 10 of its 61 changed real claims are public, so −0.003 is about 3 claims
+  net worse: within noise, but the wrong direction and below the 0.902 rule. Not adopted; final picks stay 24e + 29e.
+  Adding dev to training (about 10% more real claims) did not help on public.
+- **38 result:** primary (both agree) dev strict **2316** (129 changed: 25 fixed, 59 broken); Qwen3-0.6B alone 2273,
+  Qwen3.5-0.8B alone 2273; "both agree on 29e's second choice" 2345. On the 416 flagged dev claims: accuracy 35.6% /
+  37.3% vs 29e 55.0%; ordering the top two (369 claims): 51.2% / 58.0% vs 29e 62.1%. Qwen3-0.6B answers supports 287
+  times; Qwen3.5-0.8B never closes its thinking within 1,024 tokens (mean 3,150 chars) and almost never answers NEI (2).
+  Test: 148 labels would change (mostly toward supports). Not uploaded.
+- **Two-option prompt (CPU, Qwen3-0.6B, no thinking, 369 flagged dev claims with gold in the top two):** right 55.8%
+  (29e 62.1%); with 29e's probabilities shown in the prompt 55.3%, agreeing with 29e only 52.6%: the model ignores them.
+  Optimistic dev strict (only those claims replaced) 2326 / 2324.
+- **38b stopped** before finishing (replaced by 38c); no results.
+- **38c (`build_nb38c.py`):** Qwen3.5-0.8B only, thinking budget 3,072 tokens, 2 sampled paths, two-option prompt
+  (the ensemble's top two labels in fixed label order, with refutes = contradiction and NEI = missing but not contradicted
+  spelled out). Thinking closed 0.0% of the time even at 3,072 tokens (mean 9,128 chars). Choosing between the top two
+  (369 flagged dev claims): **56.4%** vs 29e 62.1% (38: 58.0%). Primary (switch at mean prob >= 0.65): dev strict
+  **2348** (86 changed: 34 fixed, 36 broken); single path 2340; thresholds 0.5 / 0.55 / 0.6 / 0.7 / 0.75 / 0.8:
+  2326 / 2333 / 2337 / 2352 / 2350 / 2348 (all noise around 29e's 2350). Test: 90 labels differ from 29e. Not uploaded.
+  Conclusion: sub-1B zero-shot models cannot re-judge the hard REFUTES/NEI claims better than the ensemble; stop this line.
+- **37e (pseudo-labels, group T):** W recipe plus 1,572 confident real test claims (28o prob >= 0.9 and agreeing with
+  29e) as extra training data. T alone 2292 (W 2305); 24e with W -> T 2336 (24e 2341); in 29e's rule **2350** (= 29e).
+  Test: 31 real labels differ from 29e. Not uploaded (bar 2363).

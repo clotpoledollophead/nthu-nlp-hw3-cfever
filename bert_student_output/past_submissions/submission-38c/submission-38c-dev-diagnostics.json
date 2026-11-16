@@ -1,0 +1,55 @@
+{
+ "29e": {
+  "strict_hits": 2350
+ },
+ "primary: other label if mean prob >= 0.65": {
+  "strict_hits": 2348,
+  "changed": 86,
+  "fixed": 34,
+  "broken": 36
+ },
+ "single path, >= 0.65": {
+  "strict_hits": 2340,
+  "changed": 104,
+  "fixed": 36,
+  "broken": 46
+ },
+ "threshold 0.5": {
+  "strict_hits": 2326,
+  "changed": 223,
+  "fixed": 79,
+  "broken": 103
+ },
+ "threshold 0.55": {
+  "strict_hits": 2333,
+  "changed": 174,
+  "fixed": 61,
+  "broken": 78
+ },
+ "threshold 0.6": {
+  "strict_hits": 2337,
+  "changed": 125,
+  "fixed": 43,
+  "broken": 56
+ },
+ "threshold 0.7": {
+  "strict_hits": 2352,
+  "changed": 59,
+  "fixed": 24,
+  "broken": 22
+ },
+ "threshold 0.75": {
+  "strict_hits": 2350,
+  "changed": 35,
+  "fixed": 14,
+  "broken": 14
+ },
+ "threshold 0.8": {
+  "strict_hits": 2348,
+  "changed": 20,
+  "fixed": 6,
+  "broken": 8
+ },
+ "upload": false,
+ "test_labels_changed_vs_29e": 90
+}

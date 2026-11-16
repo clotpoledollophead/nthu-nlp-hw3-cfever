@@ -1,0 +1,31 @@
+{
+ "29e": {
+  "strict_hits": 2350
+ },
+ "Qwen3-0.6B alone": {
+  "strict_hits": 2273,
+  "changed": 261,
+  "fixed": 51,
+  "broken": 128
+ },
+ "Qwen3.5-0.8B alone": {
+  "strict_hits": 2273,
+  "changed": 250,
+  "fixed": 46,
+  "broken": 123
+ },
+ "both agree (primary)": {
+  "strict_hits": 2316,
+  "changed": 129,
+  "fixed": 25,
+  "broken": 59
+ },
+ "both agree, 29e's second choice": {
+  "strict_hits": 2345,
+  "changed": 64,
+  "fixed": 21,
+  "broken": 26
+ },
+ "upload": false,
+ "test_labels_changed_vs_29e": 148
+}

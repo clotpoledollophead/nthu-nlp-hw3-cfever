@@ -73,3 +73,6 @@ submission-30e: 0.89800
 # submission-37, 37b (W recipe + contrastive evidence, with / without the NEI leg): strict dev 2350, 2347. Not uploaded (bar 2363).
 # submission-37f (W recipe reading 8 evidence sentences, group G, in 29e's rule): strict dev 2347 (G alone 2296 vs W 2305). Not uploaded (bar 2363).
 # submission-37c (29e's rule with every LLM group retrained on train + dev): dev invalid (2500, dev is training data); 29e reproduced; 61 real / 0 template test labels differ from 29e. Public-only probe: replaces 29e only if public >= 0.902.
+# submission-37c: public 0.89800 (29e 0.90100, 24e 0.90200; 61 real labels differ from 29e, about 10 of them public): not adopted. Final picks stay 24e + 29e.
+# submission-38, 38c (zero-shot Qwen re-check of 29e's flagged claims; 38c = two-option, Qwen3.5-0.8B, 3,072-token thinking): strict dev 2316, 2348 (29e 2350). Not uploaded (bar 2363).
+# submission-37e (W recipe + 1,572 confident test pseudo-labels, group T, in 29e's rule): strict dev 2350 (T alone 2292 vs W 2305). Not uploaded (bar 2363).
