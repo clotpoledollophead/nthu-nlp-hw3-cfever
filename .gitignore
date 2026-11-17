@@ -38,3 +38,7 @@ venv/
 analysis/.gpu*.lock
 /analysis/queue_*_smoke_result.ipynb
 /kaggle_upload/
+
+# Downloaded Stanza parser model (CPU checks 44) and third-party papers
+/bert_student_output/data/stanza/
+/analysis/*.pdf

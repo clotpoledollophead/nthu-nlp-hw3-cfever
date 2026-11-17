@@ -8,6 +8,12 @@ Both use the W recipe and seed (24e: H + OCNLI warm-up, N data, seed 2030), so t
   41b (group D, NEI by deleting part of an evidence sentence; Atanasova et al., TACL 2022): W's data, but up to 3,000 of
       the synthetic NEI examples are replaced by NEI examples made from SUPPORTS claims: one clause of a gold evidence
       sentence that holds claim content found nowhere else in the context is deleted (the rest of the sentence stays).
+  42t (group U): 42's VitaminC pairs machine-translated to Chinese (Helsinki-NLP/opus-mt-en-zh, a 78M Marian
+      translation model, not an LLM; OpenCC s2t), keeping only pairs whose translation keeps every number and ends
+      in a complete sentence, and cases whose translated evidence texts stay near-identical (difflib ratio >= 0.6).
+  42 (group V, VitaminC warm-up; Schuster et al., NAACL 2021): W's data and recipe, but the warm-up set is OCNLI
+      (entailment / contradiction) plus up to 30,000 VitaminC pairs from real Wikipedia revisions (English; contrastive
+      cases only, i.e. a case_id whose pairs carry at least two different labels; all three labels kept).
 Fixed in advance: primary = 29e's rule (28o + swap detector) with the new group in place of W in 24e. Bar: current_best + 15.
 Run from the project root:  python analysis/notebook_builders/build_nb41{a,b}.py [--force] [--out PATH]
 """
@@ -17,9 +23,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-VARIANT = globals().get("VARIANT", "a")         # "a" = 41a (soft R/N targets), "b" = 41b (clause-deletion NEI)
-TAG, G = "41" + VARIANT, {"a": "J", "b": "D"}[VARIANT]
-RECIPE = {"a": "HNS", "b": "HN"}[VARIANT]
+VARIANT = globals().get("VARIANT", "a")         # "a" = 41a (soft R/N targets), "b" = 41b (clause-deletion NEI), "v" = 42 (VitaminC)
+TAG, G = {"a": "41a", "b": "41b", "v": "42", "t": "42t"}[VARIANT], {"a": "J", "b": "D", "v": "V", "t": "U"}[VARIANT]
+RECIPE = {"a": "HNS", "b": "HN", "v": "HNV", "t": "HNV"}[VARIANT]
 OUT = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else Path(f"NLP_HW3_NTHU_115065538_submission{TAG}.ipynb")
 with tempfile.TemporaryDirectory() as tmp:
     path = Path(tmp) / "nb29e.ipynb"
@@ -134,8 +140,104 @@ if TRAIN_LIMIT:
     e_claims, e_contexts, e_targets = ([column[j] for j in picked] for column in (e_claims, e_contexts, e_targets))
 print("新組訓練筆數：", len(e_claims), {labels[k]: v for k, v in sorted(collections.Counter(e_targets).items())})
 """
+DATA_V = r"""
+# Written with help from Claude (Anthropic), a generative AI assistant.
+# 42：VitaminC（Schuster et al., NAACL 2021）加入 warm-up。VitaminC 的 claim／證據來自真實的 Wikipedia 修訂：
+# 同一個 case 的證據只差一個事實，標籤就不同，正好是 CFEVER 剩下的錯誤（只差一個詞的 refutes／NEI）。
+# 只用真實修訂（revision_type == "real"；不用 synthetic），只用至少有兩種標籤的 case，三種標籤都保留；英文原文（Qwen 讀得懂），不翻譯。
+VIT_URL = "https://huggingface.co/datasets/tals/vitaminc/resolve/main/train.jsonl"
+VIT_MAX = 30000   # 事先固定：約與 OCNLI 的 entailment／contradiction 同量
+def load_vitaminc():
+    path = OUTPUT_DIR / "data" / "vitaminc" / "train.jsonl"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        import requests
+        response = requests.get(VIT_URL, timeout=600)
+        response.raise_for_status()
+        path.write_bytes(response.content)
+        print("已下載 VitaminC：", VIT_URL, "→", path)
+    rows = [json.loads(line) for line in path.open(encoding="utf-8") if line.strip()]
+    rows = [r for r in rows if r["revision_type"] == "real" and r["label"].upper() in label_to_id]
+    by_case = collections.defaultdict(list)
+    for r in rows:
+        by_case[r["case_id"]].append(r)
+    cases = sorted(c for c, rs in by_case.items() if len({r["label"] for r in rs}) >= 2)
+    random.Random(SEED + 42).shuffle(cases)
+    picked = []
+    for c in cases:
+        if len(picked) >= VIT_MAX:
+            break
+        picked += by_case[c]
+    picked = picked[:VIT_MAX]
+    return [r["evidence"] for r in picked], [r["claim"] for r in picked], [label_to_id[r["label"].upper()] for r in picked], [r["case_id"] for r in picked]
+*vit, vit_case = load_vitaminc()
+vit = tuple(vit)
+__TRANS__warm = tuple(list(a) + list(b) for a, b in zip(ocnli["train"], vit))
+order = list(range(len(warm[2])))
+random.Random(SEED + 43).shuffle(order)
+warm = tuple([column[j] for j in order] for column in warm)
+if TRAIN_LIMIT:
+    warm = tuple(column[:TRAIN_LIMIT] for column in warm)
+RECIPE_FP["HNV"] = RECIPE_FP["HN"] + ("VitaminC real contrastive warm-up", VIT_URL, VIT_MAX, fingerprint(vit))   # 42t：vit 是譯文，fingerprint 不同
+e_claims, e_contexts, e_targets = nei_claims, nei_contexts, nei_targets   # 與 W 組相同的 CFEVER 資料（smoke 時已抽樣）
+print("VitaminC：", len(vit[2]), {labels[k]: v for k, v in sorted(collections.Counter(vit[2]).items())},
+      "｜warm-up 合計：", len(warm[2]), {labels[k]: v for k, v in sorted(collections.Counter(warm[2]).items())})
+print("範例：證據＝", vit[0][0][:120], "／敘述＝", vit[1][0], "→", labels[vit[2][0]])
+"""
+TRANS = r'''
+# 42t：把上面選出的 VitaminC 翻成中文（Helsinki-NLP/opus-mt-en-zh：7,800 萬參數的 Marian 翻譯模型，不是 LLM），再用 OpenCC 轉繁體。
+# 事先固定的過濾：(1) 原文的每個數字都出現在譯文中；(2) 譯文以完整的句子結尾（不以逗號等結尾，避免翻譯中途停止而漏掉內容）；
+# (3) 同一個 case 中不同的證據，譯文仍然幾乎相同（difflib ratio ≥ 0.6），保留「只差一個事實」的性質。
+MT_MODEL, MT_BEAMS, MT_MIN_RATIO = "Helsinki-NLP/opus-mt-en-zh", 4, 0.6
+import difflib
+from transformers import MarianMTModel, MarianTokenizer
+texts = sorted(set(vit[0]) | set(vit[1]))
+mt_path = OUTPUT_DIR / "data" / "vitaminc" / f"zh_{fingerprint(MT_MODEL, MT_BEAMS, texts)}.json"
+if mt_path.exists():
+    zh = json.loads(mt_path.read_text(encoding="utf-8"))
+else:
+    mt_tok = MarianTokenizer.from_pretrained(MT_MODEL)
+    mt = MarianMTModel.from_pretrained(MT_MODEL).to(device).eval()
+    assert sum(p.numel() for p in mt.parameters()) < MAX_PARAMETERS
+    if device.type == "cuda":
+        mt = mt.half()
+    zh, order = {}, sorted(range(len(texts)), key=lambda k: len(texts[k]))
+    started = time.time()
+    for start in range(0, len(order), 64):
+        batch = [texts[k] for k in order[start:start + 64]]
+        with torch.no_grad():
+            enc = mt_tok(batch, return_tensors="pt", padding=True, truncation=True, max_length=256).to(device)
+            out = mt.generate(**enc, num_beams=MT_BEAMS, max_new_tokens=320)
+        for src, tgt in zip(batch, mt_tok.batch_decode(out, skip_special_tokens=True)):
+            zh[src] = to_traditional(tgt)
+    mt_path.write_text(json.dumps(zh, ensure_ascii=False), encoding="utf-8")
+    print(f"已翻譯 {len(texts)} 句：{(time.time() - started) / 60:.1f} 分鐘 → {mt_path.name}")
+    del mt
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
+digits = lambda text: re.findall(r"\d+", text.replace(",", ""))
+def good(src):
+    tgt = zh[src].strip()
+    return all(d in tgt.replace(",", "") for d in digits(src)) and not re.search(r"[，,、：:；;（(]$", tgt) and len(tgt) >= 4
+_by_case = collections.defaultdict(list)
+for n, cid in enumerate(vit_case):
+    _by_case[cid].append(n)
+keep = []
+for cid, rows in _by_case.items():
+    if not all(good(vit[0][n]) and good(vit[1][n]) for n in rows):
+        continue
+    evs = sorted({zh[vit[0][n]] for n in rows})
+    if all(difflib.SequenceMatcher(None, a, b).ratio() >= MT_MIN_RATIO for a in evs for b in evs if a < b):
+        keep += rows
+keep.sort()
+print(f"42t：翻譯後保留 {len(keep)}／{len(vit[2])} 筆（{len({vit_case[n] for n in keep})} 個 case）")
+for n in keep[:3]:
+    print("  ", labels[vit[2][n]], "｜", zh[vit[1][n]], "｜", zh[vit[0][n]][:80])
+vit = ([zh[vit[0][n]] for n in keep], [zh[vit[1][n]] for n in keep], [vit[2][n] for n in keep])
+'''
+DATA_V, DATA_T = DATA_V.replace("__TRANS__", ""), DATA_V.replace("__TRANS__", TRANS)
 cells.insert(i + 1, {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [],
-                     "source": ({"a": DATA_A, "b": DATA_B}[VARIANT]).strip("\n").splitlines(keepends=True)})
+                     "source": ({"a": DATA_A, "b": DATA_B, "v": DATA_V, "t": DATA_T}[VARIANT]).strip("\n").splitlines(keepends=True)})
 
 
 def runs(text):
@@ -146,8 +248,14 @@ def runs(text):
     text = swap(text, "grad_accum=None, epochs=None):", "grad_accum=None, epochs=None, soft=False):")
     text = swap(text, "                loss = torch.nn.functional.cross_entropy(logits.float(), batch_targets)",
                 "                loss = torch.nn.functional.cross_entropy(logits.float(), SOFT_RN_MATRIX.to(device)[batch_targets] if soft else batch_targets)")
-    text = text.replace('run_recipe in ("H", "HN")', 'run_recipe in ("H", "HN", "HNS")')
-    text = swap(text, 'if run_recipe == "HN" and not (ckpt_dir', 'if run_recipe in ("HN", "HNS") and not (ckpt_dir')
+    text = text.replace('run_recipe in ("H", "HN")', 'run_recipe in ("H", "HN", "HNS", "HNV")')
+    text = swap(text, 'if run_recipe == "HN" and not (ckpt_dir', 'if run_recipe in ("HN", "HNS", "HNV") and not (ckpt_dir')
+    # 42: the new group's warm-up set is OCNLI + VitaminC (W keeps OCNLI only)
+    text = swap(text, """                    print(f"  OCNLI warm-up：{len(ocnli['train'][2])} 筆，{WARMUP_EPOCHS} epoch", flush=True)
+                    model = train_llm(model, tok, encode_prompts(tok, ocnli["train"][1], ocnli["train"][0]), ocnli["train"][2],""",
+                """                    warm_set = warm if run_recipe == "HNV" else ocnli["train"]
+                    print(f"  warm-up：{len(warm_set[2])} 筆，{WARMUP_EPOCHS} epoch", flush=True)
+                    model = train_llm(model, tok, encode_prompts(tok, warm_set[1], warm_set[0]), warm_set[2],""")
     text = swap(text, "model = train_llm(model, tok, train_encoded, run_targets, answer_ids, learning_rate, run_seed, ckpt_dir,",
                 'model = train_llm(model, tok, train_encoded, run_targets, answer_ids, learning_rate, run_seed, ckpt_dir, soft=run_recipe == "HNS",')
     return text
@@ -201,10 +309,16 @@ if not SMOKE:
 METHOD = {"a": ("W 方式（24e：H＋OCNLI warm-up、N 組資料、seed 2030）的 J 組，CFEVER 的訓練在 REFUTES／NEI 之間用 soft target："
                  "refutes → (0, 0.85, 0.15)、NEI → (0, 0.15, 0.85)，supports 不變（AmbiFC, Glockner et al., TACL 2024；"
                  "fact-checking 資料約 16% 標錯或模稜兩可, arXiv 2506.13342）。"),
+          "v": ("W 方式（24e：H＋OCNLI warm-up、N 組資料、seed 2030）的 V 組，warm-up 另加 3 萬筆 VitaminC（Schuster et al., NAACL 2021）"
+                "真實 Wikipedia 修訂的對比樣本：同一個 case 的證據只差一個事實，標籤就不同；英文原文、三種標籤都保留。"),
+          "t": ("與 42 相同，但 VitaminC 先用翻譯模型（Helsinki-NLP/opus-mt-en-zh，7,800 萬參數，不是 LLM）翻成中文、轉成繁體，"
+                "只保留數字完整、句子完整、而且同一 case 的譯文仍幾乎相同的樣本。"),
           "b": ("W 方式（24e：H＋OCNLI warm-up、N 組資料、seed 2030）的 D 組，資料中最多 3,000 筆合成 NEI 換成「刪掉證據句中含有 claim 內容的一個子句」"
                 "做出的 NEI（只用 SUPPORTS claim；Atanasova et al., *Fact Checking with Insufficient Evidence*, TACL 2022）。")}[VARIANT]
-TITLE = {"a": "REFUTES／NEI soft target", "b": "刪掉部分證據句的 NEI"}[VARIANT]
+TITLE = {"a": "REFUTES／NEI soft target", "b": "刪掉部分證據句的 NEI", "v": "VitaminC 對比樣本 warm-up", "t": "翻成中文的 VitaminC warm-up"}[VARIANT]
 WHY = {"a": "29e 的 NEI→REFUTES 錯誤中很多看起來是標註雜訊；硬標籤逼模型在這個邊界上過度自信。",
+       "v": "OCNLI warm-up 是最後一個有效的改進；VitaminC 的對比樣本直接針對「只差一個事實」的 claim。",
+       "t": "與 42 比較：warm-up 的語言與 CFEVER 相同是否有幫助。",
        "b": "原本的合成 NEI 是刪掉整句或整頁證據，模型學到「沒有證據＝NEI」；29e 有 72 題 NEI→SUPPORTS 是忽略了一個沒被證實的細節。"}[VARIANT]
 cells[0]["source"] = f"""# CFEVER：Submission {TAG} — {TITLE}
 

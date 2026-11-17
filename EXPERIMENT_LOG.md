@@ -1932,3 +1932,97 @@ Final picks unchanged: **24e (public 0.902) + 29e (public 0.901)**. Dev strict, 
   comments, messages and combination labels of the code cells; logic, file names and cache prefixes are unchanged.
   The reports' test-difference section now uses the 110-claim read with its caveat (public does not support
   "組合甲 is much worse"). All four notebooks reproduce their CSVs byte for byte in the Kaggle-like layout.
+- **41a / 41b finished (15:50 / 16:18), not uploaded:** 29e's rule with W replaced by J (soft R/N targets) dev 2346,
+  by D (partial-deletion NEI) dev 2345 (29e 2350). J alone 2297, D alone 2305 (W 2305). Errors alone (gold->pred):
+  W R->N 187 / N->R 114 / S->N 95; J 196 / 112 / 85; D 196 / 104 / 108. Both made REFUTES->NEI slightly worse.
+  Using their labels only where the ensemble margin < 0.02–0.2: dev 2346–2348; on 41c / 37e the manually read test
+  changes tie or lose at every gate.
+- **41d check (CPU, not built): group J as a verifier after 41c.** Where 41c's merged margin < gate, switch to the other
+  top-two label if J's two models give it >= share of the two-label mass. Dev (on 41c's 5 CV seeds, 41c mean 2350.8):
+  gate 0.05 / share 0.8 = 2351.8 (1 dev change), every other setting 2344.8–2350.8. Test: 1–28 changes; on manually
+  read claims J's label is right less often than 41c's at every setting (e.g. 0.2 / 0.7: 3 vs 12 of 15). Not adopted.
+- **42 (`build_nb42.py` -> `build_nb41.py` variant "v"), launched 2026-11-17 on GPU 0:** group V = W recipe and seed, but
+  the warm-up set is OCNLI (entailment / contradiction) + 30,000 VitaminC pairs (Schuster et al., NAACL 2021) from real
+  Wikipedia revisions only (no synthetic), contrastive cases only (a case_id with >= 2 labels; 80,939 such cases),
+  all three labels (S 14,998 / R 8,626 / NEI 6,376), English as is (no translation). Downloaded in code from the
+  Hugging Face dataset tals/vitaminc. Fixed in advance: primary = 29e's rule with V in place of W; bar 2363.
+- **42t (`build_nb42t.py` -> `build_nb41.py` variant "t"), launched 2026-11-17 on GPU 1:** group U = 42's VitaminC
+  selection machine-translated to Chinese with Helsinki-NLP/opus-mt-en-zh (78M Marian translation model, not an LLM;
+  beam 4; OpenCC s2t), cached in `data/vitaminc/zh_*.json`. Filters fixed in advance: every number of the source in the
+  translation; translation does not end mid-sentence; within a case the translated evidence texts stay near-identical
+  (difflib ratio >= 0.6). A spot check showed opus-mt can drop a clause ("was the 5th most populous English district"),
+  hence the filters. Note for the report: this is machine-translated (generated) training data and must be disclosed.
+- **Adding the spare groups to the ensemble (CPU check, 2026-11-17):** in 29e's rule, adding T / J / D / K to 組合甲:
+  2344–2350 (29e 2350); one flat average of all groups: 2336–2343. More Qwen variants are near-copies (93–94% agreement).
+- **43a / 43b (`build_nb43.py`), queued behind 42 (GPU 0) and 42t (GPU 1):** new encoder group e added to group a in BOTH
+  ensembles of 29e's rule, then the same merge rule and swap detector. 43a: hfl/chinese-electra-180g-large-discriminator
+  (lr 1e-5) + BAAI/bge-reranker-v2-m3 (lr 1e-5). 43b: the two plus IDEA-CCNL/Randeng-T5-784M-MultiTask-Chinese
+  (T5ForSequenceClassification, 752M, lr 5e-5). Group a's recipe otherwise (cls_* training data, 2 epochs, batch 4 x 4,
+  length 512, seed 2026). 43b trains the T5 and waits for 43a's caches for the other two.
+- **43c (`build_nb43c.py`), queued on GPU 0 behind 42 and 43a:** 43a's two models + nghuyong/ernie-3.0-xbase-zh (296M,
+  lr 2e-5; 0.12% unknown tokens on traditional text, so no simplified conversion). Trains ERNIE only, reuses 43a's caches.
+- **Idea 44 pre-check: memory of labelled training claims (CPU, `scratchpad/memcheck.py`, not built):** on the 263
+  decidable hard dev claims (margin < 0.2; 29e right 62.0%). Edit-pattern nearest neighbours over train (21 rule
+  features, no model probabilities, restricted to the candidate pair): k = 10 / 25 / 50 / 100 -> 48.7 / 49.8 / 56.3 /
+  54.0% (edit columns only 49.0 / 54.4%); "always the more frequent train label" 54.4%. Where the k=50 vote disagrees with
+  29e (119 claims): memory right 52, 29e 67. REFUTES/NEI pairs (146): 54.8% vs 61.0%. Near-duplicate train claims
+  (bigram Jaccard >= 0.5) exist for 1 of 263; gold evidence page also in train for 7 of 263. A knowledge graph from
+  train has almost nothing to retrieve for these claims, and the edit-pattern memory is near the label prior. Not built.
+- **Claim-vs-evidence graph pre-check (CPU, cached CKIP alignment hints of 29e's swap detector, not built):** a "graph
+  conflict" = an aligned same-type substitution (claim says a where the evidence says b). On the 1,472 dev claims whose
+  top two are REFUTES/NEI: conflict 235 claims, 71% gold REFUTES; no conflict 1,237, 40% REFUTES. Rule "conflict ->
+  REFUTES, else NEI" 62.2% vs 29e 83.6%. On the 146 hard ones (margin < 0.2) the signal reverses: conflict 23 claims,
+  39% REFUTES; rule 43.2% vs 29e 61.0%. The models already use the conflict signal; on the hard claims a conflict is
+  as often an annotator NEI as a REFUTES. Not built.
+- **44a / 44b (CPU check, `scratchpad/kg44.py`; CKIP segmentation + Stanza zh-hant dependency parse, not built):**
+  44a extracts (subject, predicate, object/modifier) triples from claim and top-5 evidence (pronoun / missing subject ->
+  page title; predicate match by identity, 同義詞詞林 or bigram overlap) and calls a claim conflict / missing /
+  supported. 44b flags a claim that adds a scope or quantity expression (超過, 以上, 第一, 唯一, 至今, 最, 千多年 ...)
+  absent from the evidence. On 1,472 REFUTES/NEI top-two dev claims: conflict 397 (52% gold REFUTES), missing 946 (39%),
+  supported 67 (76%); scope flag 156 (31% REFUTES). On the 146 hard ones (margin < 0.2): conflict 36 (69% REFUTES, 29e
+  right 67%), missing 93 (52%), scope flag 9 (67% REFUTES, opposite of the hypothesis). Rules fixed in advance on 29e's
+  hard R/N claims: 44a (conflict -> R, missing -> N) dev 2340, changed 80, fixed 32 / broke 42; test 83 changes, on
+  manually read claims new right 1 vs 29e 20. 44b (flag -> N) dev 2347, test 14 changes, read 5: new 0 vs 29e 5.
+  Follow-up chosen after seeing results: conflict-only -> REFUTES dev 2351 (6 fixed / 5 broken), 21 test changes, none
+  manually read. Triples separate REFUTES/NEI on hard claims better than word alignment (69% vs 39% REFUTES among
+  conflicts) but "missing" is not evidence of NEI, and parses are noisy. Not built.
+
+### 44c (CPU check, not built): triples as a SUPPORTS/REFUTES verifier
+- Same triple extraction as 44a (CKIP + Stanza, page-title subject fallback), applied to claims whose 28o top two are SUPPORTS/REFUTES.
+- Dev, all 544 S/R top-two claims: conflict 182 (55% gold REFUTES), missing 307 (53%), supported 35 (49% REFUTES). Hard (margin < 0.2) 52: conflict 13 (54% REFUTES, 29e right 69%), supported 1.
+- Rule fixed in advance (hard claims: conflict -> REFUTES, supported -> SUPPORTS):
+  - on 29e: dev 2349 (29e 2350), test 18 changes, judged 4 vs 4.
+  - on 41c (5 CV seeds rebuilt from the rule_step cache; test rebuild matches the csv): dev 2349.8 vs 41c 2350.8; test 15 changes, judged 3 vs 3.
+  - conflict only on 41c: 2348.8; supported only on 41c: 2351.8 (1.2 changes per seed, 8 test changes, judged 0 vs 2).
+- Conclusion: no S/R signal (conflict and supported are both ~50% REFUTES). Not built.
+
+### Error distribution and evidence-miss check (CPU, 29e dev)
+- 650 strict errors: 495 label wrong with evidence found or gold NEI, 76 label wrong + evidence missed, 79 label right + evidence missed.
+- Label confusions: R<->N 278, S<->R 147, S<->N 146. Margin < 0.2 holds 294 claims / ~146 errors; ~500 errors are at margin >= 0.2.
+- Evidence misses (gold S/R): single-sentence gold sets 24/1273, multi-sentence 131/727. Retrieval keeps exactly 5 (no rank 6+).
+- 193 missing gold sentences: 84 on a page already in the top 5 (71 claims need only that), 24 on a page linked from a top-5 sentence, 28 page title in top-5 text, 8 title in claim, 39 unreachable by these rules.
+- Same-page missing line vs nearest retrieved line: ±1 35, ±2 11, ±3 8, line 0 11, ±4+ 19.
+- Every missed claim has >= 1 non-gold slot in its top 5 (mostly 3-4), but dropping rank 5 for all claims loses 28 found claims.
+- Naive swaps of rank 5 (rank-1 page next line / previous line / line 0): dev 2344 / 2350 / 2350. No gain without a scorer that sees context.
+
+### 45 (running): context-aware evidence slot-filler
+- Cross-encoder hfl/chinese-macbert-large (lr 2e-5, 1 epoch, bs 16, max 256), input = claim || title｜anchor sentence｜candidate.
+- Candidates: the top-5 sentences, lines ±1..±3 around them, line 0 of their pages. Anchor = the top-5 sentence the candidate sits next to.
+- Train only: simulated top 5 = sub15 DeBERTa pool top 5 (99.6% contain a gold sentence, so only 304 positives fell outside it);
+  added a second view per multi-sentence gold set (keep one gold sentence, drop the rest, back-fill from the pool) -> 190,210 pairs, 41,539 positive, 7,198 outside the top 5.
+- Labels stay 29e's; only evidence changes. Primary rule fixed in advance: <= 2 swaps/claim, replace a rank 3-5 slot scoring <= 0.2 with a new candidate scoring >= 0.5.
+- Runs through the GPU lock (analysis/run_45.sh), exclusive GPU; delays 43a or 43b by ~1.5-2 h.
+
+### 42 / 42t results (finished 11-18 00:25 / 00:09)
+- 42 (V = W recipe + OCNLI + 30k English VitaminC warm-up): V alone 2295 (W 2305); 29e rule with V for W: dev 2349 (29e 2350). Test 23 changes vs 29e; judged 19: new right 7, 29e right 11.
+- 42t (U = same, VitaminC translated by opus-mt-en-zh + OpenCC; 8,058/30,000 kept, 2,699 cases): U alone 2288; 29e rule with U: dev 2352. Test 21 changes; judged 16: new right 8, 29e right 7.
+- Neither reaches 2363. 42t's +2 is within noise (test reading 8 vs 7).
+
+### 45 result (finished 11-18 00:57)
+- Primary rule: dev 2351 (29e 2350), evidence changed on 29 dev claims, fixed 2, broke 1. Test: 47 claims' evidence changed.
+- Diagnostics: best 2352 (cand >= 0.3). The model is too conservative on the target case: of 67 missing gold sentences that were candidates, median score 0.01, only 12% >= 0.5. Non-gold new candidates >= 0.5: 0.1%.
+
+### GPU failure (11-18 ~01:24)
+- GPU 0 fell off the bus during 43a's full run ("CUDA error: unspecified launch failure"); nvidia-smi: "Unable to determine the device handle for GPU0: Unknown Error".
+- 43b (GPU 1) failed its smoke test with "CUDA driver error: unknown error"; 43c had no GPU 0. CUDA now fails to initialise on GPU 1 too. Needs a GPU reset / reboot (admin).
+- 43a/43b/43c not requeued.
