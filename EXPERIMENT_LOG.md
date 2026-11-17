@@ -2026,3 +2026,7 @@ Final picks unchanged: **24e (public 0.902) + 29e (public 0.901)**. Dev strict, 
 - GPU 0 fell off the bus during 43a's full run ("CUDA error: unspecified launch failure"); nvidia-smi: "Unable to determine the device handle for GPU0: Unknown Error".
 - 43b (GPU 1) failed its smoke test with "CUDA driver error: unknown error"; 43c had no GPU 0. CUDA now fails to initialise on GPU 1 too. Needs a GPU reset / reboot (admin).
 - 43a/43b/43c not requeued.
+
+### 42t public: 0.90000 (11-18)
+- 29e / 41c / 37e 0.901, 24e 0.902. 21 real labels differ from 29e (about 4 in public); -0.001 is about one claim, within noise.
+- Rule fixed before the score (public >= 0.901 -> 41c + 42t): not met. Final picks stay 41c + 37e (41c + 24e if self-training on test claims may break the rules).
