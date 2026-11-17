@@ -101,6 +101,9 @@ def cell(kind, text):
     return c
 
 
+sys.path.insert(0, str(Path(__file__).parent))
+import kaggle_first_reader  # noqa: E402
+
 cells = notebook["cells"]
 cells.insert(1, cell("markdown", """
 ## 0. Kaggle 設定
@@ -120,6 +123,10 @@ if REPORT_FILE.exists():
     text = REPORT_FILE.read_text(encoding="utf-8").strip("\n")
 cells[report]["source"] = text.replace("Your public leaderboard score: **待填**", f"Your public leaderboard score: **{PUBLIC[BASE]}**", 1).splitlines(keepends=True)
 assert PUBLIC[BASE] in "".join(cells[report]["source"])
+# 寫給第一次讀的人：markdown、註解與訊息不提其他次的實驗（程式邏輯不變）。
+cells[:], leftover, _ = kaggle_first_reader.clean(cells, BASE, cell)
+for i, line in leftover:
+    print(f"  still mentions another run (cell {i}): {line[:150]}")
 if OUT.exists() and "--force" not in sys.argv:
     raise SystemExit(f"{OUT} already exists; pass --force to overwrite")
 OUT.write_text(json.dumps(notebook, ensure_ascii=False, indent=1), encoding="utf-8")

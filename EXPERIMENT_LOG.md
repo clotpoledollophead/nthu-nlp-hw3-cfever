@@ -1925,3 +1925,10 @@ Final picks unchanged: **24e (public 0.902) + 29e (public 0.901)**. Dev strict, 
   four `config.json` (folder names feed the validator fingerprint), the 3 rule-step caches and
   `data/dev_predictions_29e.json` (119 files). Kaggle-layout test (CPU, no OpenCC, Hugging Face offline) reproduces
   `submission-41c.csv` byte for byte; the 37e test was run on the earlier 103-file dataset (the new one only adds files).
+- **Kaggle notebooks rewritten for a first-time reader (2026-11-17):** `analysis/kaggle/make_reports.py` generates the
+  four reports (24e, 29e, 37e, 41c) from one shared text; methods and all results are inside the report, and nothing
+  refers to a run number (combinations are named 組合甲 = a+L+M+H+P+W, 組合乙 = a+L+M+X+Y, 甲乙合併, 替換偵測, T 組,
+  最後檢查). `kaggle_first_reader.py` (called by `build_nb_kaggle.py`) rewrites the other markdown cells and the
+  comments, messages and combination labels of the code cells; logic, file names and cache prefixes are unchanged.
+  The reports' test-difference section now uses the 110-claim read with its caveat (public does not support
+  "組合甲 is much worse"). All four notebooks reproduce their CSVs byte for byte in the Kaggle-like layout.
