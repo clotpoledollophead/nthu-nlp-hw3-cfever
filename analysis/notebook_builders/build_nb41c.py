@@ -43,7 +43,7 @@ RULE = r'''
 # 規則特徵：claim 與證據的字元 bigram 相似度、claim 中「證據裡找不到的詞」的詞性（CKIP 斷詞＋詞性標註，bert-base，約 1 億參數）、
 # 數字與否定詞是否對不上。只計算驗證器判斷的題目（dev／test）。
 from transformers import AutoModelForTokenClassification
-ckip_tok = AutoTokenizer.from_pretrained(CKIP_TOKENIZER)
+ckip_tok = None   # 只有在沒有特徵快取時才載入 CKIP（Kaggle 上沒有網路）
 
 def ckip_load(name):
     model = AutoModelForTokenClassification.from_pretrained(name).to(device).eval()
@@ -66,6 +66,8 @@ def char_labels(model, texts):
 
 def pos_tag(texts):
     """回傳每個 claim 的 [(詞, 詞性), ...]。"""
+    global ckip_tok
+    ckip_tok = AutoTokenizer.from_pretrained(CKIP_TOKENIZER)
     ws_model, pos_model = ckip_load(CKIP_WS), ckip_load(CKIP_POS)
     order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
     result = [None] * len(texts)
@@ -113,11 +115,23 @@ def rule_features(claim, context, sentences, tagged):
             len(cnum - xnum), float(bool(cnum - xnum) and bool(xnum - cnum)), len(cnum),
             neg_c, neg_s, float((neg_c > 0) != (neg_s > 0)), len(c), nwords]
 
+# 特徵存成快取（以 claim、證據與設定的 fingerprint 命名）：有快取時不需要 CKIP 模型與 OpenCC（Kaggle 上沒有網路）。
+RULE_DIR = OUTPUT_DIR / "cache" / "rule_step"
+RULE_DIR.mkdir(parents=True, exist_ok=True)
+RULE_TAG = "smoke" if SMOKE else "41c"
 RULE_F = {}
 for sp, (cand, pairs, confs, mg) in CAND.items():
-    tagged = pos_tag([CLAIMS[sp][i] for i in cand])
-    RULE_F[sp] = {i: rule_features(CLAIMS[sp][i], CTX[sp][i], [page_sentences[p][s] for p, s in EV[sp][i][:5]], t)
-                  for i, t in zip(cand, tagged)}
+    sentences = [[page_sentences[p][s] for p, s in EV[sp][i][:5]] for i in cand]
+    fp = fingerprint("rule features v1", CKIP_WS, CKIP_POS, NEG, cand, [CLAIMS[sp][i] for i in cand], [CTX[sp][i] for i in cand], sentences)
+    cache_path = RULE_DIR / f"rule_features_{RULE_TAG}_{sp}_{fp}.json"
+    if cache_path.exists():
+        RULE_F[sp] = {int(k): v for k, v in json.loads(cache_path.read_text(encoding="utf-8")).items()}
+        print("讀取快取：", cache_path.name)
+    else:
+        tagged = pos_tag([CLAIMS[sp][i] for i in cand])
+        RULE_F[sp] = {i: [float(v) for v in rule_features(CLAIMS[sp][i], CTX[sp][i], ss, t)] for i, ss, t in zip(cand, sentences, tagged)}
+        cache_path.write_text(json.dumps(RULE_F[sp]), encoding="utf-8")
+    assert list(RULE_F[sp]) == list(cand)
     print(sp, "：規則特徵", len(RULE_F[sp]), "題 ×", len(next(iter(RULE_F[sp].values()))), "個特徵")
 '''
 
@@ -126,8 +140,6 @@ FINAL = r'''
 # 最後一步：gradient boosting 結合「Y 組 Qwen3.5-0.8B 的兩個機率、驗證器 40 的兩個機率、28o margin、規則特徵」，
 # 在 dev 上學「兩個候選中哪一個是標準答案」。dev 分數用 5-fold cross-validation（依 id 每 20 題一組分 fold）；
 # test 用全部 dev 訓練（5 個 seed 平均）。
-import xgboost as xgb
-
 def design(sp):
     cand, pairs, confs, mg = CAND[sp]
     rows = []
@@ -141,7 +153,16 @@ X = {sp: design(sp) for sp in CAND}
 d_cand, d_pairs = CAND["dev"][0], CAND["dev"][1]
 ok = np.array([int(gold[i]) in p for i, p in zip(d_cand, d_pairs)])                      # 標準答案在兩個候選之中
 y = np.array([p.index(int(gold[i])) if int(gold[i]) in p else 0 for i, p in zip(d_cand, d_pairs)])
-fit = lambda rows, seed: xgb.train(dict(RULE_XGB, seed=seed), xgb.DMatrix(X["dev"][rows], label=y[rows]), RULE_ROUNDS)
+# 模型的輸出機率存成快取（與其他模型相同的作法）：有快取時不需要重新訓練，結果也不受 xgboost 版本影響。
+step_fp = fingerprint("rule step v1", RULE_XGB, RULE_ROUNDS, RULE_SEEDS, RULE_FOLDS, BLOCK, [x.tolist() for x in X.values()],
+                      ok.tolist(), y.tolist(), [int(r["id"]) for r in dev])
+step_path = RULE_DIR / f"rule_step_{RULE_TAG}_{step_fp}.json"
+STEP = json.loads(step_path.read_text(encoding="utf-8")) if step_path.exists() else None
+if STEP is None:
+    import xgboost as xgb
+    fit = lambda rows, seed: xgb.train(dict(RULE_XGB, seed=seed), xgb.DMatrix(X["dev"][rows], label=y[rows]), RULE_ROUNDS)
+else:
+    print("讀取快取：", step_path.name)
 
 def apply_rule(sp, prob, max_margin, share):
     """prob＝第二個候選是答案的機率。margin < max_margin 才重新判斷；另一個標籤 >= share 才改判。"""
@@ -157,8 +178,8 @@ def apply_rule(sp, prob, max_margin, share):
     return pred
 
 blocks = np.array([r["id"] for r in dev]) // BLOCK
-cv_probs = []
-for seed in range(RULE_SEEDS):
+cv_probs = [np.array(p) for p in STEP["cv_probs"]] if STEP else []
+for seed in range(0 if STEP else RULE_SEEDS):
     rng = np.random.RandomState(seed)
     unique_blocks = np.unique(blocks[d_cand])
     rng.shuffle(unique_blocks)
@@ -200,7 +221,11 @@ upload = primary >= bar and not SMOKE
 print(f"目前最佳：{best['submission']}（dev strict {best['dev_strict']}）→ 門檻 {bar}；本次（CV 平均）{primary}：", "達標" if upload else "未達標")
 
 # test：全部 dev（標準答案在候選之中的題目）訓練，5 個 seed 的機率平均
-test_prob = np.mean([fit(ok, seed).predict(xgb.DMatrix(X["test"])) for seed in range(RULE_SEEDS)], 0)
+if STEP:
+    test_prob = np.array(STEP["test_prob"])
+else:
+    test_prob = np.mean([fit(ok, seed).predict(xgb.DMatrix(X["test"])) for seed in range(RULE_SEEDS)], 0)
+    step_path.write_text(json.dumps({"cv_probs": [[float(v) for v in p] for p in cv_probs], "test_prob": [float(v) for v in test_prob]}), encoding="utf-8")
 tpred = apply_rule("test", test_prob, HARD_MARGIN, RULE_SHARE)
 ev29 = {int(row["id"]): row["predicted_evidence"] for row in sub29e}
 out_rows = []
@@ -233,11 +258,20 @@ INTRO = """# CFEVER：Submission 41c — 29e＋保守的規則特徵檢查
 dev 分數是 5-fold cross-validation（5 個 seed）；test 用全部 dev 訓練。上傳門檻：dev strict ≥ 目前最佳＋15（2363）。
 """
 
+REPORT = """# Report — Submission 41c
+
+Your Kaggle username: **kaiserskoolaid**
+
+Your public leaderboard score: **待填**
+
+（完整報告見 analysis/kaggle/report_41c.md；Kaggle 版 notebook 會放入全文。）
+"""
+
 if __name__ == "__main__":
     cells = [b38.cell("markdown", INTRO), b38.cell("code", SETUP), b38.cell("code", lib["DATA"]),
              b38.cell("code", lib["TRAINDATA"]), b38.cell("code", lib["PARTIAL"]), b38.cell("code", lib["LLM"]),
              b38.cell("code", lib["FOLDS_CELL"]), b38.cell("code", b38.LOADER), b38.cell("code", lib["VAL_DATA"]),
-             b38.cell("code", b40["ENC_VAL"]), b38.cell("code", RULE), b38.cell("code", FINAL)]
+             b38.cell("code", b40["ENC_VAL"]), b38.cell("code", RULE), b38.cell("code", FINAL), b38.cell("markdown", REPORT)]
     if OUT.exists() and "--force" not in sys.argv:
         raise SystemExit(f"{OUT} already exists; pass --force to overwrite")
     b38.write(cells, OUT)

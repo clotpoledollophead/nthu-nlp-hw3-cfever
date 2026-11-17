@@ -1911,3 +1911,17 @@ Final picks unchanged: **24e (public 0.902) + 29e (public 0.901)**. Dev strict, 
   Notebook run (14:43, GPU 1 next to 41b, caches of 39a / 39b / 40): dev CV [2350, 2349, 2352, 2351, 2352], mean 2350.8;
   `submission-41c.csv` is identical to the scratch CSV (same 6 test changes). The smoke test was skipped: it retrains
   the encoder validators and ran out of GPU memory beside 41b; the full run only reads their caches.
+- **41c: public 0.90100** (= 29e; 6 labels differ, about one in the public part).
+- **Kaggle package for 37e (2026-11-17):** `build_nb_kaggle.py --base 37e` -> `NLP_HW3_NTHU_115065538_kaggle_37e.ipynb`,
+  report `analysis/kaggle/report_37e.md`. Manifest gains group T's two prediction caches and `submission-29e.csv`
+  (source of the pseudo-labels); dataset zip rebuilt (103 files, 34 MB). Kaggle-layout test (CPU, no OpenCC, Hugging
+  Face offline) reproduces `submission-37e.csv` byte for byte. Recommended final picks: 29e + 37e (the user reports
+  private has a lower NEI share than public, which discounts 24e's extra NEI answers); 24e + 29e if test claims may
+  not be used for self-training.
+- **Kaggle package for 41c (2026-11-17):** `build_nb_kaggle.py --base 41c` -> `NLP_HW3_NTHU_115065538_kaggle_41c.ipynb`,
+  report `analysis/kaggle/report_41c.md`. The 41c notebook now caches its rule features and the final step's
+  probabilities (`cache/rule_step/`), so Kaggle needs neither CKIP, OpenCC nor a matching XGBoost version; the CKIP
+  tokenizer is loaded only on a cache miss. Manifest gains the 4 fold and 4 validator prediction caches, group a's
+  four `config.json` (folder names feed the validator fingerprint), the 3 rule-step caches and
+  `data/dev_predictions_29e.json` (119 files). Kaggle-layout test (CPU, no OpenCC, Hugging Face offline) reproduces
+  `submission-41c.csv` byte for byte; the 37e test was run on the earlier 103-file dataset (the new one only adds files).

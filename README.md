@@ -328,10 +328,11 @@ notebook 會重複使用 `bert_student_output/` 中先前步驟存下的結果�
 notebook 會檢查它能完全重現先前的結果，然後寫出 `submission-24e.csv`。
 建立各部分的 notebook 都在 `past_notebooks/`。
 
-**在 Kaggle 上執行。** `NLP_HW3_NTHU_115065538_kaggle_24e.ipynb`（24e）與 `NLP_HW3_NTHU_115065538_kaggle_29e.ipynb`（29e）
-共用同一個已存結果的 dataset（`kaggle_upload/cfever-saved-results.zip`）。加入競賽資料與該 dataset 作為 Input 即可，
+**在 Kaggle 上執行。** `NLP_HW3_NTHU_115065538_kaggle_24e.ipynb`（24e）、`NLP_HW3_NTHU_115065538_kaggle_29e.ipynb`（29e）與
+`NLP_HW3_NTHU_115065538_kaggle_37e.ipynb`（37e：29e 的規則，W 組換成加入 test 虛擬標籤的 T 組）、
+`NLP_HW3_NTHU_115065538_kaggle_41c.ipynb`（41c：29e＋驗證器與規則特徵的保守最後檢查，test 改 6 題）共用同一個已存結果的 dataset（`kaggle_upload/cfever-saved-results.zip`）。加入競賽資料與該 dataset 作為 Input 即可，
 不需要 GPU、不需要網路（29e 用到的 CKIP 斷詞結果、同義詞詞林與 OpenCC 轉換都已存在 dataset 中）；最後一格寫出
-`/kaggle/working/submission.csv`。兩個 notebook 都已在模擬 Kaggle 的環境中（不裝 OpenCC、不連 Hugging Face）確認能逐位元重現各自的 CSV。
+`/kaggle/working/submission.csv`。四個 notebook 都已在模擬 Kaggle 的環境中（不裝 OpenCC、不連 Hugging Face）確認能逐位元重現各自的 CSV。
 28o 的 Kaggle notebook 已移到 `past_notebooks/submission28/`。
 
 ## 檔案

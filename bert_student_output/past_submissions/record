@@ -80,3 +80,6 @@ submission-30e: 0.89800
 # submission-39v (Qwen3.5-0.8B validator trained on 4-fold out-of-fold train errors, re-judges 29e's top two where margin < 0.2): strict dev 2346 (29e 2350; fixed 47, broke 51). Not uploaded (bar 2363).
 # submission-40 (same validator with group a's 4 encoders): strict dev 2349 (fixed 39, broke 40). Not uploaded (bar 2363).
 # submission-41c (29e + dev-fitted rule step, margin < 0.2, switch >= 0.8): strict dev 2349-2352 by cross-validation (29e 2350); 6 test labels differ from 29e. Below the 2363 bar; not uploaded.
+# submission-41c: public 0.90100 (= 29e).
+# submission-37e: Kaggle package built (kaggle_37e notebook, shared dataset rebuilt); candidate second final pick with 29e.
+# submission-41c: Kaggle package built (kaggle_41c notebook, shared dataset rebuilt, 119 files).
