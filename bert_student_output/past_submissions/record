@@ -76,3 +76,4 @@ submission-30e: 0.89800
 # submission-37c: public 0.89800 (29e 0.90100, 24e 0.90200; 61 real labels differ from 29e, about 10 of them public): not adopted. Final picks stay 24e + 29e.
 # submission-38, 38c (zero-shot Qwen re-check of 29e's flagged claims; 38c = two-option, Qwen3.5-0.8B, 3,072-token thinking): strict dev 2316, 2348 (29e 2350). Not uploaded (bar 2363).
 # submission-37e (W recipe + 1,572 confident test pseudo-labels, group T, in 29e's rule): strict dev 2350 (T alone 2292 vs W 2305). Not uploaded (bar 2363).
+# submission-37e: public 0.90100 (= 29e; 31 real labels differ, 24e and 28o side with 29e on all of them; evidence read on 14: 29e right on about 8, 37e on about 5): not adopted.

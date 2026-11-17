@@ -1847,3 +1847,15 @@ Final picks unchanged: **24e (public 0.902) + 29e (public 0.901)**. Dev strict, 
 - **37e (pseudo-labels, group T):** W recipe plus 1,572 confident real test claims (28o prob >= 0.9 and agreeing with
   29e) as extra training data. T alone 2292 (W 2305); 24e with W -> T 2336 (24e 2341); in 29e's rule **2350** (= 29e).
   Test: 31 real labels differ from 29e. Not uploaded (bar 2363).
+- **37e public: 0.90100** (= 29e, 28o, 27; 24e 0.902). 31 real labels differ from 29e (S->R 16, R->NEI 6, R->S 4,
+  NEI->S 3, NEI->R 2); 24e and 28o side with 29e on all 31. Reading the evidence of 14 of them: 37e right on about 5
+  (10055 生日, 29762/29771 女性陰莖, 27050 三年停刊, 23693), 29e right on about 8 (10049 忌日, 6508 妻子, 25184 關係小調,
+  26219, 15943 父母親↔心裏, 16873 田納西↔印地安納, 28119/28123 前夫), so 37e is probably slightly worse; tied on public
+  because only about 5 of the 31 are public. Pseudo-label self-training pushes supports toward refutes. Not adopted.
+- **39 (trained validator) started 07:35:** 39a / 39b out-of-fold Y-recipe Qwen3.5-0.8B on 4 train folds (claim groups:
+  id block of 20 + identical text; a first attempt that also linked shared evidence sentences made one group of 19,469
+  claims and was stopped), then 39v trains the validator on GPU 0.
+- **40 (`build_nb40.py`), queued on GPU 1 after 39b:** the encoders as the validator. Same examples as 39v (real train
+  claims with gold in the out-of-fold top two); group a's four 20f encoders fine-tuned 1 more epoch (half LR) on
+  (claim + "候選：X（p）或Y（q）", evidence) with cross-entropy over the two candidate labels only. Primary: mean of the 4,
+  28o margin < 0.2, switch at >= 0.5; bar 2363. Replaces the planned group e (encoders on Y's data as a 9th member).
