@@ -1,0 +1,49 @@
+{
+ "29e": {
+  "strict_hits": 2350
+ },
+ "primary: margin < 0.2, switch at >= 0.5": {
+  "strict_hits": 2346,
+  "changed": 113,
+  "fixed": 47,
+  "broken": 51
+ },
+ "margin < 0.1, >= 0.5": {
+  "strict_hits": 2348,
+  "changed": 61,
+  "fixed": 25,
+  "broken": 27
+ },
+ "margin < 0.3, >= 0.5": {
+  "strict_hits": 2343,
+  "changed": 148,
+  "fixed": 60,
+  "broken": 67
+ },
+ "margin < 0.5, >= 0.5": {
+  "strict_hits": 2320,
+  "changed": 219,
+  "fixed": 78,
+  "broken": 108
+ },
+ "margin < 0.2, >= 0.6": {
+  "strict_hits": 2348,
+  "changed": 76,
+  "fixed": 32,
+  "broken": 34
+ },
+ "margin < 0.2, >= 0.7": {
+  "strict_hits": 2352,
+  "changed": 44,
+  "fixed": 20,
+  "broken": 18
+ },
+ "margin < 0.5, >= 0.7": {
+  "strict_hits": 2343,
+  "changed": 79,
+  "fixed": 31,
+  "broken": 38
+ },
+ "upload": false,
+ "test_labels_changed_vs_29e": 128
+}

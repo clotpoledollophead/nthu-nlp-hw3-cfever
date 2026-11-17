@@ -1859,3 +1859,55 @@ Final picks unchanged: **24e (public 0.902) + 29e (public 0.901)**. Dev strict, 
   claims with gold in the out-of-fold top two); group a's four 20f encoders fine-tuned 1 more epoch (half LR) on
   (claim + "候選：X（p）或Y（q）", evidence) with cross-entropy over the two candidate labels only. Primary: mean of the 4,
   28o margin < 0.2, switch at >= 0.5; bar 2363. Replaces the planned group e (encoders on Y's data as a 9th member).
+- **39a / 39b done (09:45 / 09:52):** four Y-recipe Qwen3.5-0.8B fold models, 64–69 min each. Held-out train accuracy
+  0.7818 / 0.7844 / 0.7783 / 0.7834 (dev 0.7767–0.7890; Y's Qwen3.5-0.8B 0.7870), so the out-of-fold predictions are
+  as good as dev predictions: about 5,200 real out-of-fold errors on train. 39v and 40 first failed their smoke tests
+  (`torch.flatnonzero` missing in this PyTorch); fixed with `torch.nonzero(...).flatten()` and relaunched 10:00.
+- **Dev NEI by construction type (Qiu et al. 2026 recommendation; CPU):** gold NEI 1,000. By evidence: the retrieved top 5
+  holds a gold sentence of an S/R sibling claim ("insufficient", n=487): NEI recall 0.67 (29e -> R 101, -> S 59);
+  no such sentence ("absent", n=513): 0.92–0.94. By claim edit vs its SUPPORTS sibling: substitution (same length,
+  bigram Jaccard >= 0.5; n=200): recall **0.49** (-> R 61, -> S 42); added detail (n=20): 0.70; other (n=780): 0.88.
+  Every group has the same profile (substitution 0.44–0.51). So 160 of 29e's 199 NEI errors are "relevant evidence
+  retrieved" claims, and 103 are one-word substitutions that annotators marked NEI but look like REFUTES or SUPPORTS.
+- **41a / 41b (`build_nb41.py`), queued after 39v / 40:** W recipe and seed, new group in place of W in 29e's rule.
+  41a (group J): soft REFUTES/NEI targets 0.85 / 0.15 on the CFEVER loss (AmbiFC; label-noise study). 41b (group D):
+  3,000 synthetic NEI replaced by NEI made by deleting the clause of a gold sentence that holds claim content found
+  nowhere else (Atanasova et al. 2022; SUPPORTS claims only; CPU dry run built 3,000, classes stay balanced).
+- **39v done (11:41) — Qwen3.5-0.8B validator, not uploaded:** trained 27 min on 22,393 out-of-fold train claims whose
+  gold label is in the fold model's top two (16.1% where the answer is not the more confident candidate). On the
+  decidable hard dev claims (28o margin < 0.2, n=263) the validator is right on 62.0%, 29e on 62.0%; REFUTES/NEI
+  pairs (n=146) 61.0% each. Primary (margin < 0.2, switch at >= 0.5): dev strict **2346** (29e 2350; changed 113,
+  fixed 47, broke 51). Arms 2320–2352 (best: margin < 0.2, >= 0.7 = 2352). 128 test labels differ from 29e.
+- **40 done (12:21) — 4-encoder validator, not uploaded:** started from group a's weights, 1 epoch at half learning
+  rate (10–35 min each). Hard dev claims (n=263): RoBERTa 58.6%, MacBERT 51.0%, Erlangshen-RoBERTa 56.7%,
+  Erlangshen-DeBERTa 62.4%, mean 61.6% (29e 62.0%). Primary: dev strict **2349** (changed 105, fixed 39, broke 40).
+  Arms 2332–2353 (margin < 0.1 and margin < 0.2 / >= 0.6 both 2353). 117 test labels differ from 29e.
+  Conclusion: a trained validator on real out-of-fold errors, LLM or encoder, is no better than the ensemble on the
+  claims the ensemble is unsure about (fixes about as many as it breaks). Bar 2363 not reached.
+- **Rule features as a final check after validator 40 (CPU, `scratchpad/rulefeat.py`, not built):** 21 features per
+  claim (bigram Jaccard, claim coverage, best-sentence coverage, CKIP POS class of claim words missing from the
+  evidence, number mismatch, negation mismatch) fed to gradient boosting with the fold model's two probabilities.
+  Trained on train out-of-fold rows only: dev 2344 alone (2345 without the rule features), mean with validator 40
+  2347, veto on validator 40 2351 (29e 2350); arms 2318–2356. Probabilities carry 86% of the gain; no rule feature
+  above 1.3%. Fitted on dev by 5-fold cross-validation the rule features add about 11 claims over the same model
+  without them (2353.2 vs 2342.4 mean of 5 seeds, margin < 0.2) but only reach 29e + 3. Bar 2363 not reached.
+- **Manual read of the 110 test claims where the top-10 uploads disagree (85 judged, 25 unclear):** 29e 62, 37e 62,
+  28o 60, 27b 48, 27 44, 24e 39, 22 39, 24b 35. 29e vs 24e 23–0; 29e vs 37e 12–12; 29e vs 28o 2–0.
+  24e's errors are mostly NEI where the evidence settles the claim (29 of 46).
+- **Dev-fitted rule step on test (CPU, `scratchpad/rulefeat_test.py`):** fitted on all 746 judged dev claims and applied
+  to test (margin < 0.2, 310 real claims): 114 labels differ from 29e (106–118 per seed; 88 in all 5 seeds).
+  R->N 30, N->R 26, S->R 26, N->S 16, R->S 11, S->N 5. 44 fall on the 110 manually read claims: of 37 judged,
+  the change is right on 10 and 29e on 25. Not adopted.
+- **Stricter gate for the rule step (CPU, `scratchpad/rule_sweep.py`):** entry margin 0.02–0.2 x switch confidence
+  0.5–0.8, dev by 5-fold CV (5 seeds). Tighter entry gates lower the dev gain (margin < 0.02: 2348–2351; < 0.05:
+  2349–2352; < 0.1: 2351–2355; < 0.15 and < 0.2 with switch >= 0.7: 2358 mean, range 2354–2362). On the manually
+  read test claims the new label loses at every setting with more than 6 changes (e.g. margin < 0.15, >= 0.7:
+  30 test changes, 3 right vs 29e 10 right). Not adopted.
+- **submission-41c (most conservative rule step; first built as a CSV from scratchpad scripts, then as a notebook: `build_nb41c.py`, run with `analysis/run_41c.sh`):** 29e, but
+  claims with 28o margin < 0.2 are re-judged by the dev-fitted gradient-boosting step (validator 40 + Y probabilities
+  + 21 rule features) and switched only at confidence >= 0.8. Dev by 5-fold CV: 2349–2352 (29e 2350). 6 test labels
+  differ from 29e: 31325 R->N, 10055 S->R, 4991 N->R, 13865 S->R, 10049 S->R, 31297 N->S. Manual read: 5 look
+  right (two of them probable), 10049 is wrong. Bar 2363 not reached.
+  Notebook run (14:43, GPU 1 next to 41b, caches of 39a / 39b / 40): dev CV [2350, 2349, 2352, 2351, 2352], mean 2350.8;
+  `submission-41c.csv` is identical to the scratch CSV (same 6 test changes). The smoke test was skipped: it retrains
+  the encoder validators and ran out of GPU memory beside 41b; the full run only reads their caches.

@@ -222,7 +222,7 @@ margin = top2.values[:, 0] - top2.values[:, 1]
 in_top2 = (top2.indices == train_gold[:, None]).any(1) & have
 print(f"  標準答案在前兩名之中：{int(in_top2.sum())}（{in_top2.float().sum() / have.sum():.1%}）｜其中 margin < {HARD_MARGIN}：{int((in_top2 & (margin < HARD_MARGIN)).sum())}"
       f"，第一名正確 {((top2.indices[:, 0] == train_gold) & in_top2 & (margin < HARD_MARGIN)).float().sum() / (in_top2 & (margin < HARD_MARGIN)).float().sum():.1%}")
-print("  前兩名的組合（標準答案在其中的題目）：", collections.Counter(tuple(sorted(labels[int(x)] for x in top2.indices[i])) for i in torch.flatnonzero(in_top2).tolist()))
+print("  前兩名的組合（標準答案在其中的題目）：", collections.Counter(tuple(sorted(labels[int(x)] for x in top2.indices[i])) for i in torch.nonzero(in_top2).flatten().tolist()))
 '''
 
 VAL_TRAIN = r'''
@@ -246,7 +246,7 @@ def pair_of(probs_row):
     a, b = sorted(int(x) for x in probs_row.topk(2).indices)
     return (a, b), (float(probs_row[a]), float(probs_row[b]))
 
-rows = torch.flatnonzero(in_top2).tolist()
+rows = torch.nonzero(in_top2).flatten().tolist()
 v_claims = [train_df.at[i, "claim"] for i in rows]
 v_contexts = [oof_contexts[i] for i in rows]
 v_pairs, v_confs = zip(*[pair_of(oof[i]) for i in rows])

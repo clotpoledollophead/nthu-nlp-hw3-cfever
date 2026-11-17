@@ -108,7 +108,7 @@ def enc_two_way(model, tok, firsts, seconds, pairs):
     return out
 
 # 訓練資料：與 39v 相同（標準答案在 out-of-fold 前兩名之中的真實 train 題）
-rows = torch.flatnonzero(in_top2).tolist()
+rows = torch.nonzero(in_top2).flatten().tolist()
 def pair_of(probs_row):
     a, b = sorted(int(x) for x in probs_row.topk(2).indices)
     return (a, b), (float(probs_row[a]), float(probs_row[b]))
