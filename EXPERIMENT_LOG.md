@@ -2030,3 +2030,23 @@ Final picks unchanged: **24e (public 0.902) + 29e (public 0.901)**. Dev strict, 
 ### 42t public: 0.90000 (11-18)
 - 29e / 41c / 37e 0.901, 24e 0.902. 21 real labels differ from 29e (about 4 in public); -0.001 is about one claim, within noise.
 - Rule fixed before the score (public >= 0.901 -> 41c + 42t): not met. Final picks stay 41c + 37e (41c + 24e if self-training on test claims may break the rules).
+
+### 43a-c requeued after the reboot (11-18 08:42)
+- Removed the 5-minute ELECTRA checkpoint from the crashed 43a run and the 43b smoke leftovers; crash-time logs kept as analysis/queue_43{a,b,c}.gpucrash.log.
+- run_43c_after_43a.sh now waits for "43a ... (exit 0)" and stops if 43a fails (the old log's "(exit 1)" would have started it at once).
+- 43b smoke test ran out of memory on Randeng-T5 (752M, full fine-tune, batch 4 x 512). build_nb43.py now enables gradient checkpointing
+  for encoder-decoder models only (same gradients, slower): peak 14.6 GB in a 3-step test. 43a/43c unaffected; 43b requeued 09:31 (OOM log: queue_43b.oom.log).
+
+### 43a / 43b / 43c results (finished 11-18 10:43 / 12:13 / 12:05)
+- Group e (new architectures) added to group a in both 24e and 27b, then 29e's rule. Dev strict (29e 2350; bar 2363):
+
+| Run | e members (dev accuracy) | e alone | a+e (a alone 2308) | 28o+e (28o 2348) | Primary |
+|---|---|---|---|---|---|
+| 43a | ELECTRA-large 0.766, bge-reranker-v2-m3 0.771 | 2272 | 2304 | 2344 | 2345 |
+| 43b | + Randeng-T5 0.708 | 2270 | 2304 | 2334 | 2336 |
+| 43c | + ERNIE 3.0 xbase 0.782 | 2298 | 2305 | 2346 | 2347 |
+
+- Test vs 29e: 43a 39 changes (judged 17: new 9 / 29e 7); 43b 47 (9 / 12); 43c 53 (11 / 10).
+- All below 29e. The new encoders are weaker than group a's members and add no diverse signal: a+e is below a alone.
+  Randeng-T5 (0.708) drags 43b down. ERNIE is the best single new model (0.782) but 43c still loses 3.
+- Archived in past_notebooks/submission43 and past_submissions/submission-43{a,b,c}. Final picks unchanged.

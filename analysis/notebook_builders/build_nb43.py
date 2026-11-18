@@ -183,6 +183,9 @@ for model_name, learning_rate in EXTRA_MODELS:
     parameters = sum(p.numel() for p in member.parameters())
     assert parameters < MAX_PARAMETERS, (model_name, parameters)
     print(f"  參數量：{parameters:,}", flush=True)
+    if member.config.is_encoder_decoder:   # Randeng-T5：encoder＋decoder 的 activation 放不進 24 GB；重算 activation（梯度相同，較慢）
+        member.config.use_cache = False
+        member.gradient_checkpointing_enable()
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     member = train_pair_model(member, tok, list(x_claims_e), list(x_contexts_e), x_targets_e,
                               MAX_LENGTH, BATCH_SIZE, EPOCHS, learning_rate, GRAD_ACCUM, EXTRA_SEED, ckpt_dir)
