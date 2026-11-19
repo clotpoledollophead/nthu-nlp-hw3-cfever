@@ -2050,3 +2050,141 @@ Final picks unchanged: **24e (public 0.902) + 29e (public 0.901)**. Dev strict, 
 - All below 29e. The new encoders are weaker than group a's members and add no diverse signal: a+e is below a alone.
   Randeng-T5 (0.708) drags 43b down. ERNIE is the best single new model (0.782) but 43c still loses 3.
 - Archived in past_notebooks/submission43 and past_submissions/submission-43{a,b,c}. Final picks unchanged.
+
+### 46 (CPU check, not built): 43c's ERNIE merged with other methods
+- analysis/cpu_checks/merge46.py; cached outputs only. Reproduces 43c's 28o+e (2346). 29e's swap flips copied (dev 4, test 2).
+- Combinations fixed before results (dev strict, 29e 2350 / 41c 2350.8):
+  - A: ERNIE alone added to group a: 2340 (test 29 changes vs 29e; judged 14: new 5 / 29e 8)
+  - B: A + 42t's U for W: 2349 (36; 9 / 10)
+  - C: A + 41c switches: 2340.2 (5 seeds)
+  - D: B + 41c switches: 2348.2 (39; 10 / 10)
+- ERNIE alone is worse than 43c's three new models together (2340 vs 2346): one extra member over-weights the encoder side.
+  No combination reaches 29e. Not built.
+
+### 46b (running, started 11-18 13:50 on GPU 0): W trained 3 epochs (group Z)
+- build_nb46b.py (variant "e" of build_nb41.py): W exactly (N data, seed 2030, H head, 1-epoch OCNLI warm-up, LoRA, lr), but the CFEVER
+  training runs 3 epochs instead of 2 (linear decay over 3). Recipe "HN3" adds ("CFEVER epochs", 3) to the fingerprint, so W's caches are not reused.
+- Fixed in advance: primary = 29e's rule with Z in place of W; bar 2363. Read-out: if Z alone beats W alone (2305) by more than ~10,
+  retraining the other groups for 3 epochs may be worth it; otherwise 2 epochs is enough.
+
+### 46c / 46d (queued 11-18 14:06 on GPU 1, in order): Y and X trained 3 epochs (groups F / I)
+- build_nb41.py generalised: REPL = the group replaced (W for 46b; Y for 46c; X for 46d), its data (x data for X/Y) and seed
+  (Y 2034, X 2030) are kept; recipe HN3 (3 CFEVER epochs). The new group replaces Y / X on the 27b side of 29e's rule (W stays).
+- Checked: all variants (41a, 41b, 42, 42t, 46b-d) build; 41a-42t unchanged; 46b's rebuild differs from the running build only in a
+  comment and an equivalent p27b expression. Runner: analysis/run_46cd.sh.
+- Afterwards (CPU): all three 3-epoch groups together (Z for W, F for Y, I for X) in 29e's rule.
+
+## 46b / 46c results (3-epoch LLM groups) — 2026-11-18
+
+| Run | Group swapped | New group alone | 2-epoch original alone | Primary dev strict (29e = 2350) |
+|---|---|---|---|---|
+| 46b | W → Z (nei data, 3 ep) | 2284 (acc 0.784) | 2305 (acc 0.791) | 2341 |
+| 46c | Y → F (x data, P_SEED 2034, 3 ep) | 2276 (acc 0.783) | 2305 (acc 0.796) | 2345 |
+
+Member dev accuracies all dropped by 0.3–2 points (e.g. Z Qwen3.5 0.767 vs W 0.784; F Qwen3.5 0.777 vs Y 0.787).
+The third epoch overfits CFEVER. Neither run is near the upload bar (2363); not uploaded.
+Power caps (GPU 0 250 W, GPU 1 300 W) held temperatures at 76–81 °C with no thermal slowdown.
+
+## 46d cancelled; 46e / 46f setup (lower CFEVER learning rate) — 2026-11-18
+
+- 46d (X for 3 epochs) was cancelled during its smoke test (log kept as `analysis/queue_46d.cancelled.log`); 46b/46c already showed 3 epochs hurts.
+- build_nb46e.py / build_nb46f.py (variants "l" / "m" of build_nb41.py, recipe "HNL"): W exactly (nei data, seed 2030, H head, 1-epoch OCNLI warm-up at 2e-4, LoRA, 2 epochs), but the CFEVER training uses learning rate 1e-4 (46e, group O) / 5e-5 (46f, group C) instead of 2e-4. They replace W in 29e's rule.
+- Fixed in advance: primary = 29e's rule with W → O / C. Read the trend from the groups alone (W alone = 2305).
+- Started 19:55: 46e on GPU 0 (250 W cap), 46f on GPU 1 (300 W cap).
+
+## 46e / 46f results (lower CFEVER learning rate) — 2026-11-18
+
+| Run | CFEVER LR | New group alone | W alone (2e-4) | Member acc (Qwen3.5 / Qwen3) | Primary dev strict (29e = 2350) |
+|---|---|---|---|---|---|
+| 46e (O) | 1e-4 | 2312 (acc 0.795) | 2305 (acc 0.791) | 0.784 / 0.773 (W: 0.784 / 0.774) | 2347 |
+| 46f (C) | 5e-5 | 2313 (acc 0.797) | 2305 | 0.785 / 0.768 | 2346 |
+
+The group alone gains +7/+8, but member accuracies are unchanged (within ±0.6 points), so this is within seed noise.
+In the ensemble both are below 29e (−3 / −4). No trend across learning rates; 2e-4 at 2 epochs is kept. Not uploaded.
+
+### 47 (CPU check, not built): today's extra LLM groups averaged into 29e's slots — `analysis/cpu_checks/merge47.py`
+
+Fixed before results. Per-model mean inside a slot keeps the slot's weight.
+
+| Combination | Dev strict | Test changes vs 29e | Judged: new / 29e |
+|---|---|---|---|
+| A: W slot = W+O+C | 2347 | 13 | 3 / 7 |
+| B: W slot = W+O+C+Z, Y slot = Y+F | 2343 | 17 | 3 / 8 |
+| C: O, C as extra members | 2348 | 27 | 5 / 5 |
+| D: A + 41c switches (5 seeds) | 2347.4 | 19 | 5 / 8 |
+| E: B + 41c switches | 2344.2 | 22 | 5 / 8 |
+
+None beats 29e (2350) / 41c (2350.8). Seed or recipe averaging of the same LLMs adds nothing.
+
+### LLM evidence truncation check (CPU)
+Qwen tokens of the 20c top-5 evidence context on dev: median 268, p90 392, p99 529, max 709. Only 47 claims (1.6%) exceed MAX_CONTEXT_TOKENS = 512, and 29e's error rate on them (17.0%) is not above average (19.0%). A longer context is not worth a run.
+
+### 46g / 46h setup (LoRA capacity and full fine-tuning) — 2026-11-19
+- build_nb46g.py (variant "r", recipe "HNR", group I): W exactly, but LoRA rank / alpha 64 / 128 (W: 16 / 32), warm-up and CFEVER.
+- build_nb46h.py (variant "f", recipe "HNF", group Q): W exactly, but full fine-tuning (no LoRA), gradient checkpointing,
+  lr 2e-5 for the OCNLI warm-up and CFEVER (fixed in advance). Because the disk has only ~20 GB free, no mid-training
+  checkpoint is written (a full checkpoint with AdamW state is ~10 GB); the final weights are saved in bf16 (~1.6 GB per model).
+- Both replace W in 29e's rule (primary fixed in advance). Smoke tests started 07:23 and passed (46h peak GPU memory 15.2 GB); full runs started 08:17 (46g, GPU 1) and 08:20 (46h, GPU 0).
+
+### 46g / 46h results (finished 11:19 / 12:19) — both clearly worse
+
+| Run | Change | New group alone | Member acc (Qwen3.5 / Qwen3) | OCNLI dev after warm-up | CFEVER epoch-2 train loss | Primary dev strict (29e = 2350) |
+|---|---|---|---|---|---|---|
+| W / 46e (reference) | LoRA r16, 2e-4 | 2305 / 2312 | 0.784 / 0.774 | 0.933 / 0.932 (46e) | 0.29 / 0.34 (46e) | 2350 |
+| 46g (I) | LoRA r64 / alpha 128 | 2202 | 0.739 / 0.749 | 0.911 / 0.916 | 0.45 / 0.41 | 2336 |
+| 46h (Q) | full fine-tuning, 2e-5 | 2205 | 0.745 / 0.757 | 0.909 / 0.912 | 0.38 / 0.35 | 2344 |
+
+Both alone drop about 100 strict (3–4 points of accuracy per model). Rank 64 at the same lr trains worse (higher loss);
+full fine-tuning reaches a similar training loss but generalises worse. LoRA r16 at 2e-4 for 2 epochs stays. Not uploaded.
+46h's bf16 weights (3.4 GB) are kept in bert_student_output/models/classifiers/sub46hQ_*.
+
+### 46i setup: CHEF added to the warm-up — 2026-11-19
+- build_nb46i.py (variant "c", recipe "HNC", group G): W exactly, but the 1-epoch warm-up set is OCNLI (entailment / contradiction, as W)
+  + CHEF (Hu et al., NAACL 2022; https://github.com/THU-BPM/CHEF), downloaded in code from the authors' Google Drive link.
+- Fixed in advance: CHEF train + dev (not test); claims with no gold evidence dropped (train keeps 6,450 of 8,002, dev 689 of 999;
+  about 7,139 in total: S 2,854 / R 3,842 / N 443); evidence sentences joined in order; the article title is not used (it often states
+  the verdict); OpenCC s2t; labels 0/1/2 = supported/refuted/NEI.
+- Primary = 29e's rule with W → G. Started on GPU 1.
+
+### 46i result (finished 17:08) — CHEF warm-up does not help
+- Warm-up set: 40,394 pairs (OCNLI 33,255 + CHEF 7,139); OCNLI dev after warm-up 0.935 / 0.931 (46e: 0.933 / 0.932). CFEVER training loss as W.
+- G alone 2292 (acc 0.786) vs W alone 2305 (0.791); members 0.774 / 0.773 vs W 0.784 / 0.774.
+- Primary (29e's rule, W → G) 2339 vs 29e 2350; 22 real test labels differ from 29e. Not uploaded.
+- Same pattern as VitaminC (42): an extra same-task warm-up set does not transfer to CFEVER. The planned follow-ups (CHEF mixed into the CFEVER training, CHEF warm-up for the encoders) are dropped.
+
+### 46j / 46k setup: early stopping and reduce-on-plateau — 2026-11-19
+- build_nb46j.py / build_nb46k.py (variants "j" / "k", recipes "HNE" / "HNP", groups E / T): W exactly (nei data, seed 2030, OCNLI warm-up,
+  LoRA r16, lr 2e-4), but the CFEVER training uses `train_llm_dyn` with a validation set. Fixed in advance:
+  - validation = 5% of W's training claims (by claim text, with every row made from them; seed SEED+45); CFEVER dev is not used;
+  - validation cross-entropy every 250 updates (~8 per epoch), at most 3 epochs, the best adapter is restored, curve saved to
+    `bert_student_output/cache/dyn_history/`;
+  - 46j: warm-up as W, then linear decay over 3 epochs; stop after 3 checks without improvement;
+  - 46k: warm-up as W, then constant lr; halve after 2 checks without improvement, at most 3 times, then stop at the next plateau.
+  - No mid-training checkpoints (an interruption retrains that model). The smoke test validates every 3 updates so the logic runs.
+- Smoke tests started 20:10: 46j on GPU 0, 46k on GPU 1.
+
+### 46j result (finished 23:11) — early stopping stops too early
+- Both models stopped at epoch 1.14 and restored the best checkpoint at epoch 0.76 (validation loss 0.471 / 0.481).
+- The validation loss is noisy (~1,600 rows; e.g. 0.471 → 0.496 → 0.514 → 0.508 after the best), so patience 3 ends training at about half of W's length.
+- E alone 2225 (acc 0.769; members 0.749 / 0.763) vs W 2305 (0.784 / 0.774); primary (W → E) 2339 vs 29e 2350. Not uploaded.
+- 46k's first model (Qwen3.5) kept training: lr halved at epochs 0.76, 1.27, 2.03; best at epoch 1.65 (val loss 0.409, acc 0.845).
+
+### 46l setup: 46j with fixed early stopping — 2026-11-19
+- build_nb46l.py (variant "s", recipe "HNE", group J): identical to 46j (same 5% validation split, linear decay over at most 3 epochs), plus three
+  fixes fixed in advance: stop on the mean of the last 3 validation losses (the restored checkpoint is the one where that mean was lowest);
+  no stop and no restored checkpoint before epoch 1.5; patience 6 checks (~0.75 epoch). 46j / 46k behave exactly as before (smoothing 1, minimum 0).
+- Smoke test started 11-19 23:23:36 on GPU 0.
+
+### 46k / 46l results (finished 00:30 / 04:27) — dynamic schedules do not beat the fixed 2-epoch decay
+
+| Run | Best checkpoint (epoch, Qwen3.5 / Qwen3) | Group alone | Members (Qwen3.5 / Qwen3) | Primary dev strict (29e = 2350) |
+|---|---|---|---|---|
+| W (fixed linear decay to 0 at epoch 2) | 2.00 (fixed) | 2305 | 0.784 / 0.774 | 2350 |
+| 46j early stopping | 0.76 / 0.76 | 2225 | 0.749 / 0.763 | 2339 |
+| 46k reduce-on-plateau | 1.65 / 1.90 | 2272 | 0.771 / 0.774 | 2345 |
+| 46l fixed early stopping | 1.90 / 1.90 | 2244 | 0.760 / 0.769 | 2338 |
+
+- The fixed early stop worked as designed (best at epoch 1.90, stopped at 2.66), but the group is still below W.
+- In every dynamic run, validation loss jumps at the start of the third epoch (e.g. 46l Qwen3.5 0.435 → 0.642 at epoch 2.03): the models overfit as soon as they see the data a third time, which matches 46b/46c.
+- The selected checkpoints sit at a learning rate that has not decayed to 0 (46l: linear decay over 3 epochs), and train on 95% of the data. W's schedule, which anneals to 0 exactly at epoch 2, beats every checkpoint picked on the validation set.
+- None uploaded. LLM training settings are final: LoRA r16, lr 2e-4, linear decay over 2 epochs.
