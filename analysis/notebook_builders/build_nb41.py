@@ -28,6 +28,8 @@ Both use the W recipe and seed (24e: H + OCNLI warm-up, N data, seed 2030), so t
             46k reduce-on-plateau (constant lr after warm-up, halved after 2 checks without improvement). Both keep the best checkpoint.
   46l (group J): 46j with three fixes for its noisy early stop (fixed in advance): stop on the mean of the last 3 validation
             losses, no stop and no restored checkpoint before epoch 1.5, patience 6 checks.
+  46m (group U): W's data and recipe, but no separate warm-up: OCNLI (entailment / contradiction) is mixed into the CFEVER
+            training data and both are trained together for 2 epochs (multi-task).
   46c / 46d (groups F / I, 3 epochs): Y / X exactly (x data, seed 2034 / 2030), but 3 CFEVER epochs; they replace Y / X
       on the 27b side of 29e's rule (W stays).
 Fixed in advance: primary = 29e's rule (28o + swap detector) with the new group in place of W in 24e. Bar: current_best + 15.
@@ -40,8 +42,8 @@ import tempfile
 from pathlib import Path
 
 VARIANT = globals().get("VARIANT", "a")         # "a" = 41a (soft R/N targets), "b" = 41b (clause-deletion NEI), "v" = 42 (VitaminC)
-TAG, G = {"a": "41a", "b": "41b", "v": "42", "t": "42t", "e": "46b", "y": "46c", "x": "46d", "l": "46e", "m": "46f", "r": "46g", "f": "46h", "c": "46i", "j": "46j", "k": "46k", "s": "46l"}[VARIANT], {"a": "J", "b": "D", "v": "V", "t": "U", "e": "Z", "y": "F", "x": "I", "l": "O", "m": "C", "r": "I", "f": "Q", "c": "G", "j": "E", "k": "T", "s": "J"}[VARIANT]
-RECIPE = {"a": "HNS", "b": "HN", "v": "HNV", "t": "HNV", "e": "HN3", "y": "HN3", "x": "HN3", "l": "HNL", "m": "HNL", "r": "HNR", "f": "HNF", "c": "HNC", "j": "HNE", "k": "HNP", "s": "HNE"}[VARIANT]
+TAG, G = {"a": "41a", "b": "41b", "v": "42", "t": "42t", "e": "46b", "y": "46c", "x": "46d", "l": "46e", "m": "46f", "r": "46g", "f": "46h", "c": "46i", "j": "46j", "k": "46k", "s": "46l", "o": "46m"}[VARIANT], {"a": "J", "b": "D", "v": "V", "t": "U", "e": "Z", "y": "F", "x": "I", "l": "O", "m": "C", "r": "I", "f": "Q", "c": "G", "j": "E", "k": "T", "s": "J", "o": "U"}[VARIANT]
+RECIPE = {"a": "HNS", "b": "HN", "v": "HNV", "t": "HNV", "e": "HN3", "y": "HN3", "x": "HN3", "l": "HNL", "m": "HNL", "r": "HNR", "f": "HNF", "c": "HNC", "j": "HNE", "k": "HNP", "s": "HNE", "o": "HNM"}[VARIANT]
 REPL = {"y": "Y", "x": "X"}.get(VARIANT, "W")              # the group the new one replaces in 29e's rule
 SEED_VAR = "P_SEED" if REPL == "Y" else "CLS_SEED"        # W and X use seed 2030, Y 2034
 OUT = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else Path(f"NLP_HW3_NTHU_115065538_submission{TAG}.ipynb")
@@ -439,9 +441,21 @@ def train_llm_dyn(model, tok, encoded, targets, answer_ids, lr, seed, ckpt_dir=N
     return model
 """.replace("__MODE__", "plateau" if VARIANT == "k" else "early").replace("__FIX__", (
     "DYN_SMOOTH, DYN_MIN_EPOCHS, DYN_PATIENCE = 3, 1.5, 6   # 46l：修正 46j 太早停止（事先固定）\n" if VARIANT == "s" else ""))
+DATA_M = r"""
+# Written with help from Claude (Anthropic), a generative AI assistant.
+# 46m：OCNLI 不再先 warm-up，而是混入 CFEVER 的訓練資料一起訓練 2 epoch（multi-task；事先固定）。
+# OCNLI 只用 entailment／contradiction（與 W 的 warm-up 相同的 33,255 筆）；CFEVER 資料與 W 相同；沒有另外的 warm-up 階段。
+_nli = ocnli["train"] if not TRAIN_LIMIT else tuple(column[:TRAIN_LIMIT] for column in ocnli["train"])
+e_claims = list(nei_claims) + list(_nli[1])
+e_contexts = list(nei_contexts) + list(_nli[0])
+e_targets = list(nei_targets) + list(_nli[2])
+RECIPE_FP["HNM"] = RECIPE_FP["H"] + ("OCNLI entailment/contradiction mixed into the CFEVER training", fingerprint(ocnli["train"]))
+print("multi-task 訓練筆數：CFEVER", len(nei_targets), "＋OCNLI", len(_nli[2]), "＝", len(e_targets),
+      {labels[k]: v for k, v in sorted(collections.Counter(e_targets).items())})
+"""
 DATA_E = DATA_E.replace("__SRC__", "nei_claims, nei_contexts, nei_targets" if REPL == "W" else "x_claims, x_contexts, x_targets")
 cells.insert(i + 1, {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [],
-                     "source": ({"a": DATA_A, "b": DATA_B, "v": DATA_V, "t": DATA_T, "e": DATA_E, "y": DATA_E, "x": DATA_E, "l": DATA_L, "m": DATA_L, "r": DATA_G, "f": DATA_G, "c": DATA_C, "j": DATA_D, "k": DATA_D, "s": DATA_D}[VARIANT]).strip("\n").splitlines(keepends=True)})
+                     "source": ({"a": DATA_A, "b": DATA_B, "v": DATA_V, "t": DATA_T, "e": DATA_E, "y": DATA_E, "x": DATA_E, "l": DATA_L, "m": DATA_L, "r": DATA_G, "f": DATA_G, "c": DATA_C, "j": DATA_D, "k": DATA_D, "s": DATA_D, "o": DATA_M}[VARIANT]).strip("\n").splitlines(keepends=True)})
 
 
 def runs(text):
@@ -452,7 +466,7 @@ def runs(text):
     text = swap(text, "grad_accum=None, epochs=None):", "grad_accum=None, epochs=None, soft=False):")
     text = swap(text, "                loss = torch.nn.functional.cross_entropy(logits.float(), batch_targets)",
                 "                loss = torch.nn.functional.cross_entropy(logits.float(), SOFT_RN_MATRIX.to(device)[batch_targets] if soft else batch_targets)")
-    text = text.replace('run_recipe in ("H", "HN")', 'run_recipe in ("H", "HN", "HNS", "HNV", "HN3", "HNL", "HNR", "HNF", "HNC", "HNE", "HNP")')
+    text = text.replace('run_recipe in ("H", "HN")', 'run_recipe in ("H", "HN", "HNS", "HNV", "HN3", "HNL", "HNR", "HNF", "HNC", "HNE", "HNP", "HNM")')
     text = swap(text, 'if run_recipe == "HN" and not (ckpt_dir', 'if run_recipe in ("HN", "HNS", "HNV", "HN3", "HNL", "HNR", "HNF", "HNC", "HNE", "HNP") and not (ckpt_dir')
     # 42: the new group's warm-up set is OCNLI + VitaminC (W keeps OCNLI only)
     text = swap(text, """                    print(f"  OCNLI warm-up：{len(ocnli['train'][2])} 筆，{WARMUP_EPOCHS} epoch", flush=True)
@@ -563,11 +577,13 @@ METHOD = {"a": ("W 方式（24e：H＋OCNLI warm-up、N 組資料、seed 2030）
                 "CFEVER 的訓練用 reduce-on-plateau（warm-up 後 learning rate 固定，驗證停滯就減半），保留驗證 loss 最好的 checkpoint。"),
           "s": ("與 46j 相同（W 組＋5% 驗證集＋early stopping）的 J 組，修正 46j 因驗證 loss 雜訊而太早停止的問題："
                 "用最近 3 次驗證 loss 的平均判斷、epoch 1.5 之前不停止也不保留 checkpoint、patience 6 次。"),
+          "o": ("W 組的資料與方式（24e：H、N 組資料、seed 2030、LoRA、2 epoch）的 U 組，但 OCNLI（entailment／contradiction）不先 warm-up，"
+                "而是混入 CFEVER 的訓練資料一起訓練（multi-task）。"),
           "y": ("Y 組完全相同（27b：H＋OCNLI warm-up、X／Y 組資料、seed 2034）的 F 組，只把 CFEVER 的訓練從 2 epoch 改成 3 epoch；取代 27b 中的 Y。"),
           "x": ("X 組完全相同（27b：H＋OCNLI warm-up、X／Y 組資料、seed 2030）的 I 組，只把 CFEVER 的訓練從 2 epoch 改成 3 epoch；取代 27b 中的 X。"),
           "b": ("W 方式（24e：H＋OCNLI warm-up、N 組資料、seed 2030）的 D 組，資料中最多 3,000 筆合成 NEI 換成「刪掉證據句中含有 claim 內容的一個子句」"
                 "做出的 NEI（只用 SUPPORTS claim；Atanasova et al., *Fact Checking with Insufficient Evidence*, TACL 2022）。")}[VARIANT]
-TITLE = {"a": "REFUTES／NEI soft target", "b": "刪掉部分證據句的 NEI", "v": "VitaminC 對比樣本 warm-up", "t": "翻成中文的 VitaminC warm-up", "e": "訓練 3 epoch", "y": "Y 組訓練 3 epoch", "x": "X 組訓練 3 epoch", "l": "learning rate 1e-4", "m": "learning rate 5e-5", "r": "LoRA rank 64", "f": "full fine-tuning", "c": "CHEF warm-up", "j": "early stopping", "k": "reduce-on-plateau", "s": "修正後的 early stopping"}[VARIANT]
+TITLE = {"a": "REFUTES／NEI soft target", "b": "刪掉部分證據句的 NEI", "v": "VitaminC 對比樣本 warm-up", "t": "翻成中文的 VitaminC warm-up", "e": "訓練 3 epoch", "y": "Y 組訓練 3 epoch", "x": "X 組訓練 3 epoch", "l": "learning rate 1e-4", "m": "learning rate 5e-5", "r": "LoRA rank 64", "f": "full fine-tuning", "c": "CHEF warm-up", "j": "early stopping", "k": "reduce-on-plateau", "s": "修正後的 early stopping", "o": "OCNLI multi-task"}[VARIANT]
 WHY = {"a": "29e 的 NEI→REFUTES 錯誤中很多看起來是標註雜訊；硬標籤逼模型在這個邊界上過度自信。",
        "v": "OCNLI warm-up 是最後一個有效的改進；VitaminC 的對比樣本直接針對「只差一個事實」的 claim。",
        "t": "與 42 比較：warm-up 的語言與 CFEVER 相同是否有幫助。",
@@ -580,6 +596,7 @@ WHY = {"a": "29e 的 NEI→REFUTES 錯誤中很多看起來是標註雜訊；硬
        "j": "3 epoch 變差、較小的 learning rate 沒有差別；依驗證集決定何時停止，看最佳點是否不在 2 epoch 結束時。",
        "k": "與 46j 一起看：依驗證集調整 learning rate，而不是固定的 linear decay。",
        "s": "46j 在 epoch 0.76 就停止（訓練不足）；檢查修正後的 early stopping 是否勝過固定的 2 epoch。",
+       "o": "先 warm-up 再訓練 CFEVER，NLI 的能力可能在 CFEVER 訓練中被覆蓋；一起訓練可以保留。",
        "y": "與 46b 相同的檢查，用在 27b 那一側的 Y 組。", "x": "與 46b 相同的檢查，用在 27b 那一側的 X 組。",
        "b": "原本的合成 NEI 是刪掉整句或整頁證據，模型學到「沒有證據＝NEI」；29e 有 72 題 NEI→SUPPORTS 是忽略了一個沒被證實的細節。"}[VARIANT]
 cells[0]["source"] = f"""# CFEVER：Submission {TAG} — {TITLE}

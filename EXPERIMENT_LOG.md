@@ -2188,3 +2188,36 @@ full fine-tuning reaches a similar training loss but generalises worse. LoRA r16
 - In every dynamic run, validation loss jumps at the start of the third epoch (e.g. 46l Qwen3.5 0.435 → 0.642 at epoch 2.03): the models overfit as soon as they see the data a third time, which matches 46b/46c.
 - The selected checkpoints sit at a learning rate that has not decayed to 0 (46l: linear decay over 3 epochs), and train on 95% of the data. W's schedule, which anneals to 0 exactly at epoch 2, beats every checkpoint picked on the validation set.
 - None uploaded. LLM training settings are final: LoRA r16, lr 2e-4, linear decay over 2 epochs.
+
+### 48 (CPU check, not built): more OCNLI-warmed LLM groups in 29e's 24e side — `analysis/cpu_checks/ocnli48.py`
+H and P have no OCNLI warm-up; K (26b) is W's recipe with P's seed. Fixed before results:
+A: P → K 2346 (judged 8 / 29e 6) · B: H → K 2350 (6 / 9) · C: K added 2350 (3 / 6). No gain over 29e (2350).
+
+### 46m / 49 setup: more uses of OCNLI — 2026-11-20
+- **46m** (build_nb46m.py, variant "o" of build_nb41.py, recipe "HNM", group U): W's data and recipe, but no separate warm-up;
+  OCNLI entailment / contradiction (the same 33,255 pairs) is mixed into the CFEVER training data and trained together for 2 epochs
+  (multi-task). Replaces W in 29e's rule. Smoke test started 06:50 on GPU 1.
+- **49** (build_nb49.py, based on build_nb43.py, group n): group a's four encoders retrained exactly as in 20f (models, learning
+  rates, inputs, training data, seed 2026, 2 epochs), each first warmed up 1 epoch on OCNLI entailment / contradiction (no neutral;
+  18b's encoder warm-up kept neutral, and neutral is what hurt the LLM warm-up in 24 vs 24e). n replaces a in both ensembles of
+  29e's rule (fixed in advance). Final encoder weights are not saved (disk); probabilities are cached. Started on GPU 0.
+
+### 46m / 49 results (finished 12:05 / 11:57)
+
+**46m (OCNLI multi-task, group U): no gain.** U alone 2288 (acc 0.788; members 0.780 / 0.768) vs W 2305 (0.784 / 0.774);
+primary (W → U) 2347 vs 29e 2350; 22 real test labels differ from 29e. Not uploaded. Sequential warm-up stays.
+
+**49 (group a's encoders + OCNLI warm-up without neutral, group n): small gain, within noise.**
+
+| | a (20f) | n (49) |
+|---|---|---|
+| DeBERTa-710M / Erlangshen-NLI / MacBERT-L / RoBERTa-L dev acc | 0.787 / 0.784 / 0.773 / 0.767 | 0.789 / 0.777 / 0.779 / 0.770 |
+| Group alone strict | 2308 | 2312 |
+
+- Primary (29e's rule, a → n on both sides): **dev 2353** (29e 2350); 24e‴ 2347 (24e 2341), 27b‴ 2352 (27b 2348), 28o‴ 2353 (28o 2348).
+- Upload bar 2363 not reached; not uploaded.
+- `analysis/cpu_checks/check49.py`: 47 real test labels differ from 29e (51 from 41c); judged sample 20: 49 right 9, 29e right 11.
+  49 + 41c's switches: dev mean 2354.6 over 5 seeds (2353–2356); judged 22: new 10 / 29e 12.
+  (Copying 29e's swap flips instead of 49's own swap detector gives dev 2355 with identical test labels; the fixed primary is 2353.)
+- Every 28o-level arm gains 4–5 over its 29e counterpart, but n alone is only +4 over a and member accuracy moves ±0.7 points, so a single
+  seed cannot separate this from noise. Neutral-free warm-up is at least not harmful for the encoders (18b with neutral: +3).
