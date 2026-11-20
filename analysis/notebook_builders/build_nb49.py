@@ -14,7 +14,13 @@ import sys
 import tempfile
 from pathlib import Path
 
-TAG = "49"
+VARIANT = globals().get("VARIANT", "")    # "" = 49 (warm-up, seed 2026); "b" = 49b (warm-up, seed 2027); "c" = 49c (no warm-up, seed 2027: control)
+TAG = "49" + VARIANT
+SEED_NEW = {"": 2026, "b": 2027, "c": 2027, "d": 2026, "e": 2026, "f": 2026, "g": 2026}[VARIANT]
+WARM_EPOCHS_NEW = 2 if VARIANT in ("e", "f", "g") else 1   # 49e／49f／49g：warm-up 2 epoch
+# 49d／49f：再加 70,000 筆 CMNLI（不含 neutral）；49g：warm-up 總量為 49f 的 1.5 倍（(33,255＋70,000)×1.5 − 33,255 ＝ 121,628 筆 CMNLI）
+CMNLI_MAX = {"d": 70000, "f": 70000, "g": round((33255 + 70000) * 1.5) - 33255}.get(VARIANT, 0)
+WARM = VARIANT != "c"
 OUT = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else Path(f"NLP_HW3_NTHU_115065538_submission{TAG}.ipynb")
 with tempfile.TemporaryDirectory() as tmp:
     path = Path(tmp) / "nb29e.ipynb"
@@ -43,8 +49,8 @@ def edit(marker, fn):
 def params(text):
     text = swap(text, 'EXPERIMENT_TAG = "submission-29e"', f'EXPERIMENT_TAG = "submission-{TAG}"')
     text = swap(text, 'SMOKE = os.environ.get("SUB29E_SMOKE") == "1"',
-                'NEW_PREFIX = "sub49n"   # 本次：OCNLI warm-up（不含 neutral）後再訓練的 a 組 encoder\n'
-                f'SMOKE = os.environ.get("SUB{TAG}_SMOKE") == "1"')
+                f'NEW_PREFIX = "sub{TAG}n"   # 本次：a 組 encoder（{"OCNLI warm-up（不含 neutral）後再訓練" if WARM else "對照組：不 warm-up"}，seed {SEED_NEW}）\n'
+                f'SMOKE = os.environ.get("SUB{TAG.upper()}_SMOKE") == "1"')
     text = swap(text, '"submission-27b-smoke"', f'"submission-{TAG}-smoke"')
     text = text.replace('"sub27bsmoke', f'"sub{TAG}smoke')
     text = swap(text, f'"sub{TAG}smokeX", "sub{TAG}smokeY")', f'"sub{TAG}smokeX", "sub{TAG}smokeY")\n'
@@ -62,7 +68,11 @@ TRAIN_NEW = r'''
 from transformers import AutoModelForSequenceClassification
 to_simplified = opencc.OpenCC("t2s").convert
 ENC_CHECKPOINT_EVERY = 2000
-NEW_SEED = 2026   # 與 20f 的 a 組相同
+NEW_SEED = __SEED__   # 49：與 20f 的 a 組相同（2026）；49b／49c：2027
+NEW_WARM = __WARM__   # 49c（對照組）：不 warm-up
+NEW_WARM_EPOCHS = __WEPOCHS__   # 49e：2；其他：1（＝WARMUP_EPOCHS）
+CMNLI_MAX = __CMNLI__   # 49d：OCNLI 之外再加的 CMNLI 筆數（entailment／contradiction，隨機抽樣）
+CMNLI_URL = "https://storage.googleapis.com/cluebenchmark/tasks/cmnli_public.zip"   # CLUE benchmark（Xu et al., COLING 2020）；與 submission 19 相同
 
 def member_inputs(model_name, claims, contexts):
     # 依模型決定輸入：T2S 中的模型先轉簡體；EVIDENCE_FIRST 中的模型用 (context, claim)。（與 submission 15／18／20f 相同）
@@ -154,6 +164,25 @@ def pair_logits(model, tok, firsts, seconds, max_length, batch_size):
 
 enc_claims, enc_contexts, enc_targets = cls_claims, cls_contexts, cls_targets   # 與 20f 的 a 組相同的訓練資料
 nli_warm = ocnli["train"]   # (premise, hypothesis, target)：只有 entailment／contradiction（W 的 warm-up）
+if CMNLI_MAX:   # 49d：CMNLI 的 entailment／contradiction（19 曾含 neutral，結果偏向 refutes）
+    import zipfile
+    cm_path = OUTPUT_DIR / "data" / "cmnli_public.zip"
+    if not cm_path.exists():
+        import requests
+        response = requests.get(CMNLI_URL, timeout=600)
+        response.raise_for_status()
+        cm_path.write_bytes(response.content)
+        print("已下載 CMNLI：", CMNLI_URL, "→", cm_path)
+    with zipfile.ZipFile(cm_path) as archive:
+        cm_rows = [json.loads(line) for line in archive.read("cmnli_public/train.json").decode("utf-8").splitlines() if line.strip()]
+    cm_rows = [r for r in cm_rows if r.get("label") in OCNLI_LABELS and r["label"] in WARMUP_LABELS]
+    cm_rows = random.Random(SEED + 49).sample(cm_rows, min(CMNLI_MAX, len(cm_rows)))
+    cmnli = ([to_traditional(r["sentence1"]) for r in cm_rows], [to_traditional(r["sentence2"]) for r in cm_rows],
+             [label_to_id[OCNLI_LABELS[r["label"]]] for r in cm_rows])
+    order = list(range(len(nli_warm[2]) + len(cmnli[2])))
+    random.Random(SEED + 50).shuffle(order)
+    nli_warm = tuple([(list(a) + list(b))[j] for j in order] for a, b in zip(nli_warm, cmnli))
+    print("CMNLI（不含 neutral，抽樣）：", len(cmnli[2]), collections.Counter(labels[x] for x in cmnli[2]))
 if TRAIN_LIMIT:
     picked = random.Random(SEED).sample(range(len(enc_claims)), TRAIN_LIMIT)
     enc_claims, enc_contexts, enc_targets = ([column[j] for j in picked] for column in (enc_claims, enc_contexts, enc_targets))
@@ -166,7 +195,8 @@ for model_name, learning_rate in REF_MODELS:
     short_name = model_name.split("/")[-1]
     train_fp = fingerprint(NEW_PREFIX, model_name, learning_rate, EPOCHS, BATCH_SIZE, GRAD_ACCUM, MAX_LENGTH, NEW_SEED,
                            enc_claims, enc_contexts, enc_targets, NLI_HEAD_ORDER.get(model_name), model_name in EVIDENCE_FIRST,
-                           model_name in T2S, "OCNLI entailment/contradiction warm-up", WARMUP_EPOCHS, fingerprint(nli_warm))
+                           model_name in T2S, *(("OCNLI entailment/contradiction warm-up", NEW_WARM_EPOCHS, fingerprint(nli_warm)) if NEW_WARM else ("no warm-up",)),
+                           *(("CMNLI", CMNLI_URL, CMNLI_MAX) if CMNLI_MAX else ()))
     ckpt_dir = CLASSIFIER_DIR / f"cls_ckpt_{NEW_PREFIX}_{short_name}_{train_fp}"
     cache_path = PROBS_DIR / f"cls_probs_{NEW_PREFIX}_{short_name}_{fingerprint(train_fp, inference_fingerprint_20c)}.pt"
     if cache_path.exists():
@@ -185,12 +215,12 @@ for model_name, learning_rate in REF_MODELS:
             label2id={label: index for index, label in enumerate(labels)}).to(device)
     assert sum(p.numel() for p in member.parameters()) < MAX_PARAMETERS, model_name
     ckpt_dir.mkdir(parents=True, exist_ok=True)
-    if not (ckpt_dir / "trainer_state.pt").exists():   # CFEVER 的訓練還沒開始：先 warm-up（中斷後從 CFEVER 的 checkpoint 接續時不重做）
+    if NEW_WARM and not (ckpt_dir / "trainer_state.pt").exists():   # CFEVER 的訓練還沒開始：先 warm-up（中斷後從 CFEVER 的 checkpoint 接續時不重做）
         warm_dir = ckpt_dir / "warm"
         warm_dir.mkdir(parents=True, exist_ok=True)
-        print(f"  OCNLI warm-up：{len(nli_warm[2])} 筆，{WARMUP_EPOCHS} epoch", flush=True)
+        print(f"  NLI warm-up：{len(nli_warm[2])} 筆，{NEW_WARM_EPOCHS} epoch", flush=True)
         member = train_pair_model(member, tok, *member_inputs(model_name, nli_warm[1], nli_warm[0]), list(nli_warm[2]),
-                                  MAX_LENGTH, BATCH_SIZE, WARMUP_EPOCHS, learning_rate, GRAD_ACCUM, NEW_SEED, warm_dir)
+                                  MAX_LENGTH, BATCH_SIZE, NEW_WARM_EPOCHS, learning_rate, GRAD_ACCUM, NEW_SEED, warm_dir)
         shutil.rmtree(warm_dir, ignore_errors=True)   # 磁碟空間：warm-up 的 checkpoint 很大
     member = train_pair_model(member, tok, *member_inputs(model_name, enc_claims, enc_contexts), enc_targets,
                               MAX_LENGTH, BATCH_SIZE, EPOCHS, learning_rate, GRAD_ACCUM, NEW_SEED, ckpt_dir)
@@ -210,7 +240,7 @@ for model_name, probs in new_probs.items():
 '''
 i = code_with('group_probs = {"A": reconstructed("sub15", "sub16b")')
 cells.insert(i, {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [],
-                 "source": TRAIN_NEW.strip("\n").splitlines(keepends=True)})
+                 "source": TRAIN_NEW.replace("__SEED__", str(SEED_NEW)).replace("__WARM__", str(WARM)).replace("__WEPOCHS__", str(WARM_EPOCHS_NEW)).replace("__CMNLI__", str(CMNLI_MAX)).strip("\n").splitlines(keepends=True)})
 
 
 def add_group(text):
@@ -267,7 +297,7 @@ if not SMOKE:
     print(pd.crosstab(ref29e["predicted_label"][changed], submission["predicted_label"][changed]))
 '''.strip("\n").splitlines(keepends=True)})
 
-cells[0]["source"] = f"""# CFEVER：Submission {TAG} — a 組 encoder 加上 OCNLI warm-up（不含 neutral）
+cells[0]["source"] = f"""# CFEVER：Submission {TAG} — a 組 encoder {("加上 OCNLI＋CMNLI warm-up（不含 neutral）" if CMNLI_MAX else f"加上 OCNLI warm-up（不含 neutral，{WARM_EPOCHS_NEW} epoch）") if WARM else "不 warm-up（對照組）"}，seed {SEED_NEW}
 
 本次：重新訓練 a 組的四個 encoder（20f 的設定），每個先在 OCNLI 的 entailment／contradiction 上訓練 1 epoch，再訓練 CFEVER。
 LLM 的 OCNLI warm-up 在去掉 neutral 之後（24e）才有效；encoder 的 warm-up（18b）當時含 neutral。n 組在兩個組合中都取代 a 組。

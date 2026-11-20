@@ -2221,3 +2221,80 @@ primary (W → U) 2347 vs 29e 2350; 22 real test labels differ from 29e. Not upl
   (Copying 29e's swap flips instead of 49's own swap detector gives dev 2355 with identical test labels; the fixed primary is 2353.)
 - Every 28o-level arm gains 4–5 over its 29e counterpart, but n alone is only +4 over a and member accuracy moves ±0.7 points, so a single
   seed cannot separate this from noise. Neutral-free warm-up is at least not harmful for the encoders (18b with neutral: +3).
+
+### 49 public: 0.90100 (11-20)
+Uploaded by the user as a look (below the 2363 bar). Same range as 24e 0.902 / 42t 0.900 / 27b 0.900; consistent with a +3 dev change
+that public (~1,000 claims, ~8 of 49's 47 changed claims) cannot resolve. Final picks unchanged.
+
+### Should 49 be a final pick? (CPU, `analysis/cpu_checks/pick49.py`) — no
+Judged sample (85 hand-read test claims, 40 marked confident; built from claims where earlier candidates disagreed):
+
+| Candidate | Judged right (all / confident) | Real labels differing from 29e / 41c |
+|---|---|---|
+| 29e | 62 / 34 | 0 / 6 |
+| 41c | 63 / 34 | 6 / 0 |
+| 37e | 62 / 31 | 31 / 33 |
+| 42t | 63 / 32 | 21 / 25 |
+| 49 | 60 / 27 | 47 / 51 |
+| 49 + 41c switches | 60 / 26 | 52 / 46 |
+
+- On the confident claims 49 is 7 behind 41c (27 vs 34); on the 21 judged claims where 49 and 41c differ: 49 right 9, 41c right 12.
+- Vote of 39 other strong runs (dev >= 2340): they side with 41c on 46 of 51 differing claims, but every voter shares group a,
+  which is exactly what 49 changes, so the vote is biased toward 29e/41c and only weak evidence.
+- Public: 49 0.901 = 41c. Decision: final picks stay 41c + 37e; the second-seed probe is not needed for the pick.
+
+### 49b / 49c setup: seed check of 49 — 2026-11-20
+- build_nb49b.py / build_nb49c.py (variants "b" / "c" of build_nb49.py): seed 2027 for group a's four encoders.
+  49b = 49's recipe (OCNLI warm-up without neutral); 49c = control without warm-up (the 20f recipe with the new seed).
+  Both replace a in both ensembles of 29e's rule. 49's own build is unchanged (same fingerprint and caches).
+- Rule fixed before results: the encoder warm-up counts as real if 49b's primary dev strict beats 49c's by >= 3
+  (49 vs 29e was +3 at seed 2026). Then 41c + 49 become the final picks; otherwise 41c + 37e stay.
+- Manual reading of the 30 unjudged test claims where 49 and 41c differ: 49 right 17, 41c right 11 (2 unclear / neither);
+  with the 21 judged earlier, 49 26 vs 41c 23 over all 51.
+
+### 49b / 49c results (finished 17:40 / 16:51) — the encoder warm-up holds on a second seed
+
+| Seed | Encoders | Group alone | Primary dev strict (29e's rule, a replaced) | Members (RoBERTa / MacBERT / NLI / DeBERTa) |
+|---|---|---|---|---|
+| 2026 | a (20f, no warm-up) | 2308 | 2350 (29e) | 0.767 / 0.773 / 0.784 / 0.787 |
+| 2026 | 49 (warm-up) | 2312 | 2353 | 0.770 / 0.779 / 0.777 / 0.789 |
+| 2027 | 49c (no warm-up, control) | 2278 | 2331 | 0.772 / 0.758 / 0.780 / 0.772 |
+| 2027 | 49b (warm-up) | 2304 | 2341 | 0.770 / 0.773 / 0.770 / 0.785 |
+
+- Warm-up effect: +3 at seed 2026, **+10 at seed 2027** (group alone +4 / +26). The rule fixed in advance (49b ≥ 49c + 3) is met.
+- The encoder seed alone moves the ensemble by 19 (2350 → 2331): 29e's 2350 rests partly on a good seed for group a.
+- Decision (by the rule): **final picks 41c + 49.** 49b (57 real test labels differ from 29e) is not a pick; it only confirms the effect.
+
+### 50 (CPU check, not built): averaging the two warmed encoder seeds — `analysis/cpu_checks/seedavg49.py`
+29e's swap flips copied (so 49 shows 2355 here vs its own 2353). Fixed before results:
+A: encoder slot = per-model mean(49, 49b) 2349 (judged 6 / 29e 14) · B: A + 41c switches 2349.0 · C: 49 + 41c switches 2354.6 (49 alone 2355).
+Seed averaging does not help (as with the LLM groups in 47), and 41c's switches add nothing on top of 49. 49 stays as is.
+
+### 49d / 49e setup: more of the encoder warm-up — 2026-11-20
+- build_nb49d.py / build_nb49e.py (variants "d" / "e" of build_nb49.py), seed 2026 like 49, replacing a in 29e's rule:
+  - 49d: warm-up = OCNLI (33,255) + 70,000 CMNLI pairs (CLUE cmnli_public.zip, downloaded in code; entailment / contradiction only,
+    sampled with seed SEED+49), 1 epoch. CMNLI was dropped in 19 when it kept neutral and pulled predictions toward refutes.
+  - 49e: warm-up = OCNLI only, 2 epochs.
+- Rule fixed before results: a run replaces 49 as a final pick only if its primary dev strict is >= 2356 (49's 2353 + 3).
+
+### 49f / 49g queued (start after 49e on GPU 1 / 49d on GPU 0) — 2026-11-20 night
+- build_nb49f.py (variant "f"): encoder warm-up = OCNLI + 70,000 CMNLI (no neutral), **2 epochs** (49d's data with 49e's length).
+- build_nb49g.py (variant "g"): as 49f with 1.5x the warm-up data: OCNLI + 121,627 CMNLI (total ~154,900 pairs), 2 epochs.
+- Seed 2026, a replaced in both ensembles; same rule as 49d/49e: replaces 49 as a final pick only if primary dev strict >= 2356.
+
+### 49d / 49e results (finished 02:06 / 00:50)
+
+| Run (seed 2026) | Encoder warm-up | Group alone | Members (RoBERTa / MacBERT / NLI / DeBERTa) | Primary dev strict |
+|---|---|---|---|---|
+| a (20f) | none | 2308 | 0.767 / 0.773 / 0.784 / 0.787 | 2350 (29e) |
+| 49 | OCNLI, 1 epoch | 2312 | 0.770 / 0.779 / 0.777 / 0.789 | 2353 |
+| 49d | OCNLI + 70k CMNLI, 1 epoch | **2321** | 0.779 / 0.776 / 0.782 / **0.796** | 2350 |
+| 49e | OCNLI, 2 epochs | 2302 | 0.770 / 0.770 / 0.766 / 0.791 | 2346 |
+
+- 49d gives the strongest encoder group so far (+13 over a, +9 over 49; DeBERTa 0.796 is the best single encoder), but the ensemble does not
+  improve (2350 < 49's 2353): the LLM-heavy average does not pass the encoders' gain through.
+- 49e: a 2-epoch warm-up hurts (group alone -10 vs 49). Neither reaches the 2356 bar; 41c + 49 stay. 49f / 49g still running.
+
+### 49d vs 29e on test (both dev 2350), manual reading — `analysis/cpu_checks/dump49d.py`, verdicts in `judged49.json`
+51 real test claims differ. Judged before (judged110 + judged49): 49d 11 / 29e 19; 20 newly read: 49d 11 / 29e 2 (4 neither, 3 unclear).
+Total 49d 22 vs 29e 21: a tie, matching the tied dev score. (49 vs 41c was 26 vs 23.) Picks unchanged: 41c + 49.
