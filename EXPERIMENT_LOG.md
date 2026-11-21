@@ -2,8 +2,15 @@
 
 What was run, what changed between runs, and which changes helped or hurt.
 
-**Current status (2026-11-15):**
-- **Final picks: sub 24e** (public 0.90200, dev 2341) **and sub 29e** (public 0.90100, dev 2350; 28o + swap detector; replaces 28o,
+**Current status (2026-11-21):**
+- **Final picks: sub 41c** (dev 2350.8 mean over 5 seeds, public 0.90100) **and sub 49** (dev 2353, public 0.90100; group a's encoders
+  with a 1-epoch OCNLI warm-up without neutral; the gain held on a second seed: 49b 2341 vs control 49c 2331). Manual reading of the 51
+  real test claims where they differ: 49 right 26, 41c right 23. 49 replaces 37e (self-training on test claims, rules risk).
+- Since 29e: about 30 runs (41–49g) and 8 CPU checks; only 49 beat 29e on dev and held up. LLM training settings are final
+  (LoRA r16, lr 2e-4, 2 epochs, OCNLI warm-up without neutral). No run reached the 2363 upload bar.
+
+**Status (2026-11-15):**
+- **Final picks then: sub 24e** (public 0.90200, dev 2341) **and sub 29e** (public 0.90100, dev 2350; 28o + swap detector; replaces 28o,
   which has the same public score and dev 2348). Kaggle notebooks: `NLP_HW3_NTHU_115065538_kaggle_24e.ipynb`, `..._kaggle_29e.ipynb`;
   both reproduce their CSVs byte for byte in a Kaggle-like layout without OpenCC or Hugging Face access (dataset repackaged with
   29e's diff hints, 詞林 and a t2s word map).
@@ -2298,3 +2305,55 @@ Seed averaging does not help (as with the LLM groups in 47), and 41c's switches 
 ### 49d vs 29e on test (both dev 2350), manual reading — `analysis/cpu_checks/dump49d.py`, verdicts in `judged49.json`
 51 real test claims differ. Judged before (judged110 + judged49): 49d 11 / 29e 19; 20 newly read: 49d 11 / 29e 2 (4 neither, 3 unclear).
 Total 49d 22 vs 29e 21: a tie, matching the tied dev score. (49 vs 41c was 26 vs 23.) Picks unchanged: 41c + 49.
+
+### 49d public: 0.90000 (11-21)
+49 0.901, 41c 0.901, 29e 0.901. -0.001 is about one public claim (noise). Picks unchanged: 41c + 49.
+
+### 49f result (finished 08:46) — MacBERT diverged; no candidate
+- MacBERT-L diverged during the warm-up (epoch 1: loss 0.41 at step 8,000, then rising to 0.61; epoch 2 flat at 0.697 = ln 2) and never
+  recovered on CFEVER (loss 1.11 ≈ ln 3): dev accuracy 0.3333, every claim predicted NEI. The other three encoders are healthy
+  (RoBERTa 0.778, NLI 0.780, DeBERTa 0.795).
+- Primary (with the dead MacBERT) 2347; diagnostic without MacBERT (3 encoders, not fixed in advance) 2346. Below 2356 either way; not rerun.
+- 49g's MacBERT (same data family, 1.5x, 2 epochs) is healthy (0.781); 49g's DeBERTa is still training.
+
+### 49f + 49's MacBERT (diagnostic, chosen after the divergence) — `analysis/cpu_checks/mix49f.py`
+Encoder group alone 2311 (49: 2312); ensemble 2346 with copied swap flips (49: 2355 the same way). No gain.
+
+### 49g result (finished ~13:xx) — strongest encoder group, no ensemble gain
+- Warm-up OCNLI + 121,627 CMNLI (no neutral), 2 epochs. Members RoBERTa 0.783 / MacBERT 0.781 / NLI 0.771 / DeBERTa 0.790 (all healthy).
+- Encoder group alone **2327** (best so far; a 2308, 49 2312, 49d 2321), but primary dev 2346 (49: 2353). Below 2356; not a pick.
+- Summary of the encoder warm-up series: more NLI data keeps raising the encoders alone (2308 → 2312 → 2321 → 2327), but the ensemble
+  peaks at 49 (2353); the stronger encoders agree more with the LLM groups and add less to the average. Final picks: 41c + 49.
+
+### 51 (CPU check, not built): equal weight for the encoder group — `analysis/cpu_checks/encweight51.py`
+Weight fixed before results: each side of 29e's rule = 0.5 x mean(4 encoders) + 0.5 x mean(LLM members) (flat mean: encoders ~1/4).
+Bar fixed before results: >= 2358 (49 flat measured the same way, 2355, + 3). 29e's swap flips copied.
+
+| Encoders | Flat | Encoders 50% |
+|---|---|---|
+| a (20f) | 2350 | 2346 |
+| 49 | 2355 | 2356 |
+| 49d | 2351 | 2356 |
+| 49g | 2348 | **2362** |
+
+- 49g at 50% clears the bar (2362; one short of the 2363 upload bar). The stronger the encoders, the more the weight helps.
+- It changes 104 real test labels vs 29e (R→N 26, N→R 20, S→R 16, R→S 16, N→S 15, S→N 11).
+- Judged claims split by source: judged110 (38 of the 104): weighted 11 / 29e 22; judged49 (24 more): weighted 17 / 29e 6.
+  Combined 28 vs 28; 42 changed claims unjudged. Not a pick yet; needs the remaining claims read before replacing 49.
+
+### 51 follow-up: manual reading of the weighted 49g's changed test claims — `analysis/cpu_checks/dump51.py`
+40 unjudged claims read (verdicts added to judged49.json): weighted 49g 18 / 29e 16 (3 neither, 3 unclear).
+All 104 changed claims: weighted 49g 46 vs 29e 44 — a near-tie for twice as many label changes as 49 (49 vs 41c: 26 vs 23 over 51).
+The +9 dev over 49 does not show on test. Not a pick; final picks stay 41c + 49.
+
+### 52 (CPU check): cross-validated encoder weight — `analysis/cpu_checks/cvweight52.py`
+Grid fixed before results: flat, w ∈ {0.3, 0.4, 0.5, 0.6, 0.7}; 200 random 50/50 dev splits; tune on one half, score on the other vs flat.
+
+| Encoders | Full-dev strict (flat / 0.3 / 0.4 / 0.5 / 0.6 / 0.7) | Out-of-sample gain of tuned vs flat (per 1,500-claim half) |
+|---|---|---|
+| a (20f) | 2350 / 2347 / 2342 / 2346 / 2341 / 2332 | −2.3 (better 0%, worse 30%) |
+| 49 | 2355 / 2354 / 2355 / 2356 / 2354 / 2352 | −2.8 (better 0%, worse 70%) |
+| 49g | 2348 / 2346 / 2354 / 2362 / 2361 / 2360 | **+4.1** (better 80%, worse 10%) |
+
+- For 49g the weight effect is real within dev (+~8 on full dev over 49g flat, i.e. ~2356 out of sample), but that only brings it level
+  with 49 flat (2355), matching the manual test reading (46 vs 44). For a and 49, tuning hurts. Picks unchanged: 41c + 49.
