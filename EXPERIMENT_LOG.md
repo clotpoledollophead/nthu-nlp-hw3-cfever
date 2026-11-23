@@ -2465,3 +2465,58 @@ lightgbm 4.7.0 and catboost 1.2.10 were installed into nlp-hw3 with uv for this 
 - Files: `past_submissions/submission-57-49/submission-57-49.csv` (dev 2365) and `submission-57-41c/submission-57-41c.csv` (dev 2360.8). Check script: `analysis/evidence57/check57.py`.
 - Every threshold helps, so the gain does not depend on the choice of 0.10. It is the first gain since 49 that clears the original upload bar (2363).
 - Limit: only 54 of the 155 dev evidence misses are reachable by a single slot-5 swap on a top-5 page.
+- **Public leaderboard (2026-11-23): submission-57-49 = 0.901, the same as 49.** Only 128 of 6,000 rows differ. At dev's rate (net +10 per 95 changed rows) that is about +13 rows on the whole test, and only part of them fall in the public split. A gain that small can disappear in the 3-decimal rounding, so the public score neither confirms nor rules out the dev gain.
+- **Manual read of all 128 changed test rows (57-49):** in nearly every row the sentences that support the label sit in slots 1–4 and stay. The swap only exchanges one side sentence in slot 5 for another, which can't change the strict score. About 6 swaps look like they add the missing gold sentence (clearest: #666 and #788, which replace the wrong 科林斯 page's line 1 with line 1 of the Walker County page; also #2013, #2150, #2390, #1038). About 2–3 might remove part of a gold group (#2834 drops 1949年臺灣 0; #507 drops 自鴆 0). The likely net is a few rows gained on the full test, the same direction as dev. Several rows are the same claim template (the five 冠狀溝 claims), so the changes are not independent.
+
+### 58 setup: wider candidate pool for evidence completion (2026-11-23) — `analysis/evidence58/`
+- Reachability first (reach58.py, CPU, no model), on the 155 dev S/R claims with no full gold group in the top 5:
+  57's scheme reaches 54 (6.8 sets per claim). Slot 4 or 5: 56. Whole top-5 pages: 66 (20.4). Reranker pool ranks 6–20: 49.
+  **57 + pool 20 (scheme E): 71 (19.9).** Slot 4 or 5 with E: 74 (39.8). E + claim-title pages: 77 (58.9). Two-sentence swaps: 54–65 (32–76).
+  Only 65 of the 155 have a gold group inside the top 5 + pool top 100; 129 of the 155 lack exactly one sentence.
+- Chosen from that table alone: scheme E (best reach per scoring cost).
+- Same scoring as 57 (6 W/X/Y adapters) and the same rule (gain ≥ 0.10 in the mean P(label), labels unchanged).
+- **Adopt only if dev strict ≥ 2368 (57's 2365 + 3), using 49's labels.** 41c's 5-seed mean is reported as a check.
+- Public and private leaderboard scores are not used for this decision.
+
+### 58 result: wider candidate pool — NOT adopted (dev 2365, same as 57)
+- Scoring: 6 adapters, ~26–28 min each. With the original 5 sentences, each classifier gives the same dev label as its cached run on 0.995–0.999 of claims.
+- Dev, 49's labels (base 2355):
+
+| Gain threshold | 57 | 58 | 58: evidence changed / completed / broken |
+|---|---|---|---|
+| **0.10 (primary)** | 2365 | **2365** | 162 / 12 / 2 |
+| 0.02 | 2362 | 2360 | 798 / 16 / 11 |
+| 0.05 | 2368 | 2366 | 435 / 16 / 5 |
+| 0.20 | 2360 | 2360 | 43 / 5 / 0 |
+
+- 2365 < 2368, so 58 is not adopted, and no CSV was written. Test: evidence would change on 192 (49) / 191 (41c) real S/R claims.
+- The reranker-pool candidates complete 2 more gold groups but break 2 that were already right. 58 changes 162 claims against 57's 95 for the same score, and it is no better than 57 at any threshold.
+- Conclusion: the extra reach (71 vs 54) is not usable. The classifiers can't reliably prefer a sentence from a page outside the top 5. Final picks stay 57-49 and 57-41c.
+
+## 59: set fill and evidence-text second hop, ceiling check (2026-11-23, CPU, rejected)
+
+`analysis/evidence59/diag59.py` (log `diag59.log`). Base: 57's dev evidence with 49's labels, dev strict 2365 (CPU replication); 145 S/R misses, 71 of them with the right label. Both ideas had earlier versions (19b probe on 17b evidence; wider-hop ceiling of 2026-11-13); this rechecks them on the current evidence.
+
+- **Set fill** (single-page top 5 → slot 5 := best sentence from another page). Rules fixed before scoring, bar +3:
+  - R1, by conditional score: 363 changed, 1 completed, 9 broken, **−5**.
+  - R2, by sub14 pool rank: −5.
+  - R3, R1 only if it beats slot 5's conditional score: −2.
+  - Only 21 of the 145 misses have a single-page top 5. Rejected.
+- **Second hop from the evidence text** (pages not yet retrieved that are linked from, or whose title (≥ 3 characters) appears in, any top-5 sentence):
+  - A gold page is among the hop pages for 22/145 misses (links alone 6; title mentions 20). There are about 138 hop sentences per claim.
+  - With perfect selection, the number of misses completable by a slot-5 (or slots 4+5) swap that uses a hop sentence is 9 / 12 / 14 / 16 / 18 for the top 5 / 10 / 20 / 50 / all hop sentences by claim-bigram overlap.
+  - Of those, only **1 / 2 / 3 / 5 / 7** already have the right label, so the dev strict ceiling is about +2 to +7 even with perfect selection. 57's classifier gate captured about 10 of 54 reachable claims, and 58 broke 2, so the realistic gain is about 0 to +1. Not built (it would cost GPU scoring of about 50 sets per claim).
+- **Conclusion:** evidence recall is close to its practical ceiling for this pipeline. The remaining strict misses are label errors (about 570 vs 71 evidence misses with the right label).
+
+### 59b: NEI rescue with the scored alternative sets (2026-11-23) — `analysis/evidence59/nei59.py`, `prep59.py`, `score59.py`, `decide59.py`
+- Idea: 57 only used its scored alternative evidence sets on supports / refutes claims. If, for a claim the ensemble labels NEI, a nearby sentence makes the W/X/Y adapters confident in S or R, the claim may simply have been missing that sentence.
+- Rule (fixed before the dev check): for a claim 49 labels NEI, pick the alternative set (57's candidates) maximising mean P(S or R) over the 6 adapters. If that probability ≥ 0.5 and it rose ≥ 0.10 over the base set, switch the label to that class and the evidence to that set. Bar: dev ≥ 2368 (57's 2365 + 3).
+- **Dev (CPU):** 27 switched (18 to the gold label), **2374 (+9), passes.** Diagnostics are all positive: τ 0.6 +6, τ 0.7 +3; 58's wider sets +7 / +7 / +4.
+- Test: 1,068 real claims labelled NEI by 49 or 41c (7,538 alternative sets), scored on both GPUs. The rule is applied unchanged to submission-57-49 / 57-41c and written as submission-59-49 / 59-41c.
+- **Test (decide59.py):** all 6 adapters reload exactly (base-set dev agreement 0.996–0.999). The rule switches 43 real NEI rows in 57-49 (15 → supports, 28 → refutes) and 45 in 57-41c. Wrote `submission-59-49` / `submission-59-41c` (+ `switched.json`).
+- **Manual read of 49's 43 switches** (dump: scratchpad `dump59.txt`):
+  - About 25 look right, many with the deciding sentence added by the swap: #641 終身未婚, #2452 喬治亞州州長, #2527 居住在臺灣, #2384, #2007, #238 臺灣銀行, #2672 Oct ceremony. The rest were already supported in the top 5 and the ensemble had said NEI (三育 ×3, 穴水町, 木衛六 ×2, 臺東高中 ×3, …).
+  - About 6 look wrong: #76 (世界最大), #645 (50%), #1006 (身高), #2340 (已解散), and #1305 / #2408 (臺東縣 original-wording claims switched to refutes).
+  - About 11 unclear.
+  - Only the wrong switches whose gold is NEI cost a point (S/R gold already scored 0 as NEI). The clear-call ratio (25 : 6) is better than dev's (18 : 9).
+- Decision: candidate for upload (user's call). Kaggle notebook not yet updated (would need the test NEI scores cached like 57's).

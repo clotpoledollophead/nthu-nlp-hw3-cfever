@@ -1,0 +1,38 @@
+{'a': 4, 'L': 2, 'M': 2, 'H': 2, 'P': 2, 'W': 2, 'X': 2, 'Y': 2}
+固定平均：24e 2341 ｜27b 2348 ｜28o 2348 ｜29e 2350
+
+reference 29e                        dev 2350 mean 2350.0 | test vs 29e 0 vs 41c 6 | judged 0: new 0 / 29e 0
+reference 41c (5 seeds)              dev [2350, 2349, 2352, 2351, 2352] mean 2350.8 | test vs 29e 6 vs 41c 0 | judged 3: new 2 / 29e 1
+A  W slot = W+O+C                    dev 2347 mean 2347.0 | test vs 29e 13 vs 41c 19 | judged 10: new 3 / 29e 7
+B  W slot = W+O+C+Z, Y slot = Y+F    dev 2343 mean 2343.0 | test vs 29e 17 vs 41c 21 | judged 11: new 3 / 29e 8
+C  O, C as extra members             dev 2348 mean 2348.0 | test vs 29e 27 vs 41c 33 | judged 10: new 5 / 29e 5
+D  A + 41c switches                  dev [2346, 2346, 2348, 2348, 2349] mean 2347.4 | test vs 29e 19 vs 41c 13 | judged 13: new 5 / 29e 8
+E  B + 41c switches                  dev [2343, 2343, 2344, 2345, 2346] mean 2344.2 | test vs 29e 22 vs 41c 16 | judged 13: new 5 / 29e 8
+dev strict, 49 labels, 57 evidence: 2365 | 20c evidence: 2355
+S/R misses: 145 | with correct label: 71
+
+[idea 1] claims whose top 5 is one page: 368/3000; misses among them: 21
+  R1: changed 363, completed 1, broken 9, dev strict 2360 (-5)
+  R2: changed 368, completed 1, broken 9, dev strict 2360 (-5)
+  R3: changed 227, completed 1, broken 5, dev strict 2363 (-2)
+  ceiling (any single slot-5 swap from the conditional candidate list): 43/145
+
+[idea 2] reading wiki_pages.jsonl ...
+pages: 1187751
+top-5 sentences with at least one link: 6594/15000
+misses with a gold page never retrieved (for some gold group, every missing sentence's page unretrieved): 49
+  L : misses with a gold page among hop pages 6/145, completable by slot-5 (or 4+5) swap 5, hop pages per miss ~5
+  T : misses with a gold page among hop pages 20/145, completable by slot-5 (or 4+5) swap 16, hop pages per miss ~23
+  LT: misses with a gold page among hop pages 22/145, completable by slot-5 (or 4+5) swap 18, hop pages per miss ~27
+top-5 sentences with at least one link: 6594/15000
+misses with a gold page never retrieved (for some gold group, every missing sentence's page unretrieved): 49
+  L : misses with a gold page among hop pages 6/145, completable by slot-5 (or 4+5) swap 5, hop pages per miss ~5
+  T : misses with a gold page among hop pages 20/145, completable by slot-5 (or 4+5) swap 16, hop pages per miss ~23
+  LT: misses with a gold page among hop pages 22/145, completable by slot-5 (or 4+5) swap 18, hop pages per miss ~27
+
+hop sentences per claim, all dev: 138
+  top-5: ceiling 9 misses completable (slot 5, or slots 4+5 with one hop + one hop/cond sentence); label already right: 1
+  top-10: ceiling 12 misses completable (slot 5, or slots 4+5 with one hop + one hop/cond sentence); label already right: 2
+  top-20: ceiling 14 misses completable (slot 5, or slots 4+5 with one hop + one hop/cond sentence); label already right: 3
+  top-50: ceiling 16 misses completable (slot 5, or slots 4+5 with one hop + one hop/cond sentence); label already right: 5
+  top-all: ceiling 18 misses completable (slot 5, or slots 4+5 with one hop + one hop/cond sentence); label already right: 7

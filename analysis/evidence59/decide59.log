@@ -1,0 +1,4 @@
+49: switched 43 NEI rows -> {'supports': 15, 'refutes': 28}
+  wrote bert_student_output/past_submissions/submission-59-49/submission-59-49.csv
+41c: switched 45 NEI rows -> {'supports': 16, 'refutes': 29}
+  wrote bert_student_output/past_submissions/submission-59-41c/submission-59-41c.csv

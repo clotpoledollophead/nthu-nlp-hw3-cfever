@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:  81%|████████  | 259/320 [00:00<00:00, 2562.50it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 2663.94it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+sub24e Qwen3.5-0.8B: base-set agreement with the cached dev probabilities 0.9990; max abs diff 0.0396; 27.9 min
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4602.81it/s]
+sub24e Qwen3-0.6B: base-set agreement with the cached dev probabilities 0.9970; max abs diff 0.0640; 28.2 min
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 3252.29it/s]

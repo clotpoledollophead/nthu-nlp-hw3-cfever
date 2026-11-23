@@ -1,0 +1,9 @@
+
+dev strict, 49 labels, 57 evidence: 2365 | 20c evidence: 2355
+S/R misses: 145 | with correct label: 71
+PRIMARY evidence57 tau 0.5: switched 27 (gold label matches 18), dev strict 2374 (+9)
+diag    evidence57 tau 0.6: switched 19 (gold label matches 12), dev strict 2371 (+6)
+diag    evidence57 tau 0.7: switched 13 (gold label matches 8), dev strict 2368 (+3)
+diag    evidence58 tau 0.5: switched 42 (gold label matches 26), dev strict 2372 (+7)
+diag    evidence58 tau 0.6: switched 28 (gold label matches 18), dev strict 2372 (+7)
+diag    evidence58 tau 0.7: switched 20 (gold label matches 12), dev strict 2369 (+4)

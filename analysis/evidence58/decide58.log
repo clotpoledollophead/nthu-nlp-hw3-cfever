@@ -1,0 +1,18 @@
+{'a': 4, 'L': 2, 'M': 2, 'H': 2, 'P': 2, 'W': 2, 'X': 2, 'Y': 2}
+固定平均：24e 2341 ｜27b 2348 ｜28o 2348 ｜29e 2350
+
+reference 29e                        dev 2350 mean 2350.0 | test vs 29e 0 vs 41c 6 | judged 0: new 0 / 29e 0
+reference 41c (5 seeds)              dev [2350, 2349, 2352, 2351, 2352] mean 2350.8 | test vs 29e 6 vs 41c 0 | judged 3: new 2 / 29e 1
+A  W slot = W+O+C                    dev 2347 mean 2347.0 | test vs 29e 13 vs 41c 19 | judged 10: new 3 / 29e 7
+B  W slot = W+O+C+Z, Y slot = Y+F    dev 2343 mean 2343.0 | test vs 29e 17 vs 41c 21 | judged 11: new 3 / 29e 8
+C  O, C as extra members             dev 2348 mean 2348.0 | test vs 29e 27 vs 41c 33 | judged 10: new 5 / 29e 5
+D  A + 41c switches                  dev [2346, 2346, 2348, 2348, 2349] mean 2347.4 | test vs 29e 19 vs 41c 13 | judged 13: new 5 / 29e 8
+E  B + 41c switches                  dev [2343, 2343, 2344, 2345, 2346] mean 2344.2 | test vs 29e 22 vs 41c 16 | judged 13: new 5 / 29e 8
+dev strict with the base evidence (49's labels): 2355
+PRIMARY  gain >= 0.10: dev strict 2365 (+10) | evidence changed 162, completed 12, broken 2
+diagnostic gain >= 0.02: dev strict 2360 (+5) | evidence changed 798, completed 16, broken 11
+diagnostic gain >= 0.05: dev strict 2366 (+11) | evidence changed 435, completed 16, broken 5
+diagnostic gain >= 0.20: dev strict 2360 (+5) | evidence changed 43, completed 5, broken 0
+rule: dev strict 2365 >= 2368? not adopted
+test 49: evidence changed on 192 real S/R claims
+test 41c: evidence changed on 191 real S/R claims

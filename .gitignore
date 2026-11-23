@@ -47,3 +47,5 @@ analysis/.gpu*.lock
 /bert_student_output/data/rwkv54/
 /catboost_info/
 /bert_student_output/data/evidence57/
+/bert_student_output/data/evidence58/
+/bert_student_output/data/evidence59/

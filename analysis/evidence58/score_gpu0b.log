@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 3973.91it/s]
+sub27bY Qwen3-0.6B: base-set agreement with the cached dev probabilities 0.9967; max abs diff 0.1451; 28.1 min
