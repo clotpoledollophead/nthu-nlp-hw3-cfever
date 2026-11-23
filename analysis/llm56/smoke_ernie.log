@@ -1,0 +1,22 @@
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:  83%|████████▎ | 10/12 [00:00<00:00, 15.86it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 16.71it/s]
+prompt: '<|begin_of_sentence|>User: 請根據證據判斷敘述。\n證據：' | CONTEXT | '\n敘述：' | CLAIM | '\n選項：A 證據支持敘述\u3000B 證據反駁敘述\u3000C 證據不足以判斷\n只回答一個字母。\nAssistant: '
+encoded in 1s; train mean len 377, max 624
+Loading weights:   0%|          | 0/164 [00:00<?, ?it/s]Loading weights:   1%|          | 1/164 [00:00<00:16,  9.60it/s]Loading weights:  49%|████▉     | 81/164 [00:00<00:00, 458.45it/s]Loading weights:  79%|███████▊  | 129/164 [00:00<00:00, 463.84it/s]Loading weights: 100%|██████████| 164/164 [00:00<00:00, 418.55it/s]
+baidu/ERNIE-4.5-0.3B-PT @ b565cf6caebd: 360,748,032 parameters; trainable 6,048,768
+OCNLI warm-up: 240 pairs, 1 epoch
+  epoch 1 step 20/60 loss 1.5946 (0.063s/batch)
+  epoch 1 step 40/60 loss 1.3421 (0.056s/batch)
+  epoch 1 step 60/60 loss 1.1409 (0.053s/batch)
+  epoch 1 done, loss 1.1409, 0.1 min
+OCNLI dev accuracy after warm-up: 0.5469
+CFEVER: 240 examples, 2 epochs
+  epoch 1 step 20/60 loss 1.2070 (0.158s/batch)
+  epoch 1 step 40/60 loss 1.1216 (0.160s/batch)
+  epoch 1 step 60/60 loss 1.1095 (0.160s/batch)
+  epoch 1 done, loss 1.1095, 0.2 min
+  epoch 2 step 20/60 loss 0.9063 (0.152s/batch)
+  epoch 2 step 40/60 loss 1.0085 (0.157s/batch)
+  epoch 2 step 60/60 loss 1.0346 (0.159s/batch)
+  epoch 2 done, loss 1.0346, 0.2 min
+E dev accuracy: 0.5000
+saved bert_student_output/cache/cls_probs/cls_probs_sub56smokeE_ERNIE-4.5-0.3B-PT_83955e70a846.pt | total 0.4 min

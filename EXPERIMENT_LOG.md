@@ -2434,3 +2434,34 @@ lightgbm 4.7.0 and catboost 1.2.10 were installed into nlp-hw3 with uv for this 
 - FGM makes every encoder stronger on its own (+0.2 to +1.4 points), yet the ensemble gets worse. This matches 49d–g: a stronger encoder group pulls the average toward the encoders' errors.
 - SWA changes nothing useful, as expected with a learning rate that already decays to 0.
 - Not built. Picks unchanged: 41c + 49.
+
+### 57 setup: classifier-guided evidence completion (2026-11-23) — `analysis/evidence57/`
+- Idea: 45's separately trained slot-filler scored the missing gold sentences far too low (median 0.01). Here the saved LLM classifiers of groups W, X, Y (trained on gold-first evidence) choose instead. Inference only, no training. Labels never change; only `predicted_evidence` does.
+- Candidates (prep57.py):
+  - The base set is the final top 5 (20c, identical to 49's and 41c's S/R evidence).
+  - Each alternative replaces slot 5 with a sentence on a page already in the top 5: line 0, or within ±3 lines of a top-5 sentence on that page.
+  - Dev: 3,000 claims, 20,412 alternatives. Test: 1,972 real claims labelled S/R by 49 or 41c, 12,919 alternatives.
+  - Ceiling: of 155 dev S/R claims missing gold evidence, 54 are completed by one such swap.
+- Scoring (score57.py): the 6 saved adapters (W, X, Y × Qwen3.5-0.8B, Qwen3-0.6B). Check: the base sets must reproduce each cached dev prediction (argmax agreement > 0.99).
+- Rule fixed before results (decide57.py), for a claim whose final label ℓ is supports or refutes:
+  - gain(c) = mean over the 6 models of P(ℓ | set with c) − P(ℓ | base set);
+  - take the best c if gain ≥ **0.10**, otherwise keep the base set. At most one swap per claim.
+- Dev is scored with 49's dev labels (2355 measured the CPU way). Adopt if dev strict ≥ **2358**; then apply the same rule to the test S/R rows of both 49 and 41c, each with its own labels.
+- Gains 0.02 / 0.05 / 0.20 are reported as diagnostics only.
+
+### 57 result: classifier-guided evidence completion — ADOPTED by the rule (dev +10)
+- Scoring: 6 adapters, ~10 min each. Base sets match the cached dev predictions on 0.995–0.998 of claims (the gap is GPU batching noise).
+- Dev, 49's labels (base 2355):
+
+| Gain threshold | Dev strict | Evidence changed | Gold sets completed | Gold sets broken |
+|---|---|---|---|---|
+| **0.10 (primary, fixed in advance)** | **2365 (+10)** | 95 | 10 | 0 |
+| 0.02 (diagnostic) | 2362 (+7) | 617 | 16 | 9 |
+| 0.05 (diagnostic) | 2368 (+13) | 311 | 16 | 3 |
+| 0.20 (diagnostic) | 2360 (+5) | 24 | 5 | 0 |
+
+- 41c's labels: +10 on each of the 5 seeds (2350.8 → 2360.8).
+- Test: evidence changed on 128 (49) / 125 (41c) real S/R claims. Labels identical, one new sentence per changed row (a few base lists had a duplicate sentence in slot 5).
+- Files: `past_submissions/submission-57-49/submission-57-49.csv` (dev 2365) and `submission-57-41c/submission-57-41c.csv` (dev 2360.8). Check script: `analysis/evidence57/check57.py`.
+- Every threshold helps, so the gain does not depend on the choice of 0.10. It is the first gain since 49 that clears the original upload bar (2363).
+- Limit: only 54 of the 155 dev evidence misses are reachable by a single slot-5 swap on a top-5 page.

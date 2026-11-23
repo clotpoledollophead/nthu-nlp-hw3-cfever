@@ -1,0 +1,24 @@
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files:  54%|█████▍    | 7/13 [00:00<00:00, 10.71it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 18.53it/s]
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='dynamic': {'beta_slow', 'alpha', 'mscale_all_dim', 'mscale', 'beta_fast'}
+prompt: '<｜hy_begin▁of▁sentence｜><｜hy_User｜>請根據證據判斷敘述。\n證據：' | CONTEXT | '\n敘述：' | CLAIM | '\n選項：A 證據支持敘述\u3000B 證據反駁敘述\u3000C 證據不足以判斷\n只回答一個字母。<｜hy_Assistant｜><think>\n\n</think>\n'
+encoded in 1s; train mean len 372, max 612
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='dynamic': {'beta_slow', 'alpha', 'mscale_all_dim', 'mscale', 'beta_fast'}
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights:   0%|          | 1/266 [00:00<00:46,  5.71it/s]Loading weights:  35%|███▍      | 92/266 [00:00<00:00, 386.59it/s]Loading weights:  59%|█████▉    | 157/266 [00:00<00:00, 484.66it/s]Loading weights:  80%|████████  | 213/266 [00:00<00:00, 482.45it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 480.31it/s]
+tencent/Hunyuan-0.5B-Instruct @ 2359fb220c01: 539,010,048 parameters; trainable 9,243,648
+OCNLI warm-up: 240 pairs, 1 epoch
+  epoch 1 step 20/60 loss 1.3858 (0.083s/batch)
+  epoch 1 step 40/60 loss 1.4245 (0.075s/batch)
+  epoch 1 step 60/60 loss 1.2492 (0.072s/batch)
+  epoch 1 done, loss 1.2492, 0.1 min
+OCNLI dev accuracy after warm-up: 0.5156
+CFEVER: 240 examples, 2 epochs
+  epoch 1 step 20/60 loss 1.5832 (0.240s/batch)
+  epoch 1 step 40/60 loss 1.4367 (0.245s/batch)
+  epoch 1 step 60/60 loss 1.3340 (0.246s/batch)
+  epoch 1 done, loss 1.3340, 0.2 min
+  epoch 2 step 20/60 loss 0.9855 (0.233s/batch)
+  epoch 2 step 40/60 loss 0.9795 (0.242s/batch)
+  epoch 2 step 60/60 loss 0.9593 (0.245s/batch)
+  epoch 2 done, loss 0.9593, 0.2 min
+U dev accuracy: 0.5000
+saved bert_student_output/cache/cls_probs/cls_probs_sub56smokeU_Hunyuan-0.5B-Instruct_f39b42cc03de.pt | total 0.6 min
