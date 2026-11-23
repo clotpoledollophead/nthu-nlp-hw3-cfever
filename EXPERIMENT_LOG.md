@@ -2357,3 +2357,80 @@ Grid fixed before results: flat, w ∈ {0.3, 0.4, 0.5, 0.6, 0.7}; 200 random 50/
 
 - For 49g the weight effect is real within dev (+~8 on full dev over 49g flat, i.e. ~2356 out of sample), but that only brings it level
   with 49 flat (2355), matching the manual test reading (46 vs 44). For a and 49, tuning hurts. Picks unchanged: 41c + 49.
+
+### 49g-weighted public: 0.89500 (11-21)
+−0.006 vs 49 / 41c / 29e (0.901): about 6 public claims worse, among the ~17 of its 104 changed labels that fall in the public part.
+Bar fixed before upload (>= 0.904 for a second look) not met. Confirms the test reading (tie) and dev-overfit risk. Picks: 41c + 49.
+
+### Kaggle package for 49 (2026-11-21)
+- `build_nb_kaggle.py --base 49` -> `NLP_HW3_NTHU_115065538_kaggle_49.ipynb`; report `analysis/kaggle/report_49.md` (make_reports.py: 49 added;
+  the four existing reports and Kaggle notebooks rebuild byte-identical). kaggle_first_reader.py gains 49-only rewrites (R49) for the encoder
+  warm-up cell and its combination labels; logic unchanged.
+- Manifest + the 4 n-group caches (`cls_probs_sub49n_*`); dataset rebuilt (123 manifest files, 159 zip entries, 35 MB zip).
+- New `analysis/kaggle/test_kaggle_layout.sh BASE DIR` (competition files + packaged dataset as inputs, no GPU, OpenCC shim, Hugging Face
+  offline): 49 and 41c both reproduce their CSVs byte for byte; 49 trains nothing and reads its 4 encoder caches.
+- README: final picks section (41c + 49), history rows, Kaggle paragraph updated.
+
+### 53 (CPU check): 41c's final step with LightGBM / CatBoost — `analysis/cpu_checks/boost53.py`
+Same features (dumped from the 41c Kaggle notebook run on CPU), folds, 5 seeds and rule (margin < 0.2, >= 0.8); matching settings
+(depth 3, lr 0.05, 120 rounds, 0.8 sampling). Bar fixed before results: CV mean >= 2353.8. The harness reproduces 41c exactly.
+
+| Model | CV dev strict (5 seeds) | Mean | Test labels changed vs 29e |
+|---|---|---|---|
+| XGBoost (41c) | 2350 2349 2352 2351 2352 | 2350.8 | 6 |
+| LightGBM | 2348 2350 2352 2353 2350 | 2350.6 | 7 (6 shared with 41c + 1) |
+| CatBoost | 2349 2351 2349 2350 2349 | 2349.6 | 1 |
+
+No gain: the final step's signal is weak (86% of its information is the ensemble's own probabilities), so the learner hardly matters.
+lightgbm 4.7.0 and catboost 1.2.10 were installed into nlp-hw3 with uv for this check (not needed by any notebook).
+
+### 54: RWKV-7 World 0.4B (attention-free) as extra LLM members (2026-11-21 22:2x → 11-22 ~00:40)
+- Model: `RWKV/RWKV7-Goose-World2.9-0.4B-HF` @ e94655a, loaded through fla 0.6.0 (no remote model code), own World tokenizer (`analysis/rwkv/`).
+- Recipe: Qwen groups' recipe (LoRA r16, 3-way head from " A"/" B"/" C", lr 2e-4, seed 2030), 1 epoch OCNLI without neutral, then 2 CFEVER epochs.
+- Runs: V on W's data (GPU 0, 128.5 min); VX on X's data (GPU 1, 120.2 min). Inputs come from the Kaggle-49 notebook dump.
+
+| | OCNLI dev (2-way) | CFEVER loss ep1 / ep2 | dev accuracy (single model) |
+|---|---|---|---|
+| V | 0.9145 | 0.692 / 0.379 | 0.7463 (W: 0.774 / 0.784) |
+| VX | 0.9145 | 0.686 / 0.367 | 0.7533 (X: 0.777 / 0.782) |
+
+**Ensemble check (`analysis/cpu_checks/rwkv54.py`), fixed before results:** V joins the 24e side and VX the 27b side of 49's rule, with 29e's swap flips copied.
+- The bar was 49 + 3. Measured this way 49 is 2355, so the effective bar is 2358.
+- Result: dev **2351** (49: 2355). Fails.
+- Test: 29 real labels change vs 49. On 24 judged claims, 54 is right on 8 and 49 on 15.
+
+**Not built.** At 0.4B, RWKV is ~3 points weaker than the Qwen members and pulls the ensemble down. Picks unchanged: 41c + 49.
+
+### 49s / 49a setup: SWA and FGM on 49's encoder group (2026-11-22)
+- build_nb49s.py / build_nb49a.py (variants "s" / "a" of build_nb49.py): 49 exactly (seed 2026, 1-epoch OCNLI warm-up without neutral, then 2 CFEVER epochs, n in place of a on both sides), plus one change in the CFEVER training:
+  - 49s: SWA. Weight snapshots every 1000 batches of the final epoch, plus the final weights, averaged before prediction.
+  - 49a: FGM adversarial training. After each normal backward, perturb the word embeddings by epsilon 1.0 along the normalised gradient, backward the perturbed loss, then restore. The warm-up is unchanged.
+- Rule fixed before results: CPU check with 29e's swap flips copied (49 = 2355 that way). A run replaces 49 only if dev >= **2358** and it is not worse than 49 on the judged test claims it changes.
+- Runs: 49s on GPU 0, 49a on GPU 1 (`analysis/run_one_gpu.sh`, smoke test first).
+
+### Kaggle notebooks 41c / 49 tidied (2026-11-22)
+- New `analysis/notebook_builders/kaggle_polish.py`, called by `build_nb_kaggle.py` after `kaggle_first_reader`. Applies to 41c and 49 only.
+- Removes experiment machinery the final run never uses:
+  - smoke-test switches (`SMOKE`, `TRAIN_LIMIT`);
+  - GPU scheduling (`CUDA_VISIBLE_DEVICES` default, waiting for another GPU's caches);
+  - the dynamic upload threshold (`current_best.json` read/write);
+  - in 49's encoder cell, the switched-off options (CMNLI, the no-warm-up control, SWA, FGM).
+- Layout:
+  - 49: long cells split at natural boundaries (longest 276 → 135 lines), a heading with a one-line explanation on every code cell, and the n-group encoder cells moved into their own section ("6. Encoder 分類器：n 組"). Sections renumbered.
+  - 41c: headings added to its two unlabelled cells.
+- Safety: every edit must match exactly once. A final check fails the build if any removed name is still in the code.
+- Offline Kaggle-layout test (no GPU, no OpenCC, Hugging Face offline): **41c and 49 both reproduce their submitted CSVs byte for byte**. The dataset zip is unchanged.
+
+### 49s / 49a results (finished 11-22 23:11 / 23:01) — `analysis/cpu_checks/swafgm55.py`
+- 49s ran out of GPU memory on DeBERTa at the first SWA snapshot (the running average was kept on the GPU). Fixed by keeping it in CPU memory, then resumed from DeBERTa's epoch-2 checkpoint; 9 snapshots averaged.
+
+| | Encoder dev accuracy (RoBERTa-NLI / DeBERTa / RoBERTa-wwm / MacBERT, sorted file order) | Notebook primary | CPU check (49 = 2355) | Judged test claims changed vs 49 |
+|---|---|---|---|---|
+| 49 | 0.789 / 0.777 / 0.779 / 0.770 | 2353 | 2355 | — |
+| 49s SWA | 0.786 / 0.776 / 0.777 / 0.774 | 2347 | **2348** | 32 changed; judged 29: 49s 13 / 49 15 |
+| 49a FGM | 0.787 / 0.786 / 0.792 / 0.777 | 2349 | **2349** | 55 changed; judged 40: 49a 13 / 49 23 |
+
+- Both fail the bar fixed in advance (2358) and the judged-claims condition.
+- FGM makes every encoder stronger on its own (+0.2 to +1.4 points), yet the ensemble gets worse. This matches 49d–g: a stronger encoder group pulls the average toward the encoders' errors.
+- SWA changes nothing useful, as expected with a learning rate that already decays to 0.
+- Not built. Picks unchanged: 41c + 49.

@@ -21,7 +21,26 @@
 
 NEI 的 claim 只需要標籤正確。
 
-## 目前最佳：submission 24e
+## 最終提交：submission 41c 與 submission 49
+
+兩個都建立在 **29e**（下面說明：兩種 14 個模型的平均以保守的規則合併，再加上替換偵測）之上，只在最後一步不同。
+
+| | 41c | 49 |
+|---|---|---|
+| 與 29e 的差別 | 加一個保守的最後檢查：ensemble 最拿不定的題目由驗證器＋規則特徵重新判斷，非常有把握才改判（test 改 6 題） | 4 個 BERT 類分類器（a 組）訓練前先在 OCNLI 的 entailment／contradiction 上暖身 1 個 epoch（n 組） |
+| Dev strict | 2350.8（5 個 seed 平均，29e 是 2350） | **2353** |
+| Kaggle public | 0.901 | 0.901 |
+| 與 29e 不同的 test 標籤（真實題） | 6 | 47 |
+
+- **49 的暖身換一個 seed 也成立**：另一個 seed 下，有暖身 2341、沒有 2331（+10）。
+- **人工檢查 test**（自行閱讀證據判斷，不是官方答案）：49 與 41c 不同的 51 題中，49 對 26 題、41c 對 23 題；49 與 29e 不同的 46 題可判斷題中，49 對 25 題、29e 對 21 題。
+- **為什麼兩個都選**：兩者在 test 上有 51 題不同，錯在不同的題目；dev、public 與人工檢查都沒有明顯偏向任何一個。49 取代原本的 37e（以 test 虛擬標籤做 self-training，有是否符合規定的疑慮）。
+- **試過但沒有採用**（詳見 `EXPERIMENT_LOG.md`）：LLM 的訓練設定（epoch、learning rate、LoRA rank、full fine-tuning、early stopping）、其他外部資料（VitaminC、CHEF、更多 CMNLI）、提高 encoder 的權重（dev 2362，但 public 0.895）。
+- Notebook：`past_notebooks/submission41/NLP_HW3_NTHU_115065538_submission41c.ipynb`、`past_notebooks/submission49/NLP_HW3_NTHU_115065538_submission49.ipynb`
+- 上傳的檔案：`bert_student_output/past_submissions/submission-41c/submission-41c.csv`、`bert_student_output/past_submissions/submission-49/submission-49.csv`
+- Kaggle notebook：`NLP_HW3_NTHU_115065538_kaggle_41c.ipynb`、`NLP_HW3_NTHU_115065538_kaggle_49.ipynb`（見「執行」）
+
+## 早期的最終提交：submission 24e（public 最高）
 
 | 指標 | 分數 |
 |---|---|
@@ -36,9 +55,9 @@ NEI 的 claim 只需要標籤正確。
 **為什麼 public 分數比 dev 高。** test 中大約一半的 claim（id ≥ 32000）是用樣板產生的，幾乎都會答對。
 所以 public ≈ 0.5 + 0.5 ×（真實 claim 上的分數）。dev 只有真實的 claim。
 
-## 第二個最終提交：submission 29e（28o＋替換偵測）
+## 41c 與 49 的基礎：submission 29e（28o＋替換偵測）
 
-兩個最終提交是 **24e** 與 **29e**。29e 不訓練任何新模型：它是 **28o**（下面說明），再加上一個「替換偵測」規則。
+之前的兩個最終提交是 **24e** 與 **29e**；現在的 41c 與 49 都建立在 29e 之上。29e 不訓練任何新模型：它是 **28o**（下面說明），再加上一個「替換偵測」規則。
 
 | | 24e | 28o | **29e** |
 |---|---|---|---|
@@ -298,7 +317,10 @@ M 組比較不確定（0.73），但投票結果很明確。輸出：`refutes` �
 | 27b | LLM 組不用「由 refutes claim 產生的假 NEI」（X、Y 組） | 2348 | 0.900 |
 | 28b–28k | 各種只分 refutes／NEI 的專家模型（都沒有通過事先固定的 gate） | ＝24e | — |
 | 28o | 24e；24e 判 NEI 而 27b 不是時用 27b | 2348 | 0.901 |
-| **29e** | 28o＋替換偵測（同義改寫過濾） | **2350** | 0.901 |
+| 29e | 28o＋替換偵測（同義改寫過濾） | 2350 | 0.901 |
+| **41c** | 29e＋保守的最後檢查（驗證器＋規則特徵，test 改 6 題） | **2350.8**（5 個 seed 平均） | 0.901 |
+| 41–48 | LLM 訓練設定、新 encoder 架構、外部資料（VitaminC、CHEF）、seed 平均等約 25 個實驗（都沒有超過 29e） | ≤ 2352 | 0.900–0.901 |
+| **49** | 29e，但 4 個 BERT 類分類器先在 OCNLI 上暖身（n 組） | **2353** | 0.901 |
 
 完整歷程（包括許多**沒有**幫助的想法）在 `EXPERIMENT_LOG.md`。
 所有 public 分數在 `bert_student_output/past_submissions/record`。
@@ -330,9 +352,11 @@ notebook 會檢查它能完全重現先前的結果，然後寫出 `submission-2
 
 **在 Kaggle 上執行。** `NLP_HW3_NTHU_115065538_kaggle_24e.ipynb`（24e）、`NLP_HW3_NTHU_115065538_kaggle_29e.ipynb`（29e）與
 `NLP_HW3_NTHU_115065538_kaggle_37e.ipynb`（37e：29e 的規則，W 組換成加入 test 虛擬標籤的 T 組）、
-`NLP_HW3_NTHU_115065538_kaggle_41c.ipynb`（41c：29e＋驗證器與規則特徵的保守最後檢查，test 改 6 題）共用同一個已存結果的 dataset（`kaggle_upload/cfever-saved-results.zip`）。加入競賽資料與該 dataset 作為 Input 即可，
+`NLP_HW3_NTHU_115065538_kaggle_41c.ipynb`（41c：29e＋驗證器與規則特徵的保守最後檢查，test 改 6 題）、
+`NLP_HW3_NTHU_115065538_kaggle_49.ipynb`（49：29e，4 個 BERT 類分類器先在 OCNLI 上暖身）共用同一個已存結果的 dataset（`kaggle_upload/cfever-saved-results.zip`）。加入競賽資料與該 dataset 作為 Input 即可，
 不需要 GPU、不需要網路（29e 用到的 CKIP 斷詞結果、同義詞詞林與 OpenCC 轉換都已存在 dataset 中）；最後一格寫出
-`/kaggle/working/submission.csv`。四個 notebook 都已在模擬 Kaggle 的環境中（不裝 OpenCC、不連 Hugging Face）確認能逐位元重現各自的 CSV。
+`/kaggle/working/submission.csv`。五個 notebook 都已在模擬 Kaggle 的環境中（不裝 OpenCC、不連 Hugging Face）確認能逐位元重現各自的 CSV
+（`bash analysis/kaggle/test_kaggle_layout.sh 49 /tmp/klayout` 重跑這個檢查）。最終提交是 41c 與 49。
 28o 的 Kaggle notebook 已移到 `past_notebooks/submission28/`。
 
 ## 檔案

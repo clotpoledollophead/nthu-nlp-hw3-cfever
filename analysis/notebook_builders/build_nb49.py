@@ -16,7 +16,11 @@ from pathlib import Path
 
 VARIANT = globals().get("VARIANT", "")    # "" = 49 (warm-up, seed 2026); "b" = 49b (warm-up, seed 2027); "c" = 49c (no warm-up, seed 2027: control)
 TAG = "49" + VARIANT
-SEED_NEW = {"": 2026, "b": 2027, "c": 2027, "d": 2026, "e": 2026, "f": 2026, "g": 2026}[VARIANT]
+SEED_NEW = {"": 2026, "b": 2027, "c": 2027, "d": 2026, "e": 2026, "f": 2026, "g": 2026, "s": 2026, "a": 2026}[VARIANT]
+# 49s：CFEVER 最後一個 epoch 每 1000 batch 取一次權重快照（加上最後的權重），平均後預測（SWA；Izmailov et al., 2018）
+# 49a：CFEVER 訓練加上 FGM 對抗訓練（word embedding 上的擾動，epsilon 1.0；Miyato et al., 2017）；warm-up 不變
+SWA_ON = VARIANT == "s"
+FGM_EPS = 1.0 if VARIANT == "a" else 0.0
 WARM_EPOCHS_NEW = 2 if VARIANT in ("e", "f", "g") else 1   # 49e／49f／49g：warm-up 2 epoch
 # 49d／49f：再加 70,000 筆 CMNLI（不含 neutral）；49g：warm-up 總量為 49f 的 1.5 倍（(33,255＋70,000)×1.5 − 33,255 ＝ 121,628 筆 CMNLI）
 CMNLI_MAX = {"d": 70000, "f": 70000, "g": round((33255 + 70000) * 1.5) - 33255}.get(VARIANT, 0)
@@ -73,6 +77,9 @@ NEW_WARM = __WARM__   # 49c（對照組）：不 warm-up
 NEW_WARM_EPOCHS = __WEPOCHS__   # 49e：2；其他：1（＝WARMUP_EPOCHS）
 CMNLI_MAX = __CMNLI__   # 49d：OCNLI 之外再加的 CMNLI 筆數（entailment／contradiction，隨機抽樣）
 CMNLI_URL = "https://storage.googleapis.com/cluebenchmark/tasks/cmnli_public.zip"   # CLUE benchmark（Xu et al., COLING 2020）；與 submission 19 相同
+SWA_ON = __SWA__   # 49s：CFEVER 最後一個 epoch 的權重平均（每 SWA_EVERY 個 batch 一次快照，再加上最後的權重）
+SWA_EVERY = 1000
+FGM_EPS = __FGM__   # 49a：FGM 對抗訓練的 epsilon（0 ＝ 不用）
 
 def member_inputs(model_name, claims, contexts):
     # 依模型決定輸入：T2S 中的模型先轉簡體；EVIDENCE_FIRST 中的模型用 (context, claim)。（與 submission 15／18／20f 相同）
@@ -92,8 +99,17 @@ def load_with_nli_head(model_name):
     model.config.label2id = {label: index for index, label in enumerate(labels)}
     return model
 
-def train_pair_model(model, tok, firsts, seconds, targets, max_length, batch_size, epochs, lr, grad_accum, seed, ckpt_dir):
-    """a 組 encoder 的訓練迴圈（AdamW、linear warmup 10%、梯度裁剪 1.0）；定期存 checkpoint，中斷後接續。"""
+def train_pair_model(model, tok, firsts, seconds, targets, max_length, batch_size, epochs, lr, grad_accum, seed, ckpt_dir, swa=False, fgm_eps=0.0):
+    """a 組 encoder 的訓練迴圈（AdamW、linear warmup 10%、梯度裁剪 1.0）；定期存 checkpoint，中斷後接續。
+    swa：最後一個 epoch 每 SWA_EVERY 個 batch 與結束時取權重快照，回傳前換成快照的平均。
+    fgm_eps > 0：每個 batch 先正常 backward，再沿 word embedding 梯度方向加上 eps 長度的擾動，對擾動後的 loss 再 backward 一次，然後還原。"""
+    swa_sum, swa_n = None, 0
+    emb = model.get_input_embeddings().weight
+    def swa_snapshot():
+        nonlocal swa_sum, swa_n
+        current = {k: v.detach().float().cpu() for k, v in model.state_dict().items() if v.is_floating_point()}   # CPU：GPU 放不下 710M 模型的平均
+        swa_sum = current if swa_sum is None else {k: swa_sum[k] + current[k] for k in swa_sum}
+        swa_n += 1
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
     batches_per_epoch = math.ceil(len(firsts) / batch_size)
     total_updates = epochs * math.ceil(batches_per_epoch / grad_accum)
@@ -106,12 +122,16 @@ def train_pair_model(model, tok, firsts, seconds, targets, max_length, batch_siz
         model.load_state_dict(state["model"])
         optimizer.load_state_dict(state["optimizer"]); scheduler.load_state_dict(state["scheduler"]); scaler.load_state_dict(state["scaler"])
         start_epoch, start_step, start_loss = state["epoch"], state["step"], state["total_loss"]
+        swa_sum, swa_n = state.get("swa_sum"), state.get("swa_n", 0)
+        if swa_sum is not None:
+            swa_sum = {k: v.cpu() for k, v in swa_sum.items()}
         print(f"  從 checkpoint 接續訓練：epoch {start_epoch + 1}，已完成 {start_step} 個 batch", flush=True)
 
     def save_checkpoint(epoch, step, total_loss):
         temporary = state_file.with_suffix(".tmp")
         torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(), "scheduler": scheduler.state_dict(),
-                    "scaler": scaler.state_dict(), "epoch": epoch, "step": step, "total_loss": total_loss}, temporary)
+                    "scaler": scaler.state_dict(), "epoch": epoch, "step": step, "total_loss": total_loss,
+                    "swa_sum": swa_sum, "swa_n": swa_n}, temporary)
         os.replace(temporary, state_file)
 
     order = list(range(len(firsts)))
@@ -134,6 +154,15 @@ def train_pair_model(model, tok, firsts, seconds, targets, max_length, batch_siz
             with torch.autocast(device.type, dtype=AMP_DTYPE, enabled=USE_AMP):
                 loss = model(**inputs, labels=batch_targets).loss
             scaler.scale(loss / grad_accum).backward()
+            if fgm_eps > 0 and emb.grad is not None:
+                norm = emb.grad.norm()
+                if torch.isfinite(norm) and norm > 0:
+                    delta = fgm_eps * emb.grad / norm
+                    emb.data.add_(delta)
+                    with torch.autocast(device.type, dtype=AMP_DTYPE, enabled=USE_AMP):
+                        adv_loss = model(**inputs, labels=batch_targets).loss
+                    scaler.scale(adv_loss / grad_accum).backward()
+                    emb.data.sub_(delta)
             if step % grad_accum == 0 or step == batches_per_epoch:
                 scaler.unscale_(optimizer)
                 torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
@@ -142,12 +171,21 @@ def train_pair_model(model, tok, firsts, seconds, targets, max_length, batch_siz
                 optimizer.zero_grad()
                 scheduler.step()
             total_loss += loss.item()
+            if swa and epoch == epochs - 1 and step % SWA_EVERY == 0 and step < batches_per_epoch:
+                swa_snapshot()
             if step % ENC_CHECKPOINT_EVERY == 0 and step < batches_per_epoch:
                 save_checkpoint(epoch, step, total_loss)
             if step % 1000 == 0:
                 print(f"  epoch {epoch + 1}, step {step}/{batches_per_epoch}, average loss = {total_loss / step:.4f}", flush=True)
         print(f"  epoch {epoch + 1} 完成, average loss = {total_loss / max(step, 1):.4f}", flush=True)
+        if swa and epoch == epochs - 1:
+            swa_snapshot()
         save_checkpoint(epoch + 1, 0, 0.0)
+    if swa and swa_n:
+        state = model.state_dict()
+        state.update({k: (swa_sum[k] / swa_n).to(state[k].dtype) for k in swa_sum})
+        model.load_state_dict(state)
+        print(f"  SWA：{swa_n} 個快照的平均權重", flush=True)
     return model
 
 def pair_logits(model, tok, firsts, seconds, max_length, batch_size):
@@ -196,7 +234,8 @@ for model_name, learning_rate in REF_MODELS:
     train_fp = fingerprint(NEW_PREFIX, model_name, learning_rate, EPOCHS, BATCH_SIZE, GRAD_ACCUM, MAX_LENGTH, NEW_SEED,
                            enc_claims, enc_contexts, enc_targets, NLI_HEAD_ORDER.get(model_name), model_name in EVIDENCE_FIRST,
                            model_name in T2S, *(("OCNLI entailment/contradiction warm-up", NEW_WARM_EPOCHS, fingerprint(nli_warm)) if NEW_WARM else ("no warm-up",)),
-                           *(("CMNLI", CMNLI_URL, CMNLI_MAX) if CMNLI_MAX else ()))
+                           *(("CMNLI", CMNLI_URL, CMNLI_MAX) if CMNLI_MAX else ()),
+                           *(("SWA", SWA_EVERY) if SWA_ON else ()), *(("FGM", FGM_EPS) if FGM_EPS else ()))
     ckpt_dir = CLASSIFIER_DIR / f"cls_ckpt_{NEW_PREFIX}_{short_name}_{train_fp}"
     cache_path = PROBS_DIR / f"cls_probs_{NEW_PREFIX}_{short_name}_{fingerprint(train_fp, inference_fingerprint_20c)}.pt"
     if cache_path.exists():
@@ -223,7 +262,7 @@ for model_name, learning_rate in REF_MODELS:
                                   MAX_LENGTH, BATCH_SIZE, NEW_WARM_EPOCHS, learning_rate, GRAD_ACCUM, NEW_SEED, warm_dir)
         shutil.rmtree(warm_dir, ignore_errors=True)   # 磁碟空間：warm-up 的 checkpoint 很大
     member = train_pair_model(member, tok, *member_inputs(model_name, enc_claims, enc_contexts), enc_targets,
-                              MAX_LENGTH, BATCH_SIZE, EPOCHS, learning_rate, GRAD_ACCUM, NEW_SEED, ckpt_dir)
+                              MAX_LENGTH, BATCH_SIZE, EPOCHS, learning_rate, GRAD_ACCUM, NEW_SEED, ckpt_dir, swa=SWA_ON, fgm_eps=FGM_EPS)
     probs = {split: pair_logits(member, tok, *member_inputs(model_name, data["claim"], ctx), MAX_LENGTH, BATCH_SIZE * 8).softmax(dim=1)
              for split, data, ctx in NEW_INPUTS}
     temporary = cache_path.with_suffix(".tmp")
@@ -240,7 +279,7 @@ for model_name, probs in new_probs.items():
 '''
 i = code_with('group_probs = {"A": reconstructed("sub15", "sub16b")')
 cells.insert(i, {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [],
-                 "source": TRAIN_NEW.replace("__SEED__", str(SEED_NEW)).replace("__WARM__", str(WARM)).replace("__WEPOCHS__", str(WARM_EPOCHS_NEW)).replace("__CMNLI__", str(CMNLI_MAX)).strip("\n").splitlines(keepends=True)})
+                 "source": TRAIN_NEW.replace("__SEED__", str(SEED_NEW)).replace("__WARM__", str(WARM)).replace("__WEPOCHS__", str(WARM_EPOCHS_NEW)).replace("__CMNLI__", str(CMNLI_MAX)).replace("__SWA__", str(SWA_ON)).replace("__FGM__", str(FGM_EPS)).strip("\n").splitlines(keepends=True)})
 
 
 def add_group(text):
@@ -297,7 +336,7 @@ if not SMOKE:
     print(pd.crosstab(ref29e["predicted_label"][changed], submission["predicted_label"][changed]))
 '''.strip("\n").splitlines(keepends=True)})
 
-cells[0]["source"] = f"""# CFEVER：Submission {TAG} — a 組 encoder {("加上 OCNLI＋CMNLI warm-up（不含 neutral）" if CMNLI_MAX else f"加上 OCNLI warm-up（不含 neutral，{WARM_EPOCHS_NEW} epoch）") if WARM else "不 warm-up（對照組）"}，seed {SEED_NEW}
+cells[0]["source"] = f"""# CFEVER：Submission {TAG} — a 組 encoder {("加上 OCNLI＋CMNLI warm-up（不含 neutral）" if CMNLI_MAX else f"加上 OCNLI warm-up（不含 neutral，{WARM_EPOCHS_NEW} epoch）") if WARM else "不 warm-up（對照組）"}，seed {SEED_NEW}{"；CFEVER 最後一個 epoch 權重平均（SWA）" if SWA_ON else ""}{f"；CFEVER 訓練加 FGM 對抗訓練（epsilon {FGM_EPS}）" if FGM_EPS else ""}
 
 本次：重新訓練 a 組的四個 encoder（20f 的設定），每個先在 OCNLI 的 entailment／contradiction 上訓練 1 epoch，再訓練 CFEVER。
 LLM 的 OCNLI warm-up 在去掉 neutral 之後（24e）才有效；encoder 的 warm-up（18b）當時含 neutral。n 組在兩個組合中都取代 a 組。

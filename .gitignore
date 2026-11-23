@@ -44,3 +44,5 @@ analysis/.gpu*.lock
 /analysis/*.pdf
 /bert_student_output/models/classifiers/*/full_model_bf16.pt
 /bert_student_output/data/chef/
+/bert_student_output/data/rwkv54/
+/catboost_info/

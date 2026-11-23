@@ -11,7 +11,8 @@ import re
 NAME = {"24e": "組合甲：14 個模型（4 個 encoder、5 組 LoRA mini LLM）的機率平均",
         "29e": "甲乙合併＋替換偵測：18 個模型的兩種機率平均，以保守的規則合併，再用同類實詞替換偵測器把少數 NEI 改判 refutes",
         "37e": "甲乙合併＋替換偵測，其中 W 組換成以 self-training（test 虛擬標籤）訓練的 T 組",
-        "41c": "甲乙合併＋替換偵測，再加上保守的最後檢查（交叉擬合的驗證器＋規則特徵；非常有把握時才改判）"}
+        "41c": "甲乙合併＋替換偵測，再加上保守的最後檢查（交叉擬合的驗證器＋規則特徵；非常有把握時才改判）",
+        "49": "甲乙合併＋替換偵測，其中 4 個 encoder（a 組）換成先在 OCNLI 上 warm-up 的 n 組"}
 
 INTRO = """# CFEVER 中文事實查核：最終提交 notebook
 
@@ -137,6 +138,24 @@ R = [  # (old, new) — comments, messages and labels only
     ('"｜27b"', '"｜組合乙"'),
     ('"｜28o 2348 ｜29e 2350"', '"｜甲乙合併 2348 ｜＋替換偵測 2350"'),
 ]
+R49 = [  # 49 only, applied before R: the encoder warm-up cell and the labels of its combinations (comments, messages, labels only)
+    ("# n 組：a 組的四個 encoder（20f 的模型、learning rate、輸入方式、訓練資料、seed 2026、2 epoch），",
+     "# n 組：a 組的四個 encoder（相同的模型、learning rate、輸入方式、訓練資料、seed 2026、2 epoch），"),
+    ("# 18b 的 encoder warm-up 含 neutral（+3，在雜訊內）；LLM 去掉 neutral 後（24e）才有效。最終權重不存（磁碟空間），機率存成快取。",
+     "# 只用 entailment／contradiction：LLM 的 OCNLI warm-up 也是去掉 neutral 後才有效（W 組）。最終權重不存（磁碟空間），機率存成快取。"),
+    ("# 49：與 20f 的 a 組相同（2026）；49b／49c：2027", "# 與 a 組相同"),
+    ("# 49c（對照組）：不 warm-up", "# False＝不 warm-up（對照組）"),
+    ("# 49e：2；其他：1（＝WARMUP_EPOCHS）", "# warm-up 1 epoch（與 W 組相同）"),
+    ("# 49d：OCNLI 之外再加的 CMNLI 筆數（entailment／contradiction，隨機抽樣）", "# 本次為 0：不加 CMNLI（> 0 時另加這麼多筆 CMNLI 的 entailment／contradiction）"),
+    ("；與 submission 19 相同", ""),
+    ("（與 submission 15／18／20f 相同）", ""),
+    ("# 與 20f 的 a 組相同的訓練資料", "# 與 a 組相同的訓練資料"),
+    ("# 49d：CMNLI 的 entailment／contradiction（19 曾含 neutral，結果偏向 refutes）", "# 本次不執行（CMNLI_MAX＝0）"),
+    ('f"24e‴（n＋L＋M＋{V}＋P＋W）", "27b‴（n＋L＋M＋X＋Y）", "28o‴（a 換成 n）"',
+     'f"組合甲′（n＋L＋M＋{V}＋P＋W）", "組合乙′（n＋L＋M＋X＋Y）", "甲′乙′合併（a 組換成 n 組）"'),
+    ('PRIMARY = "submission 49（本次，29e 的規則、兩個組合的 a 都換成 n）"', 'PRIMARY = "甲′乙′合併＋替換偵測（本次：a 組換成 n 組）"'),
+    ('print("本次與 29e 不同的 test 標籤：', 'print("本次與用 a 組時（甲乙合併＋替換偵測）不同的 test 標籤：'),
+]
 REF = re.compile(r"[Ss]ubmission ?\d|\bsub ?\d\d[a-z]? |(?<![\w.\-_\"'/])[1-4]\d[a-z]{1,2}‴?(?![\w.\-_\"'])|[一-龥（＝「：]\s?[1-4]\d[a-z]?\s?(的|組|證據|判|；|、|）|／)")
 
 
@@ -166,6 +185,9 @@ def clean(cells, base, cell):
                 src = hits[0]
             out.append(cell("markdown", src))
             continue
+        if base == "49":
+            for old, new in R49:
+                src = src.replace(old, new)
         for n, (old, new) in enumerate(R):
             if old in src:
                 src = src.replace(old, new)

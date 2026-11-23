@@ -1,6 +1,6 @@
 # Written with help from Claude (Anthropic), a generative AI assistant.
 """Build the Kaggle notebooks: a final submission (24e by default; --base 29e for the second pick, 37e for the self-training
-variant of 29e, 41c for 29e + the conservative rule step, 28o for the earlier second pick) as a notebook that runs on Kaggle (24e -> NLP_HW3_NTHU_115065538_kaggle_24e.ipynb, and so on).
+variant of 29e, 41c for 29e + the conservative rule step, 49 for 29e with group a's encoders warmed up on OCNLI, 28o for the earlier second pick) as a notebook that runs on Kaggle (24e -> NLP_HW3_NTHU_115065538_kaggle_24e.ipynb, and so on).
 
 It is the submission notebook with:
   - a setup cell first: on Kaggle it finds the competition files and the saved-results dataset under /kaggle/input,
@@ -11,7 +11,7 @@ It is the submission notebook with:
 29e also uses OpenCC t2s (詞林 lookup): without OpenCC it reads the pre-converted words in data/opencc_t2s.json.
 Off Kaggle (no /kaggle/input) the setup cell does nothing, so the notebook also runs locally like 24e.
 KAGGLE_INPUT_DIR / KAGGLE_WORKING_DIR override the two folders (used for the local Kaggle-layout test).
-Run from the project root:  python analysis/notebook_builders/build_nb_kaggle.py [--base 24e|29e|37e|41c|28o] [--force] [--out PATH]
+Run from the project root:  python analysis/notebook_builders/build_nb_kaggle.py [--base 24e|29e|37e|41c|49|28o] [--force] [--out PATH]
 """
 import json
 import subprocess
@@ -20,7 +20,7 @@ import tempfile
 from pathlib import Path
 
 BASE = sys.argv[sys.argv.index("--base") + 1] if "--base" in sys.argv else "24e"
-PUBLIC = {"24e": "0.90200", "28o": "0.90100", "29e": "0.90100", "37e": "0.90100", "41c": "0.90100"}
+PUBLIC = {"24e": "0.90200", "28o": "0.90100", "29e": "0.90100", "37e": "0.90100", "41c": "0.90100", "49": "0.90100"}
 assert BASE in PUBLIC
 DEFAULT_OUT = f"NLP_HW3_NTHU_115065538_kaggle_{BASE}.ipynb"
 OUT = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else Path(DEFAULT_OUT)
@@ -127,6 +127,9 @@ assert PUBLIC[BASE] in "".join(cells[report]["source"])
 cells[:], leftover, _ = kaggle_first_reader.clean(cells, BASE, cell)
 for i, line in leftover:
     print(f"  still mentions another run (cell {i}): {line[:150]}")
+# 41c／49：去掉最終執行用不到的實驗機制（smoke、GPU 排程、上傳門檻、關閉的選項），長的程式格分段並加上小標題。
+import kaggle_polish  # noqa: E402
+cells[:] = kaggle_polish.polish(cells, BASE, cell)
 if OUT.exists() and "--force" not in sys.argv:
     raise SystemExit(f"{OUT} already exists; pass --force to overwrite")
 OUT.write_text(json.dumps(notebook, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -1,7 +1,7 @@
 # Written with help from Claude (Anthropic), a generative AI assistant.
-"""Write the homework report of each Kaggle notebook (analysis/kaggle/report_{24e,29e,37e,41c}.md).
+"""Write the homework report of each Kaggle notebook (analysis/kaggle/report_{24e,29e,37e,41c,49}.md).
 
-The four reports share one text and differ only in which combination is the submitted one. They are written for a
+The reports share one text and differ only in which combination is the submitted one. They are written for a
 reader who has not seen any other notebook: every method is named by what it does (組合甲, 組合乙, 甲乙合併, 替換偵測,
 T 組, 最後檢查), never by an internal run number, and the methods and all results are inside the report itself.
 Run from the project root:  python analysis/kaggle/make_reports.py
@@ -9,16 +9,18 @@ Run from the project root:  python analysis/kaggle/make_reports.py
 import re
 from pathlib import Path
 
-PUBLIC = {"24e": "0.90200", "29e": "0.90100", "37e": "0.90100", "41c": "0.90100"}
+PUBLIC = {"24e": "0.90200", "29e": "0.90100", "37e": "0.90100", "41c": "0.90100", "49": "0.90100"}
 NAME = {"24e": "組合甲（14 個模型的機率平均）",
         "29e": "甲乙合併＋替換偵測（18 個模型）",
         "37e": "甲乙合併＋替換偵測，其中一組模型以 self-training 訓練（18 個模型）",
-        "41c": "甲乙合併＋替換偵測＋保守的最後檢查"}
+        "41c": "甲乙合併＋替換偵測＋保守的最後檢查",
+        "49": "甲乙合併＋替換偵測，4 個 encoder 先在 OCNLI 上 warm-up（18 個模型）"}
 SUMMARY = {
     "24e": "分類用 14 個參數量都小於 1B 的模型（4 個 encoder、5 組各兩個 LoRA mini LLM）做機率平均（下文稱「組合甲」）。",
     "29e": "分類用 18 個參數量都小於 1B 的模型（4 個 encoder、7 組各兩個 LoRA mini LLM）：兩種機率平均（組合甲、組合乙）以一條保守的規則合併，最後用「同類實詞替換」偵測器把少數 NEI 改判 refutes。",
     "37e": "分類用 18 個參數量都小於 1B 的模型（4 個 encoder、7 組各兩個 LoRA mini LLM）：兩種機率平均（組合甲、組合乙）以一條保守的規則合併，最後用「同類實詞替換」偵測器把少數 NEI 改判 refutes。其中一組 LLM（T 組）的訓練資料加入了模型自己有把握的 test 預測（self-training）。",
     "41c": "分類用 18 個參數量都小於 1B 的模型（4 個 encoder、7 組各兩個 LoRA mini LLM）：兩種機率平均（組合甲、組合乙）以一條保守的規則合併，再用「同類實詞替換」偵測器把少數 NEI 改判 refutes；最後對 ensemble 最拿不定的題目，用另外訓練的驗證器與規則特徵重新判斷，非常有把握時才改判（test 上改 6 題）。",
+    "49": "分類用 18 個參數量都小於 1B 的模型（4 個 encoder、7 組各兩個 LoRA mini LLM）：兩種機率平均（組合甲、組合乙）以一條保守的規則合併，最後用「同類實詞替換」偵測器把少數 NEI 改判 refutes。4 個 encoder 在訓練前先在 OCNLI 的 entailment／contradiction 上 warm-up 1 個 epoch（n 組）。",
 }
 
 HEAD = """# Report
@@ -237,6 +239,7 @@ Answer:
 - Qwen mini LLM 只作為分類器與 re-ranker 的一部分，所有模型的參數量都小於 1B。
 """
 
+N_ROW = "| **n（encoder，取代 a）** | a 組的 4 個 encoder，相同的模型、資料、learning rate 與 seed，但訓練前先在 OCNLI 的 entailment／contradiction（33,255 對，與 W 組相同，不含 neutral）上 warm-up 1 個 epoch |\n"
 T_ROW = "| **T（取代 W）** | W 的做法與 seed，訓練資料再加入 1,572 題真實 test claim 的虛擬標籤：甲乙合併的平均機率 ≥ 0.9、且與「甲乙合併＋替換偵測」的預測相同的題目，以該預測當作標籤（沒有使用任何 test 的標準答案） |\n"
 TRAINDATA = {b: "只用 train，dev 完全不參與訓練。" for b in PUBLIC}
 TRAINDATA["37e"] = "標註資料只用 train，dev 完全不參與訓練。T 組另外使用沒有標籤的 test claim（虛擬標籤，見下表）。"
@@ -252,6 +255,7 @@ FINAL = {
   3. **規則特徵（21 個）**：claim 與證據的字元 bigram Jaccard 與覆蓋率、claim 中「證據裡找不到的詞」依 CKIP 詞性分類的個數（數詞／專有名詞／普通名詞／動詞／形容詞）、數字與否定詞是否對不上。
   4. **最後一步**：小型 gradient boosting（XGBoost，深度 3、120 棵樹）結合驗證器的機率、Y 組 Qwen3.5-0.8B 的機率、機率差距與規則特徵，在 dev 上學「兩個候選中哪一個正確」。dev 分數用 5-fold cross-validation（相鄰 id 的題目放在同一 fold），test 用全部 dev 訓練、5 個 seed 平均。
   5. **改判門檻**：另一個標籤的機率 ≥ 0.8 才改判，其餘完全不變。test 上改 6 題。""",
+    "49": "- **本次提交＝甲乙合併＋替換偵測，但兩個組合中的 a 組都換成 n 組**（仍是 18 個模型）。n 組與 a 組只差在 encoder 先做 OCNLI warm-up；LLM 組完全相同。",
 }
 
 ROW = {"甲": "| @B@組合甲@B@ | @B@0.8053@B@ | @B@0.7803（2341）@B@ | 0.855／0.746／0.815 |",
@@ -260,24 +264,29 @@ ROW = {"甲": "| @B@組合甲@B@ | @B@0.8053@B@ | @B@0.7803（2341）@B@ | 0.855
        "偵": "| @B@甲乙合併＋替換偵測@B@ | @B@0.8097@B@ | @B@0.7833（2350）@B@ | 0.866／0.762／0.801 |",
        "T1": "| 參考：T 組單獨（兩個模型平均；W 組單獨是 2305 題） | — | （2292） | — |",
        "T": "| **同上，W 組換成 T 組（本次）** | **0.8093** | **0.7833（2350）** | 0.866／0.762／0.800 |",
-       "檢": "| **＋最後檢查（本次；5 個 seed 的 cross-validation）** | — | **0.7836（2349–2352，平均 2350.8）** | — |"}
+       "檢": "| **＋最後檢查（本次；5 個 seed 的 cross-validation）** | — | **0.7836（2349–2352，平均 2350.8）** | — |",
+       "n1": "| 參考：n 組單獨（4 個 encoder 平均；a 組單獨是 2308 題） | 0.7947 | （2312） | 0.852／0.728／0.804 |",
+       "n": "| **同上，a 組換成 n 組（本次）** | **0.8113** | **0.7843（2353）** | 0.868／0.764／0.802 |"}
 bold = lambda row, on: row.replace("@B@", "**" if on else "")
 DEVROWS = {"24e": [bold(ROW["甲"], True).replace("組合甲**", "組合甲（本次）**"), ROW["乙"], ROW["合"], bold(ROW["偵"], False)],
            "29e": [bold(ROW["甲"], False), ROW["乙"], ROW["合"], bold(ROW["偵"], True).replace("替換偵測**", "替換偵測（本次）**")],
            "37e": [bold(ROW["甲"], False), ROW["乙"], ROW["合"], bold(ROW["偵"], False), ROW["T1"], ROW["T"]],
-           "41c": [bold(ROW["甲"], False), ROW["乙"], ROW["合"], bold(ROW["偵"], False), ROW["檢"]]}
+           "41c": [bold(ROW["甲"], False), ROW["乙"], ROW["合"], bold(ROW["偵"], False), ROW["檢"]],
+           "49": [bold(ROW["甲"], False), ROW["乙"], ROW["合"], bold(ROW["偵"], False), ROW["n1"], ROW["n"]]}
 DEVNOTE = {
     "24e": "",
     "29e": "REFUTES 判成 NEI 從組合甲的 169 題降到 151 題。",
     "37e": "本次與「甲乙合併＋替換偵測」在 dev 上只有 11 題不同（各對 4 題），strict 相同；REFUTES 判成 NEI 都是 151 題（組合甲 169 題）。在 test 上有 31 題真實題不同。",
     "41c": "最後檢查在 dev 上平均改判 11 題（改對 4.6、改錯 3.8），與不加檢查的差距在雜訊範圍內；它在 dev 上的價值不大，我如實記錄。",
+    "49": "REFUTES 判成 NEI 從組合甲的 169 題降到 146 題（用 a 組時 151 題）。n 組的 4 個 encoder 單獨的 accuracy：RoBERTa 0.770、MacBERT 0.779、Erlangshen-NLI 0.777、DeBERTa 0.789（a 組 0.767、0.773、0.784、0.787）。",
 }
 STEPS = [("24e", "＋OCNLI warm-up（W 組）＝組合甲", "0.7803", "0.902"),
          (None, "組合乙（H、P、W 換成 X、Y）", "0.7827", "0.900"),
          (None, "甲乙合併", "0.7827", "0.901"),
          ("29e", "＋替換偵測", "0.7833", "0.901"),
          ("37e", "W 組換成 self-training 的 T 組", "0.7833", "0.901"),
-         ("41c", "＋保守的最後檢查（驗證器＋規則特徵）", "0.7836", "0.901")]
+         ("41c", "＋保守的最後檢查（驗證器＋規則特徵）", "0.7836", "0.901"),
+         ("49", "4 個 encoder 先在 OCNLI 上 warm-up：a 組換成 n 組", "0.7843", "0.901")]
 ROW_SELF = "| self-training：把模型有把握的 1,572 題真實 test 預測當作訓練資料（T 組取代 W 組） | dev 2350（相同）；新組單獨 2292，低於 W 組的 2305；public 0.901（相同） | 模型有把握的題目本來就答對，再學一次沒有新資訊；新組反而偏向把 supports 改成 refutes（test 上不同的 31 題中有 16 題）。 |\n"
 ROW_FINAL = {
     True: "| 最後檢查用較寬鬆的門檻（另一個標籤 ≥ 0.5 或 0.7 就改判） | dev（cross-validation）2353／2358，但 test 上改 114／34 題；我閱讀其中 37／13 題的證據，新標籤對 10／3 題、原本的標籤對 25／10 題 | dev 的增益來自在 dev 上擬合的最後一步，沒有轉移到 test。只有最保守的門檻（≥ 0.8，改 6 題）在人工檢查中沒有變差，所以本次採用它。 |\n",
@@ -287,21 +296,27 @@ NOTE = {
     "24e": "",
     "29e": "",
     "37e": "**關於本次的 self-training**：它沒有提高分數，我如實記錄：dev 2350、public 0.901，都與不用 self-training 時相同；T 組單獨（2292）還低於 W 組（2305）。模型有把握的題目本來就答對，再學一次沒有新資訊。選它作為提交的理由不是分數較高，而是它錯在不同的題目（見第 6 點）：不用 self-training 的版本較常把「換了一個詞」的 claim 判成 supports，本次較常把正確的改寫判成 refutes。\n\n",
+    "49": "**關於本次的 encoder warm-up**：\n"
+           "- **換一個 seed 也成立**：用另一個 seed（2027）同時訓練「有 warm-up」與「沒有 warm-up」的 encoder，再套用同樣的組合：有 warm-up 2341、沒有 2331（+10）；本次的 seed 是 2353 對 2350（+3）。兩次都變好，但 seed 本身就能讓結果相差約 19 題，所以 +3 只能算小幅改善。\n"
+           "- **test 上的檢查**：本次與用 a 組時有 47 題真實題不同（最多的是 refutes→NEI 15 題、NEI→supports 9 題），其中 46 題我能閱讀證據判斷（自行判斷，不是官方答案）：本次答對 25 題、用 a 組時 21 題。public 分數相同（0.901）：47 題中約 8 題在 public。\n"
+           "- **更多 warm-up 沒有更好**：再加 7 萬或 12 萬對 CMNLI（同樣不含 neutral）、或 warm-up 2 個 epoch，encoder 單獨最高到 2327 題，但組合後只有 2346–2350：encoder 變強後與 LLM 組的意見更接近，在平均中能補的反而變少。把 encoder 的權重提高到一半，dev 可到 2362，但 test 上改了 104 題、人工檢查打平（46 對 44），public 降到 0.895，因此沒有採用。\n\n",
     "41c": "**關於本次的最後檢查**：\n- test 上只改 6 題：1 題 refutes→NEI、3 題 supports→refutes、1 題 NEI→refutes、1 題 NEI→supports。我閱讀這 6 題的證據（自行判斷，不是官方答案）：4 題改對、1 題改錯、1 題不確定。\n- public 分數與不加檢查時相同（0.901）：6 題中平均只有約 1 題在 public。\n- 規則特徵的訊號很弱：只在 train 上訓練時，模型學到的資訊 86% 來自機率，沒有任何一個規則特徵超過 1.3%。它們對 REFUTES／NEI 的難題略有幫助（53.8% → 57.7%），對 SUPPORTS／REFUTES 反而變差（56.6% → 51.7%）。\n- 最後一步使用了 dev 的標籤來擬合（以 cross-validation 評分），與在 dev 上選擇門檻屬於同一類的使用方式；dev 沒有用來訓練任何語言模型。\n\n",
 }
 REPRO = {"24e": "", "29e": "",
          "37e": "- T 組的虛擬標籤由程式從已存的機率重新算出（1,572 題），不是手動挑選。\n",
+         "49": "- n 組的 4 個 encoder 的機率也存成快取，Kaggle 上直接讀取；沒有快取時重新 warm-up 與訓練約需 4 小時（單張 24 GB GPU）。\n",
          "41c": "- 最後檢查新增的部分同樣讀取快取：交叉擬合的 4 個模型與 4 個驗證器的機率、規則特徵（因此 Kaggle 上不需要 CKIP 模型與 OpenCC）、以及最後一步的輸出機率（因此不受 XGBoost 版本影響）。沒有快取時重新訓練約需 5.5 小時。\n"}
-REFS = {"24e": "", "29e": "", "37e": "- Lee, *Pseudo-Label: The Simple and Efficient Semi-Supervised Learning Method for Deep Neural Networks*, ICML Workshop 2013（self-training）。\n",
+REFS = {"24e": "", "29e": "", "49": "- Phang, Févry & Bowman, *Sentence Encoders on STILTs: Supplementary Training on Intermediate Labeled-data Tasks*, 2018（先在 NLI 上做中間訓練的想法）。\n", "37e": "- Lee, *Pseudo-Label: The Simple and Efficient Semi-Supervised Learning Method for Deep Neural Networks*, ICML Workshop 2013（self-training）。\n",
         "41c": "- Chernozhukov et al., *Double/Debiased Machine Learning for Treatment and Structural Parameters*, 2018（交叉擬合的想法）；Chen & Guestrin, *XGBoost*, KDD 2016；CKIP Lab, *CKIP Transformers*（`ckiplab/bert-base-chinese-ws`、`-pos`）。\n"}
 AI = {b: "" for b in PUBLIC}
 AI["37e"] = "T 組的虛擬標籤是我自己的分類器（都小於 1B）對 test claim 的預測，不是生成的文字，也沒有使用 test 的標準答案。"
 
 for base in PUBLIC:
-    steps = "\n".join(f"| {'**' if b == base else ''}{name}{'（本次提交）**' if b == base else ''} | {dev} | {pub} |" for b, name, dev, pub in STEPS)
+    steps = "\n".join(f"| {'**' if b == base else ''}{name}{'（本次提交）**' if b == base else ''} | {dev} | {pub} |" for b, name, dev, pub in STEPS
+                      if b != "49" or base == "49")
     text = HEAD
     for key, value in {"@PUBLIC@": PUBLIC[base], "@NAME@": NAME[base], "@SUMMARY@": SUMMARY[base], "@TRAINDATA@": TRAINDATA[base],
-                       "@TROW@": T_ROW if base == "37e" else "", "@FINAL@": FINAL[base], "@DEVROWS@": "\n".join(DEVROWS[base]),
+                       "@TROW@": T_ROW if base == "37e" else N_ROW if base == "49" else "", "@FINAL@": FINAL[base], "@DEVROWS@": "\n".join(DEVROWS[base]),
                        "@DEVNOTE@": DEVNOTE[base], "@STEPROWS@": steps, "@ROW_SELF@": "" if base == "37e" else ROW_SELF,
                        "@ROW_FINAL@": ROW_FINAL[base == "41c"].rstrip("\n"), "@NOTE@": NOTE[base], "@REPRO@": REPRO[base],
                        "@REFS@": REFS[base], "@AI@": AI[base]}.items():

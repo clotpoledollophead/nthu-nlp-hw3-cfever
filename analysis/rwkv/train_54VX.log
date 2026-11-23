@@ -1,0 +1,37 @@
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1217.03it/s]
+encoded in 4s; train mean len 402, max 661
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2405.57it/s]
+/home/S115065538/nthu-nlp-hw3-cfever/nlp-hw3/lib/python3.11/site-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+Loading weights:   0%|          | 0/795 [00:00<?, ?it/s]Loading weights: 100%|██████████| 795/795 [00:00<00:00, 9123.74it/s]
+trainable 10414080
+OCNLI warm-up: 33255 pairs, 1 epoch
+  epoch 1 step 1000/8314 loss 0.5703 (0.156s/batch)
+  epoch 1 step 2000/8314 loss 0.4665 (0.155s/batch)
+  epoch 1 step 3000/8314 loss 0.4178 (0.154s/batch)
+  epoch 1 step 4000/8314 loss 0.3872 (0.154s/batch)
+  epoch 1 step 5000/8314 loss 0.3659 (0.154s/batch)
+  epoch 1 step 6000/8314 loss 0.3481 (0.154s/batch)
+  epoch 1 step 7000/8314 loss 0.3364 (0.154s/batch)
+  epoch 1 step 8000/8314 loss 0.3231 (0.154s/batch)
+  epoch 1 done, loss 0.3205, 21.3 min
+OCNLI dev accuracy after warm-up: 0.9145
+CFEVER: 31784 examples, 2 epochs
+  epoch 1 step 1000/7946 loss 1.2673 (0.358s/batch)
+  epoch 1 step 2000/7946 loss 0.9791 (0.358s/batch)
+  epoch 1 step 3000/7946 loss 0.8681 (0.358s/batch)
+  epoch 1 step 4000/7946 loss 0.8045 (0.358s/batch)
+  epoch 1 step 5000/7946 loss 0.7634 (0.358s/batch)
+  epoch 1 step 6000/7946 loss 0.7322 (0.358s/batch)
+  epoch 1 step 7000/7946 loss 0.7074 (0.359s/batch)
+  epoch 1 done, loss 0.6859, 47.5 min
+  epoch 2 step 1000/7946 loss 0.3857 (0.358s/batch)
+  epoch 2 step 2000/7946 loss 0.3862 (0.359s/batch)
+  epoch 2 step 3000/7946 loss 0.3839 (0.359s/batch)
+  epoch 2 step 4000/7946 loss 0.3789 (0.359s/batch)
+  epoch 2 step 5000/7946 loss 0.3778 (0.359s/batch)
+  epoch 2 step 6000/7946 loss 0.3729 (0.359s/batch)
+  epoch 2 step 7000/7946 loss 0.3689 (0.359s/batch)
+  epoch 2 done, loss 0.3671, 47.5 min
+VX dev accuracy: 0.7533
+saved bert_student_output/cache/cls_probs/cls_probs_sub54VX_rwkv7-world-0.4B_ac0eecc733bb.pt | total 120.2 min
