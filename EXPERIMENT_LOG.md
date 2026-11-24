@@ -2746,3 +2746,12 @@ lightgbm 4.7.0 and catboost 1.2.10 were installed into nlp-hw3 with uv for this 
 - **Dev strict with 71r in place of n: 2359 (−12 vs 2371), below the bar 2374.** 61 dev labels change (now right 17, were right 36);
   gold-R → NEI rises 146 → 163, gold-S → NEI 74 → 87. Relabelling realistic misses as NEI pushed the encoders toward NEI, the same failure
   as the earlier NEI-heavy data changes (24b, 25). No test files built.
+
+## 66-49 vs 66-41c: public 0.901 both; manual read of their 51 differences; NEI-union rule rejected (2026-11-25)
+- Public: 66-49 0.90100, 66-41c 0.90100. They differ only in labels, on 51 real test rows (46 from 49's encoder warm-up, 5 from 41c's
+  last check); evidence is identical where labels agree.
+- Manual read (`analysis/cpu_checks/judged66.json`): 66-49 right 21 (+1 leaning), 66-41c right 20 (+5 leaning), 4 unclear: a tie,
+  consistent with the equal public score. By type: S vs R 6 : 7; one side NEI (37 rows): the S/R side looked right 30, the NEI side 4.
+- That suggested a third file (66-49's labels, taking 66-41c's S/R label where 66-49 says NEI). Since it came from reading test rows, it
+  had to pass on dev on its own first: **dev 2365-2367 vs 2371 (−4 to −6) on all 5 of 41c's seeds**; the switched claims are mostly gold
+  NEI (11-12 of 19-22). Rejected. The manual tally reflects my known bias toward S/R on one-word substitutions (same as 59-49's public −7).
