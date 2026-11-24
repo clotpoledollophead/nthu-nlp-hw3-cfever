@@ -2596,3 +2596,64 @@ lightgbm 4.7.0 and catboost 1.2.10 were installed into nlp-hw3 with uv for this 
   - Features = 62's without the 20c conditional score. Model: XGBoost depth 4, 300 rounds.
   - Applied to dev on 63's evidence with the real sub14 dev scores: swap if P(best) − P(keep) ≥ 0.20 (diagnostics 0.10 / 0.30). **Bar: dev ≥ 2372** (63's 2369 + 3).
   - Test on 63-49 → `submission-65-49`. Code path smoke-tested on CPU.
+- **63b-49 public: 0.90100** (57-49: 0.901, tie; about 45 of its 260 changed rows fall in the public part).
+- **Manual read of all 260 changed test rows vs 57-49** (labels identical; scratchpad `dump63b.txt`, rows sorted by claim-bigram coverage unique to the added vs removed sentence):
+  - About 8 likely completions:
+    - #459: 孤星之州 for "由南美洲獨立".
+    - #1064: 營救出被軟禁的墨索里尼 for "一生都被軟禁".
+    - #2983: 與宙斯有三個兒子.
+    - #534, #762, #921: 墨索里尼之死 20, body hidden for 11 years.
+    - #1054: 意識報 blog for "只有紙本".
+    - #2141: 蛇皮 for "貓皮".
+  - About 3 more possible completions (#811, #1519, #2157).
+  - 1 likely break: #2390, a supports claim that loses 妙爾尼爾 6 "北歐神話中最強的武器之一" to 瑞典 0.
+  - 5 possible breaks: #60, #974, #1683, #2377, #2220.
+  - 2 swaps replaced a duplicated slot-5 sentence (no risk). The other ~240 are neutral: either the proof is already in the top 4, or a generic page lead is swapped for another.
+  - Expected net ≈ +4 to +8 real test claims, mostly in the private part; consistent with dev +6 and with the public tie.
+
+## 66: evidence de-duplication (2026-11-24, CPU; adopted, cannot hurt) — `analysis/evidence66/dedup66.py`
+- 20c's lists sometimes repeat a sentence (first and second pass), and nothing since (57, 63, 63b) de-duplicated: 34 S/R rows in 63b-49 (23 real) used only 4 distinct slots.
+- Rule: keep first occurrences; fill freed slots with the best sub14 pool sentences not already listed. No listed sentence is removed, so no gold set can break.
+- Dev (63b evidence): 23 rows, 0 completed, 2371 (+0); adopted since it cannot lose. Test: 34 rows filled → `submission-66-49` = 63b-49 + de-duplication (labels identical; every S/R row now lists 5 distinct sentences).
+
+### Kaggle notebook for 66-49 (2026-11-24) — `analysis/notebook_builders/build_nb_kaggle_66.py`
+- `NLP_HW3_NTHU_115065538_kaggle_66-49.ipynb` = the 57-49 notebook plus section 9 (63b sibling-consensus slot 5 + de-duplication + an assert that every S/R row lists 5 distinct sentences); the CSV step is now section 10.
+- Dataset: `analysis/kaggle/manifest.txt` now lists 57's six evidence57 caches (until now only hand-copied, so a repackage would have dropped them) and the two sub14 test reranker score files. Repackaged with `package_dataset.py`: 260 MB, 131 files. The user must re-upload it; the old zip is stale.
+- Kaggle-layout test (CPU, offline): parsed rows identical to `submission-66-49.csv`. The byte check differs only in line endings (pandas LF vs csv CRLF), as for 57.
+  - Notebook printout: 57 dev 2353 → 2363 (+10), test 128; siblings dev 303 swaps → 2369 (+6), test 260; de-dup dev 23 (+0), test 34.
+
+## 67 setup: one-vs-rest LoRA adapters (user idea; 2026-11-24, written before any result) — `analysis/ovr67/`
+- **Idea (user):** one LoRA adapter per label (supports / refutes / NEI vs the rest) instead of one 3-way classifier.
+- **Prior evidence against:** binary REFUTES-vs-NEI specialists 28b–28m (incl. LoRA Qwen 28j / 28k, AUC 0.894) never beat the
+  ensemble's own AUC. Tested anyway as a cheap gated step.
+- **Step 1, refutes-vs-rest only** (`train_ovr67.py`, OVR_CLASS=1): group X's Qwen3.5-0.8B member exactly (W recipe, seed 2030,
+  X's data, same prompt, from the 49 notebook's dumped inputs `rwkv54/rwkv_inputs.pkl`), except a 2-way head (rest / refutes),
+  initialised from mean(A, C) and B rows. OCNLI warm-up targets = contradiction (the NEI adapter, if ever run, skips the warm-up).
+- **Gate** (`gate67.py`): on the dev claims with gold REFUTES / NEI and 49-ensemble top-2 {REFUTES, NEI} (1,465 claims, 657
+  REFUTES), the adapter's P(refutes) AUC must exceed both same-recipe 3-class members' P(R) / (P(R) + P(NEI)) AUC
+  (X 0.9030, Y 0.9038; ensemble 0.9146 for context). Fail -> stop. Pass -> train the supports and NEI adapters, then test the
+  three-adapter group against dev strict 2374 (63b / 66 + 3).
+- Queue `run67.sh` waits for the first GPU the 65 cross-fit queue frees, runs a smoke test, the full run, then the gate.
+  Log: `bert_student_output/data/ovr67/queue67.log`.
+
+## 66-41c built; 68: dev Recall@N table for the report (2026-11-24, CPU)
+- `dedup66.py` now takes `LABELS=49|41c` (66-49 re-run reproduces the CSV byte for byte). **submission-66-41c** = 63b-41c +
+  de-duplication: 34 test rows (23 real), labels = 41c's, every S/R row lists 5 distinct sentences; 51 labels differ from 66-49.
+- **68** (`analysis/recall68/recall68.py`, tables in `recall68.md`): 2,000 verifiable dev claims (727 multi-sentence).
+  - Candidate pool (100 per claim): Evidence R@100 0.9380, Document R@100 0.9485 = the ceiling for everything after it.
+  - sub14 mean rank: R@1 0.504, R@3 0.837, R@5 0.895, R@10 0.921, R@20 0.932.
+  - Final top 5: 20c 0.9225 -> 57 0.9275 -> 63 0.9300 -> 63b / 66 **0.9310** (single-sentence 0.985, multi-sentence 0.836).
+    The final R@5 is 0.007 below the pool's R@100, so almost all remaining evidence loss is upstream (page retrieval / pool).
+
+## 69 bridge search and 70 larger first pass: ceiling check (2026-11-24, CPU, dev) — `analysis/bridge69/diag69.py`
+- Targets: 53 dev claims predicted S/R with the right label whose final (66) top 5 lacks exactly one gold sentence.
+- Where the missing sentence is (generators, sentences not already listed; median candidates per claim):
+  P first-pass pool 22 (95; 17 at ranks 6-20) | S other lines of top-5 pages 27 (15) | T lines 0-2 of pages whose title
+  occurs in the claim or top-5 text 27 (288) | H lines 0-2 of pages linked from top-5 sentences 13 (21) | union 44.
+  Not in the pool: 31, of which 10 are on a top-5 page (S; experiment 30's generator covered these) and 11 only via T / H.
+- **69 bridge search rejected at the ceiling:** wiki-wide line 0-2 sentences containing a rare (df <= 2,000) uncovered
+  claim trigram reach 4 / 53 targets among ~650 candidates per claim; ranked by uncovered-trigram count, 0 in the best 10
+  (with the anchor filter: 2 in the best 10 of 28). No rule can gain; not built.
+- **70 (title + hyperlink pages added to the pool):** new reach 11 / 53 for ~300 extra candidates per claim, which the
+  20c conditional reranker would have to score (GPU; test ~6,000 x 300). Experiment 30's similar expansion gained +6 dev
+  (14 fixed, 8 broken) and its public fell 0.901 -> 0.899. Expected here: a few dev claims; not queued pending the user.

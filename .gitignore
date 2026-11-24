@@ -51,3 +51,5 @@ analysis/.gpu*.lock
 /bert_student_output/data/evidence59/
 /bert_student_output/data/evidence64/
 /bert_student_output/data/crossfit65/
+/bert_student_output/data/ovr67/
+/bert_student_output/data/bridge69/

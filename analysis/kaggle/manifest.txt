@@ -128,3 +128,13 @@ bert_student_output/cache/cls_probs/cls_probs_sub49n_chinese-macbert-large_e6fb6
 bert_student_output/cache/cls_probs/cls_probs_sub49n_chinese-roberta-wwm-ext-large_0befbca03224.pt
 bert_student_output/cache/cls_probs/cls_probs_sub49n_Erlangshen-DeBERTa-v2-710M-Chinese_4a30511fb887.pt
 bert_student_output/cache/cls_probs/cls_probs_sub49n_Erlangshen-Roberta-330M-NLI_905b1a98b406.pt
+# 57-49 / 66-49: evidence-completion scores (make_kaggle_cache57.py)
+bert_student_output/cache/evidence57/completion_probs_sub24e_Qwen3-0.6B_b49ae6b5acdb.pt
+bert_student_output/cache/evidence57/completion_probs_sub24e_Qwen3.5-0.8B_0520fda297e9.pt
+bert_student_output/cache/evidence57/completion_probs_sub27bX_Qwen3-0.6B_0314688d9288.pt
+bert_student_output/cache/evidence57/completion_probs_sub27bX_Qwen3.5-0.8B_9efbccdd34c8.pt
+bert_student_output/cache/evidence57/completion_probs_sub27bY_Qwen3-0.6B_8c78d44d454e.pt
+bert_student_output/cache/evidence57/completion_probs_sub27bY_Qwen3.5-0.8B_bfb66efd4529.pt
+# 66-49: sub14 test reranker scores (pool order for the de-duplication fill)
+bert_student_output/cache/rerank_scores/rerank_scores_sub14_deberta_test_966dd0036b3c.json
+bert_student_output/cache/rerank_scores/rerank_scores_sub14_roberta_test_9982e074a4e4.json

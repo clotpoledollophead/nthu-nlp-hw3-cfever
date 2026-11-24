@@ -1,0 +1,6 @@
+
+dev strict, 49 labels, 63b evidence: 2371
+dev rows with a repeated sentence (S/R predicted): 23 | completed 0 | dev strict 2371 (+0)
+rule: >= base -> ADOPT
+test rows de-duplicated: 34 (real 23) | rows still with a repeat: 0
+wrote bert_student_output/past_submissions/submission-66-49/submission-66-49.csv
