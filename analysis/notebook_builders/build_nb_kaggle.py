@@ -54,7 +54,7 @@ if ON_KAGGLE:
             os.symlink(find_one(name), name)
     if not Path("bert_student_output").exists():
         saved = find_one("current_best.json").parent   # 已存結果 dataset 中的 bert_student_output/
-        shutil.copytree(saved, "bert_student_output")
+        shutil.copytree(saved, "bert_student_output", copy_function=lambda s, d: os.symlink(os.path.abspath(s), d) if os.path.getsize(s) >= 50 * 2**20 else shutil.copy2(s, d))   # 大檔（模型權重）用 symlink，不佔 /kaggle/working 的空間
         print("已複製已存結果：", saved, "→", KAGGLE_WORKING / "bert_student_output")
     try:
         if os.environ.get("FORCE_OPENCC_SHIM") == "1":

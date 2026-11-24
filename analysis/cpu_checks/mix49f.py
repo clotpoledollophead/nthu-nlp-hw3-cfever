@@ -5,8 +5,8 @@ S = os.path.dirname(os.path.abspath(__file__))
 m = runpy.run_path(os.path.join(S, "merge47.py"), run_name="m47")
 members, report, with_swap, add41, d41, t41, gold = m["members"], m["report"], m["with_swap"], m["add41"], m["d41"], m["t41"], m["gold"]
 load = lambda f: torch.load(f, map_location="cpu", weights_only=True)
-F = {f.split("_")[-2]: f for f in glob.glob("bert_student_output/cache/cls_probs/cls_probs_sub49fn_*.pt")}
-N = {f.split("_")[-2]: f for f in glob.glob("bert_student_output/cache/cls_probs/cls_probs_sub49n_*.pt")}
+F = {f.split("_")[-2]: f for f in glob.glob("bert_student_output/cache/cls_probs/cls_probs_sub49fn_*[!n].pt")}
+N = {f.split("_")[-2]: f for f in glob.glob("bert_student_output/cache/cls_probs/cls_probs_sub49n_*[!n].pt")}
 members["x"] = [load(N[k] if "macbert" in k else F[k]) for k in sorted(F)]
 for k in sorted(F):
     print(k[:40], "49f %.4f" % (load(F[k])["dev"].argmax(1) == gold).float().mean().item(), "| 49 %.4f" % (load(N[k])["dev"].argmax(1) == gold).float().mean().item())

@@ -11,6 +11,7 @@ t2s (the words of all cached diff hints, plus the function words of its paraphra
 The course data (train/dev/test.jsonl, wiki_pages.jsonl, sample_submission.csv) is NOT included: attach the competition data.
 """
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -29,6 +30,11 @@ listed = [l.strip() for l in MANIFEST.read_text(encoding="utf-8").splitlines() i
 for rel in listed:
     target = OUT / rel
     target.parent.mkdir(parents=True, exist_ok=True)
+    if Path(rel).stat().st_size >= 50 * 2**20:   # large files (model weights): hard link, no extra disk space
+        try:
+            os.link(rel, target); continue
+        except OSError:
+            pass
     shutil.copy2(rel, target)
 
 convert = opencc.OpenCC("s2t").convert

@@ -2657,3 +2657,64 @@ lightgbm 4.7.0 and catboost 1.2.10 were installed into nlp-hw3 with uv for this 
 - **70 (title + hyperlink pages added to the pool):** new reach 11 / 53 for ~300 extra candidates per claim, which the
   20c conditional reranker would have to score (GPU; test ~6,000 x 300). Experiment 30's similar expansion gained +6 dev
   (14 fixed, 8 broken) and its public fell 0.901 -> 0.899. Expected here: a few dev claims; not queued pending the user.
+
+## Kaggle notebook for 63b-49; run-time check (2026-11-24)
+- `build_nb_kaggle_66.py --variant 63b` -> `NLP_HW3_NTHU_115065538_kaggle_63b-49.ipynb` (sibling swap only, no de-duplication);
+  the 66-49 notebook rebuilds unchanged.
+- `test_kaggle_layout.sh` now prints the run time and accepts a CSV whose parsed rows match when only line endings differ.
+- Kaggle-like layout (packaged dataset only, no GPU, Hugging Face offline): 57-49 26 s, 63b-49 25 s, 66-49 27 s; every row of
+  each submitted CSV reproduced. No cache miss, so nothing is trained or scored on Kaggle; far below the 12-hour limit.
+
+## Retraining encoder groups n (49) and a (20f) to save their weights (2026-11-24, queued)
+- User request: checkpoints for the encoder groups whose weights are missing (n: 49 saved only probabilities; a: weights deleted
+  by mistake on 2026-11-22). Uses the existing notebooks `NLP_HW3_NTHU_115065538_retrain49n.ipynb` / `..._retrain20fA.ipynb`
+  (builders in `analysis/notebook_builders/build_retrain*.py`): same recipe and data, asserted by the original fingerprints;
+  probabilities go to `*.retrain.pt`, so the caches used by every submission stay untouched. GPU nondeterminism means the
+  retrained weights will be close to, not identical with, the originals.
+- `analysis/run_retrain_ckpt.sh`: 49n on the GPU 67 does not take (after its 65 queue), 20fA on 67's GPU after 67; each waits
+  for >= 20 GB free disk (39 GB free at start; ~7 GB of weights each, plus up to ~8 GB of temporary checkpoints). No smoke
+  test (smoke mode saves full-size weights under other names). Logs: `analysis/queue_retrain{49n,20fA,_ckpt}.log`.
+- Queued after the retrains (`analysis/kaggle/add_retrained_weights.sh`, log `analysis/kaggle/add_retrained_weights.log`): stop
+  unless both notebooks exit 0 and all 8 `model.safetensors` exist; append the 8 weight folders to `manifest.txt`; repackage
+  (`package_dataset.py` now hard-links files >= 50 MB, so the weights take no extra disk; dry run identical to the current
+  folder); re-run the 57-49 / 63b-49 / 66-49 layout tests (`test_kaggle_layout.sh` now uses `cp -rl`); zip the folder
+  (zip64, tested with `zip -T`) and replace the stale `kaggle_upload/cfever-saved-results.zip` (35 MB, 2026-11-21).
+
+## 65 rebased (2026-11-24 14:5x, after the 8 folds finished, before running the selector)
+- OOF R@5 per fold: DeBERTa 0.918 / 0.913 / 0.909 / 0.909, RoBERTa 0.914 / (fold 1) / 0.897 / 0.898 (real sub14 dev: 0.892 / 0.885).
+- `select65.py` now starts from 66's dev evidence (base 2371) and 66-49 on test; bar dev strict >= 2374. Selector, features,
+  threshold 0.20 and everything else unchanged.
+
+## 65 and 67 results (2026-11-24 evening; both rejected)
+- **Loader fix first:** the retrain notebooks' `*.retrain.pt` files matched the `cls_probs_<prefix>_*.pt` globs of the CPU
+  analysis scripts (cell1.py, merge46, mix49f, score57/58/59/64, gate67), so `_base59.py` read 2357 instead of 2365 and 67's
+  gate crashed at 15:49. Globs now end in `_*[!n].pt` (hex fingerprints never end in "n"). Submissions and the Kaggle package
+  were never affected (the package copies only manifest files).
+- **67 (refutes-vs-rest LoRA):** trained in 80 min (OCNLI dev 0.938 after the warm-up; R-vs-rest dev accuracy 0.838). Hard-set
+  AUC **0.8887** vs X 0.9030 / Y 0.9038 (ensemble 0.9146; 0.5 mix with the ensemble 0.9093, lower). All-dev R-vs-rest AUC
+  0.8985 vs 0.9016 / 0.9028. **Gate failed**: the supports / NEI adapters are not trained. The per-class target is worse than
+  the 3-class target with everything else equal, as 28j / 28k suggested.
+- **65 (OOF cross-fitted slot-5 selector):** train OOF R@5 0.9136 (18,198 claims; 1,867 with an incomplete top 4; 39,216 rows,
+  1,050 positives). Dev on 66's evidence: **2368 (−3)** at delta 0.20 (265 changed, 2 completed, 5 broken); 0.10: 2366;
+  0.30: 2370. Below 2374; not adopted, no test file. Realistic training misses did not fix the selector: the slot-5 choices of
+  20c / 57 / siblings already take the easy completions, and what is left breaks more than it completes.
+
+## Packaging the retrained weights; Kaggle copy step fixed (2026-11-24 evening)
+- Both retrains finished (49n 19:03, 20fA 19:15, exit 0); the 8 weight folders were added to `manifest.txt` and the upload folder rebuilt (13 GB).
+- The first zip attempt stopped: the Kaggle notebooks `copytree` the whole dataset into the working folder, so each layout test made a real
+  13 GB copy and the disk filled (0 bytes free). The three test folders in the scratchpad were deleted with the user's approval.
+- Fix (all 8 `NLP_HW3_NTHU_115065538_kaggle_*.ipynb` and `build_nb_kaggle.py`): files >= 50 MB are symlinked instead of copied. On Kaggle this
+  also keeps `/kaggle/working` (20 GB limit) small. Layout tests re-run: 57-49 / 63b-49 / 66-49 reproduce every row, 25-27 s, working folder 265 MB.
+- Zip rewritten from the 13 GB folder (`kaggle_upload/cfever-saved-results.zip`).
+
+## 71 setup: encoders trained on realistic retrieval noise (2026-11-24, written before any result) — `analysis/notebook_builders/build_nb71.py`, `analysis/noise71/`
+- Idea (RetRobust, Yoran et al. 2023; RAAT): the classifiers are trained on gold-first contexts, so every original S/R training claim sees a
+  complete gold group, while at test time about 9% of verifiable claims have none in the top 5. 65's out-of-fold rerankers give train claims
+  realistic top-5 lists without the rerankers having seen them.
+- Recipe: 49's encoder group n unchanged (four encoders, seed 2026, OCNLI warm-up without neutral, 2 epochs, 20c evidence at inference) except
+  the contexts of original train claims: verifiable claims ranked by the OOF RoBERTa + DeBERTa scores (z-scored per arch and fold); an S/R claim
+  whose OOF top 5 lacks every complete gold group gets that top 5 and label NEI (1,564 claims: 1,058 S, 506 R; 8.6%). Augmentations and class
+  balancing unchanged. No checkpoints and no weights saved (disk). Probabilities: `cls_probs_sub71r_*.pt`.
+- Rule (fixed now): 71r replaces n everywhere in 49's rule; evidence chain 57 → 63b → 66 recomputed with the new labels (`score71.py`).
+  **Bar: dev strict >= 2374** (66-49's 2371 + 3). Test files only if it passes.
+- Queue `analysis/noise71/run71.sh` (GPU 0, after the zip); logs `analysis/noise71/queue71.log`, `train71.log`. Estimate about 4 h.

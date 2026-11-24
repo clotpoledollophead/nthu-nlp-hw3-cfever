@@ -69,7 +69,7 @@ for g in sys.argv[1:]:
         allx = d["base"] + [d["new"][i] for i in dn] + [t["new"][i] for i in tn]
         pr = predict(model, tok, encode(tok, allc, allx), head)
         res = {"dev_base": pr[:3000], "dev_new": dict(zip(dn, pr[3000:3000 + len(dn)])), "test_new": dict(zip(tn, pr[3000 + len(dn):]))}
-        cached = glob.glob(f"bert_student_output/cache/cls_probs/cls_probs_{cache_prefix}_{short}_*.pt"); assert len(cached) == 1, cached
+        cached = glob.glob(f"bert_student_output/cache/cls_probs/cls_probs_{cache_prefix}_{short}_*[!n].pt"); assert len(cached) == 1, cached
         ref = torch.load(cached[0], map_location="cpu", weights_only=True)["dev"]
         agree = (res["dev_base"].argmax(1) == ref.argmax(1)).float().mean().item()
         res["agree"] = agree

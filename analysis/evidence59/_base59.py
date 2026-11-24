@@ -20,7 +20,8 @@ import torch
 S = Path(__file__).resolve().parents[1]
 m = runpy.run_path(str(S / "cpu_checks" / "merge47.py"), run_name="m47")
 c1, members, with_swap, gold = m["c1"], m["members"], m["with_swap"], m["gold"]
-members["n"] = c1["load"]("sub49n")
+import os
+members["n"] = c1["load"](os.environ.get("N_PREFIX", "sub49n"))   # 71: N_PREFIX=sub71r swaps in another encoder group
 flat = lambda gs: torch.stack([x["dev"].float() for g in gs for x in members[g]]).mean(0)
 p24, p27 = flat("nLMHPW"), flat("nLMXY")
 rows = (p24.argmax(1) == 2) & (p27.argmax(1) != 2); p24[rows] = p27[rows]

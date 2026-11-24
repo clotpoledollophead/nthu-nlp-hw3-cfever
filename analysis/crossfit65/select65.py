@@ -9,8 +9,9 @@ Fixed before results (EXPERIMENT_LOG "65 setup"):
   page's first slot, line distance to a top-4 sentence on that page, line 0, claim-bigram coverage gain over the top 4,
   top-4 coverage, raw claim overlap, title in claim, number of pages in the top 5, is-keep.
 - Model: XGBoost depth 4, eta 0.05, 300 rounds, subsample / colsample 0.8, seed 0.
-- Dev: real sub14 dev scores; top 5 = 63's final dev evidence; claims predicted S/R by 49; swap if P(best) - P(keep) >= 0.20
-  (diagnostics 0.10, 0.30). Bar: dev strict >= 2372 (63's 2369 + 3). Test (if passed): on 63-49's evidence -> submission-65-49.
+- Dev: real sub14 dev scores; top 5 = 66's final dev evidence (rebased from 63 before any result, EXPERIMENT_LOG "65 rebased");
+  claims predicted S/R by 49; swap if P(best) - P(keep) >= 0.20 (diagnostics 0.10, 0.30). Bar: dev strict >= 2374 (66's 2371 + 3).
+  Test (if passed): on 66-49's evidence -> submission-65-49.
 Usage: nlp-hw3/bin/python analysis/crossfit65/select65.py [--smoke] [--test]"""
 import csv, glob, json, pickle, re, runpy, sys
 from pathlib import Path
@@ -47,11 +48,13 @@ dv_scores = split_scores("dev")
 need = {p for sc, _ in tr_scores.values() for p, _ in sc} | {p for sc, _ in dv_scores for p, _ in sc}
 b = runpy.run_path(str(Path(__file__).resolve().parents[1] / "evidence59" / "_base59.py")) if not SMOKE or True else None
 dev_pred, gold, ok = b["dev_pred"], b["gold"], b["ok"]
-F = pickle.load(open("bert_student_output/data/evidence64/sets.pkl", "rb"))["dev"]["final_evidence"]   # 63's dev evidence
+import contextlib, io
+with contextlib.redirect_stdout(io.StringIO()):
+    F = runpy.run_path(str(Path(__file__).resolve().parents[1] / "recall68" / "recall68.py"))["E66"]   # 66's dev evidence
 need |= {p for e in F for p, _ in e}
 if TEST:
     ts_scores = split_scores("test")
-    r63 = list(csv.DictReader(open("bert_student_output/past_submissions/submission-63-49/submission-63-49.csv", encoding="utf-8")))
+    r63 = list(csv.DictReader(open("bert_student_output/past_submissions/submission-66-49/submission-66-49.csv", encoding="utf-8")))
     ET = [[tuple(x) for x in json.loads(r["predicted_evidence"])] if r["predicted_label"] != "NOT ENOUGH INFO" and int(r["id"]) < 32000 else None for r in r63]
     need |= {p for sc, _ in ts_scores for p, _ in sc} | {p for e in ET if e for p, _ in e}
 lines = {}
@@ -117,8 +120,8 @@ def apply(E, scores, labels, claims, delta):
 E = [[tuple(x) for x in e] for e in F]
 dg = [gsets(r) for r in dev]
 strict = lambda E2: sum(int(dev_pred[n]) == int(gold[n]) and (int(gold[n]) == 2 or ok(n, E2[n])) for n in range(3000))
-base = strict(E); print("dev strict, 49 labels, 63 evidence:", base)
-assert SMOKE or base == 2369
+base = strict(E); print("dev strict, 49 labels, 66 evidence:", base)
+assert SMOKE or base == 2371
 for d in (0.2, 0.1, 0.3):
     E2, ch = apply(E, dv_scores, [int(v) for v in dev_pred], [r["claim"] for r in dev], d)
     fx = sum(ok(n, E2[n]) and not ok(n, E[n]) for n in ch); br = sum(ok(n, E[n]) and not ok(n, E2[n]) for n in ch)

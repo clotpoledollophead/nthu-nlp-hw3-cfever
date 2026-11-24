@@ -65,7 +65,7 @@ for prefix in sys.argv[1:]:
             probs = predict(model, tok, encode(tok, flat_claims, flat_ctx))
             sizes = [len(x["contexts"]) for x in items]
             result[sp] = list(torch.split(probs, sizes))
-        cached = glob.glob(f"bert_student_output/cache/cls_probs/cls_probs_{prefix}_{short}_*.pt")
+        cached = glob.glob(f"bert_student_output/cache/cls_probs/cls_probs_{prefix}_{short}_*[!n].pt")
         assert len(cached) == 1, cached
         ref = torch.load(cached[0], map_location="cpu", weights_only=True)["dev"]
         base_dev = torch.stack([r[0] for r in result["dev"]])

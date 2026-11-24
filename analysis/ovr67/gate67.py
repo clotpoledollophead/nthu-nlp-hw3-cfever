@@ -19,8 +19,8 @@ ens, gold = b["p24"], torch.as_tensor(b["gold"]).long()
 f = sys.argv[1] if len(sys.argv) > 1 else sorted(glob.glob("bert_student_output/data/ovr67/ovr67_c1_*.pt"))[-1]
 ovr = torch.load(f)["dev"].float()
 CP = "bert_student_output/cache/cls_probs/"
-X = torch.load(glob.glob(CP + "cls_probs_sub27bX_Qwen3.5-0.8B_*.pt")[0])["dev"].float()
-Y = torch.load(glob.glob(CP + "cls_probs_sub27bY_Qwen3.5-0.8B_*.pt")[0])["dev"].float()
+X = torch.load(glob.glob(CP + "cls_probs_sub27bX_Qwen3.5-0.8B_*[!n].pt")[0])["dev"].float()
+Y = torch.load(glob.glob(CP + "cls_probs_sub27bY_Qwen3.5-0.8B_*[!n].pt")[0])["dev"].float()
 share = lambda p: p[:, 1] / (p[:, 1] + p[:, 2])
 
 def auc(score, pos):

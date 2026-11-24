@@ -1,0 +1,9 @@
+[11-24 19:15:48] retrains finished
+manifest: +28 files
+wrote kaggle_upload/cfever-saved-results/bert_student_output  (13130 MB; 159 files from the manifest; 61330 OCNLI conversions; 8195 t2s words)
+run time: 30 s
+OK: 57-49 reproduces every row of submission-57-49.csv (bytes differ only in line endings)
+run time: 28 s
+OK: 63b-49 reproduces every row of submission-63b-49.csv (bytes differ only in line endings)
+[11-24 19:16:49] folder 13 GB, free disk 0 GB
+[11-24 19:16:49] STOP: not enough disk to zip

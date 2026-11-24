@@ -18,8 +18,8 @@ found = torch.tensor([r["label"].upper() == "NOT ENOUGH INFO" or any({(a[2], a[3
 strict = lambda pred: int(((pred == gold) & found).sum())
 
 GROUPS = {"a": "sub20fA", "L": "sub20llm", "M": "sub20dx20c", "H": "sub21c", "P": "sub22", "W": "sub24e", "X": "sub27bX", "Y": "sub27bY"}
-def load(prefix):
-    files = sorted(f for f in glob.glob(str(PROBS_DIR / f"cls_probs_{prefix}_*.pt")) if "smoke" not in f)
+def load(prefix):   # the [!n] below skips *.retrain.pt (hex fingerprints never end in n)
+    files = sorted(f for f in glob.glob(str(PROBS_DIR / f"cls_probs_{prefix}_*[!n].pt")) if "smoke" not in f)
     assert files, prefix
     return [torch.load(f, map_location="cpu", weights_only=True) for f in files]
 members = {g: load(p) for g, p in GROUPS.items()}

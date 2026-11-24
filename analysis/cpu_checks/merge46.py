@@ -8,8 +8,8 @@ import numpy as np, torch
 c1 = {}; exec(open(os.path.join(S, "cell1.py"), encoding="utf-8").read(), c1)
 gold, strict, base, labels, dev, test, members = c1["gold"], c1["strict"], c1["base29e"], c1["labels"], c1["dev"], c1["test"], c1["members"]
 load1 = lambda pat: torch.load(glob.glob(f"bert_student_output/cache/cls_probs/{pat}")[0], map_location="cpu", weights_only=True)
-E = {n: load1(f"cls_probs_sub43E_{n}_*.pt") for n in ("ernie-3.0-xbase-zh", "chinese-electra-180g-large-discriminator", "bge-reranker-v2-m3")}
-members["U"] = [load1("cls_probs_sub42tU_Qwen3.5-0.8B_*.pt"), load1("cls_probs_sub42tU_Qwen3-0.6B_*.pt")]
+E = {n: load1(f"cls_probs_sub43E_{n}_*[!n].pt") for n in ("ernie-3.0-xbase-zh", "chinese-electra-180g-large-discriminator", "bge-reranker-v2-m3")}
+members["U"] = [load1("cls_probs_sub42tU_Qwen3.5-0.8B_*[!n].pt"), load1("cls_probs_sub42tU_Qwen3-0.6B_*.pt")]
 def flat(gs, sp, extra):
     xs = [x[sp].float() for g in gs for x in members[g]] + [x[sp].float() for x in extra]
     return torch.stack(xs).mean(0)
