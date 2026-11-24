@@ -1,0 +1,33 @@
+
+dev strict, 49 labels, 57 evidence: 2365 | 20c evidence: 2355
+S/R misses: 145 | with correct label: 71
+dev strict, 49 labels, 63 evidence: 2369
+  probs_H_Qwen3-0.6B.pt: member H0, agreement 0.9977 
+  probs_H_Qwen3.5-0.8B.pt: member H1, agreement 0.9977 
+  probs_M_Qwen3-0.6B.pt: member M0, agreement 0.9967 
+  probs_M_Qwen3.5-0.8B.pt: member M1, agreement 0.9950 
+  probs_P_Qwen3-0.6B.pt: member P0, agreement 0.9960 
+  probs_P_Qwen3.5-0.8B.pt: member P1, agreement 0.9987 
+  probs_W_Qwen3-0.6B.pt: member W0, agreement 0.9980 
+  probs_W_Qwen3.5-0.8B.pt: member W1, agreement 0.9977 
+  probs_X_Qwen3-0.6B.pt: member X0, agreement 0.9950 
+  probs_X_Qwen3.5-0.8B.pt: member X1, agreement 0.9973 
+  probs_Y_Qwen3-0.6B.pt: member Y0, agreement 0.9960 
+  probs_Y_Qwen3.5-0.8B.pt: member Y1, agreement 0.9980 
+PRIMARY all re-read: dev strict 2368 (-1) | labels changed 10, now right 3, were right 7
+diag only 57-changed: dev strict 2369 (+0) | labels changed 0, now right 0, were right 0
+diag only 63-changed: dev strict 2368 (-1) | labels changed 10, now right 3, were right 7
+rule: 2368 >= 2372 -> not adopted
+test labels changed vs 63-49: 12
+   (29427, 'supports', 'NOT ENOUGH INFO')
+   (31054, 'refutes', 'NOT ENOUGH INFO')
+   (22507, 'refutes', 'NOT ENOUGH INFO')
+   (10762, 'refutes', 'NOT ENOUGH INFO')
+   (22694, 'supports', 'refutes')
+   (7703, 'supports', 'NOT ENOUGH INFO')
+   (27234, 'supports', 'NOT ENOUGH INFO')
+   (3963, 'refutes', 'NOT ENOUGH INFO')
+   (16127, 'refutes', 'NOT ENOUGH INFO')
+   (16125, 'refutes', 'NOT ENOUGH INFO')
+   (16123, 'supports', 'NOT ENOUGH INFO')
+   (3104, 'supports', 'refutes')

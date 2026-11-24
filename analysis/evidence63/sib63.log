@@ -1,0 +1,8 @@
+
+dev strict, 49 labels, 57 evidence: 2365 | 20c evidence: 2355
+S/R misses: 145 | with correct label: 71
+ceiling: of 71 payable claims, completable by one sentence from a sibling's top 5: 25
+claims with >=1 sibling (W=6): 2993/3000
+PRIMARY W=6 V=2: dev strict 2369 (+4) | changed 481, completed 9, broken 4
+diag    W=6 V=3: dev strict 2371 (+6) | changed 303, completed 8, broken 1
+diag    W=3 V=2: dev strict 2369 (+4) | changed 393, completed 8, broken 3

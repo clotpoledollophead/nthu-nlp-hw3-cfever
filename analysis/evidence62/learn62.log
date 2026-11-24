@@ -1,0 +1,8 @@
+
+dev strict, 49 labels, 57 evidence: 2365 | 20c evidence: 2355
+S/R misses: 145 | with correct label: 71
+dev option rows 69162 | claims 3000 | positives 41560 (keep-row positives 1855)
+PRIMARY delta 0.2: CV dev strict [2365, 2365, 2365, 2365, 2365] mean 2365.0 (+0.0) | changed 3, completed 0.0, broken 0.0
+diag    delta 0.1: CV dev strict [2363, 2361, 2364, 2363, 2362] mean 2362.6 (-2.4) | changed 30, completed 0.0, broken 2.4
+diag    delta 0.3: CV dev strict [2365, 2365, 2365, 2365, 2365] mean 2365.0 (+0.0) | changed 1, completed 0.0, broken 0.0
+rule: mean >= 2368? not adopted

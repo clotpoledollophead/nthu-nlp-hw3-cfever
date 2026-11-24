@@ -1,0 +1,23 @@
+
+dev strict, 49 labels, 57 evidence: 2365 | 20c evidence: 2355
+S/R misses: 145 | with correct label: 71
+Part 1 — train gold vs all lines of the same pages
+  text      gold 0.9912 (28254)   all lines 0.7755
+  infobox   gold 0.0044 (126)   all lines 0.2050
+  fragment  gold 0.0020 (58)   all lines 0.0168
+  disambig  gold 0.0024 (67)   all lines 0.0027
+  line position   gold share / all-lines share / ratio
+    0      0.363 / 0.115 / 3.17
+    1-5    0.342 / 0.288 / 1.19
+    6-20   0.194 / 0.348 / 0.56
+    21-50  0.054 / 0.148 / 0.37
+    >50    0.046 / 0.102 / 0.46
+
+Part 2 — our dev top-5 slots (57 evidence): {'text': 14301, 'disambig': 236, 'infobox': 358, 'fragment': 105} | claims with any non-text slot: 462
+  misses with a non-text slot: 27 / 145
+  Rule A: changed 455, completed 1, broken 37, dev strict 2334 (-31); bar 2368
+
+Part 3 — dev S/R predictions whose top 5 has >= 2 infobox lines: gold {'S': 25, 'R': 20, 'NEI': 8} | predicted {'S': 32, 'R': 21}
+  currently scored right: 37; would be right as NEI: 8
+gold lines removed from the 37 broken sets, by type: {'disambig': 14, 'fragment': 10, 'infobox': 15}
+dev gold lines by type: {'text': 2982, 'fragment': 41, 'disambig': 23, 'infobox': 17}

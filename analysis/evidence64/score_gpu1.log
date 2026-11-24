@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:  69%|██████▉   | 220/320 [00:00<00:00, 2195.50it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 2261.39it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+W sub24e Qwen3.5-0.8B: base agreement 0.9977; max abs diff 0.0270; 1.1 min
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 3481.99it/s]
+W sub24e Qwen3-0.6B: base agreement 0.9980; max abs diff 0.0529; 1.1 min
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 4236.96it/s]
+X sub27bX Qwen3.5-0.8B: base agreement 0.9973; max abs diff 0.0719; 1.1 min
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4627.68it/s]
+X sub27bX Qwen3-0.6B: base agreement 0.9950; max abs diff 0.1203; 1.1 min
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 283/320 [00:00<00:00, 2820.53it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 2939.57it/s]
+Y sub27bY Qwen3.5-0.8B: base agreement 0.9980; max abs diff 0.0501; 1.1 min
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  93%|█████████▎| 289/311 [00:00<00:00, 2881.45it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 2982.66it/s]
+Y sub27bY Qwen3-0.6B: base agreement 0.9960; max abs diff 0.0757; 1.1 min

@@ -2520,3 +2520,79 @@ lightgbm 4.7.0 and catboost 1.2.10 were installed into nlp-hw3 with uv for this 
   - About 11 unclear.
   - Only the wrong switches whose gold is NEI cost a point (S/R gold already scored 0 as NEI). The clear-call ratio (25 : 6) is better than dev's (18 : 9).
 - Decision: candidate for upload (user's call). Kaggle notebook not yet updated (would need the test NEI scores cached like 57's).
+- **Public: 59-49 0.89400 (57-49: 0.901), −7 claims.** The file is valid (43 rows differ, all NEI → S/R; same ids, format and line endings as 57-49), so the loss is real: most switched rows in the public part are gold NEI.
+- **Why (`analysis/evidence59/infobox59.py`):** CFEVER annotators almost never cite infobox lines ("| key = value"). They are 12.7% of page lines but 0.44% of gold evidence sentences (train 126 / 28,505; dev 17 / 3,063).
+  - A claim supported only by the infobox is therefore likely gold NEI. Even if its gold label is S/R, the infobox-based evidence cannot match the gold evidence, so the switch can never gain.
+  - 8 of the 43 test switches rest on ≥ 2 infobox lines: 三育高中 ×3, 臺東高中 ×3, 穴水町, 中國銀行. These were counted "right" in the manual read.
+  - Dev had only 1 such switch of 27, so the dev check did not test this case.
+- Revised read: about 17 plausible gains vs about 14 likely losses (8 infobox + 6 wrong) plus 11 unclear — a wash at best, consistent with public −7.
+- **Decision: 59 not a pick; final picks stay 57-49 + 57-41c.** An infobox-filtered variant would be a post-hoc fix chosen after the public score; not made.
+
+## 60: wiki line types (2026-11-23, CPU, rejected) — `analysis/evidence60/diag60.py`
+- Train gold vs all lines of the same pages:
+  - Text lines: 99.1% of gold vs 77.6% of all lines.
+  - Infobox: 0.44% vs 20.5%. Fragments (< 6 characters): 0.20% vs 1.7%. Disambiguation pages: 0.24% vs 0.27% (not avoided).
+  - Line 0 is 3.2× over-represented and lines 6+ are under-represented. The rerankers already learn this.
+- Our dev top 5 (57) has 358 infobox, 105 fragment and 236 disambiguation slots (462 claims). But dev gold does use them (17 infobox, 41 fragment, 23 disambiguation lines), and the pipeline finds exactly those.
+- **Rule A** (replace every such slot by the next text line in the conditional-reranker order, fixed before scoring): 455 changed, 1 completed, **37 broken** (15 infobox, 14 disambiguation, 10 fragment gold lines removed), dev **−31**. Rejected.
+- Labels: dev S/R predictions whose top 5 has ≥ 2 infobox lines are mostly gold S/R (S 25, R 20, NEI 8), so "infobox-based → NEI" does not hold on dev either.
+- This weakens the infobox explanation of 59-49's public drop. Uploading 59c-49 settles it (59i is then 59-49 − 59c).
+
+## 61: evidence-set averaging (test-time augmentation) for the W/X/Y members (2026-11-23, CPU) — `analysis/evidence61/`
+- Synthetic-half guard first: 49, 57-49 and 59c-49 differ from 17b on synthetic labels only at id 34954 (the known exception), and every synthetic S/R row keeps 17b's top-1 sentence.
+- Rule (fixed before results): each of the 6 W/X/Y members' probabilities := mean over all of its scored evidence sets (57's base + alternatives; test uses evidence57 + evidence59 sets, which together cover every real claim); everything else in 49's rule unchanged. Bar: dev ≥ 2368.
+- **Dev: 2368 (+3, exactly the bar)**, 13 labels changed; diagnostic (base 50% / alternatives 50%) +2.
+- Test (`build61.py`): the unchanged ensemble reproduces 57-49's labels exactly. 18 real labels change, 0 synthetic; written as `submission-61-49`.
+- Manual read of the 18: 61 right on about 5–6 (#603, #656, #1281, #2119, #2712, maybe #2657); 49 right on 5 (#57, #556, #783, #1969, #2876); about 7 unclear. A tie, as expected for +3 on dev.
+- **Not a pick, upload not recommended**: same profile as 49g-weighted (dev gain at the bar, tie on test), which lost 0.006 on public.
+
+## 62: learned slot-5 completion, cross-fitted on dev (2026-11-23, CPU, rejected) — `analysis/evidence62/`
+- Target (`target62.py`): 71 dev claims where recall can pay (S/R, label right, no full gold group in the top 5).
+  - 59 of them miss exactly one sentence.
+  - The missing sentences are in the sub14 pool for 30 of the 71 claims (15 at ranks 6–10, 9 at 11–20, 6 at 21–50); on a never-retrieved page for 39; on a retrieved page but outside the pool for 21.
+  - 57/58's classifier gate cannot fire on these: the label is already right and confident, so P(label) cannot rise by 0.10.
+- Method (`learn62.py`; fixed before results): XGBoost on cached features (conditional / sub14 scores and ranks, slot 5's scores, page and line position, claim-bigram coverage gain over the top 4, …).
+  - Options per claim: keep, or swap slot 5 for a near / pool-20 / conditional-list candidate.
+  - Folds: id blocks of 20, 5 folds × 5 seeds (as 41c).
+  - Rule: swap if P(best) − P(keep) ≥ 0.20. Bar: mean ≥ 2368.
+- First run had a target bug: claims whose top 4 is already complete made every option positive (41,560 positives), so the model learned nothing (mean 2365.0, 3 swaps). Fixed by training only on claims whose top 4 is incomplete; nothing else changed.
+- **Fixed run: mean 2364.8 (−0.2)**, 47 swaps, 0.2 completed / 0.4 broken. Diagnostics: δ 0.1 −1.2, δ 0.3 +0.2. Not adopted.
+- Cause: only 104 positive rows in all of dev (66 candidate completions). That is too few to learn from. Train claims cannot supply more, because the rerankers saw them (45's problem): an honest training set needs cross-fitted reranker scores on train, i.e. retraining the sub14 rerankers in folds (many GPU hours) for a ceiling of about 15 claims.
+
+## 63: sibling-consensus slot-5 swap (2026-11-23, CPU; ADOPTED by the rule) — `analysis/evidence63/`
+- Context: the competition deadline was extended (user). A submission may list at most 5 sentences (task description), so a rank 6–10 sentence can only get in by replacing one.
+- Idea: CFEVER writes 7 claims per source passage (slide 4), and siblings have consecutive ids in dev and test. A sentence that sits in the top 3 of several siblings is likely the shared source sentence.
+  - Sub 16's sibling attempt merged siblings' evidence wholesale (−2 to −37). This one only replaces slot 5.
+- Rule (fixed before results): siblings = claims within ±6 ids sharing a top-5 page; votes = number of siblings with the sentence in their top 3. For a claim predicted S/R, the most-voted sentence outside its top 5 replaces slot 5 if it has ≥ 2 votes and slot 5 has 0. Labels unchanged. Bar 2368.
+- **Dev: 2369 (+4)**: 481 changed, 9 completed, 4 broken. Diagnostics: ≥ 3 votes **+6** (303 / 8 / 1); ±3 window +4.
+  - Ceiling: 25 of the 71 payable claims can be completed by one sentence from a sibling's top 5 (rank 6–10 swaps: about 15).
+- Test (`build63.py`): siblings among real claims only (id < 32000); the top 5 is the submission's evidence for S/R rows and 20c's for NEI rows.
+  - The id-gap distribution matches dev (gap 1: 2,293 vs 2,278; gap 2: 223 vs 224).
+  - Evidence changed on 439 (63-49) / 448 (63-41c) real S/R claims.
+  - Spot check of 8: several bring in the deciding sentence (義勇軍進行曲 for 國歌, 明朝 for 秦朝, 辛德勒的名單 for 奧斯卡).
+- Files: `submission-63-49`, `submission-63-41c` (+ `changed_ids.json`).
+- **63b (≥ 3 votes, ±6 ids), built at the user's request after seeing the diagnostics: chosen after results.** Dev 2371 (+6): 303 changed, 8 completed, 1 broken.
+  - Test: evidence changed on 260 (63b-49) / 267 (63b-41c) real S/R claims. These are a subset of 63's swaps with the same sentences; labels unchanged.
+  - Same parent script (`build63.py`, `SIB_V=3`); 63-49 rebuilt byte-identical.
+
+## 64: GPU re-read of the final evidence (2026-11-24, rejected) — `analysis/evidence64/`
+- Idea: labels were chosen on 20c's evidence; after 57 + 63 the evidence differs on 547 dev / 517 test claims, sometimes with the deciding sentence (e.g. test 28067). Let the ensemble re-read it.
+- Re-scorable members: M (sub20d, A/B/C lm_head rows), H, P, W, X, Y (cls_head) = 12 LLM adapters.
+  - n (49's encoders) has no saved weights (`retrain49n` never run), and L (sub 20 LLMs) has no adapter, so these 6 keep cached probabilities.
+  - Every member reproduced its cached dev predictions on the 20c contexts (agreement 0.995–0.999), about 1.2 min each.
+- Rule (fixed before results): those 12 take new-context probabilities on the changed claims; 49's rule unchanged; dev scored with 63's evidence (2369). Bar ≥ 2372.
+- **Dev 2368 (−1)**: 10 labels changed (now right 3, were right 7), all on 63-changed claims; 57's changes move no labels.
+- Test would change 12 labels vs 63-49, mostly S/R → NEI; 29427 and 3963 are the same claims 61 wrongly moved. Not adopted.
+- Reading: a swapped-in sibling sentence is usually neutral context, and when it moves a label it pushes toward NEI (more off-claim text), not toward the right class.
+
+## 65 setup: cross-fitted sub14 rerankers on train → slot-5 selector (2026-11-24, written before any result) — `analysis/crossfit65/`
+- Why: 62's dev-only selector had 104 positives; train claims could not be used because the rerankers saw them (45's failure). Out-of-fold rerankers give train claims realistic misses.
+- Step 1, GPU (`crossfit65.py`, queue `run65.sh`): sub14's recipe (pairs: gold + 8 pool negatives, seed 2026; RoBERTa-L lr 2e-5; DeBERTa-710M t2s fp32 lr 1e-5; 2 epochs, batch 16, length 128, bf16).
+  - 4 folds by train id blocks of 20 (siblings together). Each fold's verifiable claims are scored on their cached 100-candidate sub15 pools by the models trained on the other 3 folds.
+  - Weights are not saved (43 GB free disk). Smoke tests passed for both architectures (2,000 pairs, 50 claims: R@5 0.94 / 0.90).
+  - Estimate: RoBERTa about 1 h / fold, DeBERTa about 2.5 h / fold, about 7 h on 2 GPUs. Started 2026-11-24 ~00:0x.
+- Step 2, CPU (`select65.py`, rule in its docstring):
+  - Simulated train top 5 = OOF mean-rank top 5. Rows from claims whose top 4 is incomplete; target = option completes a gold group.
+  - Features = 62's without the 20c conditional score. Model: XGBoost depth 4, 300 rounds.
+  - Applied to dev on 63's evidence with the real sub14 dev scores: swap if P(best) − P(keep) ≥ 0.20 (diagnostics 0.10 / 0.30). **Bar: dev ≥ 2372** (63's 2369 + 3).
+  - Test on 63-49 → `submission-65-49`. Code path smoke-tested on CPU.
