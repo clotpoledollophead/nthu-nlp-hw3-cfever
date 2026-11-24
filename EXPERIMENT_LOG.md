@@ -2733,3 +2733,16 @@ lightgbm 4.7.0 and catboost 1.2.10 were installed into nlp-hw3 with uv for this 
   (fine-tuned from the uploaded group-a weights), CKIP features and XGBoost step follow through their own fallbacks; 29e's labels stay stored.
 - Dataset additions: the 6 W / X / Y LoRA adapters (57's completion fallback), 41c-keyed completion caches (`LABELS=41c make_kaggle_cache57.py`),
   and t2s conversions of every dev / test claim and 20c context (DeBERTa inputs without OpenCC on Kaggle).
+- **Weights-mode test of the 66-49 notebook (GPU 1, Kaggle layout, no OpenCC / no internet): passed end to end in 68 min.** The 8 uploaded
+  encoders load and run (dev accuracy n 0.765 / 0.778 / 0.780 / 0.785, a 0.772 / 0.770 / 0.780 / 0.781; 0.7-2.6 min each); 57's completion
+  re-scored every candidate set with the 6 uploaded adapters (~9.7 min each). Dev: completion 2350 → 2359, sibling swap 2366, de-duplication
+  2366 (cached mode: 2371). Test: 35 real labels and 39 evidence lists differ from submission-66-49. Default stays cached.
+- 66-41c notebook (cached) prints dev 2366 with 41c's first-seed labels (completion +10, sibling swap +6, de-duplication +0).
+
+## 71 result: realistic retrieval noise for the encoders — REJECTED (2026-11-24 23:26)
+- Training finished 23:26 (3 h 40 min on GPU 0). The first scoring run stopped on `_base59.py`'s baseline assertion (it did not skip
+  when another encoder group is swapped in); fixed and re-run.
+- Members: dev accuracy 0.777 / 0.759 / 0.774 / 0.764 (n: 0.789 / 0.777 / 0.779 / 0.770); group mean 0.7880 (n 0.7947).
+- **Dev strict with 71r in place of n: 2359 (−12 vs 2371), below the bar 2374.** 61 dev labels change (now right 17, were right 36);
+  gold-R → NEI rises 146 → 163, gold-S → NEI 74 → 87. Relabelling realistic misses as NEI pushed the encoders toward NEI, the same failure
+  as the earlier NEI-heavy data changes (24b, 25). No test files built.

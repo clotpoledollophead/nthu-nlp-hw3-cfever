@@ -1,3 +1,25 @@
 [11-24 19:41:21] waiting for the zip
 [11-24 19:46:21] zip done; free disk 16 GB
 [11-24 19:46:21] start 71 on GPU 0
+[11-24 23:26:34] notebook finished (exit 0)
+Traceback (most recent call last):
+  File "/home/S115065538/nthu-nlp-hw3-cfever/analysis/noise71/score71.py", line 18, in <module>
+    base, new = run("sub49n"), run("sub71r")
+                               ^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw3-cfever/analysis/noise71/score71.py", line 16, in run
+    r = runpy.run_path(R68)
+        ^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/S115065538/nthu-nlp-hw3-cfever/analysis/recall68/recall68.py", line 16, in <module>
+    b = runpy.run_path(str(Path(__file__).resolve().parents[1] / "evidence59" / "_base59.py"))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/S115065538/nthu-nlp-hw3-cfever/analysis/evidence59/_base59.py", line 54, in <module>
+    assert os.environ.get("RETRAIN") == "1" or base == 2365 or base == 2363, base   # 2365 = CPU replication of 57 in decide57 at 0.10 (notebook printout 2363)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2353
+[11-24 23:26:38] scored (exit 1)

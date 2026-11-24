@@ -51,7 +51,7 @@ def strict(E):
     return sum(int(dev_pred[n]) == int(gold[n]) and (int(gold[n]) == 2 or ok(n, E[n])) for n in range(len(dev)))
 base = strict(evid)
 print("dev strict, 49 labels, 57 evidence:", base, "| 20c evidence:", strict(base20c))
-assert os.environ.get("RETRAIN") == "1" or base == 2365 or base == 2363, base   # 2365 = CPU replication of 57 in decide57 at 0.10 (notebook printout 2363)
+assert os.environ.get("RETRAIN") == "1" or os.environ.get("N_PREFIX", "sub49n") != "sub49n" or base == 2365 or base == 2363, base   # 2365 = CPU replication of 57 in decide57 at 0.10 (notebook printout 2363)
 misses = [n for n in range(len(dev)) if gold_sets[n] and not ok(n, evid[n])]
 print("S/R misses:", len(misses), "| with correct label:", sum(int(dev_pred[n]) == int(gold[n]) for n in misses))
 
