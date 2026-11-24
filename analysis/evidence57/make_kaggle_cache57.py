@@ -4,8 +4,8 @@ bert_student_output/cache/evidence57/completion_probs_<prefix>_<model>_<fp>.pt =
 (n_sets, 3) per claim, for exactly the claims and candidate sets the notebook builds (all dev claims; real test claims that
 49 labels supports / refutes). fp is the notebook's fingerprint of (prefix, model, every claim and context), so a cache only
 loads when the notebook rebuilds the same sets. Writes the files to the local cache and to kaggle_upload/.
-Usage: nlp-hw3/bin/python analysis/evidence57/make_kaggle_cache57.py"""
-import csv, hashlib, json, pickle, shutil
+Usage: [LABELS=41c] nlp-hw3/bin/python analysis/evidence57/make_kaggle_cache57.py"""
+import csv, hashlib, json, os, pickle, shutil
 from pathlib import Path
 import torch
 
@@ -19,7 +19,8 @@ DIR = Path("bert_student_output/data/evidence57")
 data = pickle.load(open(DIR / "sets.pkl", "rb"))
 read_jsonl = lambda p: [json.loads(l) for l in Path(p).open(encoding="utf-8-sig") if l.strip()]
 test = read_jsonl("test.jsonl")
-t49 = [r["predicted_label"] for r in csv.DictReader(open("bert_student_output/past_submissions/submission-49/submission-49.csv", encoding="utf-8"))]
+L = os.environ.get("LABELS", "49")   # 49 (57-49 / 66-49 notebooks) or 41c (66-41c notebook)
+t49 = [r["predicted_label"] for r in csv.DictReader(open(f"bert_student_output/past_submissions/submission-{L}/submission-{L}.csv", encoding="utf-8"))]
 want = {"dev": list(range(3000)), "test": [i for i, r in enumerate(test) if r["id"] < 32000 and t49[i] != "NOT ENOUGH INFO"]}
 pos = {sp: {x["i"]: k for k, x in enumerate(data[sp])} for sp in data}
 items = {sp: [data[sp][pos[sp][i]] for i in want[sp]] for sp in want}

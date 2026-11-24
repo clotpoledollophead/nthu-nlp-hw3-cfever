@@ -2718,3 +2718,18 @@ lightgbm 4.7.0 and catboost 1.2.10 were installed into nlp-hw3 with uv for this 
 - Rule (fixed now): 71r replaces n everywhere in 49's rule; evidence chain 57 → 63b → 66 recomputed with the new labels (`score71.py`).
   **Bar: dev strict >= 2374** (66-49's 2371 + 3). Test files only if it passes.
 - Queue `analysis/noise71/run71.sh` (GPU 0, after the zip); logs `analysis/noise71/queue71.log`, `train71.log`. Estimate about 4 h.
+
+## Upload notebooks: 66-49 and new 66-41c, cache first with the uploaded weights as fallback (2026-11-24 night)
+- User request: notebooks read the saved results first and use other methods as fallbacks, with an option to use the uploaded weights.
+- Order everywhere: cache → uploaded weights (cache missing, or `USE_SAVED_WEIGHTS = True` / env `USE_SAVED_WEIGHTS=1`) → training.
+  Default `False` reproduces the submitted CSVs exactly (layout tests: 66-49 27 s, 66-41c 24 s, every row).
+- CPU preview of the weights mode for 66-49 (retrained n and a probabilities in place of the caches; `RETRAIN=1` in cell1 / merge47 /
+  _base59 / recall68): dev strict 2368 (66-49: 2371), 32 dev labels change (now right 11, were right 15), 48 real test labels change.
+  The retrained encoders agree with the originals on 91-95% of dev and 96-98% of test argmaxes per member. Hence the default stays cached.
+- `build_nb_kaggle_weights.py` (66-49): helper `saved_encoder_probs` (uploaded weights → dev / test probabilities on 20c evidence) for
+  groups n and a; checks against earlier cached results skipped in weights mode; output `<tag>-weights.csv`.
+- `build_nb_kaggle_66_41c.py` (new `NLP_HW3_NTHU_115065538_kaggle_66-41c.ipynb`): the Kaggle 41c notebook + a bridge cell + the 66-49
+  evidence sections (57 completion, 63b sibling swap, 66 de-duplication) unchanged. Weights mode recomputes group a; 41c's verifier
+  (fine-tuned from the uploaded group-a weights), CKIP features and XGBoost step follow through their own fallbacks; 29e's labels stay stored.
+- Dataset additions: the 6 W / X / Y LoRA adapters (57's completion fallback), 41c-keyed completion caches (`LABELS=41c make_kaggle_cache57.py`),
+  and t2s conversions of every dev / test claim and 20c context (DeBERTa inputs without OpenCC on Kaggle).

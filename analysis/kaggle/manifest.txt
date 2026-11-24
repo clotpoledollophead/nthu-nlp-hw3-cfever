@@ -138,7 +138,7 @@ bert_student_output/cache/evidence57/completion_probs_sub27bY_Qwen3.5-0.8B_bfb66
 # 66-49: sub14 test reranker scores (pool order for the de-duplication fill)
 bert_student_output/cache/rerank_scores/rerank_scores_sub14_deberta_test_966dd0036b3c.json
 bert_student_output/cache/rerank_scores/rerank_scores_sub14_roberta_test_9982e074a4e4.json
-# Retrained encoder weights, groups n (49) and a (20f), 2026-11-24 (not read by the notebooks, which use the caches)
+# Retrained encoder weights, groups n (49) and a (20f), 2026-11-24 (read only when USE_SAVED_WEIGHTS = True in the 66 notebooks)
 bert_student_output/models/classifiers/cls_model_sub49n_Erlangshen-DeBERTa-v2-710M-Chinese_984d6dff54d1/config.json
 bert_student_output/models/classifiers/cls_model_sub49n_Erlangshen-DeBERTa-v2-710M-Chinese_984d6dff54d1/model.safetensors
 bert_student_output/models/classifiers/cls_model_sub49n_Erlangshen-DeBERTa-v2-710M-Chinese_984d6dff54d1/tokenizer.json
@@ -167,3 +167,23 @@ bert_student_output/models/classifiers/cls_model_sub20fA_chinese-macbert-large_a
 bert_student_output/models/classifiers/cls_model_sub20fA_chinese-roberta-wwm-ext-large_e691434ea607/model.safetensors
 bert_student_output/models/classifiers/cls_model_sub20fA_chinese-roberta-wwm-ext-large_e691434ea607/tokenizer.json
 bert_student_output/models/classifiers/cls_model_sub20fA_chinese-roberta-wwm-ext-large_e691434ea607/tokenizer_config.json
+# USE_SAVED_WEIGHTS: LoRA adapters of the 6 W / X / Y LLM classifiers (57's completion re-scores new candidate sets)
+bert_student_output/models/classifiers/sub24e_Qwen3-0.6B_lora_c3afc06d7154/adapter_config.json
+bert_student_output/models/classifiers/sub24e_Qwen3-0.6B_lora_c3afc06d7154/adapter_model.safetensors
+bert_student_output/models/classifiers/sub24e_Qwen3.5-0.8B_lora_116586b1f5db/adapter_config.json
+bert_student_output/models/classifiers/sub24e_Qwen3.5-0.8B_lora_116586b1f5db/adapter_model.safetensors
+bert_student_output/models/classifiers/sub27bX_Qwen3-0.6B_lora_b3eafb1fca53/adapter_config.json
+bert_student_output/models/classifiers/sub27bX_Qwen3-0.6B_lora_b3eafb1fca53/adapter_model.safetensors
+bert_student_output/models/classifiers/sub27bX_Qwen3.5-0.8B_lora_41bc7f61c8bd/adapter_config.json
+bert_student_output/models/classifiers/sub27bX_Qwen3.5-0.8B_lora_41bc7f61c8bd/adapter_model.safetensors
+bert_student_output/models/classifiers/sub27bY_Qwen3-0.6B_lora_7efe748e4d1c/adapter_config.json
+bert_student_output/models/classifiers/sub27bY_Qwen3-0.6B_lora_7efe748e4d1c/adapter_model.safetensors
+bert_student_output/models/classifiers/sub27bY_Qwen3.5-0.8B_lora_0f6d7582a675/adapter_config.json
+bert_student_output/models/classifiers/sub27bY_Qwen3.5-0.8B_lora_0f6d7582a675/adapter_model.safetensors
+# 66-41c: 57 completion scores keyed on 41c's supports / refutes test claims (same scores, LABELS=41c make_kaggle_cache57.py)
+bert_student_output/cache/evidence57/completion_probs_sub24e_Qwen3.5-0.8B_eac10f0b462d.pt
+bert_student_output/cache/evidence57/completion_probs_sub24e_Qwen3-0.6B_3b94cc0f5d82.pt
+bert_student_output/cache/evidence57/completion_probs_sub27bX_Qwen3.5-0.8B_fb17128328d8.pt
+bert_student_output/cache/evidence57/completion_probs_sub27bX_Qwen3-0.6B_32428d85ba8b.pt
+bert_student_output/cache/evidence57/completion_probs_sub27bY_Qwen3.5-0.8B_22723c6f3030.pt
+bert_student_output/cache/evidence57/completion_probs_sub27bY_Qwen3-0.6B_c8f5112fe645.pt

@@ -55,6 +55,30 @@ for path in sorted((SRC / "cache" / "diff_hints").glob("hints_*.json")):
         if hint.startswith("【差異】"):
             for pair in hint[len("【差異】"):].rstrip("　").split("；"):
                 words.update(pair.split("↔"))
+# USE_SAVED_WEIGHTS: the DeBERTa encoder reads simplified Chinese, so its inputs (every dev / test claim and its 20c evidence
+# context, built exactly as the notebook's build_context) are converted here too.
+import re
+ev20c = json.loads((SRC / "past_submissions/submission-20c/submission-20c-evidence.json").read_text(encoding="utf-8"))
+need = {p for split in ("dev", "test") for e in ev20c[f"{split}_evidence"] for p, _ in e}
+page_sentences = {}
+with open("wiki_pages.jsonl", encoding="utf-8") as file:
+    for line in file:
+        page = json.loads(line)
+        if page["id"] in need:
+            page_sentences[page["id"]] = {int(x[0]): x[1].strip() for x in (r.split("\t") for r in page["lines"].split("\n"))
+                                          if len(x) >= 2 and x[0].isdigit() and x[1].strip()}
+base_title = lambda page_id: re.sub(r"_\(.*\)$", "", page_id).replace("_", " ").replace(" ", "")
+def build_context(evidence):   # = the notebook's build_context
+    parts = []
+    for page in dict.fromkeys(page for page, _ in evidence):
+        sentence_ids = sorted(sid for p, sid in evidence if p == page)
+        parts.append(base_title(page) + "：" + " ".join(page_sentences[page][sid] for sid in sentence_ids))
+    return " ".join(parts)
+texts = set()
+for split in ("dev", "test"):
+    texts.update(json.loads(l)["claim"] for l in open(f"{split}.jsonl", encoding="utf-8-sig") if l.strip())
+    texts.update(build_context(e) for e in ev20c[f"{split}_evidence"])
+words |= texts
 (dest / "data" / "opencc_t2s.json").write_text(json.dumps({w: t2s(w) for w in sorted(words)}, ensure_ascii=False), encoding="utf-8")
 
 size = sum(p.stat().st_size for p in dest.rglob("*") if p.is_file())

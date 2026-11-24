@@ -20,6 +20,8 @@ strict = lambda pred: int(((pred == gold) & found).sum())
 GROUPS = {"a": "sub20fA", "L": "sub20llm", "M": "sub20dx20c", "H": "sub21c", "P": "sub22", "W": "sub24e", "X": "sub27bX", "Y": "sub27bY"}
 def load(prefix):   # the [!n] below skips *.retrain.pt (hex fingerprints never end in n)
     files = sorted(f for f in glob.glob(str(PROBS_DIR / f"cls_probs_{prefix}_*[!n].pt")) if "smoke" not in f)
+    if __import__("os").environ.get("RETRAIN") == "1" and prefix in ("sub20fA", "sub49n"):   # preview: retrained encoders
+        files = sorted(glob.glob(str(PROBS_DIR / f"cls_probs_{prefix}_*.retrain.pt")))
     assert files, prefix
     return [torch.load(f, map_location="cpu", weights_only=True) for f in files]
 members = {g: load(p) for g, p in GROUPS.items()}
@@ -31,7 +33,7 @@ def rule_28o(sp):
     rows = (p24.argmax(1) == 2) & (p27b.argmax(1) != 2)
     p24[rows] = p27b[rows]
     return p24
-assert strict(rule_28o("dev").argmax(1)) == 2348, "無法重現 28o 的 2348"
+assert __import__("os").environ.get("RETRAIN") == "1" or strict(rule_28o("dev").argmax(1)) == 2348, "無法重現 28o 的 2348"
 pred29e = json.loads((OUTPUT_DIR / "data/dev_predictions_29e.json").read_text(encoding="utf-8"))["pred"]
 base29e = torch.tensor([labels.index(p) for p in pred29e])
 assert strict(base29e) == 2350, "無法重現 29e 的 2350"

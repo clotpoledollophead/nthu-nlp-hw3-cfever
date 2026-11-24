@@ -26,7 +26,7 @@ rd = lambda f: torch.tensor([lab[r["predicted_label"].lower()] for r in csv.Dict
 P = "bert_student_output/past_submissions"
 t29, t41 = rd(f"{P}/submission-29e/submission-29e.csv"), rd(f"{P}/submission-41c/submission-41c.csv")
 o28 = {"dev": r28("dev"), "test": r28("test")}
-assert strict(o28["dev"]) == 2348
+assert os.environ.get("RETRAIN") == "1" or strict(o28["dev"]) == 2348
 swap = {"dev": base != o28["dev"], "test": t29 != o28["test"]}
 BASE = {"dev": base, "test": t29}
 def with_swap(sp, p):
@@ -44,8 +44,8 @@ def rule41c(sp, prob):
         cur = int(pred[i]); other = pair[1] if cur == pair[0] else pair[0]
         if (prob[n] if other == pair[1] else 1 - prob[n]) >= 0.8: pred[i] = other
     return pred
-d41 = [rule41c("dev", p) for p in STEP["cv_probs"]]
-assert (rule41c("test", STEP["test_prob"]) == t41).all()
+d41 = [] if os.environ.get("RETRAIN") == "1" else [rule41c("dev", p) for p in STEP["cv_probs"]]
+assert os.environ.get("RETRAIN") == "1" or (rule41c("test", STEP["test_prob"]) == t41).all()
 def add41(sp, p, ref41):
     p = p.clone(); m = (ref41 != BASE[sp]) & (p == BASE[sp]); p[m] = ref41[m]; return p
 J = {o["id"]: o["judged"] for o in json.load(open(os.path.join(S, "judged110.json")))}
@@ -60,10 +60,10 @@ A = {sp: with_swap(sp, r28(sp, subA)) for sp in ("dev", "test")}
 B = {sp: with_swap(sp, r28(sp, subB)) for sp in ("dev", "test")}
 C = {sp: with_swap(sp, r28(sp, extra="OC")) for sp in ("dev", "test")}
 print()
-report("reference 29e", [base], t29)
-report("reference 41c (5 seeds)", d41, t41)
-report("A  W slot = W+O+C", [A["dev"]], A["test"])
-report("B  W slot = W+O+C+Z, Y slot = Y+F", [B["dev"]], B["test"])
-report("C  O, C as extra members", [C["dev"]], C["test"])
-report("D  A + 41c switches", [add41("dev", A["dev"], d) for d in d41], add41("test", A["test"], t41))
-report("E  B + 41c switches", [add41("dev", B["dev"], d) for d in d41], add41("test", B["test"], t41))
+if os.environ.get("RETRAIN") != "1": report("reference 29e", [base], t29)
+if os.environ.get("RETRAIN") != "1": report("reference 41c (5 seeds)", d41, t41)
+if os.environ.get("RETRAIN") != "1": report("A  W slot = W+O+C", [A["dev"]], A["test"])
+if os.environ.get("RETRAIN") != "1": report("B  W slot = W+O+C+Z, Y slot = Y+F", [B["dev"]], B["test"])
+if os.environ.get("RETRAIN") != "1": report("C  O, C as extra members", [C["dev"]], C["test"])
+if os.environ.get("RETRAIN") != "1": report("D  A + 41c switches", [add41("dev", A["dev"], d) for d in d41], add41("test", A["test"], t41))
+if os.environ.get("RETRAIN") != "1": report("E  B + 41c switches", [add41("dev", B["dev"], d) for d in d41], add41("test", B["test"], t41))
