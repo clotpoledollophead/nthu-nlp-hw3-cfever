@@ -2806,4 +2806,4 @@ lightgbm 4.7.0 and catboost 1.2.10 were installed into nlp-hw3 with uv for this 
   308 test labels differ from 66-49.
 - B `submission-76B-firstpass`: 66-49's labels + first-pass evidence only (sub14 mean-rank top 5). Dev strict 2309 vs 2371; evidence
   differs on 3,739 test rows (template claims included).
-- Purpose: public numbers for "what the ensemble adds" (Q3) and "what the evidence pipeline adds" (Q2). Public scores pending.
+- Public: **76A 0.887** (−0.014 vs 66-49, about 14 claims), **76B 0.896** (−0.005, about 5 claims). Added to both reports (Q2, Q3).
