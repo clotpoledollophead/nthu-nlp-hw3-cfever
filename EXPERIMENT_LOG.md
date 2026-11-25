@@ -2824,3 +2824,4 @@ lightgbm 4.7.0 and catboost 1.2.10 were installed into nlp-hw3 with uv for this 
   LLM groups L-Y (and T), OCNLI warm-up, synthetic NEI, the conditional second-pass reranker, and 41c with its final check;
   "本 notebook 新增" dropped from sections 8 and 9. Markdown only; code cells unchanged.
 - Same Q4 clarification for the 66-49 report (`clarify_66_49_q4.py`; glossary also says what the de-duplication does). Markdown only.
+- Same Q4 clarification for the 66-41c report (`clarify_66_41c_q4.py`; adapted: this submission uses encoder group a and 41c's final check). Markdown only.
