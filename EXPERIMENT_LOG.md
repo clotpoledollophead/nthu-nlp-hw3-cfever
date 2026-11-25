@@ -2811,3 +2811,16 @@ lightgbm 4.7.0 and catboost 1.2.10 were installed into nlp-hw3 with uv for this 
   evidence lists differ from 66-49, identical counts to the 11-24 test run). **Public 0.901** (same as 66-49). Added to both reports.
 - Manual read of the 35 label differences 66-49 vs 66-49-weights (`analysis/cpu_checks/judged66w.json`): 66-49 right 15 (+1 leaning),
   weights right 11 (+3 leaning), 5 unclear; 9 evidence-only differences neutral. Consistent with dev 2369 vs 2366; picks unchanged.
+
+## 63b-49 notebook brought up to the final report (2026-11-25)
+- User request after 63b-49 turned out better than 66-41c: `analysis/notebook_builders/build_nb_kaggle_63b_final.py` rebuilds
+  `NLP_HW3_NTHU_115065538_kaggle_63b-49.ipynb` (moved back to the root) from the finished 66-49 notebook (weights fallback, full report)
+  with the original 63b sibling cells (no de-duplication). Report: de-duplication text removed; section 10 now compares 63b-49 with
+  66-49 (same labels, 34 test rows of evidence) and 66-41c (51 real label differences); weights-run line says it used the 66-49 version.
+- Every dev Recall@N is identical with and without de-duplication (recall68's code: Document R@1/2/3/5 0.8585/0.9315/0.9520/0.9615,
+  Evidence R@5 0.931, strict 2371), so the report numbers are unchanged.
+- Layout test (cached mode, no GPU): 24 s, reproduces every row of submission-63b-49.csv; dev prints 303 swaps, strict 2363 -> 2369, test 260.
+- Q4 of the 63b-49 report made self-contained (`clarify_63b_q4.py`): its glossary now explains the version names, encoder groups a / n,
+  LLM groups L-Y (and T), OCNLI warm-up, synthetic NEI, the conditional second-pass reranker, and 41c with its final check;
+  "本 notebook 新增" dropped from sections 8 and 9. Markdown only; code cells unchanged.
+- Same Q4 clarification for the 66-49 report (`clarify_66_49_q4.py`; glossary also says what the de-duplication does). Markdown only.
