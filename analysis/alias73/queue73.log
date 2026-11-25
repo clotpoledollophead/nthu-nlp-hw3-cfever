@@ -1,0 +1,8 @@
+[11-25 00:40] start
+[11-25 01:34] scored: 6 of 6
+PRIMARY gain >= 0.10: dev strict 2370 (-1); changed 56, completed 0, broken 1 -> below the bar 2374
+diagnostic gain >= 0.05: dev strict 2368 (-3); changed 204, completed 1, broken 4
+diagnostic gain >= 0.20: dev strict 2371 (+0); changed 7, completed 0, broken 0
+test 49: slot 5 replaced on 41 real S/R rows -> bert_student_output/past_submissions/submission-73-49/submission-73-49.csv
+test 41c: slot 5 replaced on 42 real S/R rows -> bert_student_output/past_submissions/submission-73-41c/submission-73-41c.csv
+[11-25 01:34] decided (exit 0)

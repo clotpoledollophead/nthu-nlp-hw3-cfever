@@ -2755,3 +2755,24 @@ lightgbm 4.7.0 and catboost 1.2.10 were installed into nlp-hw3 with uv for this 
 - That suggested a third file (66-49's labels, taking 66-41c's S/R label where 66-49 says NEI). Since it came from reading test rows, it
   had to pass on dev on its own first: **dev 2365-2367 vs 2371 (−4 to −6) on all 5 of 41c's seeds**; the switched claims are mostly gold
   NEI (11-12 of 19-22). Rejected. The manual tally reflects my known bias toward S/R on one-word substitutions (same as 59-49's public −7).
+
+## 72: retrieval headroom and an alias-index ceiling (2026-11-25, CPU, dev; rejected at the ceiling)
+- Dev errors after 66-49: wrong label 564; right label but evidence incomplete 65 (59 of them multi-sentence). Of the 65: page never
+  retrieved 34, all missing sentences in the 100-candidate pool but not in the top 5 = 23, page retrieved but sentence not pooled 8.
+- The 34 missing pages are mostly background pages the annotators cite next to the main page: countries / provinces / cities
+  (英國, 德國, 江蘇省, 南京市, 海德堡, 紐約, 沙特阿拉伯, 中華人民共和國), class pages (羊膜動物, 土星), job titles (政治家, 總理). The claim
+  rarely names them; they are needed to complete the proof of a location or category fact.
+- Alias index from lines 0-2 of every page (又稱 / 亦稱 / 又譯 / 簡稱 / 或稱 / 俗稱 / 原名 / 別名 …; 137,854 alias strings): the missing
+  gold page is reachable for 1 / 34 via the claim, 6 / 34 via claim or top-5 text, at a median 45 new pages per claim. Below the +3 bar
+  after any realistic selection; not built.
+
+## 73: alias-index slot-5 candidates (user request; 2026-11-25) — stopped at the ceiling, GPU scoring not run — `analysis/alias73/prep73.py`
+- Rule written before results in prep73.py's docstring (candidates: lines 0-2 of alias-matched pages not in the top 5, 10 per claim by
+  bigram overlap with claim + top-5 text; 57's scorer and 0.10 gain; bar dev >= 2374).
+- Sets built: dev 24,730, test 21,594 (score57.py now takes SETS_DIR). **Ceiling: 2 dev claims** (right label, incomplete evidence) are
+  completed by any candidate set, so even a perfect selector reaches 2373 < 2374. Scoring on the GPUs was not run.
+- **73 run anyway (user request: both GPUs, applied to both finals as new versions), 00:40-01:34.** All 6 adapters reproduce their
+  cached dev predictions on the 20c base sets (agreement 0.996-0.999). **Dev 2370 (−1)** at the fixed gain 0.10: 56 changed, 0 completed,
+  1 broken; diagnostics 0.05 → 2368 (−3), 0.20 → 2371 (+0). Below the bar 2374: not a candidate.
+- Written as requested: `submission-73-49` (slot 5 replaced on 41 real S/R test rows vs 66-49) and `submission-73-41c` (42 rows vs 66-41c).
+  Labels identical to 66-49 / 66-41c. Recommendation: do not select them.

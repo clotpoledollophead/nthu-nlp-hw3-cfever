@@ -15,7 +15,7 @@ PROMPT_MIDDLE = "\n敘述："
 PROMPT_SUFFIX = ("\n選項：A 證據支持敘述　B 證據反駁敘述　C 證據不足以判斷\n只回答一個字母。<|im_end|>\n"
                  "<|im_start|>assistant\n<think>\n\n</think>\n\n")
 MAXC, MAXQ, BATCH = 512, 128, 32
-DIR = Path("bert_student_output/data/evidence57")
+DIR = Path(__import__("os").environ.get("SETS_DIR", "bert_student_output/data/evidence57"))   # 73: SETS_DIR=bert_student_output/data/alias73
 data = pickle.load(open(DIR / "sets.pkl", "rb"))
 device = torch.device("cuda")
 
