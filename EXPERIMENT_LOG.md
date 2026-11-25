@@ -2776,3 +2776,34 @@ lightgbm 4.7.0 and catboost 1.2.10 were installed into nlp-hw3 with uv for this 
   1 broken; diagnostics 0.05 → 2368 (−3), 0.20 → 2371 (+0). Below the bar 2374: not a candidate.
 - Written as requested: `submission-73-49` (slot 5 replaced on 41 real S/R test rows vs 66-49) and `submission-73-41c` (42 rows vs 66-41c).
   Labels identical to 66-49 / 66-41c. Recommendation: do not select them.
+
+## 74: using the source data's own structure (2026-11-25, CPU, dev; rejected) — `analysis/sibling74/pair74.py`
+- Train siblings as evidence / label memory: dev and test ids interleave with train (nearest train id 1-8 away), but only 49 of 2,000
+  verifiable dev claims share their gold pages with train: the splits are disjoint by source passage, so train has no siblings of dev /
+  test claims (0 of the 65 right-label evidence misses reachable).
+- Siblings within dev: 4,008 near-duplicate pairs (|id diff| <= 6, char ratio >= 0.8). Gold pairs NN 1265, RS 1119, RR 464, SS 425,
+  NR 400, NS 335. Of 515 pairs both predicted S, gold is SS in 308, one S in 172, neither in 35.
+- Mutation rule (pair both predicted S; the side whose differing span is absent from its own top-5 evidence is the mutation → its
+  second label): 207 claims flipped, fixed 44, broken 135, **net −91**. Paraphrased S claims also use wording absent from the evidence.
+  By P(S): only < 0.5 nets +4 (23 claims), a post-hoc slice within noise; not pursued.
+
+## 75: infobox-reliance rule (2026-11-25, CPU, dev; rejected) — `analysis/infobox75/infobox75.py`
+- Rule fixed before results: an S/R claim whose best infobox line covers more claim bigrams than its best prose line → NEI
+  (annotators cite infobox lines for 0.44% of gold sentences). Bar 2374.
+- **Dev 2369 (−2)**: only 2 claims qualify (both currently right, neither gold NEI); margins 0.1 / 0.2: 1 / 0 claims. The rerankers
+  already keep infobox lines out of the top 5, so the 59-49 problem (infobox-based NEI → S/R switches) does not arise in 66's labels.
+
+## Reports updated; Kaggle end-to-end check (2026-11-25)
+- Report cells of the 66-49 / 66-41c notebooks brought up to date (`update_reports_final.py`: final Recall@N, dev 2369 / 2366, step
+  table, later experiments, error budget, final picks, uploaded weights). Both notebooks still reproduce their CSVs.
+- User ran both notebooks on Kaggle (default mode) and submitted the produced submission.csv: **public 0.901 for both**, i.e. the
+  uploaded dataset + notebooks reproduce the submissions end to end. Added to both reports.
+- Multi-sentence evidence: of the 59 right-label misses, 27 miss one sentence never retrieved, 12 + 5 have it in the pool with slot 5
+  free (57 / 62 / 65 territory), 12 miss 2-3 or no group fits; replacing a slot other than 5 could reach at most 3. Not run.
+
+## 76: ablation submissions for the report (2026-11-25, CPU; not candidates) — `analysis/ablation76/ablation76.py`
+- A `submission-76A-single`: Y-group Qwen3.5-0.8B alone (labels) + 66-49's final evidence. Dev strict 2299 (accuracy 0.7870) vs 2371;
+  308 test labels differ from 66-49.
+- B `submission-76B-firstpass`: 66-49's labels + first-pass evidence only (sub14 mean-rank top 5). Dev strict 2309 vs 2371; evidence
+  differs on 3,739 test rows (template claims included).
+- Purpose: public numbers for "what the ensemble adds" (Q3) and "what the evidence pipeline adds" (Q2). Public scores pending.
