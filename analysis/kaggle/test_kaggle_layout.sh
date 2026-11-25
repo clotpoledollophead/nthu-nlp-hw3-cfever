@@ -11,7 +11,8 @@ BASE=$1; TMP=$2
 rm -rf "$TMP"; mkdir -p "$TMP/input/competition" "$TMP/working"
 for f in train.jsonl dev.jsonl test.jsonl wiki_pages.jsonl sample_submission.csv; do ln -s "$PWD/$f" "$TMP/input/competition/$f"; done
 cp -rl kaggle_upload/cfever-saved-results "$TMP/input/cfever-saved-results"   # hard links: no extra disk
-cp "NLP_HW3_NTHU_115065538_kaggle_$BASE.ipynb" "$TMP/nb.ipynb"
+NB="NLP_HW3_NTHU_115065538_kaggle_$BASE.ipynb"; [ -f "$NB" ] || NB="past_notebooks/$NB"   # older notebooks live in past_notebooks/
+cp "$NB" "$TMP/nb.ipynb"
 START=$(date +%s)
 env KAGGLE_INPUT_DIR="$TMP/input" KAGGLE_WORKING_DIR="$TMP/working" FORCE_OPENCC_SHIM=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
     USE_SAVED_WEIGHTS="${USE_SAVED_WEIGHTS:-0}" CUDA_VISIBLE_DEVICES="${GPU:-}" nlp-hw3/bin/jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 \

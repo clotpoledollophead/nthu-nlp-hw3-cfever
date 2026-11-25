@@ -16,7 +16,7 @@ from pathlib import Path
 
 V63B = "--variant" in sys.argv and sys.argv[sys.argv.index("--variant") + 1] == "63b"
 NAME = "63b-49" if V63B else "66-49"
-SRC = Path("NLP_HW3_NTHU_115065538_kaggle_57-49.ipynb")
+SRC = Path("past_notebooks/NLP_HW3_NTHU_115065538_kaggle_57-49.ipynb")
 OUT = Path(f"NLP_HW3_NTHU_115065538_kaggle_{NAME}.ipynb")
 nb = json.loads(SRC.read_text(encoding="utf-8"))
 cells = nb["cells"]

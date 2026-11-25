@@ -15,7 +15,7 @@ import json
 import sys
 from pathlib import Path
 
-SRC41, SRC66 = Path("NLP_HW3_NTHU_115065538_kaggle_41c.ipynb"), Path("NLP_HW3_NTHU_115065538_kaggle_66-49.ipynb")
+SRC41, SRC66 = Path("past_notebooks/NLP_HW3_NTHU_115065538_kaggle_41c.ipynb"), Path("NLP_HW3_NTHU_115065538_kaggle_66-49.ipynb")
 OUT = Path("NLP_HW3_NTHU_115065538_kaggle_66-41c.ipynb")
 nb = json.loads(SRC41.read_text(encoding="utf-8"))
 nb66 = json.loads(SRC66.read_text(encoding="utf-8"))

@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-SRC = Path("NLP_HW3_NTHU_115065538_kaggle_49.ipynb")
+SRC = Path("past_notebooks/NLP_HW3_NTHU_115065538_kaggle_49.ipynb")
 OUT = Path("NLP_HW3_NTHU_115065538_kaggle_57-49.ipynb")
 nb = json.loads(SRC.read_text(encoding="utf-8"))
 cells = nb["cells"]
