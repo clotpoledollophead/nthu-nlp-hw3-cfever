@@ -33,7 +33,7 @@ What was run, what changed between runs, and which changes helped or hurt.
 
 **Earlier status (2026-11-09):** All 12 user-reported public scores are recorded; best public is sub 4 **0.89000**, followed by sub 8 **0.88800**. Latest sub 12 qualified-title experiment is complete: strict dev **0.7450**, tying its sub-6 control; public LB **0.88200** (user-reported). Control test labels/evidence exactly reproduce sub 6. See the complete summary below; historical prepared/pending entries describe their original dates.
 
-**Review update (2026-11-07):** See [the diagnostic review](analysis/REVIEW.md) for measured submission-6 weaknesses and corrections to the causal and statistical interpretations below. Earlier explanations of leaderboard changes remain hypotheses.
+**Review update (2026-11-07):** See [the diagnostic review](analysis/reviews/REVIEW.md) for measured submission-6 weaknesses and corrections to the causal and statistical interpretations below. Earlier explanations of leaderboard changes remain hypotheses.
 
 Sources: the saved notebook outputs in git history, `bert_student_output/past_submissions/record`,
 and the analysis in the notebook's report cells. "Dev CFEVER" is the notebook's strict score on
@@ -228,7 +228,7 @@ Dev, sub 4: single RoBERTa-L acc. 0.7633 / CFEVER 0.7323; MacBERT-L 0.7570 / 0.7
 - **Public LB:** 0.88300 (reported by the user on 2026-11-07), +0.00200 vs sub 5 and −0.00700 vs sub 4.
 - **Dev metrics (saved outputs, checked against current probability caches):** Document R@5 0.9395; Evidence R@5 0.8850; classification accuracy 0.7767; strict CFEVER 0.7450.
 - **Actual choices:** round 2 skipped; multi-hop rejected (0.8850 → 0.8840); Erlangshen adopted (two-model accuracy 0.7757 → three-model 0.7767). Erlangshen alone: accuracy 0.7760, strict CFEVER 0.7477.
-- **Review:** [Detailed submission review](analysis/REVIEW.md), including class errors, multi-sentence refutes, ensemble comparisons, and limitations of earlier causal/statistical interpretations.
+- **Review:** [Detailed submission review](analysis/reviews/REVIEW.md), including class errors, multi-sentence refutes, ensemble comparisons, and limitations of earlier causal/statistical interpretations.
 - **Changes vs sub 5:**
   1. Round-2 re-ranker skipped (`USE_RERANK_ROUND2 = False`); it was better in only 1 of 4 runs.
   2. Round-1 re-ranker weights saved to `bert_student_output/rerank_round1_<model>_<fingerprint>/`
@@ -332,7 +332,7 @@ Gold rows / predicted columns (supports, refutes, NEI):
 
 - **Interpretation:** +12 correct refutes and +3 supports are outweighed by −20 correct NEI; total −5 correct dev labels. Multi-page gains occur alongside retrieval changes. Reduced synthetic-NEI influence has not demonstrated an overall benefit.
 - **Single models, accuracy / strict CFEVER:** RoBERTa 0.7553 / 0.7240; MacBERT 0.7640 / 0.7317; Erlangshen 0.7700 / 0.7383.
-- **Verification:** the three current caches reproduce all 6,000 archived sub-7 labels exactly. Test counts: supports 1,992 / refutes 1,926 / NEI 2,082. See [machine-readable results](analysis/submission7_results.json).
+- **Verification:** the three current caches reproduce all 6,000 archived sub-7 labels exactly. Test counts: supports 1,992 / refutes 1,926 / NEI 2,082. See [machine-readable results](analysis/reviews/submission7_results.json).
 
 
 ## Manual reasoning review of archived test predictions (2026-11-07)
@@ -1403,7 +1403,7 @@ Per-member temperature scaling (fit on one dev half, scored on the other, 20 spl
 
 ## Queue (2026-11-12 23:13)
 
-`analysis/run_queue_20f_21.sh`, started detached with `setsid nohup` (log `analysis/queue_20f_21.log`):
+`analysis/queues/run_queue_20f_21.sh`, started detached with `setsid nohup` (log `analysis/queue_20f_21.log`):
 
 1. Wait until 20e writes `submission-20e-dev-diagnostics.json`.
 2. Stop the finished 20e Jupyter kernel on GPU 1 (it holds about 11 GB; the user cannot shut it down).
@@ -1428,7 +1428,7 @@ Per-member temperature scaling (fit on one dev half, scored on the other, 20 spl
 
 - **21b** (`build_nb21b.py`): group R = N's data, seed and settings + R-Drop (α = 1.0, batch 2 × accumulation 8, so the two dropout passes keep an effective batch of 16). Qwen has no dropout of its own, so the two passes differ through LoRA dropout (0.05). Predeclared final: A+B+L+M+R (20e's final with N → R). Smoke test passed on GPU 0. About 5 h.
 - **21c** (`build_nb21c.py`): group H = N plus a trainable 3-way head on the last token, initialised from the A/B/C output-layer rows (equal to N at step 0) and trained in full via PEFT `modules_to_save` (excluded from LoRA). It uses the text-only causal model, because `Qwen3_5ForSequenceClassification` wraps the multimodal model. Source: arXiv:2512.12677 (classification head beats label tokens). Predeclared final: A+B+L+M+H. About 2.5–3 h.
-- **Queue** `analysis/run_queue_21b_21c.sh` (log `analysis/queue_21b_21c.log`): once 20f and 21 are running, 21b takes the first GPU that frees up and 21c the other one, in parallel. 21c could not be smoke-tested beforehand (both GPUs busy), so the queue smoke-tests it first on its GPU, then deletes the smoke files and runs the real notebook only if the smoke test passes.
+- **Queue** `analysis/queues/run_queue_21b_21c.sh` (log `analysis/queue_21b_21c.log`): once 20f and 21 are running, 21b takes the first GPU that frees up and 21c the other one, in parallel. 21c could not be smoke-tested beforehand (both GPUs busy), so the queue smoke-tests it first on its GPU, then deletes the smoke files and runs the real notebook only if the smoke test passes.
 - **First queue:** 20e finished 23:45; its kernel was stopped at 23:46; 20f (GPU 0) and 21 (GPU 1) started 23:47.
 - **Upload rule now matches 20e (user, 2026-11-12 23:55):** every new run must reach **2345** = 20e's 2330 + 15. 20f, 21b and 21c already compute this from 20e's diagnostics. Sub 21 was already running with its fixed 2329, so 2345 is applied when reading its result; `build_nb21.py` now says 2345.
 - **Predeclared follow-up for sub 21 (user-approved 2026-11-12, before any sub-21 result):** if 21's evidence passes its own gate (dev recall@5 ≥ 20c + 0.005 = 0.9275), score **20e's labels (A+B+L+M+N, unchanged) + 21's dev/test evidence** on CPU, with no other change and no re-prediction. Upload that CSV if strict ≥ 2345. If 21's evidence fails the gate, nothing further is done with it.
@@ -1455,7 +1455,7 @@ Per-member temperature scaling (fit on one dev half, scored on the other, 20 spl
 - **Notebooks:** 20, 20b, 20c, 20d, 20e → `past_notebooks/submission20/`.
 - **Outputs:** CSV, diagnostics and evidence JSON → `bert_student_output/past_submissions/submission-20{,b,c,d,e}/`.
 - **Builders:** `build_nb20c.py`, `build_nb20d.py` and `build_nb20e.py` now read their source notebooks from `past_notebooks/submission20/`; 21, 21b and 21c rebuild identically.
-- **Temporary symlinks:** 20f and 21 resolved the old output paths when they started, so symlinks stay at the old locations (git-ignored). `analysis/cleanup_sub20_symlinks.sh` (detached) deletes them once both have finished. 21b and 21c look in `past_submissions/` first.
+- **Temporary symlinks:** 20f and 21 resolved the old output paths when they started, so symlinks stay at the old locations (git-ignored). `analysis/queues/cleanup_sub20_symlinks.sh` (detached) deletes them once both have finished. 21b and 21c look in `past_submissions/` first.
 
 ## Overnight results: 20f, 21, 21b, 21c (2026-11-13; all exit 0; none reached 2345)
 
@@ -1691,7 +1691,7 @@ Each adds one group trained like H (recipe H, N's data, seed 2030), so each is c
   page aliases) 2349 (5 flips: 3 right); 29d function words stripped before the 詞林 lookup 2349; 29e paraphrase pairs
   dropped one by one instead of vetoing the claim 2350 (4 flips: 3 right; R->NEI 151). Test: 2 flips (both look right),
   臺南↔臺南市 blocked. Below the 2363 bar; tuned over four rounds after seeing dev, so not adopted.
-- Breakdown of 29e's 151 dev REFUTES->NEI errors (analysis/refutes_to_nei_29e.md): retrieval miss / partial 18%;
+- Breakdown of 29e's 151 dev REFUTES->NEI errors (analysis/reviews/refutes_to_nei_29e.md): retrieval miss / partial 18%;
   visible one-word swap with the proof found ~28%; needs inference or world knowledge ~21%; negation / quantifier 14%;
   numbers / counting 13%; multi-sentence reasoning 5%. Test samples look similar, with visible swaps dominating.
 
@@ -1910,7 +1910,7 @@ Final picks unchanged: **24e (public 0.902) + 29e (public 0.901)**. Dev strict, 
   2349–2352; < 0.1: 2351–2355; < 0.15 and < 0.2 with switch >= 0.7: 2358 mean, range 2354–2362). On the manually
   read test claims the new label loses at every setting with more than 6 changes (e.g. margin < 0.15, >= 0.7:
   30 test changes, 3 right vs 29e 10 right). Not adopted.
-- **submission-41c (most conservative rule step; first built as a CSV from scratchpad scripts, then as a notebook: `build_nb41c.py`, run with `analysis/run_41c.sh`):** 29e, but
+- **submission-41c (most conservative rule step; first built as a CSV from scratchpad scripts, then as a notebook: `build_nb41c.py`, run with `analysis/queues/run_41c.sh`):** 29e, but
   claims with 28o margin < 0.2 are re-judged by the dev-fitted gradient-boosting step (validator 40 + Y probabilities
   + 21 rule features) and switched only at confidence >= 0.8. Dev by 5-fold CV: 2349–2352 (29e 2350). 6 test labels
   differ from 29e: 31325 R->N, 10055 S->R, 4991 N->R, 13865 S->R, 10049 S->R, 31297 N->S. Manual read: 5 look
@@ -2018,7 +2018,7 @@ Final picks unchanged: **24e (public 0.902) + 29e (public 0.901)**. Dev strict, 
 - Train only: simulated top 5 = sub15 DeBERTa pool top 5 (99.6% contain a gold sentence, so only 304 positives fell outside it);
   added a second view per multi-sentence gold set (keep one gold sentence, drop the rest, back-fill from the pool) -> 190,210 pairs, 41,539 positive, 7,198 outside the top 5.
 - Labels stay 29e's; only evidence changes. Primary rule fixed in advance: <= 2 swaps/claim, replace a rank 3-5 slot scoring <= 0.2 with a new candidate scoring >= 0.5.
-- Runs through the GPU lock (analysis/run_45.sh), exclusive GPU; delays 43a or 43b by ~1.5-2 h.
+- Runs through the GPU lock (analysis/queues/run_45.sh), exclusive GPU; delays 43a or 43b by ~1.5-2 h.
 
 ### 42 / 42t results (finished 11-18 00:25 / 00:09)
 - 42 (V = W recipe + OCNLI + 30k English VitaminC warm-up): V alone 2295 (W 2305); 29e rule with V for W: dev 2349 (29e 2350). Test 23 changes vs 29e; judged 19: new right 7, 29e right 11.
@@ -2078,7 +2078,7 @@ Final picks unchanged: **24e (public 0.902) + 29e (public 0.901)**. Dev strict, 
 - build_nb41.py generalised: REPL = the group replaced (W for 46b; Y for 46c; X for 46d), its data (x data for X/Y) and seed
   (Y 2034, X 2030) are kept; recipe HN3 (3 CFEVER epochs). The new group replaces Y / X on the 27b side of 29e's rule (W stays).
 - Checked: all variants (41a, 41b, 42, 42t, 46b-d) build; 41a-42t unchanged; 46b's rebuild differs from the running build only in a
-  comment and an equivalent p27b expression. Runner: analysis/run_46cd.sh.
+  comment and an equivalent p27b expression. Runner: analysis/queues/run_46cd.sh.
 - Afterwards (CPU): all three 3-epoch groups together (Z for W, F for Y, I for X) in 29e's rule.
 
 ## 46b / 46c results (3-epoch LLM groups) — 2026-11-18
@@ -2406,7 +2406,7 @@ lightgbm 4.7.0 and catboost 1.2.10 were installed into nlp-hw3 with uv for this 
   - 49s: SWA. Weight snapshots every 1000 batches of the final epoch, plus the final weights, averaged before prediction.
   - 49a: FGM adversarial training. After each normal backward, perturb the word embeddings by epsilon 1.0 along the normalised gradient, backward the perturbed loss, then restore. The warm-up is unchanged.
 - Rule fixed before results: CPU check with 29e's swap flips copied (49 = 2355 that way). A run replaces 49 only if dev >= **2358** and it is not worse than 49 on the judged test claims it changes.
-- Runs: 49s on GPU 0, 49a on GPU 1 (`analysis/run_one_gpu.sh`, smoke test first).
+- Runs: 49s on GPU 0, 49a on GPU 1 (`analysis/queues/run_one_gpu.sh`, smoke test first).
 
 ### Kaggle notebooks 41c / 49 tidied (2026-11-22)
 - New `analysis/notebook_builders/kaggle_polish.py`, called by `build_nb_kaggle.py` after `kaggle_first_reader`. Applies to 41c and 49 only.
@@ -2671,7 +2671,7 @@ lightgbm 4.7.0 and catboost 1.2.10 were installed into nlp-hw3 with uv for this 
   (builders in `analysis/notebook_builders/build_retrain*.py`): same recipe and data, asserted by the original fingerprints;
   probabilities go to `*.retrain.pt`, so the caches used by every submission stay untouched. GPU nondeterminism means the
   retrained weights will be close to, not identical with, the originals.
-- `analysis/run_retrain_ckpt.sh`: 49n on the GPU 67 does not take (after its 65 queue), 20fA on 67's GPU after 67; each waits
+- `analysis/queues/run_retrain_ckpt.sh`: 49n on the GPU 67 does not take (after its 65 queue), 20fA on 67's GPU after 67; each waits
   for >= 20 GB free disk (39 GB free at start; ~7 GB of weights each, plus up to ~8 GB of temporary checkpoints). No smoke
   test (smoke mode saves full-size weights under other names). Logs: `analysis/queue_retrain{49n,20fA,_ckpt}.log`.
 - Queued after the retrains (`analysis/kaggle/add_retrained_weights.sh`, log `analysis/kaggle/add_retrained_weights.log`): stop

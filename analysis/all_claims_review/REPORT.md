@@ -128,7 +128,7 @@ A practical milestone is improving multi-page accuracy by 5–10 percentage poin
 - `all_test_claims.csv`: all 6000 test claims, six submission labels, disagreement flags, and text indicators.
 - `metrics.json`: full slice counts, per-class recall, confidence intervals, source-family diagnostics, and test comparisons.
 - `train_dev_structure.json`: complete original train/dev evidence-structure counts.
-- Reproduce prediction slicing: `nlp-hw3/bin/python analysis/analyze_all_claims.py`.
+- Reproduce prediction slicing: `nlp-hw3/bin/python analysis/reviews/analyze_all_claims.py`.
 
 
 ## Latest status — 2026-11-08

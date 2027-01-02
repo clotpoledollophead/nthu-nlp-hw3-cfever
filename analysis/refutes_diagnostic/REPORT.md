@@ -69,4 +69,4 @@ Artifacts:
 - `cases.json`: full retrieved/gold contexts, probabilities, coordinates, and token visibility.
 - `summary.json`: aggregate machine-readable results.
 - `reconstructed_retrieval.json`: reusable inference-only retrieval output.
-- Reproduce: `nlp-hw3/bin/python analysis/diagnose_refutes.py`.
+- Reproduce: `nlp-hw3/bin/python analysis/reviews/diagnose_refutes.py`.

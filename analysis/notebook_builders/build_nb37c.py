@@ -11,7 +11,7 @@ DEV SCORES OF THE NEW GROUPS ARE NOT VALID (dev is training data): the notebook 
 current_best.json, and the upload rule is switched off. The only check is the public leaderboard. 29e itself is rebuilt
 from the caches and must reproduce 2350 / submission-29e.csv.
 Two GPUs: `--part B` writes a notebook that stops after the training cell and trains only x and y (run with
-SUB37C_PART=B on the other GPU, see analysis/run_37c_partB.sh); the main notebook trains h, p, w and waits for x / y.
+SUB37C_PART=B on the other GPU, see analysis/queues/run_37c_partB.sh); the main notebook trains h, p, w and waits for x / y.
 Run from the project root:  python analysis/notebook_builders/build_nb37c.py [--force] [--out PATH] [--part B]
 """
 import json

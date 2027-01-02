@@ -1,7 +1,7 @@
 # Written with help from Claude (Anthropic), a generative AI assistant.
 """Build NLP_HW3_NTHU_115065538_submission35.ipynb: W recipe + negation / quantifier and number training data.
 
-29e's remaining REFUTES->NEI errors on dev (analysis/refutes_to_nei_29e.md): 14% negation / quantifier claims and 13%
+29e's remaining REFUTES->NEI errors on dev (analysis/reviews/refutes_to_nei_29e.md): 14% negation / quantifier claims and 13%
 numbers / dates, neither targeted before. 35 trains group E = the W recipe (24e: H + OCNLI warm-up, N data, seed 2030,
 the same seed as W) on W's data PLUS rule-made examples from train only (analysis/notebook_builders/nb35_aug.py):
   negation inserted into SUPPORTS claims -> REFUTES (half also as NEI with the gold proof removed, so a negation word

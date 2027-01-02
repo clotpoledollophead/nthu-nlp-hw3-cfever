@@ -84,4 +84,4 @@ Artifacts:
 - `changed_test_cases.json`:17 label changes, explicitly correctness-unknown.
 - `summary.json`: counts and trace identity checks.
 
-Reproduce with `nlp-hw3/bin/python analysis/compare_sub12_vs_11b.py`. No notebook, model or submission was modified by the comparison.
+Reproduce with `nlp-hw3/bin/python analysis/reviews/compare_sub12_vs_11b.py`. No notebook, model or submission was modified by the comparison.

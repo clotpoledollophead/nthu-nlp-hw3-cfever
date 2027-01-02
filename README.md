@@ -1,4 +1,6 @@
-# 清大 NLP 作業三 — CFEVER
+# 清大 NLP 作業三 — CFEVER 中文事實查核
+
+從中文維基百科找出證據，判斷一句中文敘述是對、錯，還是資訊不足。最終提交的兩個檔案在 Kaggle public leaderboard 都是 **0.901**。
 
 ## 一段話說明任務
 
@@ -21,118 +23,23 @@
 
 NEI 的 claim 只需要標籤正確。
 
-## 最終提交：submission 41c 與 submission 49
+## 最終提交：63b-49 與 66-49
 
-兩個都建立在 **29e**（下面說明：兩種 14 個模型的平均以保守的規則合併，再加上替換偵測）之上，只在最後一步不同。
+兩個檔案的**標籤完全相同**（submission 49 的標籤），只有證據不同。兩者都在 49 的 5 句證據上換掉第 5 句，讓證據更完整；標籤不變。
 
-| | 41c | 49 |
+| | 63b-49 | 66-49 |
 |---|---|---|
-| 與 29e 的差別 | 加一個保守的最後檢查：ensemble 最拿不定的題目由驗證器＋規則特徵重新判斷，非常有把握才改判（test 改 6 題） | 4 個 BERT 類分類器（a 組）訓練前先在 OCNLI 的 entailment／contradiction 上暖身 1 個 epoch（n 組） |
-| Dev strict | 2350.8（5 個 seed 平均，29e 是 2350） | **2353** |
+| 標籤 | 49：組合甲、乙合併＋替換偵測，4 個 encoder 先在 OCNLI 上暖身（n 組） | 相同 |
+| 證據 | 57：LLM 分類器挑第 5 句 → 63b：兄弟陳述句共識換第 5 句 | 63b-49 再去除重複的證據句 |
+| Dev strict（3000 題，notebook 印出的數字） | 2369 | 2369 |
+| Dev 證據 Recall@5 | 0.931 | 0.931 |
 | Kaggle public | 0.901 | 0.901 |
-| 與 29e 不同的 test 標籤（真實題） | 6 | 47 |
+| 兩者的差別 | — | 34 列 test 的證據不同（原本有重複句子的列補上 5 句不同的句子） |
 
-- **49 的暖身換一個 seed 也成立**：另一個 seed 下，有暖身 2341、沒有 2331（+10）。
-- **人工檢查 test**（自行閱讀證據判斷，不是官方答案）：49 與 41c 不同的 51 題中，49 對 26 題、41c 對 23 題；49 與 29e 不同的 46 題可判斷題中，49 對 25 題、29e 對 21 題。
-- **為什麼兩個都選**：兩者在 test 上有 51 題不同，錯在不同的題目；dev、public 與人工檢查都沒有明顯偏向任何一個。49 取代原本的 37e（以 test 虛擬標籤做 self-training，有是否符合規定的疑慮）。
-- **試過但沒有採用**（詳見 `EXPERIMENT_LOG.md`）：LLM 的訓練設定（epoch、learning rate、LoRA rank、full fine-tuning、early stopping）、其他外部資料（VitaminC、CHEF、更多 CMNLI）、提高 encoder 的權重（dev 2362，但 public 0.895）。
-- Notebook：`past_notebooks/submission41/NLP_HW3_NTHU_115065538_submission41c.ipynb`、`past_notebooks/submission49/NLP_HW3_NTHU_115065538_submission49.ipynb`
-- 上傳的檔案：`bert_student_output/past_submissions/submission-41c/submission-41c.csv`、`bert_student_output/past_submissions/submission-49/submission-49.csv`
-- Kaggle notebook：`NLP_HW3_NTHU_115065538_kaggle_41c.ipynb`、`NLP_HW3_NTHU_115065538_kaggle_49.ipynb`（見「執行」）
-
-## 早期的最終提交：submission 24e（public 最高）
-
-| 指標 | 分數 |
-|---|---|
-| Kaggle public leaderboard | **0.90200** |
-| Dev，strict 分數 | **0.7803**（3000 題中 2341 題完全正確） |
-| Dev，只看標籤 | 0.8053 |
-| Dev，證據完整（需要證明的題目） | 0.9225 |
-
-- Notebook：`past_notebooks/submission24/NLP_HW3_NTHU_115065538_submission24e.ipynb`
-- 上傳的檔案：`bert_student_output/past_submissions/submission-24e/submission-24e.csv`
-
-**為什麼 public 分數比 dev 高。** test 中大約一半的 claim（id ≥ 32000）是用樣板產生的，幾乎都會答對。
-所以 public ≈ 0.5 + 0.5 ×（真實 claim 上的分數）。dev 只有真實的 claim。
-
-## 41c 與 49 的基礎：submission 29e（28o＋替換偵測）
-
-之前的兩個最終提交是 **24e** 與 **29e**；現在的 41c 與 49 都建立在 29e 之上。29e 不訓練任何新模型：它是 **28o**（下面說明），再加上一個「替換偵測」規則。
-
-| | 24e | 28o | **29e** |
-|---|---|---|---|
-| Dev strict | 2341 | 2348 | **2350**（所有最終候選中最高） |
-| Dev refutes→NEI 錯誤 | 169 | 154 | **151** |
-| 與 24e 不同的 test 標籤 | — | 29 | 31 |
-| Kaggle public | **0.90200** | 0.90100 | 0.90100 |
-
-**替換偵測（29e 加在 28o 上的部分）。** 28o 判 NEI、但第二名是 refutes 的題目，用 CKIP 斷詞把 claim 與證據句逐詞對齊。
-若只有 1–2 處同類實詞被換掉（例如「科學家↔科研機構」），把替換後的 claim 放回去幾乎被某一句證據完整涵蓋，
-而且這個替換不是同義改寫（包含關係、相同數字、哈工大同義詞詞林、頁面別名都會擋下），就改判 refutes。
-dev 改判 4 題（3 題對），test 改判 2 題（人工閱讀兩題都對）。public 與 28o 相同（0.901）。
-
-選 29e 而不是 28o：public 相同，dev 較高，多改的兩題看起來都對。
-選 29e 作為第二個、而不是取代 24e：public 上 24e 高 0.001（幾題的差距，在雜訊範圍內），兩者互補。
-
-- Notebook：`past_notebooks/submission29/NLP_HW3_NTHU_115065538_submission29e.ipynb`
-- 上傳的檔案：`bert_student_output/past_submissions/submission-29e/submission-29e.csv`
-
-## 29e 的基礎：submission 28o（與 24e 比較）
-
-28o 不訓練任何新模型：它是 24e，只在一種情況下改用 submission 27b 的答案。
-
-### 想解決的問題：「refutes 被判成 NEI」
-
-24e 最常見的錯誤是把 **refutes 判成 NEI**（dev 上 169 題）。分析這些錯誤後發現，大多數題目的證明句**其實已經找到了**，
-只是 claim 和證明句只差一個詞（例如「藍領階層默許」對「美軍默許」），模型卻判「證據不足」而不是「被反駁」。
-
-submission 27b 的 LLM 組（X、Y）在訓練時，去掉了「由 refutes claim 產生的假 NEI」——這種假資料會教模型
-「claim 和頁面不一致 → NEI」。所以 27b 比較敢判 refutes（dev 上 refutes→NEI 只有 159 題），
-但它也會把一些 supports 誤判成 refutes，public 分數反而較低（0.900）。
-
-### 28o 的規則
-
-```text
-24e 的答案是 NEI，而 27b 的答案是 refutes 或 supports？
-   ├─ 是 → 改用 27b 的答案（與 27b 的 5 句證據）
-   └─ 否 → 維持 24e 的答案
-```
-
-只在 24e「放棄」（判 NEI）時才聽 27b 的，所以 27b 把 supports 誤判成 refutes 的錯誤不會帶進來。
-規則在 dev 上評估；全部由已存的預測組合，不需要 GPU。
-
-| | 24e | 28o |
-|---|---|---|
-| 組成 | 14 個模型平均（a＋L＋M＋H＋P＋W） | 24e；24e 判 NEI 而 27b（a＋L＋M＋X＋Y）不是時用 27b |
-| 改變的題目 | — | dev 39 題、test 29 題 |
-| Dev strict | 2341（0.7803） | **2348**（0.7827） |
-| Dev 標籤正確率 | 0.8053 | **0.8090** |
-| Dev refutes→NEI 錯誤 | 169 | **154**（所有版本中最少） |
-| Kaggle public | **0.90200** | 0.90100 |
-
-### 例子（test 中被 28o 改變的題目）
-
-| Claim | 證據中的關鍵句 | 24e | 28o |
-|---|---|---|---|
-| 宋皇臺位於香港，是港鐵屯馬線的**電話亭**。 | 宋皇臺站…是港鐵屯馬線的**鐵路車站** | NEI | refutes |
-| 新臺幣的**代表人物**爲NT$或NTD… | **符號**爲NT$或NTD | NEI | refutes |
-| 至今恐龍總目中屬名最短的是敏迷龍屬。 | 敏迷龍**曾**擁有恐龍中最短的屬名，**之後由**寐龍… | NEI | refutes |
-| 清代人李紹芬是殿試錄取出身的政治人物。 | 進士出身；通過殿試錄取的就是進士 | NEI | supports |
-
-人工閱讀 test 中全部 29 題被改變的題目：約 23 題 28o 看起來是對的、3 題錯（例如「民國93年」其實就是 2004 年，應為 supports）、3 題不確定。
-
-### 為什麼 public 沒有變好
-
-- **strict 分數要求證據。** 24e 判 NEI 時不需要證據；改成 refutes／supports 後，5 句證據必須涵蓋標準證明才算對，所以部分改對的標籤不一定得分。
-- **差距在雜訊範圍內。** public 只用部分 test，0.001 只相當於幾題。自 24e 以來的版本（27、27b、28o）都落在 0.901 ± 0.001。
-- **規則是看過 test 後才想出的。** 28o 的規則來自人工比較 24e 與 27b 在 test 上不同的題目，所以它的證據力比事先固定的實驗弱。
-
-因此 24e 仍是主要的最終提交；28o 曾是第二個提交，之後由在它之上加了替換偵測的 29e 取代。
-
-- Notebook：`past_notebooks/submission28/NLP_HW3_NTHU_115065538_submission28o.ipynb`
-- 上傳的檔案：`bert_student_output/past_submissions/submission-28o/submission-28o.csv`
-
----
+- **CSV**：[`submissions/final/`](submissions/final/)（也在 `bert_student_output/past_submissions/submission-63b-49/` 與 `submission-66-49/`，notebook 從那裡讀取）。
+- **Notebook**（含完整報告）：`NLP_HW3_NTHU_115065538_kaggle_63b-49.ipynb`、`NLP_HW3_NTHU_115065538_kaggle_66-49.ipynb`。
+- **另一個候選**：`NLP_HW3_NTHU_115065538_kaggle_66-41c.ipynb`（66-41c，public 0.901，dev 2366）。它的證據步驟和 66-49 相同，標籤改用 41c（a 組 encoder，加上驗證器與規則特徵的保守最後檢查）。和 66-49 只在 51 題真實 claim 的標籤上不同，人工閱讀兩者大致平手。
+- 所有提交與分數：[`submissions/README.md`](submissions/README.md)。
 
 ## 整個系統一覽
 
@@ -147,8 +54,11 @@ submission 27b 的 LLM 組（X、Y）在訓練時，去掉了「由 refutes clai
    │                     → 第一輪：3 個評分模型＋超連結跳轉 → 留下前 3 句
    │                     → 第二輪：「還缺什麼？」→ 再加 2 句
    ▼                     ＝ 5 句證據
- 步驟 3  決定標籤        14 個模型讀 claim＋5 句 → 平均它們的投票
-   │
+ 步驟 3  決定標籤        組合甲（14 個模型）與組合乙（10 個模型）各自平均投票
+   │                     → 甲判 NEI 而乙不是時用乙 → 替換偵測（NEI → refutes）
+   ▼
+ 步驟 4  補全證據        只換第 5 句、標籤不變：LLM 挑第 5 句 → 兄弟陳述句共識
+   │                     （66-49 另外去除重複的句子）
    ▼
  標籤＋5 句證據（NEI → 不附句子）
 ```
@@ -190,13 +100,13 @@ submission 27b 的 LLM 組（X、Y）在訓練時，去掉了「由 refutes clai
 **第二輪帶來的效果：** 證據完整率 0.9030 → **0.9225**；需要多個頁面的 claim 中，證據完整的由 244 題中的 119 題增加到 142 題；
 dev strict 多對 18 題。
 
-## 步驟 3 — 決定標籤（14 個模型投票）
+## 步驟 3 — 決定標籤
 
-每個模型讀 claim 與 5 句證據，輸出三個機率（supports／refutes／NEI）。
-最終答案是 **14 個模型的簡單平均**，平均最高的標籤勝出。
-平均有幫助，因為不同模型犯不同的錯，錯誤會部分互相抵消。
+每個模型讀 claim 與 5 句證據，輸出三個機率（supports／refutes／NEI）。一個**組合**的答案是其中所有模型的簡單平均，平均最高的標籤勝出。平均有幫助，因為不同模型犯不同的錯，錯誤會部分互相抵消。
 
-### 14 位投票者，分成 6 組
+### 組合甲：14 個模型（a＋L＋M＋H＋P＋W）
+
+#### 14 位投票者，分成 6 組
 
 | 組 | 模型 | Seed | 這一組的特別之處 |
 |---|---|---|---|
@@ -207,7 +117,7 @@ dev strict 多對 18 題。
 | **P** | 同樣 2 個 LLM，訓練方式同 H | 2034 | 只有隨機 seed 不同：便宜地多一位獨立投票者 |
 | **W** | 同樣 2 個 LLM，訓練方式同 H | 2030 | 先在中文 NLI 上做**閱讀暖身**（見下文），再做一般訓練 |
 
-### 怎麼問 LLM
+#### 怎麼問 LLM
 
 每個 LLM 看到以下 prompt（Qwen 對話格式，關閉「思考」）：
 
@@ -222,7 +132,7 @@ dev strict 多對 18 題。
 - L、M 組讀模型在回答位置上對字母 **A**、**B**、**C** 的分數。
 - H、P、W 組加上一個三輸出的小型新輸出層，以 A／B／C 字母的權重初始化，並與其餘部分一起訓練。
 
-### W 組的閱讀暖身（NLI）
+#### W 組的閱讀暖身（NLI）
 
 **NLI**（自然語言推論）問的是：句子 A **蘊含**句子 B、與它**矛盾**，還是兩者皆非？
 這正是閱讀證據的核心能力。W 組在一般的 CFEVER 訓練之前，先在 **OCNLI**（Hu et al., 2020）上訓練一輪。
@@ -232,12 +142,27 @@ OCNLI 是人工撰寫的中文 NLI 句對，在 notebook 程式中下載；使�
 只使用**蘊含與矛盾**的句對。若連「中立」（neutral）句對也一起用（sub 24），模型會把更多錯誤的 claim 判成「證據不足」；
 不用中立句對（sub 24e）後，W 組成為第一個單獨表現就勝過 H 組的新組別（dev strict 2305 對 2302）。
 
-### LoRA：便宜地訓練大模型
+#### LoRA：便宜地訓練大模型
 
 LoRA 不改動 LLM 內約 0.8B 個參數，而是凍結原模型，在每一層旁邊訓練小型附加矩陣（約原大小的 1–2%）。
 速度較快、記憶體較少，也能保留許多訓練好的版本（每個只是一個小檔案）。系統中每個模型的參數都**少於 1B**（課程規定）。
 
 ---
+
+### 組合乙與合併
+
+- **組合乙**（a＋L＋M＋X＋Y，10 個模型）：X、Y 組用 W 組的訓練方式，但去掉「由 refutes claim 產生的假 NEI」。這種假資料會教模型「claim 和頁面不一致 → NEI」，所以組合乙比較敢判 refutes，但也會把一些 supports 誤判成 refutes。
+- **合併**：組合甲判 NEI，而組合乙判 supports 或 refutes 時，改用組合乙的答案與證據；其他情況維持組合甲。只在甲「放棄」時才聽乙的，所以乙把 supports 判成 refutes 的錯誤不會帶進來（dev refutes→NEI 錯誤 169 → 154）。
+- **替換偵測**：合併後判 NEI、但第二名是 refutes 的題目，用 CKIP 斷詞把 claim 與證據句逐詞對齊。若只有 1–2 處同類實詞被換掉（例如「科學家↔科研機構」），把替換後的 claim 放回去幾乎被某一句證據完整涵蓋，而且這個替換不是同義改寫（包含關係、相同數字、哈工大同義詞詞林、頁面別名都會擋下），就改判 refutes。
+- **n 組**：最終版本中，a 組的 4 個 BERT 類分類器換成 n 組：同樣的 4 個模型，訓練前先在 OCNLI 的蘊含／矛盾句對上暖身 1 個 epoch（和 W 組的暖身相同）。換一個 seed 也成立（有暖身 2341、沒有 2331）。
+
+## 步驟 4 — 補全證據（只換第 5 句）
+
+strict 分數要求 5 句證據完整包含一組標準證明。很多題已經找到正確的頁面與大部分句子，只差一句，標籤對了也不得分。所以對判為 supports／refutes 的題目，最多換掉排名最後的第 5 句；標籤完全不變。規則都在看到結果之前固定，63b 的門檻除外（見下）。
+
+1. **LLM 挑第 5 句（57）。** 候選句：已在前 5 句中的頁面上，第 0 句，或與前 5 句中的句子相距 3 句以內。每個候選句取代第 5 句形成一組新證據，由已存的 6 個 LLM 分類器（W、X、Y 組）讀取。若預測標籤的平均機率至少提高 0.10，就換成最好的那一句。Dev strict 2353 → 2363（+10），test 改變 128 列。
+2. **兄弟陳述句共識（63b）。** CFEVER 每段原文寫出約 7 個 claim，而且它們的 id 相鄰。兄弟陳述句 ＝ id 相差 ±6 以內、且前 5 句共用一個頁面的 claim。一句話若出現在至少 3 個兄弟的前 3 句中，而且不在自己的前 5 句裡、而自己的第 5 句沒有任何兄弟的票，就換掉第 5 句。只用真實 claim（id < 32000）。Dev 2363 → 2369（+6），test 改變 260 列。事先固定的版本（63）用「至少 2 票」，dev +4；63b 的「至少 3 票」是看過診斷結果之後才選的。
+3. **去除重複（66，只有 66-49）。** 有些證據清單重複列出同一句。保留第一次出現的，空出來的位置補上第一輪排序中最好、尚未列出的句子。不移除任何列出的句子，所以不會讓已完整的證據變不完整。Dev +0，test 34 列。
 
 ## 訓練資料
 
@@ -271,7 +196,7 @@ M 組另外加入把實體換成另一個同類連結實體所做的 refutes。
 
 ---
 
-## 實際例子（dev claim #14）
+## 實際例子（dev claim #14，組合甲的投票）
 
 **Claim：** 日本海次要的海盆爲日本海盆。
 **正確答案：** refutes，證明 ＝ 日本海第 1 句。
@@ -313,69 +238,71 @@ M 組比較不確定（0.73），但投票結果很明確。輸出：`refutes` �
 | 20c | ＋第二輪證據搜尋（「還缺什麼？」） | 2314 | 0.891 |
 | 20e | ＋在新證據上訓練的 LLM 組、一半證明的 NEI 假資料 | 2330 | 0.895 |
 | 22 | BERT 類組在新證據上重新訓練、可訓練輸出層（H）、多一個 seed（P） | 2337 | 0.901 |
-| **24e** | ＋做過 NLI 閱讀暖身的 W 組 | **2341** | **0.902** |
-| 27b | LLM 組不用「由 refutes claim 產生的假 NEI」（X、Y 組） | 2348 | 0.900 |
-| 28b–28k | 各種只分 refutes／NEI 的專家模型（都沒有通過事先固定的 gate） | ＝24e | — |
+| 24e | ＋做過 NLI 閱讀暖身的 W 組（＝組合甲） | 2341 | **0.902** |
+| 27b | LLM 組不用「由 refutes claim 產生的假 NEI」（X、Y 組，＝組合乙） | 2348 | 0.900 |
 | 28o | 24e；24e 判 NEI 而 27b 不是時用 27b | 2348 | 0.901 |
 | 29e | 28o＋替換偵測（同義改寫過濾） | 2350 | 0.901 |
-| **41c** | 29e＋保守的最後檢查（驗證器＋規則特徵，test 改 6 題） | **2350.8**（5 個 seed 平均） | 0.901 |
-| 41–48 | LLM 訓練設定、新 encoder 架構、外部資料（VitaminC、CHEF）、seed 平均等約 25 個實驗（都沒有超過 29e） | ≤ 2352 | 0.900–0.901 |
-| **49** | 29e，但 4 個 BERT 類分類器先在 OCNLI 上暖身（n 組） | **2353** | 0.901 |
+| 41c | 29e＋保守的最後檢查（驗證器＋規則特徵，test 改 6 題） | 2350.8（5 個 seed 平均） | 0.901 |
+| 49 | 29e，但 4 個 BERT 類分類器先在 OCNLI 上暖身（n 組） | 2353 | 0.901 |
+| 57-49 | 49＋LLM 挑第 5 句 | 2363 | 0.901 |
+| **63b-49** | 57-49＋兄弟陳述句共識 | **2369** | 0.901 |
+| **66-49** | 63b-49＋去除重複 | **2369** | 0.901 |
 
-完整歷程（包括許多**沒有**幫助的想法）在 `EXPERIMENT_LOG.md`。
-所有 public 分數在 `bert_student_output/past_submissions/record`。
-
-**我們怎麼決定要上傳什麼。** 在看到新實驗的結果之前，就先固定它的規則：只有當它的 dev strict 分數比目前最佳多至少 15 題時才上傳
-（`bert_student_output/current_best.json`）。這是為了避免選到只是運氣好、看起來比較好的版本。
-沒有達到門檻的實驗仍可作為測試上傳；只有在 dev 與 public **都**認為它比較好時，才會成為最終選擇（例如 22 勝過 20e、24e 勝過 22）。
-
----
+- 最終提交的組合曾經是 24e＋29e、41c＋49、57-49＋57-41c，最後是 63b-49＋66-49。24e 的 public 最高（0.902），但 0.001 大約只差 1 題，在雜訊範圍內；之後的版本 dev 都比較高，所以最後選 dev 最高的兩個。
+- **為什麼 public 分數比 dev 高。** test 中大約一半的 claim（id ≥ 32000）是用樣板產生的，幾乎都會答對，所以 public ≈ 0.5 + 0.5 ×（真實 claim 上的分數）。dev 只有真實的 claim。
+- **我們怎麼決定要上傳什麼。** 在看到新實驗的結果之前，就先固定它的規則與門檻（目前最佳版本記在 `bert_student_output/current_best.json`），以免選到只是運氣好的版本。看過結果才決定的改變都會註明（例如 28o、63b）。
+- 完整歷程（包括許多**沒有**幫助的想法）在 [`EXPERIMENT_LOG.md`](EXPERIMENT_LOG.md)；所有提交與 public 分數在 [`submissions/README.md`](submissions/README.md)。
 
 ## 執行
 
-需要 Python 3.11 與 CUDA GPU（使用的是 RTX 3090，24 GB）。在專案根目錄執行：
+**在 Kaggle 上（不需要 GPU，也不需要網路）。** 把競賽資料與「已存結果」dataset（`kaggle_upload/cfever-saved-results.zip`，不在 git 中）加入 notebook 的 Input，再執行 `NLP_HW3_NTHU_115065538_kaggle_66-49.ipynb` 或 `..._kaggle_63b-49.ipynb`。各模型的預測機率已存在 dataset 中，所以約 25 秒就會寫出 `/kaggle/working/submission.csv`，與提交的 CSV 每一列都相同。把 `USE_SAVED_WEIGHTS = True` 會改用 dataset 中上傳的模型權重重新推論（需要 GPU，約 68 分鐘），結果接近但不完全相同（public 同樣是 0.901）。
+
+**在本機上。** 需要 Python 3.11 與 CUDA GPU（使用的是 RTX 3090，24 GB）。在專案根目錄執行：
 
 ```bash
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu130
 python -m pip install -r requirements.txt ipykernel
-python -m jupyter notebook past_notebooks/submission24/NLP_HW3_NTHU_115065538_submission24e.ipynb
+python -m jupyter notebook NLP_HW3_NTHU_115065538_kaggle_66-49.ipynb
 ```
 
-- 執行 notebook 時，**工作目錄要是專案根目錄**。
-- 把課程檔案（`train.jsonl`、`dev.jsonl`、`test.jsonl`、`wiki_pages.jsonl`、`sample_submission.csv`）放在專案根目錄。
-- 模型在第一次使用時從 Hugging Face 下載。
-
-notebook 會重複使用 `bert_student_output/` 中先前步驟存下的結果（證據清單、模型預測、LoRA adapter）。
-每個存檔都以產生它的所有東西（資料、設定、模型）的 **fingerprint** 命名，所以設定一改就不會誤用舊檔。
-notebook 會檢查它能完全重現先前的結果，然後寫出 `submission-24e.csv`。
-建立各部分的 notebook 都在 `past_notebooks/`。
-
-**在 Kaggle 上執行。** `NLP_HW3_NTHU_115065538_kaggle_24e.ipynb`（24e）、`NLP_HW3_NTHU_115065538_kaggle_29e.ipynb`（29e）與
-`NLP_HW3_NTHU_115065538_kaggle_37e.ipynb`（37e：29e 的規則，W 組換成加入 test 虛擬標籤的 T 組）、
-`NLP_HW3_NTHU_115065538_kaggle_41c.ipynb`（41c：29e＋驗證器與規則特徵的保守最後檢查，test 改 6 題）、
-`NLP_HW3_NTHU_115065538_kaggle_49.ipynb`（49：29e，4 個 BERT 類分類器先在 OCNLI 上暖身）共用同一個已存結果的 dataset（`kaggle_upload/cfever-saved-results.zip`）。加入競賽資料與該 dataset 作為 Input 即可，
-不需要 GPU、不需要網路（29e 用到的 CKIP 斷詞結果、同義詞詞林與 OpenCC 轉換都已存在 dataset 中）；最後一格寫出
-`/kaggle/working/submission.csv`。五個 notebook 都已在模擬 Kaggle 的環境中（不裝 OpenCC、不連 Hugging Face）確認能逐位元重現各自的 CSV
-（`bash analysis/kaggle/test_kaggle_layout.sh 49 /tmp/klayout` 重跑這個檢查）。最終提交是 41c 與 49。
-28o 的 Kaggle notebook 已移到 `past_notebooks/submission28/`。
+- 工作目錄要是專案根目錄；把課程檔案（`train.jsonl`、`dev.jsonl`、`test.jsonl`、`wiki_pages.jsonl`、`sample_submission.csv`）放在專案根目錄。
+- notebook 會重複使用 `bert_student_output/` 中已存的結果（證據清單、模型預測、LoRA adapter）。每個存檔都以產生它的所有東西（資料、設定、模型）的 **fingerprint** 命名，所以設定一改就不會誤用舊檔。缺少的部分才重新計算，模型在第一次使用時從 Hugging Face 下載。
+- 檢查 Kaggle 的版本能否重現：`bash analysis/kaggle/test_kaggle_layout.sh 66-49 /tmp/klayout`（需要解開的 `kaggle_upload/cfever-saved-results/`）。
 
 ## 檔案
 
 ```text
-train.jsonl dev.jsonl test.jsonl wiki_pages.jsonl   課程資料（不在 git 中）
-README.md                    本檔案：目前最佳的方法
+NLP_HW3_NTHU_115065538_kaggle_63b-49.ipynb   最終提交之一（含報告）
+NLP_HW3_NTHU_115065538_kaggle_66-49.ipynb    最終提交之二（含報告）
+NLP_HW3_NTHU_115065538_kaggle_66-41c.ipynb   另一個候選（66-41c）
+README.md                    本檔案
 EXPERIMENT_LOG.md            每一個實驗：改了什麼、分數、什麼有幫助、什麼沒有
-past_notebooks/              所有完成的 notebook，依 submission 編號分組
-analysis/notebook_builders/  產生 notebook 的程式
-bert_student_output/
+requirements.txt             套件版本
+train.jsonl dev.jsonl test.jsonl sample_submission.csv   課程資料（wiki_pages.jsonl 太大，不在 git 中）
+docs/                        作業說明
+submissions/
+  final/                     兩個最終 CSV 的複本
+  README.md                  所有提交的索引與 public 分數
+past_notebooks/              之前的 notebook，依 submission 編號分組
+analysis/
+  notebook_builders/         產生 notebook 的程式
+  kaggle/                    Kaggle dataset 的打包與重現檢查
+  evidence57/ … ablation76/  每個實驗一個資料夾（名稱後的數字＝實驗編號）
+  queues/                    排程執行的 shell 腳本與其紀錄
+  reviews/                   早期的錯誤分析與提交比較
+  bridge/                    超連結跳轉（bridge retrieval）的實作與驗證
+bert_student_output/         notebook 讀寫的已存結果（路徑被程式使用，不要搬動）
   models/                    搜尋模型、reranker、分類器、LoRA adapter
   cache/                     存下的分數與預測
-  past_submissions/          每個 submission 一個資料夾；record ＝ 所有 public 分數
+  data/                      處理過的訓練資料
+  past_submissions/          每個 submission 一個資料夾；record ＝ public 分數
   current_best.json          新實驗必須勝過的版本
+bert-base-chinese/           tokenizer 設定
+kaggle_upload/               Kaggle dataset（12 GB，不在 git 中）
 ```
 
 ## AI 協助
 
-Claude（Anthropic，透過 Claude Code）協助撰寫與修改流程程式、分析各次提交、設定環境，並撰寫報告與 `EXPERIMENT_LOG.md`。
+Claude（Anthropic，透過 Claude Code）協助撰寫與修改流程程式、分析各次提交、設定環境，並撰寫報告、`EXPERIMENT_LOG.md` 與本檔案。
 Codex（OpenAI）協助審查程式並準備 submission 4 的報告。以 AI 協助撰寫或修改的程式格，開頭都有標示。
 詳見各 notebook 的 Generative AI Usage Statement。
